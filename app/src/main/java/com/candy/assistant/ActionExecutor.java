@@ -466,7 +466,7 @@ public final class ActionExecutor {
             }
             if (!Intrinsics.areEqual(name, "build_app") && !Intrinsics.areEqual(name, "build_project_zip")) {
                 if (!Intrinsics.areEqual(name, "app_build_status") && !Intrinsics.areEqual(name, "cancel_app_build")) {
-                    if (LocationTools.Companion.getNAMES().contains(name)) {
+                    if (LocationTools.INSTANCE.getNAMES().contains(name)) {
                         return getLocationTools().execute(name, args);
                     }
                     if (Intrinsics.areEqual(name, "publish_status")) {
@@ -989,13 +989,13 @@ public final class ActionExecutor {
                         e = e;
                     }
                 } catch (Exception e2) {
-                    e = e2;
+                    Exception e = e2;
+                    String message = e.getMessage();
+                    if (message == null) {
+                        message = e.getClass().getSimpleName();
+                    }
+                    return notUnlocked("Unlock attempt fail: " + message + ".");
                 }
-                String message = e.getMessage();
-                if (message == null) {
-                    message = e.getClass().getSimpleName();
-                }
-                return notUnlocked("Unlock attempt fail: " + message + ".");
             }
             String str = lastMsg;
             if (StringsKt.isBlank(str)) {
@@ -1003,7 +1003,11 @@ public final class ActionExecutor {
             }
             return notUnlocked((String) str);
         } catch (Exception e3) {
-            e = e3;
+            String message = e3.getMessage();
+            if (message == null) {
+                message = e3.getClass().getSimpleName();
+            }
+            return notUnlocked("Unlock attempt fail: " + message + ".");
         }
     }
 
@@ -1013,7 +1017,7 @@ public final class ActionExecutor {
         intent.addFlags(268435456);
         try {
             CandyAccessibilityService companion = CandyAccessibilityService.INSTANCE.getInstance();
-            CandyAccessibilityService starter = companion != null ? companion : this.app;
+            Context starter = companion != null ? companion : this.app;
             starter.startActivity(intent);
             return true;
         } catch (Exception e) {
@@ -1254,7 +1258,8 @@ public final class ActionExecutor {
         Object tiles = listFindNodes;
         AccessibilityNodeInfo best = (AccessibilityNodeInfo) CollectionsKt.first((List) tiles);
         int bestScore = strict ? playYouTube$score(tokens, this, best) : 0;
-        for (AccessibilityNodeInfo t : (List) tiles) {
+        for (Object _t : (List) tiles) {
+            AccessibilityNodeInfo t = (AccessibilityNodeInfo) _t;
             int sc = playYouTube$score(tokens, this, t);
             if (sc > bestScore) {
                 best = t;
@@ -1914,7 +1919,7 @@ public final class ActionExecutor {
         if (match == null) {
             return fail$app_debug("'" + contactName + "' naam ka saved contact nahi mila");
         }
-        Iterator<T> it2 = match.getNumbers().iterator();
+        Iterator it2 = match.getNumbers().iterator();
         do {
             if (!it2.hasNext()) {
                 strInternationalDigits = null;
@@ -1926,7 +1931,7 @@ public final class ActionExecutor {
         if (strInternationalDigits == null) {
             ActionExecutor $this$openWhatsAppChat_u24lambda_u2454 = this;
             if ($this$openWhatsAppChat_u24lambda_u2454.whatsappProfileUri(match.getContactId()) == null) {
-                Iterator<T> it4 = match.getNumbers().iterator();
+                Iterator it4 = match.getNumbers().iterator();
                 while (it4.hasNext()) {
                     String strLocalToInternational = $this$openWhatsAppChat_u24lambda_u2454.localToInternational((String) ((Pair) it4.next()).getFirst());
                     if (strLocalToInternational != null) {
@@ -2588,7 +2593,7 @@ public final class ActionExecutor {
         if (node == null) {
             return fail$app_debug("Screen par '" + text + "' nahi dikha. describe_screen ya screen_ocr se dekho.");
         }
-        String text2 = node.getText();
+        CharSequence text2 = node.getText();
         if (text2 == null && (text2 = node.getContentDescription()) == null) {
             text2 = text;
         }
@@ -3362,7 +3367,7 @@ public final class ActionExecutor {
                 it.put(browser.get(i));
             }
             JSONArray it2 = it.put(fn("build_website", "Build a complete working website or browser game (HTML/CSS/JS) with Candy's Coding mode. Use this whenever the user asks to make/create/build a website, web page, landing page, portfolio, web app or browser game. Never say you cannot build websites.", new JSONObject().put("request", str("Full description of the website/game to build, in the user's own words plus any details they gave")).put("update", bool("true only if the user wants to modify the website already built in Coding mode; false for a new one")), CollectionsKt.listOf("request"))).put(fn("share_text", "Open Android's share sheet with text. Do not choose a recipient automatically.", new JSONObject().put("text", str("Text to share")).put("title", str("Share sheet title")), CollectionsKt.listOf("text"))).put(fn$default(this, "play_favorite_song", "Play the user's saved favourite song (they say e.g. 'mera favourite song bajao'). Works with YouTube / YouTube Music / Spotify links, or a saved song name. Optionally pass app if the user names one.", new JSONObject().put(AssistantState.OWNER_APP, str("Optional: youtube, youtube music or spotify")), null, 8, null)).put(fn("play_music", "Play any song by name or link on YouTube, YouTube Music or Spotify.", new JSONObject().put("query", str("Song name or link")).put(AssistantState.OWNER_APP, str("Optional: youtube, youtube music or spotify")), CollectionsKt.listOf("query"))).put(fn("save_favorite_song", "Save a song link or name as the user's favourite song.", new JSONObject().put("song", str("Song link or name")), CollectionsKt.listOf("song"))).put(fn("open_social_link", "Open the user's saved YouTube / Instagram / Facebook / Telegram profile link.", new JSONObject().put("platform", str("youtube, instagram, facebook or telegram")), CollectionsKt.listOf("platform"))).put(fn("set_timer", "Start a countdown timer.", new JSONObject().put("seconds", new JSONObject().put("type", "INTEGER").put("description", "Timer length in seconds")).put("label", str("Optional label")), CollectionsKt.listOf("seconds"))).put(fn("set_alarm", "Set an alarm at a 24-hour time.", new JSONObject().put("hour", new JSONObject().put("type", "INTEGER").put("description", "Hour 0-23")).put("minute", new JSONObject().put("type", "INTEGER").put("description", "Minute 0-59")).put("label", str("Optional label")), CollectionsKt.listOf(new String[]{"hour", "minute"}))).put(fn$default(this, "battery_status", "Tell the battery percentage and whether the phone is charging.", null, null, 12, null)).put(fn$default(this, "kiss_sound", "Play a real kiss sound. Call this whenever the user asks for a kiss, flying kiss, 'kiss do', 'muah' or 'pappi' (Girlfriend style only). Then say one short sweet line.", null, null, 12, null)).put(fn$default(this, "get_current_time", "Returns the phone's REAL current date, day and time (local timezone). ALWAYS call this for any question about the time, date, day, month or year (\"time kya hua\", \"aaj kya date hai\", \"kitne baje\"); never guess or use a remembered time.", null, null, 12, null)).put(fn("navigate_to", "Start live Google Maps navigation from the user's current location to a place. Use for 'Delhi/Kerala/Gujarat jana hai', 'rasta dikhao', 'live location set karo' (destination). Also understands saved places like home/office.", new JSONObject().put("place", str("Destination name, address or a saved place name")).put("mode", str("driving (default), two_wheeler, walking, bicycling or transit")).put("avoid_tolls", bool("true to avoid toll roads")), CollectionsKt.listOf("place"))).put(fn$default(this, "open_camera", "Open CANDY's own in-app camera so you can SEE through it. Call it EVERY time the user says things like \"camera kholo / camera on karo / camera open karo\" (even if you opened it before) or \"ye dekho Candy / ye object dekho\" about something in the REAL world in front of the phone. NEVER call it when the user asks about the PHONE SCREEN (\"screen par kya dikh raha hai / yahan kya hai / is page, post, video, reel, chat me kya hai / ye kya likha hai\"): for those call look_at_screen. The camera stays on after you answer, until the user asks to close it. This never opens the phone's own camera app. Never call it on your own.", null, null, 12, null)).put(fn$default(this, "close_camera", "Close CANDY's in-app camera and return to Candy Home. Call it when the user says things like \"camera band karo / camera off karo / camera hatao / ye band karo\" while the camera is open.", null, null, 12, null)).put(fn$default(this, "close_website_preview", "Close the website preview (index.html) that Candy showed on screen after building a website. Call it when the user says things like \"isse hatao / ye hatao / preview band karo / close karo\".", null, null, 12, null)).put(fn$default(this, "open_website_preview", "Show the finished website's index.html preview on screen again. Call it when the user asks to see / open the website preview again.", null, null, 12, null)).put(fn$default(this, "open_gallery", "Open the phone photo gallery/Photos app.", null, null, 12, null)).put(fn$default(this, "open_contacts", "Open the phone Contacts app.", null, null, 12, null));
-            LocationTools.Companion companion = LocationTools.Companion;
+            LocationTools.Companion companion = LocationTools.INSTANCE;
             Intrinsics.checkNotNull(it2);
             companion.declarations(it2);
             Intrinsics.checkNotNullExpressionValue(it2, "also(...)");

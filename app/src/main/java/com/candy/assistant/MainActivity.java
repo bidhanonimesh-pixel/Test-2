@@ -13133,7 +13133,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             }
         }
         Bitmap bmp = bitmapDecodeFile;
-        Iterable $this$forEach$iv = CollectionsKt.listOfNotNull((Object[]) new ImageView[]{this.homeProfilePhoto, this.creatorProfilePhoto, this.settingsProfilePhoto});
+        Iterable $this$forEach$iv = CollectionsKt.listOfNotNull(new ImageView[]{this.homeProfilePhoto, this.creatorProfilePhoto, this.settingsProfilePhoto});
         for (Object element$iv : $this$forEach$iv) {
             ImageView image = (ImageView) element$iv;
             if (bmp != null) {

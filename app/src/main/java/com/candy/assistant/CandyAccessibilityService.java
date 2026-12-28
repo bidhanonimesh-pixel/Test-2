@@ -1492,7 +1492,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         strArr[1] = contentDescription != null ? contentDescription.toString() : null;
         CharSequence hintText = node.getHintText();
         strArr[2] = hintText != null ? hintText.toString() : null;
-        List<String> labels = CollectionsKt.listOfNotNull((Object[]) strArr);
+        List<String> labels = CollectionsKt.listOfNotNull(strArr);
         for (String l : labels) {
             String v = StringsKt.trim((CharSequence) l).toString().toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(v, "toLowerCase(...)");

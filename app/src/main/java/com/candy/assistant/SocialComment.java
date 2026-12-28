@@ -49,7 +49,7 @@ public final class SocialComment {
         strArr[1] = contentDescription != null ? contentDescription.toString() : null;
         CharSequence hintText = n.getHintText();
         strArr[2] = hintText != null ? hintText.toString() : null;
-        Iterable $this$map$iv = CollectionsKt.listOfNotNull((Object[]) strArr);
+        Iterable $this$map$iv = CollectionsKt.listOfNotNull(strArr);
         Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
         for (Object item$iv$iv : $this$map$iv) {
             String it = (String) item$iv$iv;

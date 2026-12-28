@@ -943,7 +943,7 @@ public final class CallAssist {
         strArr[0] = text != null ? text.toString() : null;
         CharSequence contentDescription = n.getContentDescription();
         strArr[1] = contentDescription != null ? contentDescription.toString() : null;
-        return StringsKt.trim((CharSequence) KtCompat.joinToString$default(CollectionsKt.listOfNotNull((Object[]) strArr), " ", null, null, 0, null, null, 62, null)).toString();
+        return StringsKt.trim((CharSequence) KtCompat.joinToString$default(CollectionsKt.listOfNotNull(strArr), " ", null, null, 0, null, null, 62, null)).toString();
     }
 
     static /* synthetic */ boolean clickByLabel$default(CallAssist callAssist, Regex regex, Regex regex2, int i, Object obj) {

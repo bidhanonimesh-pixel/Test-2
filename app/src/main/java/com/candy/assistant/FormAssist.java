@@ -373,7 +373,7 @@ public final class FormAssist {
         CandyAccessibilityService.forEachNode$default(svc, null, new Function1() { // from class: com.candy.assistant.FormAssist$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return Boolean.valueOf(FormAssist.scan$lambda$15(fields, passwords, more, this, buttons, (AccessibilityNodeInfo) obj));
+                return Boolean.valueOf(FormAssist.scan$lambda$15(fields, passwords, more, FormAssist.this, buttons, (AccessibilityNodeInfo) obj));
             }
         }, 1, null);
         return new Scan(pkg, fields, CollectionsKt.toList(buttons), passwords.element, more.element);

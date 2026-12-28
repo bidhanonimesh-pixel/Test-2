@@ -323,7 +323,7 @@ public final class AutomationEngine {
         intent.addFlags(268435456);
         try {
             CandyAccessibilityService companion = CandyAccessibilityService.INSTANCE.getInstance();
-            CandyAccessibilityService starter = companion != null ? companion : this.app;
+            Context starter = companion != null ? companion : this.app;
             starter.startActivity(intent);
             return true;
         } catch (Exception e) {
@@ -931,7 +931,7 @@ public final class AutomationEngine {
                 Iterable $this$any$iv = AutomationEngine.this.labelsOf(m);
                 int i2 = 0;
                 if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
-                    Iterator<T> it = $this$any$iv.iterator();
+                    Iterator it = $this$any$iv.iterator();
                     while (true) {
                         if (!it.hasNext()) {
                             i = 0;
@@ -1157,7 +1157,7 @@ public final class AutomationEngine {
             }
             Media r0 = (Media) obj;
             Unit unit = Unit.INSTANCE;
-            CloseableKt.closeFinally(cursor, r0);
+            CloseableKt.closeFinally(cursor, null);
             return r0;
         } catch (Throwable th) {
             try {
@@ -1358,7 +1358,7 @@ public final class AutomationEngine {
         if (svc.waitFor(5000L, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda40
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.pickContact$lambda$48(rows, svc, wa, this, want);
+                return AutomationEngine.pickContact$lambda$48(rows, svc, wa, AutomationEngine.this, want);
             }
         }) == null) {
             return fail("WhatsApp me '" + contact + "' naam ka chat/contact nahi mila");
@@ -1791,7 +1791,7 @@ public final class AutomationEngine {
         ActionResult res = ConfirmationGate.INSTANCE.guard(this.app, title + " story par ye " + kind + " laga dun?\n" + describeMedia(finalMedia) + extra, thumbnail(finalMedia), false, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda24
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.socialStory$lambda$63(ran, this, svc, pkg, title, insta, finalMedia);
+                return AutomationEngine.socialStory$lambda$63(ran, AutomationEngine.this, svc, pkg, title, insta, finalMedia);
             }
         });
         if (ran.element) {
@@ -3838,7 +3838,7 @@ public final class AutomationEngine {
             AccessibilityNodeInfo first = svc.waitFor(10000L, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda15
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return AutomationEngine.doInstall$lambda$129(hits, svc, this, q);
+                    return AutomationEngine.doInstall$lambda$129(hits, svc, AutomationEngine.this, q);
                 }
             });
             if (first == null) {
@@ -3933,7 +3933,7 @@ public final class AutomationEngine {
             }
         });
         if (started) {
-            return ((pkg.length() <= 0 ? h : 1) == 0 || !waitUntil(AssistantStateMachine.WAKE_TOKEN_TTL_MS, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda19
+            return ((pkg.length() <= 0) || !waitUntil(AssistantStateMachine.WAKE_TOKEN_TTL_MS, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda19
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
                     return Boolean.valueOf(AutomationEngine.this.isInstalled(pkg));
@@ -4259,7 +4259,7 @@ public final class AutomationEngine {
                 element$iv = it.next();
                 AccessibilityNodeInfo h = (AccessibilityNodeInfo) element$iv;
                 Iterable $this$any$iv = labelsOf(h);
-                Iterable $this$firstOrNull$iv2 = $this$firstOrNull$iv;
+                List<AccessibilityNodeInfo> $this$firstOrNull$iv2 = $this$firstOrNull$iv;
                 if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
                     Iterator it2 = $this$any$iv.iterator();
                     while (true) {
@@ -4308,7 +4308,7 @@ public final class AutomationEngine {
                 final Function0 doClick = new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda31
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return AutomationEngine.browseWeb$lambda$147(svc, accessibilityNodeInfo, before, this, want);
+                        return AutomationEngine.browseWeb$lambda$147(svc, accessibilityNodeInfo, before, AutomationEngine.this, want);
                     }
                 };
                 if (!INSTANCE.isSensitive(want)) {

@@ -160,6 +160,6 @@ public final class GeminiModels {
 
     public final List<String> codingCandidates(String key) {
         Intrinsics.checkNotNullParameter(key, "key");
-        return CollectionsKt.take(CollectionsKt.distinct(CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) CollectionsKt.listOfNotNull((Object[]) new String[]{goodCoding, ApiConfig.CODING_MODEL, "gemini-4-hydrogen", ApiConfig.TEXT_LITE_MODEL}), (Iterable) CollectionsKt.take(discover(key), 6)), (Iterable) CollectionsKt.listOf(new String[]{"gemini-flash-latest", "gemini-2.5-flash"}))), 9);
+        return CollectionsKt.take(CollectionsKt.distinct(CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) CollectionsKt.listOfNotNull(new String[]{goodCoding, ApiConfig.CODING_MODEL, "gemini-4-hydrogen", ApiConfig.TEXT_LITE_MODEL}), (Iterable) CollectionsKt.take(discover(key), 6)), (Iterable) CollectionsKt.listOf(new String[]{"gemini-flash-latest", "gemini-2.5-flash"}))), 9);
     }
 }

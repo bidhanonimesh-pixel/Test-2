@@ -145,7 +145,7 @@ public final class MemoryDigest {
         running.set(false);
     }
 
-    private final void digest(Context app) {
+    private final void digest(Context app) throws JSONException {
         int count$iv;
         String it;
         List allFresh;
@@ -535,7 +535,7 @@ public final class MemoryDigest {
         return "";
     }
 
-    private final void consolidate(Context app, List<String> keys) {
+    private final void consolidate(Context app, List<String> keys) throws JSONException {
         String strOptString;
         int iValueOf;
         SharedPreferences p = app.getSharedPreferences(PREFS, 0);

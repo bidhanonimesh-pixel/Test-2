@@ -321,7 +321,7 @@ public final class SocialAnalyzer {
                 sb.append("Channel: ").append(INSTANCE.clip(INSTANCE.stripTags(it.getGroupValues().get(1)), 100)).append('\n');
             }
             Sequence $this$forEach$iv = KtCompat.findAll$default(new Regex("tgme_channel_info_counter\"?>\\s*<span class=\"counter_value\">(.*?)</span>\\s*<span class=\"counter_type\">(.*?)</span>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
-            for (Object element$iv : $this$forEach$iv) {
+            for (Object element$iv : kotlin.sequences.SequencesKt.asIterable($this$forEach$iv)) {
                 MatchResult it2 = (MatchResult) element$iv;
                 sb.append(INSTANCE.stripTags(it2.getGroupValues().get(2))).append(": ").append(INSTANCE.stripTags(it2.getGroupValues().get(1))).append('\n');
             }
@@ -430,7 +430,7 @@ public final class SocialAnalyzer {
             ArrayList items = new ArrayList();
             Sequence $this$forEach$iv = KtCompat.findAll$default(new Regex("\"videoRenderer\":\\{\"videoId\":\"([A-Za-z0-9_-]{11})\""), vp, 0, 2, null);
             int $i$f$forEach = 0;
-            for (Object element$iv : $this$forEach$iv) {
+            for (Object element$iv : kotlin.sequences.SequencesKt.asIterable($this$forEach$iv)) {
                 MatchResult m = (MatchResult) element$iv;
                 if (items.size() < 8) {
                     String chunk = vp.substring(m.getRange().getFirst(), Math.min(vp.length(), m.getRange().getFirst() + 2500));
@@ -445,7 +445,7 @@ public final class SocialAnalyzer {
                         ArrayList arrayList = items;
                         String strClip = INSTANCE.clip(t, 90);
                         z = false;
-                        String it4 = KtCompat.joinToString$default(CollectionsKt.listOfNotNull((Object[]) new String[]{v, d}), null, " [", "]", 0, null, null, 57, null);
+                        String it4 = KtCompat.joinToString$default(CollectionsKt.listOfNotNull(new String[]{v, d}), null, " [", "]", 0, null, null, 57, null);
                         if (v == null && d == null) {
                             it4 = "";
                         }
@@ -460,7 +460,7 @@ public final class SocialAnalyzer {
                 $this$forEach$iv = $this$forEach$iv;
                 $i$f$forEach = $i$f$forEach;
             }
-            list = items;
+            list = (List) items;
         } catch (Exception e) {
             list = CollectionsKt.emptyList();
         }

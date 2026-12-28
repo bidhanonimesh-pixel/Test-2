@@ -1052,7 +1052,8 @@ public final class BrainLife {
         return c.checkSelfPermission("android.permission.READ_SMS") == 0;
     }
 
-    private final void readSms(Context c, long since, List<Tx> out) throws IOException {
+    private final void readSms(Context c, long since, List<Tx> out) throws Throwable {
+        Throwable th = null;
         Cursor cur = c.getContentResolver().query(Uri.parse("content://sms/inbox"), new String[]{"body", "date"}, "date >= ?", new String[]{String.valueOf(since)}, "date DESC");
         if (cur == null) {
             return;
@@ -1433,7 +1434,7 @@ public final class BrainLife {
         int $i$f$filter = 0;
         Collection destination$iv$iv2 = new ArrayList();
         for (Object element$iv$iv2 : $this$filter$iv) {
-            Iterable $this$filter$iv2 = $this$filter$iv;
+            ArrayList $this$filter$iv2 = $this$filter$iv;
             int $i$f$filter2 = $i$f$filter;
             if (Intrinsics.areEqual(((Tx) element$iv$iv2).getDir(), "credit")) {
                 destination$iv$iv2.add(element$iv$iv2);
@@ -1470,7 +1471,7 @@ public final class BrainLife {
                     Map destination$iv$iv3 = new LinkedHashMap();
                     for (Object element$iv$iv3 : $this$groupBy$iv) {
                         String merchant = ((Tx) element$iv$iv3).getMerchant();
-                        Iterable $this$groupBy$iv2 = $this$groupBy$iv;
+                        List $this$groupBy$iv2 = $this$groupBy$iv;
                         List deb = list$iv$iv;
                         Object value$iv$iv$iv = destination$iv$iv3.get(merchant);
                         if (value$iv$iv$iv == null) {
@@ -1487,9 +1488,9 @@ public final class BrainLife {
                     Map $this$map$iv = destination$iv$iv3;
                     int $i$f$map = 0;
                     Collection destination$iv$iv4 = new ArrayList($this$map$iv.size());
-                    Map $this$mapTo$iv$iv = $this$map$iv;
+                    Map<Object, Object> $this$mapTo$iv$iv = $this$map$iv;
                     int $i$f$mapTo = 0;
-                    for (Map.Entry item$iv$iv : $this$mapTo$iv$iv.entrySet()) {
+                    for (Map.Entry<Object, Object> item$iv$iv : $this$mapTo$iv$iv.entrySet()) {
                         Map $this$map$iv2 = $this$map$iv;
                         String k = (String) item$iv$iv.getKey();
                         List v = (List) item$iv$iv.getValue();
@@ -1576,7 +1577,7 @@ public final class BrainLife {
                 Map destination$iv$iv6 = new LinkedHashMap();
                 for (Object element$iv$iv4 : $this$groupBy$iv3) {
                     String cat = ((Tx) element$iv$iv4).getCat();
-                    Iterable $this$groupBy$iv4 = $this$groupBy$iv3;
+                    List $this$groupBy$iv4 = $this$groupBy$iv3;
                     String label2 = label;
                     Object value$iv$iv$iv2 = destination$iv$iv6.get(cat);
                     if (value$iv$iv$iv2 == null) {
@@ -1593,8 +1594,8 @@ public final class BrainLife {
                 Map $this$map$iv3 = destination$iv$iv6;
                 int $i$f$map2 = 0;
                 Collection destination$iv$iv7 = new ArrayList($this$map$iv3.size());
-                Map $this$mapTo$iv$iv2 = $this$map$iv3;
-                for (Map.Entry item$iv$iv3 : $this$mapTo$iv$iv2.entrySet()) {
+                Map<Object, Object> $this$mapTo$iv$iv2 = $this$map$iv3;
+                for (Map.Entry<Object, Object> item$iv$iv3 : $this$mapTo$iv$iv2.entrySet()) {
                     Map $this$map$iv4 = $this$map$iv3;
                     String k2 = (String) item$iv$iv3.getKey();
                     Iterator it5 = ((List) item$iv$iv3.getValue()).iterator();

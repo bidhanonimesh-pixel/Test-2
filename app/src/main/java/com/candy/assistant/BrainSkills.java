@@ -158,7 +158,7 @@ public final class BrainSkills {
             return;
         }
         Sequence $this$forEach$iv = KtCompat.findAll$default(PLACEHOLDER, (CharSequence) v, 0, 2, null);
-        for (Object element$iv : $this$forEach$iv) {
+        for (Object element$iv : kotlin.sequences.SequencesKt.asIterable($this$forEach$iv)) {
             MatchResult it = (MatchResult) element$iv;
             out.add(it.getGroupValues().get(1));
         }
@@ -426,7 +426,7 @@ public final class BrainSkills {
             if (body == null) {
                 throw new BrainLlmException("Khaali jawab");
             }
-            byte[] bytes = body.getBodySource().readByteArray();
+            byte[] bytes = body.source().readByteArray();
             if (bytes.length > 1000000) {
                 throw new BrainLlmException("File bahut badi hai (max 1 MB).");
             }

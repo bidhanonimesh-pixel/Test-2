@@ -60,4 +60,11 @@ public final /* data */ class ActionResult {
         this.message = message;
     }
 
+    public final boolean getOk() {
+        return this.ok;
+    }
+
+    public final String getMessage() {
+        return this.message;
+    }
 }

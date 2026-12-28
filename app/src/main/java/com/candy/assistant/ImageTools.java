@@ -299,7 +299,7 @@ public final class ImageTools {
         intent.addFlags(268435456);
         try {
             CandyAccessibilityService companion = CandyAccessibilityService.INSTANCE.getInstance();
-            CandyAccessibilityService starter = companion != null ? companion : this.app;
+            Context starter = companion != null ? companion : this.app;
             starter.startActivity(intent);
             return true;
         } catch (Exception e) {
@@ -457,13 +457,13 @@ public final class ImageTools {
             } catch (Exception e) {
             }
         } catch (Exception e2) {
-            uri = null;
+            return null;
         }
-        return uri;
+        return null;
     }
 
     private final Img imageFor(Uri uri) {
-        Img img;
+        Img img = null;
         try {
             Cursor cursorQuery = this.app.getContentResolver().query(uri, new String[]{"_display_name", "mime_type", "date_added"}, null, null, null);
             if (cursorQuery == null) {
@@ -565,6 +565,7 @@ public final class ImageTools {
             }
         }
         String ext = str;
+        Throwable th = null;
         String name = "candy_ai_" + System.currentTimeMillis() + "." + ext;
         ContentValues $this$saveToGallery_u24lambda_u2419 = new ContentValues();
         $this$saveToGallery_u24lambda_u2419.put("_display_name", name);
@@ -920,7 +921,7 @@ public final class ImageTools {
                                                             key = key;
                                                             str = str;
                                                         } catch (Exception e3) {
-                                                            e = e3;
+                                                            Exception e = e3;
                                                             String simpleName2 = e.getClass().getSimpleName();
                                                             message = e.getMessage();
                                                             if (message == null) {
@@ -958,7 +959,7 @@ public final class ImageTools {
                                     block = null;
                                 }
                             } catch (Exception e4) {
-                                e = e4;
+                                Exception e = e4;
                                 str = str;
                                 key = key;
                                 block = null;
@@ -973,10 +974,10 @@ public final class ImageTools {
                                 str = str;
                             }
                         } catch (Exception e5) {
-                            e = e5;
+                            Exception e = e5;
                         }
                     } catch (Exception e6) {
-                        e = e6;
+                        Exception e = e6;
                         str = str;
                         key = key;
                         block = str2;
@@ -1751,7 +1752,7 @@ public final class ImageTools {
         if (svc.waitFor(6000L, new Function0() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ImageTools.shareToDirect$lambda$55(rows, svc, pkg, this, want);
+                return ImageTools.shareToDirect$lambda$55(rows, svc, pkg, ImageTools.this, want);
             }
         }) == null) {
             return fail(label + " me '" + contact + "' naam ka koi person/chat nahi mila");
@@ -1851,7 +1852,7 @@ public final class ImageTools {
         }));
         final Ref.ObjectRef clicked = new Ref.ObjectRef();
         clicked.element = r5;
-        if (r5 != 0) {
+        if (r5 != null) {
             if (!svc.press(r5)) {
                 return fail(label + " me '" + contact + "' ke saamne Send dab nahi paya");
             }
@@ -1866,7 +1867,7 @@ public final class ImageTools {
                     return ImageTools.shareToDirect$lambda$64(ImageTools.this, svc, pkg);
                 }
             });
-            if (WaitFor == 0) {
+            if (WaitFor == null) {
                 return fail(label + " me '" + contact + "' select hua par Send button nahi mila, isliye photo bheji nahi gayi. Screen: " + brief(svc));
             }
             if (!svc.press(WaitFor)) {

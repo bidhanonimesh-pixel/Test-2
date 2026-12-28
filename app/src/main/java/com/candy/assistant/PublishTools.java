@@ -255,7 +255,7 @@ public final class PublishTools {
         Intrinsics.checkNotNullExpressionValue(i, "addFlags(...)");
         try {
             CandyAccessibilityService companion = CandyAccessibilityService.INSTANCE.getInstance();
-            CandyAccessibilityService starter = companion != null ? companion : getApp();
+            Context starter = companion != null ? companion : getApp();
             starter.startActivity(i);
             try {
                 latch.await(120L, TimeUnit.SECONDS);
@@ -374,6 +374,7 @@ public final class PublishTools {
 
     /* JADX WARN: Unreachable blocks removed: 2, instructions: 3 */
     private final ActionResult telegramSend(String textRaw, String typeRaw, String chatOverride) throws Throwable {
+        Throwable th = null;
         ActionResult actionResultFail;
         String token = PublishConfig.INSTANCE.get(getApp(), PublishConfig.TG_TOKEN);
         String string = StringsKt.trim((CharSequence) chatOverride).toString();
@@ -392,7 +393,7 @@ public final class PublishTools {
                         if (text.length() == 0) {
                             return fail("Bhejne ke liye text khali hai");
                         }
-                        FormBody form = new FormBody.Builder(null, 1, null).add("chat_id", chat).add("text", text).build();
+                        FormBody form = new FormBody.Builder().add("chat_id", chat).add("text", text).build();
                         Pair<Integer, String> pairSend = send(new Request.Builder().url(base + "/sendMessage").post(form).build());
                         int code = pairSend.component1().intValue();
                         String body = pairSend.component2();
@@ -412,7 +413,7 @@ public final class PublishTools {
                     String method = m.getVideo() ? "sendVideo" : "sendPhoto";
                     String field = m.getVideo() ? "video" : "photo";
                     try {
-                        MultipartBody.Builder mb = new MultipartBody.Builder(null, 1, null).setType(MultipartBody.FORM).addFormDataPart("chat_id", chat).addFormDataPart(field, m.getFile().getName(), fileBody(m));
+                        MultipartBody.Builder mb = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("chat_id", chat).addFormDataPart(field, m.getFile().getName(), fileBody(m));
                         if (text.length() > 0) {
                             try {
                                 mb.addFormDataPart("caption", text);
@@ -465,7 +466,7 @@ public final class PublishTools {
                         if (text.length() == 0) {
                             return fail("Post ke liye text khali hai");
                         }
-                        FormBody form = new FormBody.Builder(null, 1, null).add("message", text).add("access_token", token).build();
+                        FormBody form = new FormBody.Builder().add("message", text).add("access_token", token).build();
                         Pair<Integer, String> pairSend = send(new Request.Builder().url("https://graph.facebook.com/v21.0/" + pageId + "/feed").post(form).build());
                         int code = pairSend.component1().intValue();
                         String body = pairSend.component2();
@@ -485,7 +486,7 @@ public final class PublishTools {
                 }
                 try {
                     String url = (m.getVideo() ? new StringBuilder().append("https://graph-video.facebook.com/v21.0/").append(pageId).append("/videos") : new StringBuilder().append("https://graph.facebook.com/v21.0/").append(pageId).append("/photos")).toString();
-                    MultipartBody.Builder mb = new MultipartBody.Builder(null, 1, null).setType(MultipartBody.FORM).addFormDataPart("access_token", token).addFormDataPart(m.getVideo() ? "description" : "caption", text).addFormDataPart("source", m.getFile().getName(), fileBody(m));
+                    MultipartBody.Builder mb = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("access_token", token).addFormDataPart(m.getVideo() ? "description" : "caption", text).addFormDataPart("source", m.getFile().getName(), fileBody(m));
                     Pair<Integer, String> pairSend2 = send(new Request.Builder().url(url).post(mb.build()).build());
                     int code2 = pairSend2.component1().intValue();
                     String body2 = pairSend2.component2();
@@ -523,6 +524,7 @@ public final class PublishTools {
     /* JADX WARN: Code duplicated, block: B:201:0x061b  */
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     private final ActionResult instagramPost(String typeRaw, String captionRaw) throws Throwable {
+        Throwable th = null;
         String b2;
         String str;
         String token;
@@ -565,7 +567,7 @@ public final class PublishTools {
                     if (video) {
                         try {
                             try {
-                                FormBody form = new FormBody.Builder(null, 1, null).add("media_type", "REELS").add("upload_type", "resumable").add("caption", caption2).add("access_token", token2).build();
+                                FormBody form = new FormBody.Builder().add("media_type", "REELS").add("upload_type", "resumable").add("caption", caption2).add("access_token", token2).build();
                                 Pair<Integer, String> pairSend = send(new Request.Builder().url("https://graph.facebook.com/v21.0/" + igId + "/media").post(form).build());
                                 int c2 = pairSend.component1().intValue();
                                 String b1 = pairSend.component2();
@@ -676,7 +678,7 @@ public final class PublishTools {
                                                         creationId2 = "id";
                                                         uploadUri = "access_token";
                                                         str2 = str3;
-                                                        FormBody pub = new FormBody.Builder(null, 1, null).add("creation_id", creationId).add(uploadUri, token).build();
+                                                        FormBody pub = new FormBody.Builder().add("creation_id", creationId).add(uploadUri, token).build();
                                                         Pair<Integer, String> pairSend3 = send(new Request.Builder().url(str2 + caption + "/media_publish").post(pub).build());
                                                         c3 = pairSend3.component1().intValue();
                                                         b3 = pairSend3.component2();
@@ -731,7 +733,7 @@ public final class PublishTools {
                         token = token2;
                         try {
                             uploadUri = "access_token";
-                            MultipartBody.Builder mb = new MultipartBody.Builder(null, 1, null).setType(MultipartBody.FORM).addFormDataPart(uploadUri, token).addFormDataPart("published", "false").addFormDataPart("source", m.getFile().getName(), fileBody(m));
+                            MultipartBody.Builder mb = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(uploadUri, token).addFormDataPart("published", "false").addFormDataPart("source", m.getFile().getName(), fileBody(m));
                             str2 = "https://graph.facebook.com/v21.0/";
                             try {
                                 Pair<Integer, String> pairSend4 = send(new Request.Builder().url(str2 + pageId + "/photos").post(mb.build()).build());
@@ -763,7 +765,7 @@ public final class PublishTools {
                                                         return actionResultFail5;
                                                     }
                                                     try {
-                                                        FormBody form2 = new FormBody.Builder(null, 1, null).add("image_url", imgUrl).add("caption", caption2).add(uploadUri, token).build();
+                                                        FormBody form2 = new FormBody.Builder().add("image_url", imgUrl).add("caption", caption2).add(uploadUri, token).build();
                                                         caption = igId;
                                                         Pair<Integer, String> pairSend5 = send(new Request.Builder().url(str2 + caption + "/media").post(form2).build());
                                                         c1 = pairSend5.component1().intValue();
@@ -784,7 +786,7 @@ public final class PublishTools {
                                                             }
                                                             if (z5) {
                                                                 creationId = creationId3;
-                                                                FormBody pub2 = new FormBody.Builder(null, 1, null).add("creation_id", creationId).add(uploadUri, token).build();
+                                                                FormBody pub2 = new FormBody.Builder().add("creation_id", creationId).add(uploadUri, token).build();
                                                                 Pair<Integer, String> pairSend6 = send(new Request.Builder().url(str2 + caption + "/media_publish").post(pub2).build());
                                                                 c3 = pairSend6.component1().intValue();
                                                                 b3 = pairSend6.component2();
@@ -826,7 +828,7 @@ public final class PublishTools {
                                                 m.getFile().delete();
                                                 return actionResultFail7;
                                             }
-                                            FormBody form3 = new FormBody.Builder(null, 1, null).add("image_url", imgUrl).add("caption", caption2).add(uploadUri, token).build();
+                                            FormBody form3 = new FormBody.Builder().add("image_url", imgUrl).add("caption", caption2).add(uploadUri, token).build();
                                             caption = igId;
                                             Pair<Integer, String> pairSend7 = send(new Request.Builder().url(str2 + caption + "/media").post(form3).build());
                                             c1 = pairSend7.component1().intValue();
@@ -847,7 +849,7 @@ public final class PublishTools {
                                                 }
                                                 if (z5) {
                                                     creationId = creationId3;
-                                                    FormBody pub3 = new FormBody.Builder(null, 1, null).add("creation_id", creationId).add(uploadUri, token).build();
+                                                    FormBody pub3 = new FormBody.Builder().add("creation_id", creationId).add(uploadUri, token).build();
                                                     Pair<Integer, String> pairSend8 = send(new Request.Builder().url(str2 + caption + "/media_publish").post(pub3).build());
                                                     c3 = pairSend8.component1().intValue();
                                                     b3 = pairSend8.component2();
@@ -917,7 +919,7 @@ public final class PublishTools {
                 if (ytPolling) {
                     return fail("YouTube sign-in pehle se chal raha hai. User google.com/device par code daal de.");
                 }
-                FormBody form = new FormBody.Builder(null, 1, null).add("client_id", cid).add("scope", "https://www.googleapis.com/auth/youtube.upload").build();
+                FormBody form = new FormBody.Builder().add("client_id", cid).add("scope", "https://www.googleapis.com/auth/youtube.upload").build();
                 Pair<Integer, String> pairSend = send(new Request.Builder().url("https://oauth2.googleapis.com/device/code").post(form).build());
                 int code = pairSend.component1().intValue();
                 String body = pairSend.component2();
@@ -941,7 +943,7 @@ public final class PublishTools {
                             try {
                                 CandyOverlayService.INSTANCE.hideOrb(getApp());
                                 CandyAccessibilityService companion = CandyAccessibilityService.INSTANCE.getInstance();
-                                CandyAccessibilityService starter = companion != null ? companion : getApp();
+                                Context starter = companion != null ? companion : getApp();
                                 starter.startActivity(new Intent("android.intent.action.VIEW", Uri.parse(verifyUrl)).addFlags(268435456));
                             } catch (Exception e) {
                             }
@@ -988,7 +990,7 @@ public final class PublishTools {
                         boolean z = true;
                         try {
                             try {
-                                FormBody.Builder builderAdd = new FormBody.Builder(null, 1, null).add("client_id", $cid).add("client_secret", $secret);
+                                FormBody.Builder builderAdd = new FormBody.Builder().add("client_id", $cid).add("client_secret", $secret);
                                 Intrinsics.checkNotNull($deviceCode);
                                 try {
                                     try {
@@ -1072,7 +1074,7 @@ public final class PublishTools {
                 if (refresh.length() == 0) {
                     return new Pair<>(null, "YouTube connect nahi hai. youtube_connect chalao.");
                 }
-                FormBody f = new FormBody.Builder(null, 1, null).add("client_id", cid).add("client_secret", secret).add("refresh_token", refresh).add("grant_type", "refresh_token").build();
+                FormBody f = new FormBody.Builder().add("client_id", cid).add("client_secret", secret).add("refresh_token", refresh).add("grant_type", "refresh_token").build();
                 Pair<Integer, String> pairSend = send(new Request.Builder().url("https://oauth2.googleapis.com/token").post(f).build());
                 int code = pairSend.component1().intValue();
                 String b = pairSend.component2();
