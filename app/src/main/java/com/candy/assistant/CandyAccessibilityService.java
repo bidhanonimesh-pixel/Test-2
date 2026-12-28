@@ -551,7 +551,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 return fallback;
             }
         } catch (Exception e2) {
-            return active;
+            return null;
         }
         try {
             AccessibilityNodeInfo rootInActiveWindow = getRootInActiveWindow();
@@ -597,7 +597,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 out.add(it.activityInfo.packageName);
             }
         } catch (Exception e2) {
-            return active;
+            return out;
         }
         return out;
     }
@@ -861,7 +861,6 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 }
             }
         } catch (Exception e2) {
-            return active;
         }
         Iterator it3 = roots.iterator();
         Intrinsics.checkNotNullExpressionValue(it3, "iterator(...)");

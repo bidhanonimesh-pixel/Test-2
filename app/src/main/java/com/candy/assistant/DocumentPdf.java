@@ -457,7 +457,7 @@ public final class DocumentPdf {
                         }
                         Iterable $this$forEach$iv = (List) destination$iv$iv2;
                         for (Object element$iv : $this$forEach$iv) {
-                            Iterable $this$forEach$iv2 = $this$forEach$iv;
+                            List $this$forEach$iv2 = $this$forEach$iv;
                             String it3 = (String) element$iv;
                             contact.add(it3);
                             $this$forEach$iv = $this$forEach$iv2;
@@ -568,7 +568,7 @@ public final class DocumentPdf {
         int $i$f$forEach = 0;
         for (Object element$iv : $this$forEach$iv) {
             Section sec = (Section) element$iv;
-            Iterable $this$forEach$iv2 = $this$forEach$iv;
+            List $this$forEach$iv2 = $this$forEach$iv;
             Iterable $this$map$iv = new Regex("[\\n,;•]").split(sec.getBody(), 0);
             int $i$f$map = 0;
             int $i$f$forEach2 = $i$f$forEach;
@@ -605,7 +605,7 @@ public final class DocumentPdf {
             $this$forEach$iv3 = $this$forEach$iv3;
             $i$f$forEach3 = $i$f$forEach3;
         }
-        T element2 = c.element;
+        Canvas element2 = (Canvas) c.element;
         Intrinsics.checkNotNullExpressionValue(element2, "element");
         float mainX2 = mainX;
         gradientBar((Canvas) element2, mainX, y.element - 18.0f, mainX + 64.0f, y.element - 14.5f, 2.0f);
@@ -627,7 +627,7 @@ public final class DocumentPdf {
             for (Object element$iv4 : INSTANCE.wrap(sec2.getBody(), bodyP3, mainW)) {
                 String str = (String) element$iv4;
                 if (y.element > 798.0f) {
-                    renderResume$newPage(pdf, r5, r19, c, y, 188.0f);
+                    renderResume$newPage(pdf, page, pageNum, c, y, 188.0f);
                 }
                 if (str.length() > 0) {
                     ((Canvas) c.element).drawText(str, mainX3, y.element, bodyP3);
@@ -645,7 +645,7 @@ public final class DocumentPdf {
             mainX2 = mainX3;
             name = name;
         }
-        pdf.finishPage((PdfDocument.Page) r5.element);
+        pdf.finishPage((PdfDocument.Page) page.element);
     }
 
     private static final void renderResume$drawSidebarBase(Ref.ObjectRef<Canvas> objectRef, float sideW) {
@@ -687,7 +687,7 @@ public final class DocumentPdf {
                         CollectionsKt.throwIndexOverflow();
                     }
                     String ln = (String) item$iv;
-                    Iterable $this$forEach$iv2 = $this$forEach$iv;
+                    List $this$forEach$iv2 = $this$forEach$iv;
                     if (sy.element > 808.0f) {
                         $i$f$forEach = $i$f$forEach;
                         it = it;
@@ -808,7 +808,7 @@ public final class DocumentPdf {
         ((Canvas) c.element).drawPath($this$renderBiodata_u24lambda_u2437, $this$renderBiodata_u24lambda_u2436);
         ((Canvas) c.element).drawCircle(555.0f, 24.0f, 90.0f, fill(Color.argb(28, 64, 201, 245)));
         ((Canvas) c.element).drawCircle(60.0f, 190.0f, 70.0f, fill(Color.argb(24, 236, 112, 208)));
-        T element = c.element;
+        Canvas element = (Canvas) c.element;
         String str3 = "element";
         Intrinsics.checkNotNullExpressionValue(element, "element");
         gradientBar((Canvas) element, 0.0f, 186.0f, 595.0f, 190.0f, 0.0f);
@@ -826,12 +826,12 @@ public final class DocumentPdf {
             ((Canvas) element$iv2).drawText(ln, 40.0f, ny, nameP);
             ny += 36.0f;
         }
-        T element2 = c.element;
+        Canvas element2 = (Canvas) c.element;
         Intrinsics.checkNotNullExpressionValue(element2, "element");
         gradientBar((Canvas) element2, 40.0f, ny - 12.0f, 40.0f + 56.0f, ny - 8.5f, 2.0f);
         RectF pc = new RectF((f - 40.0f) - (54.0f * f2), 40.0f, f - 40.0f, (54.0f * f2) + 40.0f);
         if (photo != null) {
-            T element3 = c.element;
+            Canvas element3 = (Canvas) c.element;
             Intrinsics.checkNotNullExpressionValue(element3, "element");
             drawPhoto((Canvas) element3, photo, pc, true, 0.0f);
         } else {
@@ -864,7 +864,7 @@ public final class DocumentPdf {
         while (it.hasNext()) {
             Object element$iv3 = it.next();
             Pair pair = (Pair) element$iv3;
-            Iterable $this$forEach$iv2 = $this$forEach$iv;
+            List $this$forEach$iv2 = $this$forEach$iv;
             String label2 = (String) pair.component1();
             int $i$f$forEach2 = $i$f$forEach;
             Iterator it2 = it;
@@ -877,7 +877,7 @@ public final class DocumentPdf {
                 PdfDocument.Page pageStartPage2 = pdf.startPage(new PdfDocument.PageInfo.Builder(W, H, pageNum).create());
                 c.element = pageStartPage2.getCanvas();
                 DocumentPdf documentPdf = INSTANCE;
-                T t = c.element;
+                Canvas t = (Canvas) c.element;
                 Intrinsics.checkNotNullExpressionValue(t, str3);
                 documentPdf.gradientBar((Canvas) t, 0.0f, 0.0f, 595.0f, 5.0f, 0.0f);
                 renderBiodata$footer(c, 40.0f);
@@ -899,7 +899,7 @@ public final class DocumentPdf {
             Intrinsics.checkNotNullExpressionValue(locale, "getDefault(...)");
             String upperCase = label2.toUpperCase(locale);
             Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
-            ArrayList rows2 = rows;
+            List rows2 = rows;
             Paint labelP2 = labelP;
             canvas4.drawText(upperCase, box.left + 16.0f, y + 22.0f, labelP2);
             float vy = y + 22.0f;
@@ -907,7 +907,7 @@ public final class DocumentPdf {
             int $i$f$forEach3 = 0;
             float vy2 = vy;
             for (Object element$iv4 : $this$forEach$iv3) {
-                Iterable $this$forEach$iv4 = $this$forEach$iv3;
+                List<String> $this$forEach$iv4 = $this$forEach$iv3;
                 String ln2 = (String) element$iv4;
                 if (ln2.length() > 0) {
                     ((Canvas) c.element).drawText(ln2, box.left + 128.0f + 16.0f, vy2, valueP);
@@ -927,7 +927,7 @@ public final class DocumentPdf {
             page2 = page;
             pageNum = pageNum2;
             str3 = str4;
-            rows = rows2;
+            rows = (ArrayList) rows2;
         }
         pdf.finishPage(page2);
     }

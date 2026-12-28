@@ -8232,6 +8232,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     } catch (Throwable th5) {
                         throw th5;
                     }
+                    } catch (Throwable th9) {
+                        Throwable th = th9;
                     Log.e("CandyPdf", "PDF export failed", th);
                     String message = th.getMessage();
                     String simpleName = message;
@@ -10928,7 +10930,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
 
     @Override // android.app.Activity
     @Deprecated(message = "Legacy activity result is used for minSdk 26 compatibility")
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) throws JSONException {
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        try {
         Uri data2;
         Uri data3;
         int flags;
@@ -11027,6 +11030,9 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             return;
         }
         saveProfilePhoto$default(this, data2, false, 2, null);
+            } catch (JSONException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     private final View themeCard(final int i) {

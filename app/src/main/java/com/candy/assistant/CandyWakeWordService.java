@@ -814,6 +814,7 @@ public final class CandyWakeWordService extends Service {
     /* JADX WARN: Code duplicated, block: B:491:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Unreachable blocks removed: 1, instructions: 1 */
     public static final void startMic$lambda$12(CandyWakeWordService this$0, int $gen) {
+        Throwable th = null;
         String str;
         String message;
         String str2;
@@ -870,7 +871,7 @@ public final class CandyWakeWordService extends Service {
         boolean z5;
         String str9;
         StringBuilder sbAppend;
-        final CandyWakeWordService candyWakeWordService = this$0;
+        CandyWakeWordService candyWakeWordService = this$0;
         String str10 = "state ";
         String str11 = "Video / reel ki awaaz lagi - ignore kiya";
         String str12 = "Awaaz bahut dheemi thi - ignore kiya";
@@ -1009,7 +1010,6 @@ public final class CandyWakeWordService extends Service {
                                                             }
                                                         } catch (Throwable th3) {
                                                             th = th3;
-                                                            candyWakeWordService = candyWakeWordService;
                                                             str14 = str14;
                                                             stage = stage;
                                                         }
@@ -1045,15 +1045,13 @@ public final class CandyWakeWordService extends Service {
                                                                             this$0.silentSince = this$0.lastBeatAt;
                                                                         } else {
                                                                             if (this$0.lastBeatAt - this$0.silentSince <= AssistantStateMachine.BACKOFF_BASE_MS) {
-                                                                                candyWakeWordService = this$0;
                                                                                 str14 = str14;
                                                                                 audioRecord2 = audioRecord2;
                                                                                 model = model;
                                                                                 candyWakeWordService.silentSince = 0L;
                                                                                 throw new IllegalStateException("mic silenced");
                                                                             }
-                                                                            th = th;
-                                                                            stage = stage;
+                                                                                                                                                        stage = stage;
                                                                             model = model;
                                                                             audioRecord2 = audioRecord2;
                                                                         }
@@ -1115,13 +1113,13 @@ public final class CandyWakeWordService extends Service {
                                                                                             }
                                                                                             String str15 = String.format("Sun rahi hai ✓ (\"Hey Candy\" bolo) | mic %d", Arrays.copyOf(new Object[]{Integer.valueOf(lvl)}, 1));
                                                                                             Intrinsics.checkNotNullExpressionValue(str15, "format(...)");
-                                                                                            if (engine2.getHeard().length() > 0) {
+                                                                                            if (engine2.getNote().length() > 0) {
                                                                                                 z4 = true;
                                                                                             } else {
                                                                                                 z4 = false;
                                                                                             }
                                                                                             if (z4) {
-                                                                                                str8 = " | suna: " + engine2.getHeard();
+                                                                                                str8 = " | suna: " + engine2.getNote();
                                                                                             } else {
                                                                                                 str8 = str;
                                                                                             }
@@ -1147,7 +1145,6 @@ public final class CandyWakeWordService extends Service {
                                                                                     }
                                                                                 } catch (Throwable th4) {
                                                                                     th = th4;
-                                                                                    candyWakeWordService = this$0;
                                                                                     stage = stage;
                                                                                     model = model;
                                                                                     audioRecord2 = audioRecord2;
@@ -1233,7 +1230,6 @@ public final class CandyWakeWordService extends Service {
                                                                                         if (System.currentTimeMillis() < warmUntil) {
                                                                                             engine.reset();
                                                                                             s4 = 0.0f;
-                                                                                            candyWakeWordService = this$0;
                                                                                             thr2 = 0.0f;
                                                                                             engine3 = engine;
                                                                                             s3 = 0.0f;
@@ -1289,7 +1285,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                 status = str12;
                                                                                                 stage2 = str12;
                                                                                                 VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, "too soft " + tag);
-                                                                                                candyWakeWordService = this$0;
                                                                                                 keep2 = keep;
                                                                                                 filled2 = filled3;
                                                                                                 mic2 = mic4;
@@ -1314,7 +1309,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                         stage2 = str11;
                                                                                                         String str17 = str12;
                                                                                                         VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, "steady media " + tag + " med=" + ((int) median));
-                                                                                                        candyWakeWordService = this$0;
                                                                                                         keep2 = keep;
                                                                                                         filled2 = filled3;
                                                                                                         mic2 = mic4;
@@ -1331,7 +1325,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                         str12 = str17;
                                                                                                     }
                                                                                                 }
-                                                                                                candyWakeWordService = this$0;
                                                                                                 try {
                                                                                                     dec = AssistantState.INSTANCE.canBegin(candyWakeWordService, StartSource.WAKE_WORD, AssistantState.OWNER_INPLACE);
                                                                                                     if (dec.getOk()) {
@@ -1358,7 +1351,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                                 status = "Awaaz match nahi hui • " + VoiceLock.INSTANCE.getLastNote();
                                                                                                                 stage2 = "voice lock";
                                                                                                                 VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, VoiceLock.INSTANCE.getLastNote());
-                                                                                                                candyWakeWordService = candyWakeWordService;
                                                                                                                 str14 = str3;
                                                                                                                 str10 = str6;
                                                                                                                 keep2 = keep;
@@ -1395,7 +1387,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                                 this$0.fire("");
                                                                                                             }
                                                                                                         });
-                                                                                                        candyWakeWordService = candyWakeWordService;
                                                                                                         str14 = str3;
                                                                                                         str10 = str6;
                                                                                                         keep2 = keep;
@@ -1429,7 +1420,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                         str14 = str3;
                                                                                                         try {
                                                                                                             VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, str18 + dec.name() + str14 + tag);
-                                                                                                            candyWakeWordService = candyWakeWordService;
                                                                                                             str14 = str14;
                                                                                                             str10 = str18;
                                                                                                             keep2 = keep;
@@ -1485,7 +1475,6 @@ public final class CandyWakeWordService extends Service {
                                                                                     s1 = s4;
                                                                                 }
                                                                                 thr2 = s2;
-                                                                                candyWakeWordService = this$0;
                                                                                 s4 = s1;
                                                                                 s3 = s0;
                                                                                 str10 = str10;
@@ -1502,7 +1491,6 @@ public final class CandyWakeWordService extends Service {
                                                                                 str14 = str3;
                                                                             } catch (Throwable th9) {
                                                                                 th = th9;
-                                                                                candyWakeWordService = this$0;
                                                                             }
                                                                         }
                                                                     }
@@ -1517,7 +1505,6 @@ public final class CandyWakeWordService extends Service {
                                                                     this$0.silentSince = this$0.lastBeatAt;
                                                                 } else {
                                                                     if (this$0.lastBeatAt - this$0.silentSince <= AssistantStateMachine.BACKOFF_BASE_MS) {
-                                                                        candyWakeWordService = this$0;
                                                                         str14 = str14;
                                                                         audioRecord2 = audioRecord2;
                                                                         model = model;
@@ -1585,13 +1572,13 @@ public final class CandyWakeWordService extends Service {
                                                                             }
                                                                             String str19 = String.format("Sun rahi hai ✓ (\"Hey Candy\" bolo) | mic %d", Arrays.copyOf(new Object[]{Integer.valueOf(lvl)}, 1));
                                                                             Intrinsics.checkNotNullExpressionValue(str19, "format(...)");
-                                                                            if (engine2.getHeard().length() > 0) {
+                                                                            if (engine2.getNote().length() > 0) {
                                                                                 z4 = true;
                                                                             } else {
                                                                                 z4 = false;
                                                                             }
                                                                             if (z4) {
-                                                                                str8 = " | suna: " + engine2.getHeard();
+                                                                                str8 = " | suna: " + engine2.getNote();
                                                                             } else {
                                                                                 str8 = str;
                                                                             }
@@ -1662,7 +1649,6 @@ public final class CandyWakeWordService extends Service {
                                                                             if (System.currentTimeMillis() < warmUntil) {
                                                                                 engine.reset();
                                                                                 s4 = 0.0f;
-                                                                                candyWakeWordService = this$0;
                                                                                 thr2 = 0.0f;
                                                                                 engine3 = engine;
                                                                                 s3 = 0.0f;
@@ -1681,13 +1667,7 @@ public final class CandyWakeWordService extends Service {
                                                                                 engine.reset();
                                                                                 low = Double.MAX_VALUE;
                                                                                 peak = 0.0d;
-                                                                                while (i5 < r0) {
-                                                                                    if (p > peak) {
-                                                                                        peak = p;
-                                                                                    }
-                                                                                    if (p <= 0.5d) {
-                                                                                    }
-                                                                                }
+                                                                                /* decompiler artifact removed */
                                                                                 if (low == Double.MAX_VALUE) {
                                                                                     z2 = true;
                                                                                 } else {
@@ -1717,7 +1697,6 @@ public final class CandyWakeWordService extends Service {
                                                                                     status = str12;
                                                                                     stage2 = str12;
                                                                                     VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, "too soft " + tag);
-                                                                                    candyWakeWordService = this$0;
                                                                                     keep2 = keep;
                                                                                     filled2 = filled3;
                                                                                     mic2 = mic4;
@@ -1742,7 +1721,6 @@ public final class CandyWakeWordService extends Service {
                                                                                             stage2 = str11;
                                                                                             String str111 = str12;
                                                                                             VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, "steady media " + tag + " med=" + ((int) median));
-                                                                                            candyWakeWordService = this$0;
                                                                                             keep2 = keep;
                                                                                             filled2 = filled3;
                                                                                             mic2 = mic4;
@@ -1759,7 +1737,6 @@ public final class CandyWakeWordService extends Service {
                                                                                             str12 = str111;
                                                                                         }
                                                                                     }
-                                                                                    candyWakeWordService = this$0;
                                                                                     dec = AssistantState.INSTANCE.canBegin(candyWakeWordService, StartSource.WAKE_WORD, AssistantState.OWNER_INPLACE);
                                                                                     if (dec.getOk()) {
                                                                                         switch (WhenMappings.$EnumSwitchMapping$1[dec.ordinal()]) {
@@ -1778,7 +1755,6 @@ public final class CandyWakeWordService extends Service {
                                                                                         stage2 = str112 + dec.name();
                                                                                         str14 = str3;
                                                                                         VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, str112 + dec.name() + str14 + tag);
-                                                                                        candyWakeWordService = candyWakeWordService;
                                                                                         str14 = str14;
                                                                                         str10 = str112;
                                                                                         keep2 = keep;
@@ -1817,7 +1793,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                 status = "Awaaz match nahi hui • " + VoiceLock.INSTANCE.getLastNote();
                                                                                                 stage2 = "voice lock";
                                                                                                 VoiceDiag.INSTANCE.log(VoiceDiag.Ev.WAKE_REJECTED, VoiceLock.INSTANCE.getLastNote());
-                                                                                                candyWakeWordService = candyWakeWordService;
                                                                                                 str14 = str3;
                                                                                                 str10 = str6;
                                                                                                 keep2 = keep;
@@ -1854,7 +1829,6 @@ public final class CandyWakeWordService extends Service {
                                                                                                 this$0.fire("");
                                                                                             }
                                                                                         });
-                                                                                        candyWakeWordService = candyWakeWordService;
                                                                                         str14 = str3;
                                                                                         str10 = str6;
                                                                                         keep2 = keep;
@@ -1879,7 +1853,6 @@ public final class CandyWakeWordService extends Service {
                                                                         s1 = s4;
                                                                     }
                                                                     thr2 = s2;
-                                                                    candyWakeWordService = this$0;
                                                                     s4 = s1;
                                                                     s3 = s0;
                                                                     str10 = str10;
@@ -1899,13 +1872,11 @@ public final class CandyWakeWordService extends Service {
                                                         }
                                                     } catch (Throwable th10) {
                                                         th = th10;
-                                                        candyWakeWordService = candyWakeWordService;
                                                         str14 = str14;
                                                         stage = stage;
                                                     }
                                                 } catch (Throwable th11) {
                                                     th = th11;
-                                                    candyWakeWordService = candyWakeWordService;
                                                     str13 = str13;
                                                     str14 = str14;
                                                     stage = stage;
@@ -1931,7 +1902,6 @@ public final class CandyWakeWordService extends Service {
                                         return;
                                     } catch (Throwable th13) {
                                         th = th13;
-                                        candyWakeWordService = candyWakeWordService;
                                         str13 = "run";
                                         str14 = " ";
                                     }
@@ -1943,7 +1913,6 @@ public final class CandyWakeWordService extends Service {
                                 str = "";
                             }
                         } else {
-                            candyWakeWordService = candyWakeWordService;
                             str13 = "run";
                             str14 = " ";
                             str = "";
@@ -1957,28 +1926,24 @@ public final class CandyWakeWordService extends Service {
                         }
                     } catch (Throwable th17) {
                         th = th17;
-                        candyWakeWordService = candyWakeWordService;
                         str13 = "run";
                         str14 = " ";
                         str = "";
                     }
                 } catch (Throwable th18) {
                     th = th18;
-                    candyWakeWordService = candyWakeWordService;
                     str13 = "run";
                     str14 = " ";
                     str = "";
                 }
             } catch (Throwable th19) {
                 th = th19;
-                candyWakeWordService = candyWakeWordService;
                 str13 = "run";
                 str14 = " ";
                 str = "";
             }
         } catch (Throwable th20) {
             th = th20;
-            candyWakeWordService = candyWakeWordService;
             str13 = "run";
             str14 = " ";
             str = "";

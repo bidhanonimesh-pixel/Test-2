@@ -166,7 +166,7 @@ public final class CandyLiveClient {
     private volatile double lastZcr;
     private volatile boolean lateNightTold;
     private volatile String latestUserTranscript;
-    private volatile Listener listener;
+    volatile Listener listener;
     private volatile boolean localCutInOff;
     private final Object lock;
     private volatile LoudnessEnhancer loudness;
@@ -183,7 +183,7 @@ public final class CandyLiveClient {
     private final Runnable newsRetry;
     private volatile long newsSentMs;
     private volatile NoiseSuppressor noiseSuppressor;
-    private volatile OfflineCandy offline;
+    volatile OfflineCandy offline;
     private volatile float outLevel;
     private volatile long outLevelAt;
     private volatile long passedVoiceMs;
@@ -226,7 +226,7 @@ public final class CandyLiveClient {
     private volatile int userBoundary;
     private final StringBuilder userBuf;
     private volatile long userVoiceAtNs;
-    private volatile boolean userWantsRunning;
+    volatile boolean userWantsRunning;
     private volatile int videoDropped;
     private Boolean zephyrApplied;
     private ZephyrTune.HighPass zephyrHpf;

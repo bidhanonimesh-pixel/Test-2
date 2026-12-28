@@ -74,7 +74,7 @@ public final class OwnerAudioGate {
     public OwnerAudioGate(Context context, Function1<? super String, Unit> notify) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(notify, "notify");
-        this.notify = notify;
+        this.notify = (Function1<String, Unit>) notify;
         this.app = context.getApplicationContext();
         AudioCaps audioCaps = AudioCaps.INSTANCE;
         Context app = this.app;
@@ -432,7 +432,6 @@ public final class OwnerAudioGate {
                                 Recognizer recognizerWork$ensureRec = work$ensureRec(objectRef, booleanRef, this);
                                 if (recognizerWork$ensureRec != null) {
                                     recognizerWork$ensureRec.reset();
-                                    r6 = Unit.INSTANCE;
                                 }
                             } catch (Throwable th) {
                                 Unit unit3 = Unit.INSTANCE;
@@ -474,7 +473,7 @@ public final class OwnerAudioGate {
                         }
                         try {
                             synchronized (this) {
-                                this.workerOn = r6;
+                                this.workerOn = false;
                                 Unit unit4 = Unit.INSTANCE;
                                 try {
                                     recognizer = (Recognizer) objectRef.element;
@@ -483,8 +482,8 @@ public final class OwnerAudioGate {
                                     }
                                 } catch (Throwable th4) {
                                 }
-                                this.pending.set(r6);
-                                VoiceLock.INSTANCE.setGateBusy(r6);
+                                this.pending.set(false);
+                                VoiceLock.INSTANCE.setGateBusy(false);
                                 if (!this.closed || this.msgs.isEmpty()) {
                                     return;
                                 }
@@ -497,8 +496,8 @@ public final class OwnerAudioGate {
                                 }
                             } catch (Throwable th6) {
                             }
-                            this.pending.set(r6);
-                            VoiceLock.INSTANCE.setGateBusy(r6);
+                            this.pending.set(false);
+                            VoiceLock.INSTANCE.setGateBusy(false);
                             if (this.closed || this.msgs.isEmpty()) {
                                 throw th5;
                             }
@@ -508,14 +507,14 @@ public final class OwnerAudioGate {
                     }
                 } catch (Throwable th7) {
                     synchronized (this) {
-                        this.workerOn = r6;
+                        this.workerOn = false;
                         Unit unit5 = Unit.INSTANCE;
                         recognizer = (Recognizer) objectRef.element;
                         if (recognizer != null) {
                             recognizer.close();
                         }
-                        this.pending.set(r6);
-                        VoiceLock.INSTANCE.setGateBusy(r6);
+                        this.pending.set(false);
+                        VoiceLock.INSTANCE.setGateBusy(false);
                         if (!this.closed) {
                             return;
                         } else {
@@ -545,7 +544,7 @@ public final class OwnerAudioGate {
         try {
             JSONObject j = new JSONObject(json);
             var spk = VoiceLock.INSTANCE.parseSpk(j);
-            if (spk != 0 && (f = j.optInt("spk_frames", 0)) > bestFrames.element) {
+            if (spk != null && (f = j.optInt("spk_frames", 0)) > bestFrames.element) {
                 objectRef.element = spk;
                 bestFrames.element = f;
             }

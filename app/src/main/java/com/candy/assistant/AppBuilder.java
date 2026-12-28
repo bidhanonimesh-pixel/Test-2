@@ -820,7 +820,7 @@ public final class AppBuilder {
                                     th = th11;
                                 }
                             } catch (Exception e5) {
-                                e = e5;
+                                Exception e = e5;
                                 retrySmaller = false;
                                 tried = tried2;
                                 it = it2;
