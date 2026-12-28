@@ -213,17 +213,17 @@ public final class BrainDocs {
         } else {
             content = content2;
         }
-        File file = uniqueFile(BrainCore.INSTANCE.docsDir(c), BrainCore.INSTANCE.slug(title, 60) + "." + r11);
-        switch (r11.hashCode()) {
+        File file = uniqueFile(BrainCore.INSTANCE.docsDir(c), BrainCore.INSTANCE.slug(title, 60) + "." + format);
+        switch (format.hashCode()) {
             case 110834:
-                if (r11.equals("pdf")) {
+                if (format.equals("pdf")) {
                     writePdf(file, title, content);
                 } else {
                     FilesKt.writeText(file, content, Charsets.UTF_8);
                 }
                 break;
             case 3088960:
-                if (r11.equals("docx")) {
+                if (format.equals("docx")) {
                     writeDocx(file, title, content);
                 } else {
                     FilesKt.writeText(file, content, Charsets.UTF_8);
@@ -240,7 +240,7 @@ public final class BrainDocs {
                 FilesKt.writeText(file, content, Charsets.UTF_8);
                 break;
         }
-        return BrainCore.INSTANCE.ok("Document ban gaya: " + file.getName() + " (" + r11 + ", " + (file.length() / ((long) Segment.SHARE_MINIMUM)) + " KB), Candy docs folder me. User ko batao; chahe to open_document ya share_document kar sakte ho.");
+        return BrainCore.INSTANCE.ok("Document ban gaya: " + file.getName() + " (" + format + ", " + (file.length() / ((long) Segment.SHARE_MINIMUM)) + " KB), Candy docs folder me. User ko batao; chahe to open_document ya share_document kar sakte ho.");
     }
 
     private final File uniqueFile(File dir, String name) {
@@ -595,7 +595,7 @@ public final class BrainDocs {
         boolean z;
         StringBuilder sheet = new StringBuilder();
         sheet.append("<sheetData>");
-        Iterator<T> it = rows.iterator();
+        Iterator it = rows.iterator();
         int i = 0;
         while (it.hasNext()) {
             int r = i;
@@ -902,7 +902,7 @@ public final class BrainDocs {
                                 break;
                             }
                             csv = csv;
-                            $this$all$iv2 = $this$all$iv;
+                            $this$all$iv2 = (List) $this$all$iv;
                         } else {
                             csv = csv;
                             $this$all$iv = $this$all$iv2;
@@ -913,7 +913,7 @@ public final class BrainDocs {
                             break;
                         }
                         csv = csv;
-                        $this$all$iv2 = $this$all$iv;
+                        $this$all$iv2 = (List) $this$all$iv;
                     }
                 }
                 numeric = z3 ? z2 : false;
@@ -1049,9 +1049,8 @@ public final class BrainDocs {
             if (numeric) {
                 List $this$map$iv4 = nonBlank;
                 destination$iv$iv2 = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv4, 10));
-                while (r21.hasNext()) {
+                for (Object item$iv$iv2 : $this$map$iv4) {
                     destination$iv$iv2.add(Double.valueOf(Double.parseDouble((String) item$iv$iv2)));
-                    size = size;
                 }
                 i = size;
                 nums = (List) destination$iv$iv2;
@@ -1080,7 +1079,7 @@ public final class BrainDocs {
                 $this$mapIndexedNotNullTo$iv$iv = $this$mapIndexedNotNull$iv;
                 $i$f$mapIndexedNotNullTo = 0;
                 index$iv$iv = 0;
-                while (r22.hasNext()) {
+                for (Object item$iv$iv$iv : $this$mapIndexedNotNullTo$iv$iv) {
                     int index$iv$iv$iv2 = index$iv$iv + 1;
                     if (index$iv$iv < 0) {
                         CollectionsKt.throwIndexOverflow();
@@ -1147,7 +1146,7 @@ public final class BrainDocs {
                 html.append("<tr><td>Empty cells</td><td>").append(values.size() - nonBlank.size()).append("</td></tr></table>");
                 $this$map$iv = CollectionsKt.take(counts, 8);
                 destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
-                while (r15.hasNext()) {
+                for (Object item$iv$iv3 : $this$map$iv) {
                     Map.Entry it4 = (Map.Entry) item$iv$iv3;
                     destination$iv$iv.add(new Pair(StringsKt.take((String) it4.getKey(), 30), Double.valueOf(((Number) it4.getValue()).intValue())));
                     values = values;
@@ -1186,7 +1185,7 @@ public final class BrainDocs {
         if (items.isEmpty()) {
             return "";
         }
-        Iterator<T> it = items.iterator();
+        Iterator it = items.iterator();
         if (!it.hasNext()) {
             throw new NoSuchElementException();
         }
@@ -1585,7 +1584,8 @@ public final class BrainDocs {
             return BrainCore.INSTANCE.ok(dir.getName() + " folder me koi document nahi hai.");
         }
         StringBuilder sb = new StringBuilder();
-        for (File f : CollectionsKt.take(files, 40)) {
+        for (Object _f : CollectionsKt.take(files, 40)) {
+            File f = (File) _f;
             sb.append("- ").append(f.getName()).append(" (").append(f.length() / ((long) Segment.SHARE_MINIMUM)).append(" KB)\n");
         }
         String more = files.size() > 40 ? " (pehle 40 dikha rahe hain)" : "";
@@ -1684,7 +1684,6 @@ public final class BrainDocs {
     }
 
     private final ActionResult indexFolder(Context c, JSONObject args) throws JSONException {
-        this = this;
         String strOptString = args.optString("path");
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         File dir = new File(StringsKt.trim((CharSequence) strOptString).toString());
@@ -1719,8 +1718,7 @@ public final class BrainDocs {
                     }
                     String text2 = t;
                     chunks.put(new JSONObject().put("f", f.getName()).put("p", f.getAbsolutePath()).put("i", i2).put("t", piece).put("k", kw));
-                    this = this;
-                    t = text2;
+                                t = text2;
                 }
             } catch (Exception e) {
             }
@@ -1871,7 +1869,8 @@ public final class BrainDocs {
             });
         }
         StringBuilder context = new StringBuilder();
-        for (Pair p : CollectionsKt.take(scored, 6)) {
+        for (Object _p : CollectionsKt.take(scored, 6)) {
+            Pair p = (Pair) _p;
             JSONObject o2 = (JSONObject) p.getSecond();
             BrainCore brainCore = BrainCore.INSTANCE;
             String strOptString = o2.optString("f");

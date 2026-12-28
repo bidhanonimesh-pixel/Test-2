@@ -673,7 +673,7 @@ public final class VoiceLock {
                         fails = 0;
                     }
                 } catch (Throwable th3) {
-                    th = th3;
+                    throw th3;
                 }
             }
             try {
@@ -709,9 +709,7 @@ public final class VoiceLock {
             saveSamples(app, keep4);
             return null;
         } catch (Throwable th5) {
-            th = th5;
-        }
-        Throwable e8 = th;
+            Throwable e8 = th5;
         try {
             String message = e8.getMessage();
             if (message == null) {

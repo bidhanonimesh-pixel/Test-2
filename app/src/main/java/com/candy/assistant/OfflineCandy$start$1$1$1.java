@@ -27,7 +27,7 @@ public final class OfflineCandy$start$1$1$1 extends UtteranceProgressListener {
         handler.postDelayed(new Runnable() { // from class: com.candy.assistant.OfflineCandy$start$1$1$1$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                OfflineCandy.access$setSpeaking$p(offlineCandy, false);
+                offlineCandy.speaking = false;
             }
         }, 350L);
     }

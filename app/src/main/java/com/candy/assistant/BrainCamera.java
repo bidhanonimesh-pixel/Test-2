@@ -224,7 +224,7 @@ public final class BrainCamera {
         if (kids == null) {
             return out;
         }
-        for (File d : ArraysKt.sortedWith(kids, new Comparator() { // from class: com.candy.assistant.BrainCamera$allPeople$$inlined$sortedBy$1
+        for (Object _d : ArraysKt.sortedWith(kids, new Comparator() { // from class: com.candy.assistant.BrainCamera$allPeople$$inlined$sortedBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
             public final int compare(Object t, Object t2) {
@@ -233,6 +233,7 @@ public final class BrainCamera {
                 return ComparisonsKt.compareValues(it.getName(), it2.getName());
             }
         })) {
+            File d = (File) _d;
             if (d.isDirectory()) {
                 Intrinsics.checkNotNull(d);
                 JSONObject it = readMeta(d);
@@ -458,7 +459,7 @@ public final class BrainCamera {
             }
             element$iv2 = it6.next();
             Pair it7 = (Pair) element$iv2;
-            Iterable $this$firstOrNull$iv2 = $this$firstOrNull$iv;
+            List $this$firstOrNull$iv2 = $this$firstOrNull$iv;
             List people2 = people;
             if (StringsKt.equals(((JSONObject) it7.getSecond()).optString("name"), match, true)) {
                 break;

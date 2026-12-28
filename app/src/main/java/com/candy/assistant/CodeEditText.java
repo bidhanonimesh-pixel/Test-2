@@ -53,7 +53,7 @@ public final class CodeEditText extends EditText {
     }
 
     public final Function2<Integer, Integer, Unit> getOnCursor() {
-        return this.onCursor;
+        return (Function2<Integer, Integer, Unit>) this.onCursor;
     }
 
     public final void setOnCursor(Function2<? super Integer, ? super Integer, Unit> function2) {

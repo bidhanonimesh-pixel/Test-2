@@ -38,7 +38,7 @@ public final class IntruderShot$capture$3$onOpened$1 extends CameraCaptureSessio
         this.$cam = objectRef;
         this.$reader = objectRef2;
         this.$thread = $thread;
-        this.$onDone = function1;
+        this.$onDone = (Function1<File, Unit>) function1;
     }
 
     @Override // android.hardware.camera2.CameraCaptureSession.StateCallback

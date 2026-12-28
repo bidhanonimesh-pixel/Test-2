@@ -542,10 +542,10 @@ public final class DocumentPdf {
         $this$renderResume_u24lambda_u2424.setShader(new LinearGradient(cx2 - 52.0f, 40.0f, cx2 + 52.0f, (52.0f * f) + 40.0f, CYAN, PINK, Shader.TileMode.CLAMP));
         RectF circle2 = new RectF(cx2 - 52.0f, 44.0f, cx2 + 52.0f, (f * 52.0f) + 44.0f);
         if (photo != null) {
-            T element = c3.element;
+            Canvas element = (Canvas) c3.element;
             Intrinsics.checkNotNullExpressionValue(element, "element");
             c = c3;
-            drawPhoto((Canvas) element, photo, circle2, true, 0.0f);
+            drawPhoto(element, photo, circle2, true, 0.0f);
             circle = circle2;
             cx = cx2;
             c2 = 2;

@@ -200,7 +200,7 @@ public final class LogoOrbView extends View {
     }
 
     public final Function0<PointF> getCenterProvider() {
-        return this.centerProvider;
+        return (Function0<PointF>) this.centerProvider;
     }
 
     public final void setCenterProvider(Function0<? extends PointF> function0) {

@@ -8662,7 +8662,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             } else {
                 r4 = strReplace + (KtCompat.contains$default((CharSequence) str6, (CharSequence) "pdf", false, 2, (Object) null) ? ".pdf" : "");
             }
-            OutputStream outputStreamOpenDownloadsStream = mainActivity.openDownloadsStream(r4, str6);
+            OutputStream outputStreamOpenDownloadsStream = mainActivity.openDownloadsStream((String) r4, str6);
             if (outputStreamOpenDownloadsStream == null) {
                 throw new IOException("Save location open nahi hui");
             }
@@ -9394,7 +9394,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         LinearLayout $this$lookChips_u24lambda_u24505 = new LinearLayout(this);
         int i = 1;
         $this$lookChips_u24lambda_u24505.setOrientation(1);
-        for (List<Pair> rowOpts : CollectionsKt.chunked(options, perRow)) {
+        for (List<Pair<String, String>> rowOpts : CollectionsKt.chunked(options, perRow)) {
             LinearLayout $this$lookChips_u24lambda_u24506 = new LinearLayout(this);
             $this$lookChips_u24lambda_u24506.setOrientation(0);
             for (Pair pair : rowOpts) {
@@ -12575,8 +12575,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         dialog.show();
         dialog.getButton(-1).setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda21
             @Override // android.view.View.OnClickListener
-            public final void onClick(View view) throws IOException {
-                MainActivity.showLicenseDialog$lambda$716(dialog, MainActivity.this, $this$showLicenseDialog_u24lambda_u24709, view);
+            public final void onClick(View view) {
+                try {
+                    MainActivity.showLicenseDialog$lambda$716(dialog, MainActivity.this, $this$showLicenseDialog_u24lambda_u24709, view);
+                } catch (IOException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         });
         Button button = dialog.getButton(-3);

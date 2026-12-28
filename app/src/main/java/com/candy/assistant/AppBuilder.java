@@ -690,26 +690,26 @@ public final class AppBuilder {
                                                             CloseableKt.closeFinally(responseExecute, null);
                                                             return t;
                                                         } catch (Exception e2) {
-                                                            e = e2;
+                                                            Exception e = e2;
                                                             retrySmaller = false;
                                                             tried = tried2;
                                                             it = it2;
                                                             c = 8192;
+                                                            message = e.getMessage();
+                                                            if (message == null) {
+                                                                message = e.getClass().getSimpleName();
+                                                            }
+                                                            str2 = m + " network: " + message;
+                                                            retrySmaller2 = retrySmaller;
+                                                            if (retrySmaller2) {
+                                                                str = str2;
+                                                                listCodingCandidates = list2;
+                                                                listAll = list;
+                                                                tried2 = tried;
+                                                                it2 = it;
+                                                                break;
+                                                            }
                                                         }
-                                                    }
-                                                    message = e.getMessage();
-                                                    if (message == null) {
-                                                        message = e.getClass().getSimpleName();
-                                                    }
-                                                    str2 = m + " network: " + message;
-                                                    retrySmaller2 = retrySmaller;
-                                                    if (retrySmaller2) {
-                                                        str = str2;
-                                                        listCodingCandidates = list2;
-                                                        listAll = list;
-                                                        tried2 = tried;
-                                                        it2 = it;
-                                                        break;
                                                     }
                                                     i++;
                                                     listCodingCandidates = list2;
@@ -776,7 +776,7 @@ public final class AppBuilder {
                                                 }
                                                 CloseableKt.closeFinally(responseExecute, null);
                                             } catch (Exception e4) {
-                                                e = e4;
+                                                Exception e = e4;
                                                 retrySmaller = retrySmaller2;
                                                 message = e.getMessage();
                                                 if (message == null) {
@@ -973,7 +973,7 @@ public final class AppBuilder {
                     try {
                         app.registerReceiver(broadcastReceiver, filter, 4);
                     } catch (Exception e2) {
-                        e = e2;
+                        Exception e = e2;
                         Exception e3 = e;
                         try {
                             installer.abandonSession(sid);
@@ -1046,7 +1046,7 @@ public final class AppBuilder {
                                                         Install install2 = (Install) result.get();
                                                         return install2 == null ? new Install(false, true, "150 second tak install screen par kuch nahi hua. Shayad khud 'Install' dabana padega ya Play Protect ne roka.") : install2;
                                                     } catch (Exception e8) {
-                                                        e = e8;
+                                                        Exception e = e8;
                                                         Exception e9 = e;
                                                         installer.abandonSession(sid);
                                                         Install install3 = new Install(false, false, "Install error: " + e9.getMessage());
@@ -1115,15 +1115,15 @@ public final class AppBuilder {
                         th2 = th19;
                     }
                 } catch (Exception e10) {
-                    e = e10;
+                    throw new RuntimeException(e10);
                 }
             } catch (Throwable th20) {
-                th = th20;
+                throw th20;
             }
         } catch (Exception e11) {
-            e = e11;
+            throw new RuntimeException(e11);
         } catch (Throwable th21) {
-            th = th21;
+            throw th21;
         }
     }
 

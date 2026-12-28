@@ -104,10 +104,8 @@ public final class AccessibilityHealth {
 
     public final synchronized void init(Context ctx) {
         Intrinsics.checkNotNullParameter(ctx, "ctx");
-        final Context app = ctx.getApplicationContext();
-        if (app == null) {
-            app = ctx;
-        }
+        Context appTmp = ctx.getApplicationContext();
+        final Context app = appTmp != null ? appTmp : ctx;
         appCtx = app;
         if (screenReceiver == null) {
             BroadcastReceiver broadcastReceiver = new BroadcastReceiver() { // from class: com.candy.assistant.AccessibilityHealth$init$r$1
@@ -130,7 +128,7 @@ public final class AccessibilityHealth {
 
     public final void addListener(Function1<? super AccessibilityState, Unit> l) {
         Intrinsics.checkNotNullParameter(l, "l");
-        listeners.add(l);
+        listeners.add((Function1<AccessibilityState, Unit>) l);
     }
 
     public final void removeListener(Function1<? super AccessibilityState, Unit> l) {

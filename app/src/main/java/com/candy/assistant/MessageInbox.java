@@ -476,7 +476,7 @@ public final class MessageInbox {
                 Iterable $this$any$iv = (Iterable) value;
                 int i4 = 0;
                 if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
-                    Iterator<T> it = $this$any$iv.iterator();
+                    Iterator it = $this$any$iv.iterator();
                     while (true) {
                         if (!it.hasNext()) {
                             z = false;
@@ -497,7 +497,7 @@ public final class MessageInbox {
                 Intrinsics.checkNotNullExpressionValue(value2, "<get-value>(...)");
                 Iterable $this$any$iv2 = (Iterable) value2;
                 if (!($this$any$iv2 instanceof Collection) || !((Collection) $this$any$iv2).isEmpty()) {
-                    Iterator<T> it3 = $this$any$iv2.iterator();
+                    Iterator it3 = $this$any$iv2.iterator();
                     while (true) {
                         if (!it3.hasNext()) {
                             i3 = 0;
@@ -519,7 +519,7 @@ public final class MessageInbox {
                 Intrinsics.checkNotNullExpressionValue(value3, "<get-value>(...)");
                 Iterable $this$any$iv3 = (Iterable) value3;
                 if (!($this$any$iv3 instanceof Collection) || !((Collection) $this$any$iv3).isEmpty()) {
-                    Iterator<T> it5 = $this$any$iv3.iterator();
+                    Iterator it5 = $this$any$iv3.iterator();
                     while (true) {
                         if (!it5.hasNext()) {
                             z2 = false;
@@ -613,7 +613,7 @@ public final class MessageInbox {
                         break;
                     }
                     Object element$iv3 = it5.next();
-                    Iterable $this$any$iv2 = $this$any$iv;
+                    List $this$any$iv2 = $this$any$iv;
                     JSONObject it6 = (JSONObject) element$iv3;
                     Iterator it7 = it5;
                     if (it6.optBoolean("vip")) {

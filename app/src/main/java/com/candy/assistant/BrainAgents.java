@@ -980,7 +980,7 @@ public final class BrainAgents {
                     Intrinsics.checkNotNull(app);
                     sys = systemFor(app, k);
                 } catch (Throwable th) {
-                    e = th;
+                    Throwable e = th;
                     message = e.getMessage();
                     if (message == null) {
                         message = e.getClass().getSimpleName();
@@ -1001,7 +1001,7 @@ public final class BrainAgents {
                     }
                 }, null, Function.MAX_NARGS, null);
             } catch (Throwable th2) {
-                e = th2;
+                Throwable e = th2;
                 message = e.getMessage();
                 if (message == null) {
                     message = e.getClass().getSimpleName();
@@ -1009,7 +1009,12 @@ public final class BrainAgents {
                 return "Agent fail hua: " + message;
             }
         } catch (Throwable th3) {
-            e = th3;
+            Throwable e = th3;
+            message = e.getMessage();
+            if (message == null) {
+                message = e.getClass().getSimpleName();
+            }
+            return "Agent fail hua: " + message;
         }
     }
 

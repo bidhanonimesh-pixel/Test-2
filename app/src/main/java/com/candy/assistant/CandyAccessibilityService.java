@@ -199,6 +199,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                                 if (KtCompat.startsWith$default(it, app.getPackageName() + "/", false, 2, (Object) null)) {
                                     try {
                                         z2 = false;
+                                        boolean z = false;
                                         try {
                                             if (!KtCompat.contains$default((CharSequence) it, (CharSequence) "CandyAccessibilityService", false, 2, (Object) null)) {
                                             }
@@ -550,6 +551,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 return fallback;
             }
         } catch (Exception e2) {
+            return active;
         }
         try {
             AccessibilityNodeInfo rootInActiveWindow = getRootInActiveWindow();
@@ -595,6 +597,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 out.add(it.activityInfo.packageName);
             }
         } catch (Exception e2) {
+            return active;
         }
         return out;
     }
@@ -726,7 +729,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             case 1082295672:
                 break;
             case 1272354024:
-                break;
+                return false;
             default:
                 return false;
         }
@@ -858,6 +861,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 }
             }
         } catch (Exception e2) {
+            return active;
         }
         Iterator it3 = roots.iterator();
         Intrinsics.checkNotNullExpressionValue(it3, "iterator(...)");
@@ -1353,6 +1357,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             }
             return best != null ? best : active;
         } catch (Exception e2) {
+            return active;
         }
     }
 
@@ -1602,7 +1607,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return null;
     }
 
-    public final boolean click(AccessibilityNodeInfo node) {
+    public final boolean click(AccessibilityNodeInfo node) throws InterruptedException {
         Intrinsics.checkNotNullParameter(node, "node");
         AccessibilityNodeInfo cur = node;
         for (int depth = 0; cur != null && depth < 7; depth++) {
@@ -1720,7 +1725,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return null;
     }
 
-    public final boolean press(AccessibilityNodeInfo node) {
+    public final boolean press(AccessibilityNodeInfo node) throws InterruptedException {
         Intrinsics.checkNotNullParameter(node, "node");
         AccessibilityNodeInfo target = clickableAncestor(node);
         if (target == null) {
@@ -1778,7 +1783,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return true;
     }
 
-    public final boolean setTextRobust(AccessibilityNodeInfo node, String text) {
+    public final boolean setTextRobust(AccessibilityNodeInfo node, String text) throws IOException {
         boolean z;
         boolean z2;
         Intrinsics.checkNotNullParameter(node, "node");
@@ -1907,7 +1912,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return false;
     }
 
-    public final boolean typeText(String text) {
+    public final boolean typeText(String text) throws IOException {
         Intrinsics.checkNotNullParameter(text, "text");
         AccessibilityNodeInfo field = findEditable$default(this, null, 1, null);
         if (field == null && (field = findEditorLike()) == null) {
@@ -2299,7 +2304,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         }
     }
 
-    public static /* synthetic */ byte[] takeScreenshotJpeg$default(CandyAccessibilityService candyAccessibilityService, int i, long j, int i2, int i3, Object obj) {
+    public static /* synthetic */ byte[] takeScreenshotJpeg$default(CandyAccessibilityService candyAccessibilityService, int i, long j, int i2, int i3, Object obj) throws InterruptedException {
         if ((i3 & 1) != 0) {
             i = Segment.SHARE_MINIMUM;
         }
@@ -2371,7 +2376,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         }
     }
 
-    public static /* synthetic */ Bitmap takeScreenshotBitmap$default(CandyAccessibilityService candyAccessibilityService, long j, int i, Object obj) {
+    public static /* synthetic */ Bitmap takeScreenshotBitmap$default(CandyAccessibilityService candyAccessibilityService, long j, int i, Object obj) throws InterruptedException {
         if ((i & 1) != 0) {
             j = AssistantStateMachine.STOP_TIMEOUT_MS;
         }

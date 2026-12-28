@@ -468,11 +468,10 @@ public final class BrainScheduler {
                     }
                     BrainCore.announce$default(BrainCore.INSTANCE, app, "Scheduled kaam " + tool + " " + (r2.getOk() ? "ho gaya: " : "fail hua: ") + BrainCore.INSTANCE.clean(r2.getMessage(), 200), "Candy scheduled task", null, 8, null);
                 } catch (Throwable th2) {
-                    th = th2;
-                    throw th;
+                    throw th2;
                 }
             } catch (Throwable th3) {
-                th = th3;
+                throw th3;
             }
         }
     }

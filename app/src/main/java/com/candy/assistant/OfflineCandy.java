@@ -42,10 +42,10 @@ public final class OfflineCandy {
     private final Context app;
     private volatile long awakeUntil;
     private final Callback cb;
-    private final Handler main;
+    final Handler main;
     private final Runnable netCheck;
     private volatile boolean running;
-    private volatile boolean speaking;
+    volatile boolean speaking;
     private Thread thread;
     private TextToSpeech tts;
     private boolean ttsReady;

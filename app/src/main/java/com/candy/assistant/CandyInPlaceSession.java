@@ -672,7 +672,7 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
                         case 1:
                             break;
                         default:
-                            text2 = this.label.getText();
+                            text2 = this.label.getText().toString();
                             break;
                     }
                     textView.setText(text2);

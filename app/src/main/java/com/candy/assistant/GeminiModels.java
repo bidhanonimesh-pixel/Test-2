@@ -119,9 +119,9 @@ public final class GeminiModels {
                         @Override // java.util.Comparator
                         public final int compare(Object t, Object t2) {
                             String it = (String) t;
-                            Integer num = (!StringsKt.contains((CharSequence) it, (CharSequence) "flash", true) || StringsKt.contains((CharSequence) it, (CharSequence) "lite", true)) ? (Comparable) 1 : (Comparable) 0;
+                            Integer num = (!StringsKt.contains((CharSequence) it, (CharSequence) "flash", true) || StringsKt.contains((CharSequence) it, (CharSequence) "lite", true)) ? 1 : 0;
                             String it2 = (String) t2;
-                            return ComparisonsKt.compareValues(num, (!StringsKt.contains((CharSequence) it2, (CharSequence) "flash", true) || StringsKt.contains((CharSequence) it2, (CharSequence) "lite", true)) ? (Comparable) 1 : (Comparable) 0);
+                            return ComparisonsKt.compareValues(num, (!StringsKt.contains((CharSequence) it2, (CharSequence) "flash", true) || StringsKt.contains((CharSequence) it2, (CharSequence) "lite", true)) ? 1 : 0);
                         }
                     };
                     CollectionsKt.sortWith(out, new Comparator() { // from class: com.candy.assistant.GeminiModels$discover$lambda$2$$inlined$thenByDescending$1

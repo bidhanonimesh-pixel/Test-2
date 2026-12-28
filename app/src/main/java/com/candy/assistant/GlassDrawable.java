@@ -52,7 +52,7 @@ public final class GlassDrawable extends Drawable {
         this.corner = new Paint(1);
     }
 
-    public final float getLevel() {
+    public final float getOrbLevel() {
         return this.level;
     }
 

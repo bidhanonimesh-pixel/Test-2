@@ -77,7 +77,7 @@ public final class CrashLog {
             File h = historyFile(c);
             List old = h.exists() ? CollectionsKt.takeLast(KtCompat.readLines$default(h, null, 1, null), 4) : CollectionsKt.emptyList();
             Object last$iv = null;
-            for (Object element$iv : StringsKt.lineSequence(stack)) {
+            for (Object element$iv : kotlin.sequences.SequencesKt.asIterable(StringsKt.lineSequence(stack))) {
                 String it = (String) element$iv;
                 if (!StringsKt.isBlank(it)) {
                     last$iv = element$iv;

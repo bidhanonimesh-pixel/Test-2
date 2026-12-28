@@ -159,11 +159,10 @@ public final class ContactRules {
                 }
                 return actionResult;
             } catch (Throwable th) {
-                e = th;
-                return new ActionResult(false, "Nahi hua (" + e.getClass().getSimpleName() + ").");
+                return new ActionResult(false, "Nahi hua (" + th.getClass().getSimpleName() + ").");
             }
         } catch (Throwable th2) {
-            e = th2;
+            return new ActionResult(false, "Nahi hua (" + th2.getClass().getSimpleName() + ").");
         }
     }
 }

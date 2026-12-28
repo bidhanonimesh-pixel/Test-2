@@ -35,7 +35,7 @@ public final class GlassAlertBuilder extends AlertDialog.Builder {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public GlassAlertBuilder(Context ctx, Function0<CandyTheme> theme) {
-        super(ctx, theme.invoke().isLight() ? android.R.style.Theme.DeviceDefault.Light.Dialog.Alert : android.R.style.Theme.DeviceDefault.Dialog.Alert);
+        super(ctx, theme.invoke().isLight() ? android.R.style.Theme_DeviceDefault_Light_Dialog_Alert : android.R.style.Theme_DeviceDefault_Dialog_Alert);
         Intrinsics.checkNotNullParameter(ctx, "ctx");
         Intrinsics.checkNotNullParameter(theme, "theme");
         this.ctx = ctx;
@@ -152,7 +152,7 @@ public final class GlassAlertBuilder extends AlertDialog.Builder {
             ViewTreeObserver.OnGlobalLayoutListener l = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.candy.assistant.GlassAlertBuilder$$ExternalSyntheticLambda0
                 @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
                 public final void onGlobalLayout() {
-                    GlassAlertBuilder.style$lambda$3(decor, this, t, dn, d, titleId);
+                    GlassAlertBuilder.style$lambda$3(decor, GlassAlertBuilder.this, t, dn, d, titleId);
                 }
             };
             if (decor == null || (viewTreeObserver = decor.getViewTreeObserver()) == null) {
