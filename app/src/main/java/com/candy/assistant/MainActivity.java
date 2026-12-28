@@ -2922,7 +2922,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             function0 = new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda351
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildNav$item$lambda$74(MainActivity.this, page);
+                    return MainActivity.buildNav$item$lambda$74(mainActivity, page);
                 }
             };
         }
@@ -3585,7 +3585,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         sv.post(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda49
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.buildHome$lambda$170(col, this);
+                MainActivity.buildHome$lambda$170(col, MainActivity.this);
             }
         });
         return sv;
@@ -3994,7 +3994,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildChat_u24modeTab_u24lambda_u24191.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda310
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MainActivity.this.setWorkMode(mode);
+                this$0.setWorkMode(mode);
             }
         });
         this$0.workTabViews.put(mode, $this$buildChat_u24modeTab_u24lambda_u24191);
@@ -4296,21 +4296,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         str3 = str2;
                     } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4318,21 +4308,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     } else {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4386,21 +4366,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         str3 = str2;
                     } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4408,21 +4378,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     } else {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4524,21 +4484,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         str3 = str2;
                     } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4546,21 +4496,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     } else {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4614,21 +4554,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         str3 = str2;
                     } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4636,21 +4566,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     } else {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4752,21 +4672,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         str3 = str2;
                     } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4774,21 +4684,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     } else {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4842,21 +4742,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         str3 = str2;
                     } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -4864,21 +4754,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     } else {
                         $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
-                        if ($this$any$iv5 instanceof Collection) {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
-                            }
-                        } else {
-                            while (r8.hasNext()) {
-                                it5 = (String) element$iv4;
-                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
-                                    z4 = true;
-                                    break;
-                                }
+                        for (Object _el5 : $this$any$iv5) {
+                            it5 = (String) _el5;
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                z4 = true;
+                                break;
                             }
                         }
                         if (z4) {
@@ -5086,11 +4966,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             @Override // android.text.TextWatcher
             public void afterTextChanged(Editable s) {
                 $this$buildCodingPanel_u24lambda_u24225.refreshGutter();
-                if (this.codingLoading) {
+                if (MainActivity.this.codingLoading) {
                     return;
                 }
-                this.handler.removeCallbacks(this.codingHl);
-                this.handler.postDelayed(this.codingHl, 450L);
+                MainActivity.this.handler.removeCallbacks(MainActivity.this.codingHl);
+                MainActivity.this.handler.postDelayed(MainActivity.this.codingHl, 450L);
             }
         });
         $this$buildCodingPanel_u24lambda_u24210.addView($this$buildCodingPanel_u24lambda_u24225, lp(-1, 0, 1.0f));
@@ -5128,7 +5008,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             $this$buildCodingPanel_u24lambda_u24229.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda219
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    MainActivity.buildCodingPanel$lambda$229$lambda$228(ins, pairLike, this, view);
+                    MainActivity.buildCodingPanel$lambda$229$lambda$228(ins, pairLike, MainActivity.this, view);
                 }
             });
             Iterator it2 = it;
@@ -6656,7 +6536,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewShowLocationSheet$button3 = showLocationSheet$button(this, "Stop sharing", false, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda261
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showLocationSheet$lambda$324(dialog, this, appKeys, appIdx, contact);
+                return MainActivity.showLocationSheet$lambda$324(dialog, MainActivity.this, appKeys, appIdx, contact);
             }
         });
         LinearLayout.LayoutParams $this$showLocationSheet_u24lambda_u24325 = lp(0, -2, 1.0f);

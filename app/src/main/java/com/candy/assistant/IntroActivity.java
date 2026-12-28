@@ -503,8 +503,8 @@ public final class IntroActivity extends Activity {
                         }
                         obj = (Voice) obj;
                     }
-                    Voice voice = obj;
-                    if (voice != 0) {
+                    Voice voice = (Voice) obj;
+                    if (voice != null) {
                         textToSpeech.setVoice(voice);
                     }
                 } catch (Exception e) {

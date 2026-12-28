@@ -124,7 +124,11 @@ public final class BrainLife {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_read", "Read what is in the phone clipboard now (Candy may open briefly).", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_history", "Recent copied texts, newest first.", props(TuplesKt.to("count", BrainCore.INSTANCE.m46int("How many, 1-30 (default 5)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_clear", "Clear the phone clipboard and Candy's clipboard history.", null, null, 12, null), BrainCore.INSTANCE.decl("clipboard_write", "Copy text to the phone clipboard.", props(TuplesKt.to("text", BrainCore.INSTANCE.str("Text to copy"))), CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "email_unread", "List active email notifications (Gmail, Outlook, Yahoo, Proton, Samsung Mail).", props(TuplesKt.to("limit", BrainCore.INSTANCE.m46int("How many, 1-20 (default 8)"))), null, 8, null), BrainCore.INSTANCE.decl("email_send", "Compose an email and send it once the owner confirms.", props(TuplesKt.to("to", BrainCore.INSTANCE.str("Recipient email address")), TuplesKt.to("subject", BrainCore.INSTANCE.str("Subject line")), TuplesKt.to("body", BrainCore.INSTANCE.str("Email body text"))), CollectionsKt.listOf(new String[]{"to", "body"})), BrainCore.INSTANCE.decl("email_reply", "Reply to an email from its notification once the owner confirms.", props(TuplesKt.to("sender_or_subject", BrainCore.INSTANCE.str("Sender name or subject words")), TuplesKt.to("body", BrainCore.INSTANCE.str("Reply text"))), CollectionsKt.listOf(new String[]{"sender_or_subject", "body"})), BrainCore.INSTANCE.decl("email_search", "Open Gmail search for a word or sender.", props(TuplesKt.to("query", BrainCore.INSTANCE.str("Search words"))), CollectionsKt.listOf("query")), BrainCore.decl$default(BrainCore.INSTANCE, "expenses_scan", "Scan SMS, chat and bank notifications for debits and credits.", props(TuplesKt.to("days", BrainCore.INSTANCE.m46int("Days back to scan (default 30, max 365)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "spend_report", "Spending totals for a period, by total, merchant, category or list.", props(TuplesKt.to("period", BrainCore.INSTANCE.strEnum("Period", "today", "week", "month", "year", "all")), TuplesKt.to("by", BrainCore.INSTANCE.strEnum("Grouping", "total", "merchant", "category", "list")), TuplesKt.to("limit", BrainCore.INSTANCE.m46int("Rows to show, 1-50 (default 10)"))), null, 8, null));
+        try {
+            return BrainCore.INSTANCE.declList(BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_read", "Read what is in the phone clipboard now (Candy may open briefly).", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_history", "Recent copied texts, newest first.", props(TuplesKt.to("count", BrainCore.INSTANCE.m46int("How many, 1-30 (default 5)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_clear", "Clear the phone clipboard and Candy's clipboard history.", null, null, 12, null), BrainCore.INSTANCE.decl("clipboard_write", "Copy text to the phone clipboard.", props(TuplesKt.to("text", BrainCore.INSTANCE.str("Text to copy"))), CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "email_unread", "List active email notifications (Gmail, Outlook, Yahoo, Proton, Samsung Mail).", props(TuplesKt.to("limit", BrainCore.INSTANCE.m46int("How many, 1-20 (default 8)"))), null, 8, null), BrainCore.INSTANCE.decl("email_send", "Compose an email and send it once the owner confirms.", props(TuplesKt.to("to", BrainCore.INSTANCE.str("Recipient email address")), TuplesKt.to("subject", BrainCore.INSTANCE.str("Subject line")), TuplesKt.to("body", BrainCore.INSTANCE.str("Email body text"))), CollectionsKt.listOf(new String[]{"to", "body"})), BrainCore.INSTANCE.decl("email_reply", "Reply to an email from its notification once the owner confirms.", props(TuplesKt.to("sender_or_subject", BrainCore.INSTANCE.str("Sender name or subject words")), TuplesKt.to("body", BrainCore.INSTANCE.str("Reply text"))), CollectionsKt.listOf(new String[]{"sender_or_subject", "body"})), BrainCore.INSTANCE.decl("email_search", "Open Gmail search for a word or sender.", props(TuplesKt.to("query", BrainCore.INSTANCE.str("Search words"))), CollectionsKt.listOf("query")), BrainCore.decl$default(BrainCore.INSTANCE, "expenses_scan", "Scan SMS, chat and bank notifications for debits and credits.", props(TuplesKt.to("days", BrainCore.INSTANCE.m46int("Days back to scan (default 30, max 365)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "spend_report", "Spending totals for a period, by total, merchant, category or list.", props(TuplesKt.to("period", BrainCore.INSTANCE.strEnum("Period", "today", "week", "month", "year", "all")), TuplesKt.to("by", BrainCore.INSTANCE.strEnum("Grouping", "total", "merchant", "category", "list")), TuplesKt.to("limit", BrainCore.INSTANCE.m46int("Rows to show, 1-50 (default 10)"))), null, 8, null));
+        } catch (JSONException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     public final ActionResult execute(final Context c, final String name, final JSONObject args) throws InterruptedException {
@@ -275,16 +279,20 @@ public final class BrainLife {
             return;
         }
         synchronized (clipLock) {
-            JSONArray old = BrainCore.INSTANCE.readArr(c, CLIP_KEY);
-            if (old.length() > 0) {
-                JSONObject jSONObjectOptJSONObject = old.optJSONObject(old.length() - 1);
-                if (Intrinsics.areEqual(jSONObjectOptJSONObject != null ? jSONObjectOptJSONObject.optString("s") : null, text)) {
-                    return;
+            try {
+                JSONArray old = BrainCore.INSTANCE.readArr(c, CLIP_KEY);
+                if (old.length() > 0) {
+                    JSONObject jSONObjectOptJSONObject = old.optJSONObject(old.length() - 1);
+                    if (Intrinsics.areEqual(jSONObjectOptJSONObject != null ? jSONObjectOptJSONObject.optString("s") : null, text)) {
+                        return;
+                    }
                 }
+                old.put(new JSONObject().put("t", System.currentTimeMillis()).put("s", text));
+                BrainCore.INSTANCE.writeArr(c, CLIP_KEY, BrainCore.INSTANCE.tail(old, 30));
+                Unit unit = Unit.INSTANCE;
+            } catch (JSONException _e) {
+                throw new RuntimeException(_e);
             }
-            old.put(new JSONObject().put("t", System.currentTimeMillis()).put("s", text));
-            BrainCore.INSTANCE.writeArr(c, CLIP_KEY, BrainCore.INSTANCE.tail(old, 30));
-            Unit unit = Unit.INSTANCE;
         }
     }
 
@@ -666,6 +674,7 @@ public final class BrainLife {
             String lowerCase = strNotifText.toLowerCase(ROOT2);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
             Iterable $this$firstOrNull$iv2 = $this$firstOrNull$iv;
+            boolean z = true;
             if (!KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                 String strNotifText2 = INSTANCE.notifText(n, "android.text");
                 Locale ROOT3 = Locale.ROOT;
@@ -1179,10 +1188,11 @@ public final class BrainLife {
             }
             return out;
         } catch (Throwable th) {
+            return out;
         }
     }
 
-    private final void saveTx(Context c, List<Tx> list) {
+    private final void saveTx(Context c, List<Tx> list) throws JSONException {
         JSONArray a = new JSONArray();
         for (Tx t : list) {
             a.put(new JSONObject().put("ts", t.getTs()).put("amt", t.getAmt()).put("dir", t.getDir()).put("m", t.getMerchant()).put("cat", t.getCat()).put("src", t.getSrc()));
@@ -1234,7 +1244,7 @@ public final class BrainLife {
         return str;
     }
 
-    private final ActionResult expensesScan(Context c, int days) throws IOException {
+    private final ActionResult expensesScan(Context c, int days) throws Throwable {
         Context app = c.getApplicationContext();
         int d = RangesKt.coerceIn(days, 1, 365);
         long since = System.currentTimeMillis() - (((long) d) * DAY_MS);

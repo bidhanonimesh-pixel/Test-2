@@ -56,7 +56,7 @@ public final class IconGuide {
         String str5;
         String str6;
         String id;
-        Iterable $this$forEachIndexed$iv;
+        List<Pair<Rect, String>> $this$forEachIndexed$iv;
         Object element$iv;
         List<Pair<Rect, String>> items2 = items;
         Intrinsics.checkNotNullParameter(pkg, "pkg");

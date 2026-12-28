@@ -696,8 +696,8 @@ public final class BrainMacros {
                                         m.put("steps", out);
                                         INSTANCE.saveAll(c, all);
                                         return BrainCore.INSTANCE.ok("Macro '" + n + "' ka step " + step + " badal gaya (" + action + "). Ab " + list.size() + " step hain.");
-                                    } catch (Throwable th) {
-                                        th = th;
+                                    } catch (Throwable th0) {
+                                        th = th0;
                                     }
                                     break;
                                 case -860575803:
