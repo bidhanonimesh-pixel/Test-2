@@ -58,7 +58,7 @@ public final class IconGuide {
         String id;
         Iterable $this$forEachIndexed$iv;
         Object element$iv;
-        final List<Pair<Rect, String>> items2 = items;
+        List<Pair<Rect, String>> items2 = items;
         Intrinsics.checkNotNullParameter(pkg, "pkg");
         Intrinsics.checkNotNullParameter(items2, "items");
         Intrinsics.checkNotNullParameter(screen, "screen");
@@ -75,6 +75,7 @@ public final class IconGuide {
         for (int i2 = 0; i2 < size; i2++) {
             out[i2] = "";
         }
+        List<Pair<Rect, String>> $this$forEachIndexed$iv;
         List<Pair<Rect, String>> $this$forEachIndexed$iv2 = items2;
         int index$iv = 0;
         for (Object item$iv : $this$forEachIndexed$iv2) {
@@ -344,7 +345,6 @@ public final class IconGuide {
                 i = size2;
             }
             i3++;
-            items2 = items;
             size2 = i;
             H2 = H;
             T2 = T;

@@ -70,11 +70,6 @@ public final class ToolScheduler$handledById$1 extends LinkedHashMap<String, Too
         return (ToolScheduler.Result) super.getOrDefault((Object) p0, p1);
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.Map
-    public final /* bridge */ /* synthetic */ Object getOrDefault(Object key, Object defaultValue) {
-        return !(key instanceof String) ? defaultValue : getOrDefault((String) key, (ToolScheduler.Result) defaultValue);
-    }
-
     public /* bridge */ int getSize() {
         return super.size();
     }

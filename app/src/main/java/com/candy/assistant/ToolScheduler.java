@@ -51,7 +51,7 @@ public final class ToolScheduler {
         Intrinsics.checkNotNullParameter(isReadOnly, "isReadOnly");
         this.serialExecutor = serialExecutor;
         this.parallelExecutor = parallelExecutor;
-        this.isReadOnly = isReadOnly;
+        this.isReadOnly = (Function1<String, Boolean>) isReadOnly;
         ConcurrentHashMap.KeySetView keySetViewNewKeySet = ConcurrentHashMap.newKeySet();
         Intrinsics.checkNotNullExpressionValue(keySetViewNewKeySet, "newKeySet(...)");
         this.cancelledIds = keySetViewNewKeySet;

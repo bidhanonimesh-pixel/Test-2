@@ -935,41 +935,45 @@ public final class CandyLiveClient {
         this.tSocketOpen = 0L;
         this.socket = this.httpClient.newWebSocket(request, new WebSocketListener() { // from class: com.candy.assistant.CandyLiveClient.connectNow.2
             @Override // okhttp3.WebSocketListener
-            public void onOpen(WebSocket webSocket, Response response) throws JSONException {
-                Intrinsics.checkNotNullParameter(webSocket, "webSocket");
-                Intrinsics.checkNotNullParameter(response, "response");
-                if (generation != this.connectionGeneration.get()) {
-                    return;
+            public void onOpen(WebSocket webSocket, Response response) {
+                try {
+                    Intrinsics.checkNotNullParameter(webSocket, "webSocket");
+                    Intrinsics.checkNotNullParameter(response, "response");
+                    if (generation != CandyLiveClient.this.connectionGeneration.get()) {
+                        return;
+                    }
+                    CandyLiveClient.this.tSocketOpen = SystemClock.elapsedRealtime();
+                    CandyLiveClient.this.listener.onStatus("Setting up Candy…", false);
+                    CandyLiveClient.this.sendSetup(webSocket);
+                } catch (JSONException _e) {
+                    throw new RuntimeException(_e);
                 }
-                this.tSocketOpen = SystemClock.elapsedRealtime();
-                this.listener.onStatus("Setting up Candy…", false);
-                this.sendSetup(webSocket);
             }
 
             @Override // okhttp3.WebSocketListener
             public void onMessage(WebSocket webSocket, String text) {
                 Intrinsics.checkNotNullParameter(webSocket, "webSocket");
                 Intrinsics.checkNotNullParameter(text, "text");
-                if (generation != this.connectionGeneration.get()) {
+                if (generation != CandyLiveClient.this.connectionGeneration.get()) {
                     return;
                 }
-                this.handleServerMessage(text);
+                CandyLiveClient.this.handleServerMessage(text);
             }
 
             @Override // okhttp3.WebSocketListener
             public void onMessage(WebSocket webSocket, ByteString bytes) {
                 Intrinsics.checkNotNullParameter(webSocket, "webSocket");
                 Intrinsics.checkNotNullParameter(bytes, "bytes");
-                if (generation != this.connectionGeneration.get()) {
+                if (generation != CandyLiveClient.this.connectionGeneration.get()) {
                     return;
                 }
-                this.handleServerMessage(bytes.utf8());
+                CandyLiveClient.this.handleServerMessage(bytes.utf8());
             }
 
             /* JADX WARN: Code duplicated, block: B:14:0x0025  */
             /* JADX WARN: Code duplicated, block: B:16:0x0028  */
             @Override // okhttp3.WebSocketListener
-            public void onFailure(WebSocket webSocket, Throwable t, Response response) throws Throwable {
+            public void onFailure(WebSocket webSocket, Throwable t, Response response) {
                 String body;
                 String detail;
                 Intrinsics.checkNotNullParameter(webSocket, "webSocket");
@@ -1015,13 +1019,13 @@ public final class CandyLiveClient {
             }
 
             @Override // okhttp3.WebSocketListener
-            public void onClosing(WebSocket webSocket, int code, String reason) throws Throwable {
+            public void onClosing(WebSocket webSocket, int code, String reason) {
                 Intrinsics.checkNotNullParameter(webSocket, "webSocket");
                 Intrinsics.checkNotNullParameter(reason, "reason");
                 String detail = "Server ne connection band kiya (" + code + ")" + (!StringsKt.isBlank(reason) ? ": " + reason : "");
                 boolean duplicate = StringsKt.contains((CharSequence) reason, (CharSequence) "already connected", true) || StringsKt.contains((CharSequence) reason, (CharSequence) "existing client", true);
                 boolean fatal = (code == 1002 || code == 1003 || code == 1007 || code == 1008 || code == 1009 || code == 1010) && !duplicate;
-                this.linkDown(generation, detail, fatal);
+                CandyLiveClient.this.linkDown(generation, detail, fatal);
                 try {
                     webSocket.close(1000, null);
                 } catch (Exception e2) {
@@ -1029,10 +1033,10 @@ public final class CandyLiveClient {
             }
 
             @Override // okhttp3.WebSocketListener
-            public void onClosed(WebSocket webSocket, int code, String reason) throws Throwable {
+            public void onClosed(WebSocket webSocket, int code, String reason) {
                 Intrinsics.checkNotNullParameter(webSocket, "webSocket");
                 Intrinsics.checkNotNullParameter(reason, "reason");
-                this.linkDown(generation, "Connection closed (" + code + ")", false);
+                CandyLiveClient.this.linkDown(generation, "Connection closed (" + code + ")", false);
             }
         });
     }
@@ -1142,7 +1146,7 @@ public final class CandyLiveClient {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
+                throw th2;
             }
         }
     }
@@ -2971,7 +2975,7 @@ public final class CandyLiveClient {
                     this.toolExecutor.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda9
                         @Override // java.lang.Runnable
                         public final void run() {
-                            CandyLiveClient.localCommandFallback$lambda$76(call, this, ctx, callArgs);
+                            CandyLiveClient.localCommandFallback$lambda$76(call, CandyLiveClient.this, ctx, callArgs);
                         }
                     });
                 } catch (Exception e) {

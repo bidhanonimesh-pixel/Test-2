@@ -533,7 +533,8 @@ public final class BrainFiles {
             return BrainCore.INSTANCE.ok(dir.getName() + " folder khaali hai.");
         }
         StringBuilder sb = new StringBuilder();
-        for (File k : CollectionsKt.take(kids, 80)) {
+        for (Object _k : CollectionsKt.take(kids, 80)) {
+            File k = (File) _k;
             if (k.isDirectory()) {
                 sb.append("[folder] ").append(BrainCore.INSTANCE.clean(k.getName(), 80)).append('\n');
             } else {
@@ -916,14 +917,12 @@ public final class BrainFiles {
                     th = th10;
                 }
             } catch (Exception e) {
-                e = e;
                 out.delete();
                 throw e;
             }
         } catch (Exception e2) {
-            e = e2;
             out.delete();
-            throw e;
+            throw e2;
         }
     }
 
@@ -1047,7 +1046,6 @@ public final class BrainFiles {
                                                             } catch (Throwable th7) {
                                                                 th3 = th7;
                                                             }
-                                                            th3 = th7;
                                                             try {
                                                                 throw th3;
                                                             } catch (Throwable th8) {

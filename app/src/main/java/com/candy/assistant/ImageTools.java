@@ -565,7 +565,6 @@ public final class ImageTools {
             }
         }
         String ext = str;
-        Throwable th = null;
         String name = "candy_ai_" + System.currentTimeMillis() + "." + ext;
         ContentValues $this$saveToGallery_u24lambda_u2419 = new ContentValues();
         $this$saveToGallery_u24lambda_u2419.put("_display_name", name);
@@ -596,8 +595,7 @@ public final class ImageTools {
                             it.write(bytes);
                             CloseableKt.closeFinally(outputStream, null);
                         } catch (Throwable th) {
-                            th = th;
-                            Throwable th2 = th;
+                            Throwable th2 = null;
                             try {
                                 throw th2;
                             } catch (Throwable th3) {
@@ -606,7 +604,7 @@ public final class ImageTools {
                             }
                         }
                     } catch (Throwable th4) {
-                        th = th4;
+                        throw th4;
                     }
                 } catch (Exception e2) {
                     z = false;

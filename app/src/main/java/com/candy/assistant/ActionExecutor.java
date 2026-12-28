@@ -1266,7 +1266,7 @@ public final class ActionExecutor {
                 bestScore = sc;
             }
         }
-        String contentDescription = best.getContentDescription();
+        CharSequence contentDescription = best.getContentDescription();
         if (contentDescription == null) {
         }
         String str = (String) CollectionsKt.firstOrNull(KtCompat.split$default((CharSequence) contentDescription.toString(), new String[]{" - "}, false, 0, 6, (Object) null));

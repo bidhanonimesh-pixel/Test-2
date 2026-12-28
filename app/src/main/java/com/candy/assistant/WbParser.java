@@ -134,10 +134,9 @@ public final class WbParser {
                     return false;
                 }
                 $this$all$iv = CollectionsKt.listOf(new String[]{"x1", "y1", "x2", "y2"});
-                if (!($this$all$iv instanceof Collection)) {
-                    break;
-                }
+                Iterator r2 = $this$all$iv.iterator();
                 while (r2.hasNext()) {
+                    element$iv = r2.next();
                     it = (String) element$iv;
                     if (INSTANCE.num(o, it) != null) {
                         z = true;

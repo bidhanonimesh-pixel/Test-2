@@ -1053,7 +1053,6 @@ public final class BrainLife {
     }
 
     private final void readSms(Context c, long since, List<Tx> out) throws Throwable {
-        Throwable th = null;
         Cursor cur = c.getContentResolver().query(Uri.parse("content://sms/inbox"), new String[]{"body", "date"}, "date >= ?", new String[]{String.valueOf(since)}, "date DESC");
         if (cur == null) {
             return;
@@ -1074,7 +1073,6 @@ public final class BrainLife {
                     try {
                         out.add(it);
                     } catch (Throwable th) {
-                        th = th;
                         Throwable th2 = th;
                         try {
                             throw th2;
@@ -1088,7 +1086,7 @@ public final class BrainLife {
             Unit unit = Unit.INSTANCE;
             CloseableKt.closeFinally(cursor, null);
         } catch (Throwable th4) {
-            th = th4;
+            throw th4;
         }
     }
 

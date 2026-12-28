@@ -391,7 +391,7 @@ public final class SocialAnalyzer {
     }
 
     private final String youtube(String urlIn) throws IOException {
-        ArrayList list;
+        List list;
         boolean z;
         List<String> groupValues;
         String it;

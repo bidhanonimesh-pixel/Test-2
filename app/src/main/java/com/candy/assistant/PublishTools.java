@@ -375,7 +375,6 @@ public final class PublishTools {
     /* JADX WARN: Unreachable blocks removed: 2, instructions: 3 */
     private final ActionResult telegramSend(String textRaw, String typeRaw, String chatOverride) throws Throwable {
         Throwable th = null;
-        ActionResult actionResultFail;
         String token = PublishConfig.INSTANCE.get(getApp(), PublishConfig.TG_TOKEN);
         String string = StringsKt.trim((CharSequence) chatOverride).toString();
         if (string.length() == 0) {
@@ -417,8 +416,8 @@ public final class PublishTools {
                         if (text.length() > 0) {
                             try {
                                 mb.addFormDataPart("caption", text);
-                            } catch (Throwable th) {
-                                th = th;
+                            } catch (Throwable th0) {
+                                th = th0;
                                 m.getFile().delete();
                                 throw th;
                             }
@@ -579,8 +578,8 @@ public final class PublishTools {
                                         try {
                                             try {
                                                 strOptString = "https://rupload.facebook.com/ig-api-upload/v21.0/" + id;
-                                            } catch (Throwable th) {
-                                                th = th;
+                                            } catch (Throwable th0) {
+                                                th = th0;
                                             }
                                         } catch (Throwable th2) {
                                             th = th2;
@@ -821,7 +820,7 @@ public final class PublishTools {
                                             if (imgUrl.length() == 0) {
                                                 z3 = true;
                                             } else {
-                                                z3 = z2;
+                                                z3 = false;
                                             }
                                             if (z3) {
                                                 ActionResult actionResultFail7 = fail("Photo ka public link nahi mila: " + StringsKt.take(bi, 200));
@@ -980,6 +979,7 @@ public final class PublishTools {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void youtubeConnect$lambda$9(int $expires, int $interval, String $cid, String $secret, String $deviceCode, PublishTools this$0) throws Exception {
+        Throwable th = null;
         try {
             long j = 1000;
             long deadline = System.currentTimeMillis() + (((long) $expires) * 1000);
@@ -1025,7 +1025,6 @@ public final class PublishTools {
                                     } catch (Exception e2) {
                                     }
                                 } catch (Throwable th) {
-                                    th = th;
                                     ytPolling = false;
                                     throw th;
                                 }
@@ -1177,7 +1176,7 @@ public final class PublishTools {
                                 try {
                                     if (200 <= iCode && iCode < 300) {
                                         String strHeader$default = KtCompat.header$default(response, "Location", null, 2, null);
-                                        T t = strHeader$default;
+                                        String t = strHeader$default;
                                         if (strHeader$default == null) {
                                             t = "";
                                         }
@@ -1200,8 +1199,7 @@ public final class PublishTools {
                                                 actionResultFail = ok("YouTube par upload ho gayi (" + str2 + "): https://youtu.be/" + strOptString + " . Note: bina audit wale Google project ki uploads YouTube kabhi kabhi private hi rakhta hai.");
                                             } else {
                                                 jSONObjectOptJSONObject = jSONObjectJsonOf.optJSONObject("error");
-                                                if (jSONObjectOptJSONObject != null || (strTake = jSONObjectOptJSONObject.optString("message")) == null) {
-                                                }
+                                                String strTake = (jSONObjectOptJSONObject != null && jSONObjectOptJSONObject.optString("message") != null) ? jSONObjectOptJSONObject.optString("message") : StringsKt.take(strComponent3, 220);
                                                 actionResultFail = fail("YouTube upload error (" + iIntValue + "): " + strTake);
                                             }
                                         } else {

@@ -155,6 +155,7 @@ public final class BrainMacros {
     }
 
     public final ActionResult runByName(Context c, String name) throws Throwable {
+        Throwable th = null;
         String str;
         JSONObject m;
         JSONArray steps;
@@ -181,8 +182,8 @@ public final class BrainMacros {
                 if (runningName != null) {
                     try {
                         return BrainCore.INSTANCE.fail("Macro '" + runningName + "' abhi chal raha hai. Khatam hone do.");
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th0) {
+                        th = th0;
                     }
                 } else {
                     runningName = n;
@@ -279,7 +280,6 @@ public final class BrainMacros {
                                     }
                                 }
                                 i++;
-                                c2 = c;
                                 m2 = m;
                                 steps2 = steps;
                             } catch (Throwable th5) {

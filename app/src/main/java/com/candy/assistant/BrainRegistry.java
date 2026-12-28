@@ -56,10 +56,10 @@ public final class BrainRegistry {
             Intrinsics.checkNotNullParameter(decls, "decls");
             Intrinsics.checkNotNullParameter(exec, "exec");
             Intrinsics.checkNotNullParameter(owns, "owns");
-            this.cats = cats;
-            this.decls = decls;
-            this.exec = exec;
-            this.owns = owns;
+            this.cats = (Map<String, Set<String>>) cats;
+            this.decls = (Function0<JSONArray>) decls;
+            this.exec = (Function3<Context, String, JSONObject, ActionResult>) exec;
+            this.owns = (Function1<String, Boolean>) owns;
         }
 
         public /* synthetic */ Mod(Map map, Function0 function0, Function3 function3, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -148,7 +148,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$8((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainScheduler.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda31
+        }, null, i, defaultConstructorMarker), new Mod(BrainScheduler.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda31
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$9();
@@ -158,7 +158,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$10((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainMemory.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda22
+        }, null, i, defaultConstructorMarker), new Mod(BrainMemory.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda22
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$11();
@@ -168,7 +168,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$12((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainHealth.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda37
+        }, null, i, defaultConstructorMarker), new Mod(BrainHealth.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda37
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$13();
@@ -178,7 +178,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$14((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainPhone.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda39
+        }, null, i, defaultConstructorMarker), new Mod(BrainPhone.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda39
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$15();
@@ -188,7 +188,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$16((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainWeb.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda41
+        }, null, i, defaultConstructorMarker), new Mod(BrainWeb.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda41
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$17();
@@ -198,7 +198,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$18((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainDocs.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda1
+        }, null, i, defaultConstructorMarker), new Mod(BrainDocs.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$19();
@@ -208,7 +208,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$20((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainFiles.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda4
+        }, null, i, defaultConstructorMarker), new Mod(BrainFiles.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda4
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$21();
@@ -218,7 +218,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$22((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainLife.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda6
+        }, null, i, defaultConstructorMarker), new Mod(BrainLife.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda6
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$23();
@@ -228,7 +228,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$24((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainMedia.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda8
+        }, null, i, defaultConstructorMarker), new Mod(BrainMedia.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda8
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$25();
@@ -238,7 +238,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$26((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainYouTube.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda10
+        }, null, i, defaultConstructorMarker), new Mod(BrainYouTube.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda10
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$27();
@@ -248,7 +248,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$28((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainWhiteboard.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda13
+        }, null, i, defaultConstructorMarker), new Mod(BrainWhiteboard.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda13
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$29();
@@ -258,7 +258,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$30((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainRecorder.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda16
+        }, null, i, defaultConstructorMarker), new Mod(BrainRecorder.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda16
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$31();
@@ -268,7 +268,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$32((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainCamera.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda18
+        }, null, i, defaultConstructorMarker), new Mod(BrainCamera.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda18
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$33();
@@ -278,7 +278,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$34((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(BrainFuturePack.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda20
+        }, null, i, defaultConstructorMarker), new Mod(BrainFuturePack.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda20
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$35();
@@ -288,7 +288,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$36((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker), new Mod(UltronIntelligenceBridge.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda23
+        }, null, i, defaultConstructorMarker), new Mod(UltronIntelligenceBridge.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda23
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$37();
@@ -298,7 +298,7 @@ public final class BrainRegistry {
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$38((Context) obj, (String) obj2, (JSONObject) obj3);
             }
-        }, 0 == true ? 1 : 0, i, defaultConstructorMarker)});
+        }, null, i, defaultConstructorMarker)});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
