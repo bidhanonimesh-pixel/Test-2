@@ -1,0 +1,3 @@
+rootProject.name = 'CANDY AI Assistant'
+
+include 'app'

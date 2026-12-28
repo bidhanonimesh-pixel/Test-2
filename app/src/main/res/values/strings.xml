@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CANDY AI Assistant</string>
+    <string name="candy_accessibility_description">Candy ko aapke voice commands se phone chalane deta hai: apps kholna, Back/Home/Recents, WhatsApp message bhejna, screen par tap/type/scroll karna. Data sirf tab use hota hai jab aap Candy ko command dete ho.</string>
+    <string name="candy_accessibility_label">Candy Phone Control</string>
+    <string name="candy_notification_label">Candy Message Reading</string>
+    <string name="jna_library_appname">JNA bindings</string>
+</resources>

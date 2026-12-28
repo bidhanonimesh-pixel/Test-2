@@ -1,0 +1,470 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+</style>
+<script>
+// A CDN script that fails to load never reaches the page's own handlers, so report it to the app from here.
+window.__candyReady = false;
+window.addEventListener('error', function (e) {
+  try {
+    var t = e.target;
+    if (t && t.tagName === 'SCRIPT' && !window.__candyReady) CandyBridge.fail('Script load fail: ' + (t.src || ''));
+  } catch (x) {}
+}, true);
+</script>
+<!-- Order matters: Cubism core -> PIXI -> pixi-live2d-display (Cubism 4/5 runtime build) -->
+<script src="/lib/live2dcubismcore.min.js"></script>
+<script src="/lib/pixi.min.js"></script>
+<script src="/lib/cubism4.min.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(function () {
+  'use strict';
+  var B = window.CandyBridge;
+  var ready = false;
+  function fail(m) {
+    if (ready) { console.log('non-fatal: ' + m); return; }
+    try { B && B.fail(String(m)); } catch (e) {}
+  }
+  window.addEventListener('error', function (e) { fail('JS: ' + e.message); });
+  window.addEventListener('unhandledrejection', function (e) {
+    fail('Promise: ' + ((e.reason && e.reason.message) || e.reason));
+  });
+
+  if (!window.PIXI || !window.PIXI.live2d || !window.Live2DCubismCore) { fail('Live2D library load nahi hui'); return; }
+
+  // ---------- model settings (verified against mao_pro.model3.json) ----------
+  var MODEL_URL = '/model/mao_pro.model3.json';
+  // Expressions: exp_02 smile-eyes, exp_04 sparkle-eyes, exp_05 sad, exp_06 blush, exp_07 surprised, exp_08 angry (exp_01/03 = neutral)
+  var EXP = { happy: 'exp_02', love: 'exp_04', sad: 'exp_05', shy: 'exp_06', surprised: 'exp_07', angry: 'exp_08' };
+  var NEUTRAL_EXP = 'exp_01';
+  // The unnamed "" motion group: 0=mtn_02 1=mtn_03 2=mtn_04 (talking gestures, ~3.5-4.4 s) 3..5=special_* (magic effects, not used)
+  var GESTURES = [0, 1, 2];
+  var GESTURE_SECONDS = [3.5, 4.4, 4.2];
+  var VOWEL_PARAM = { aa: 'ParamA', ih: 'ParamI', ou: 'ParamU', ee: 'ParamE', oh: 'ParamO' };
+  var VOWEL_CAP = { aa: 0.70, oh: 0.60, ee: 0.50, ih: 0.45, ou: 0.50 };
+  var FORCE = 3, IDLE = 1;
+
+  // ---------- state coming from the app ----------
+  var state = 'idle', wasSpeaking = false;
+  var speechTarget = 0, speech = 0;
+  var paused = false;
+  var emoName = null, emoTimer = 0;
+  window.candyState = function (s) { state = s; };
+  window.candySpeech = function (v) { speechTarget = Math.max(0, Math.min(1, +v || 0)); };
+  window.candyPause = function (p) {
+    paused = !!p;
+    try { if (app) { if (paused) app.ticker.stop(); else app.ticker.start(); } } catch (e) {}
+  };
+  window.candyEmotion = function (text) {
+    var t = String(text || '').toLowerCase();
+    function has(arr) { for (var i = 0; i < arr.length; i++) if (t.indexOf(arr[i]) >= 0) return true; return false; }
+    var e = null;
+    if (has(['sorry', 'maaf', 'dukh', 'udaas', 'afsos', 'miss you', 'miss kar', '😢', '😔', '😭'])) e = 'sad';
+    else if (has(['gussa', 'angry', 'naraz', 'nafrat', '😡'])) e = 'angry';
+    else if (has(['arre', 'oho', 'omg', 'wow', 'sach me', 'sach?', 'really', '😮', '😲'])) e = 'surprised';
+    else if (has(['sharma', 'blush', 'shy', '😳', '🙈'])) e = 'shy';
+    else if (has(['pyaar', 'love', 'jaan', '❤', '😍', '🥰', '😘'])) e = 'love';
+    else if (has(['haha', 'hehe', 'aww', 'wah', 'mast', 'khush', 'badhai', 'congrat', 'shukriya', 'thanks', 'thank', '😊', '😂'])) e = 'happy';
+    if (e && e !== emoName) { emoName = e; emoTimer = 4.5; applyExpression(EXP[e]); }
+    else if (e) { emoTimer = Math.max(emoTimer, 3); }
+  };
+
+  // ---------- PIXI + model ----------
+  var app, model = null;
+  var canvas = document.getElementById('c');
+  try {
+    PIXI.live2d.Live2DModel.registerTicker && PIXI.live2d.Live2DModel.registerTicker(PIXI.Ticker);
+  } catch (e) {}
+  try {
+    app = new PIXI.Application({
+      view: canvas, backgroundAlpha: 0, antialias: false, autoDensity: true,
+      resolution: Math.min(window.devicePixelRatio || 1, 2), resizeTo: window,
+      powerPreference: 'high-performance'
+    });
+  } catch (e) { fail('WebGL nahi chal raha: ' + e.message); return; }
+
+  function fit() {
+    if (!model) return;
+    var w = window.innerWidth || 1, h = window.innerHeight || 1;
+    var mw = model.internalModel.width || 1, mh = model.internalModel.height || 1;
+    var s = Math.min(w / mw, h / mh) * 0.98;
+    model.scale.set(s);
+    model.anchor.set(0.5, 0.5);
+    model.x = w / 2;
+    model.y = h / 2;
+  }
+  window.addEventListener('resize', function () { setTimeout(fit, 30); });
+
+  function applyExpression(name) {
+    if (!model || !name) return;
+    try { model.expression(name); } catch (e) { console.log('expression: ' + e.message); }
+  }
+  function resetExpression() {
+    if (!model) return;
+    try {
+      var em = model.internalModel.motionManager.expressionManager;
+      if (em && em.resetExpression) { em.resetExpression(); return; }
+    } catch (e) {}
+    applyExpression(NEUTRAL_EXP);
+  }
+  function playMotion(group, index, priority) {
+    if (!model) return;
+    try { model.motion(group, index, priority); } catch (e) { console.log('motion: ' + e.message); }
+  }
+
+  // ---------- rainbow wand + heart drawing ----------
+  var magicLeft = 0;
+  var magicActive = false;
+  var magicIntervalLeft = 0;
+
+  window.candyMagic = function () {
+    if (!model) return;
+    magicLeft = 9.37;
+    magicIntervalLeft = 30;
+    magicActive = true;
+    gestureLeft = magicLeft;
+    playMotion('', 4, FORCE); // special_02: rainbow heart drawing
+  };
+
+  // ---------- lip-sync + head tilt (applied AFTER motions/expressions, right before the model is drawn) ----------
+  var vis = { aa: 0, ih: 0, ou: 0, ee: 0, oh: 0 };
+  var visCur = 'aa', visTimer = 0;
+  var tilt = { x: 0, y: 0, z: 0 };
+  function hook() {
+    var cm = model.internalModel.coreModel;
+    model.internalModel.on('beforeModelUpdate', function () {
+      for (var k in vis) {
+        if (vis[k] > 0.003) cm.setParameterValueById(VOWEL_PARAM[k], vis[k]);
+      }
+      if (tilt.x || tilt.y || tilt.z) {
+        cm.addParameterValueById('ParamAngleX', tilt.x);
+        cm.addParameterValueById('ParamAngleY', tilt.y);
+        cm.addParameterValueById('ParamAngleZ', tilt.z);
+      }
+    });
+  }
+
+  // ---------- per-frame logic ----------
+  var gestureLeft = 0;           // seconds until the next talking gesture may start
+  function tick() {
+    if (!model || paused) return;
+    var dt = Math.min(app.ticker.deltaMS / 1000, 0.1);
+
+    speech += (speechTarget - speech) * Math.min(1, dt * 18);
+    var amp = Math.min(1, speech * 1.1);
+    visTimer -= dt;
+    if (visTimer <= 0) {
+      visTimer = 0.07 + Math.random() * 0.07;
+      var r = Math.random();
+      visCur = r < 0.38 ? 'aa' : r < 0.58 ? 'oh' : r < 0.74 ? 'ee' : r < 0.9 ? 'ih' : 'ou';
+    }
+    for (var k in vis) {
+      var target = (speech > 0.04 && k === visCur) ? amp * VOWEL_CAP[k] : 0;
+      vis[k] += (target - vis[k]) * Math.min(1, dt * 22);
+    }
+
+    // emotion timeout -> back to neutral face
+    if (emoTimer > 0) { emoTimer -= dt; if (emoTimer <= 0) { emoName = null; resetExpression(); } }
+
+    // Automatically repeat rainbow-heart animation every 30 seconds.
+    if (!magicActive && magicIntervalLeft <= 0) window.candyMagic();
+    if (magicIntervalLeft > 0) magicIntervalLeft -= dt;
+
+    // Magic motion ko complete hone tak normal gestures se protect karo.
+    var magicWasActive = magicActive;
+    if (magicActive) {
+      magicLeft -= dt;
+      if (magicLeft <= 0) {
+        magicLeft = 0;
+        magicActive = false;
+        gestureLeft = 0;
+        playMotion('Idle', 0, FORCE);
+      }
+    }
+
+    // talking gestures
+    var speaking = state === 'speaking' || speech > 0.05;
+    gestureLeft -= dt;
+    if (magicActive || magicWasActive) {
+      // special_02 ko interrupt mat karo.
+    } else if (speaking) {
+      if (gestureLeft <= 0) {
+        var gi = Math.floor(Math.random() * GESTURES.length);
+        playMotion('', GESTURES[gi], FORCE);
+        gestureLeft = GESTURE_SECONDS[gi] + 0.4;
+      }
+    } else if (wasSpeaking) {
+      gestureLeft = 0;
+      playMotion('Idle', 0, FORCE);
+    }
+    wasSpeaking = speaking;
+
+    // head attitude per state (small, smoothed)
+    var wx = 0, wy = 0, wz = 0;
+    if (state === 'listening') { wz = 6; wx = 2; }
+    else if (state === 'thinking') { wy = 10; wx = -3; wz = -3; }
+    tilt.x += (wx - tilt.x) * Math.min(1, dt * 4);
+    tilt.y += (wy - tilt.y) * Math.min(1, dt * 4);
+    tilt.z += (wz - tilt.z) * Math.min(1, dt * 4);
+  }
+
+  // ---------- rainbow heart fix (ArtMesh192 / 193 / 194 only) ----------
+  // Why the heart is grey: the model's rainbow is NOT in the texture. It is stored as per-drawable
+  // Multiply Colour + Screen Colour keyforms driven by ParamHeartColorRainbow. Cubism Core computes them
+  // every frame, but the renderer bundled in pixi-live2d-display 0.4.0 never reads them.
+  //
+  // This version fixes it INSIDE the renderer's own draw path (no separate PIXI overlay), so the heart
+  // keeps its original geometry, UVs, render order, blend mode, opacity AND Cubism clipping masks:
+  //   1. gl.shaderSource hook : the three Cubism *draw* fragment shaders (normal / masked / inverted-masked)
+  //      get a tiny colour stage  rgb=rgb*mul; rgb=(rgb+scr*a)-rgb*scr  before "* u_baseColor".
+  //      Uniforms are stored as (mul-1) and scr, so their GL default of 0 means "no change" for every other
+  //      drawable. The mask-setup shader is never touched, so masks are never tinted.
+  //   2. renderer.drawMesh wrapper : only marks which drawable is being drawn (heart or not).
+  //   3. gl.drawElements wrapper : for heart drawables only, uploads that drawable's colours from the Core
+  //      (drawables.multiplyColors / screenColors), draws, then resets the uniforms to 0.
+  // Cubism's own clipping manager / mask texture / channel flags are reused untouched.
+  var HEART_IDS = ['ArtMesh192', 'ArtMesh193', 'ArtMesh194']; // 192/193 front, 194 back (render order comes from the model)
+  var HEART_FORCE_PATCH = false;     // true = patch even if the renderer claims native Screen Colour support
+  var HEART_COLOR_SOURCE = 'core';   // 'core' = Core multiply/screen colours; 'fallback' = time-cycled rainbow (test only)
+  var HEART_DEBUG = false;            // on-screen diagnostics (top-left). Set false when finished testing.
+
+  var heartLog = [];
+  function hlog(s) { heartLog.push(s); try { console.log('[heart] ' + s); } catch (e) {} }
+
+  var heart = { mode: 'pending', enabled: true, dr: null, idx: [], set: {}, vp: [], ix: [],
+                cur: -1, lastOp: -1, prog: null, patched: 0, tinted: 0, colorSrc: '-', err: null };
+
+  var HEART_GLSL = 'uniform vec3 u_candyMulM1;uniform vec3 u_candyScr;' +
+    'vec4 candyTint(vec4 t){t.rgb=t.rgb*(vec3(1.0)+u_candyMulM1);' +
+    't.rgb=(t.rgb+u_candyScr*t.a)-(t.rgb*u_candyScr);return t;}';
+
+  function patchHeartFrag(src) {
+    if (typeof src !== 'string' || src.indexOf('u_baseColor') < 0 || src.indexOf('v_texCoord') < 0) return src;
+    var re = /texture2D\(\s*s_texture0\s*,\s*v_texCoord\s*\)\s*\*\s*u_baseColor/g;
+    if (!re.test(src)) return src;               // mask-setup shader and everything else: untouched
+    re.lastIndex = 0;
+    var out = src.replace(re, 'candyTint(texture2D(s_texture0,v_texCoord))*u_baseColor');
+    var pm = /precision\s+\w+\s+float\s*;/.exec(out);
+    if (!pm) return src;
+    var at = pm.index + pm[0].length;
+    return out.slice(0, at) + HEART_GLSL + out.slice(at);
+  }
+
+  function hsv2rgb(h, s, v) {
+    var i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+    switch (i % 6) { case 0: return [v, t, p]; case 1: return [q, v, p]; case 2: return [p, v, t];
+                     case 3: return [p, q, v]; case 4: return [t, p, v]; default: return [v, p, q]; }
+  }
+
+  // writes (mul-1) into mm[0..2] and screen into ss[0..2] for core drawable index i
+  function heartColors(i, mm, ss) {
+    var dr = heart.dr, mc = dr && dr.multiplyColors, sc = dr && dr.screenColors, c = i * 4;
+    if (HEART_COLOR_SOURCE === 'core' && mc && sc && mc.length >= c + 3 && sc.length >= c + 3) {
+      mm[0] = mc[c] - 1; mm[1] = mc[c + 1] - 1; mm[2] = mc[c + 2] - 1;
+      ss[0] = sc[c]; ss[1] = sc[c + 1]; ss[2] = sc[c + 2];
+      heart.colorSrc = 'core';
+      return;
+    }
+    var rgb = hsv2rgb((performance.now() / 4000) % 1, 0.85, 1);
+    mm[0] = rgb[0] - 1; mm[1] = rgb[1] - 1; mm[2] = rgb[2] - 1;
+    ss[0] = 0; ss[1] = 0; ss[2] = 0;
+    heart.colorSrc = 'fallback';
+  }
+
+  var _mm = [0, 0, 0], _ss = [0, 0, 0];
+  function heartApplyUniforms(gl, prog) {
+    var L = prog.__candyHeartLoc;
+    if (L === undefined) {
+      var m = gl.getUniformLocation(prog, 'u_candyMulM1'), s = gl.getUniformLocation(prog, 'u_candyScr');
+      L = prog.__candyHeartLoc = (m && s) ? { m: m, s: s } : null;
+    }
+    if (!L) return null;                          // not a patched draw program (e.g. mask setup / PIXI): skip
+    heartColors(heart.cur, _mm, _ss);
+    gl.uniform3f(L.m, _mm[0], _mm[1], _mm[2]);
+    gl.uniform3f(L.s, _ss[0], _ss[1], _ss[2]);
+    heart.tinted++;
+    return L;
+  }
+
+  // Must run BEFORE the first model draw (Cubism compiles its shaders lazily on first draw).
+  function installHeartGlHook(gl) {
+    if (!gl || gl.__candyHeartHook) return;
+    gl.__candyHeartHook = true;
+    var oSrc = gl.shaderSource, oUse = gl.useProgram, oDraw = gl.drawElements;
+    gl.shaderSource = function (shader, src) {
+      if (heart.enabled) {
+        try { var p = patchHeartFrag(src); if (p !== src) { heart.patched++; src = p; } }
+        catch (e) { heart.err = 'shader patch: ' + e.message; }
+      }
+      return oSrc.call(gl, shader, src);
+    };
+    gl.useProgram = function (p) { heart.prog = p; return oUse.call(gl, p); };
+    gl.drawElements = function (mode, count, type, offset) {
+      var L = null;
+      if (heart.enabled && heart.cur >= 0 && heart.prog) {
+        try { L = heartApplyUniforms(gl, heart.prog); }
+        catch (e) { heart.err = 'uniform: ' + e.message; heart.enabled = false; L = null; }
+      }
+      try { return oDraw.call(gl, mode, count, type, offset); }
+      finally { if (L) { gl.uniform3f(L.m, 0, 0, 0); gl.uniform3f(L.s, 0, 0, 0); } }
+    };
+  }
+  try { installHeartGlHook(app.renderer.gl); } catch (e) { console.log('heart gl hook: ' + e.message); }
+
+  function probeScreenColorSupport(m) {
+    var cm = m.internalModel.coreModel, r = { wrapperApi: false, coreArrays: false, methods: [] };
+    try {
+      var proto = Object.getPrototypeOf(cm);
+      r.methods = Object.getOwnPropertyNames(proto).filter(function (k) { return /color/i.test(k); });
+      r.wrapperApi = r.methods.some(function (k) { return /screen/i.test(k); });
+    } catch (e) {}
+    try {
+      var nm = cm.getModel ? cm.getModel() : cm._model;
+      r.coreArrays = !!(nm && nm.drawables && nm.drawables.multiplyColors && nm.drawables.screenColors);
+    } catch (e) {}
+    return r;
+  }
+
+  function installRainbowHeart(m) {
+    var probe = probeScreenColorSupport(m);
+    hlog('Cubism wrapper colour methods: ' + (probe.methods.join(', ') || 'none'));
+    hlog('Screen Colour API in renderer wrapper: ' + (probe.wrapperApi ? 'YES' : 'NO'));
+    hlog('Core drawable colour arrays: ' + (probe.coreArrays ? 'YES' : 'NO (rainbow fallback colour will be used)'));
+
+    if (probe.wrapperApi && !HEART_FORCE_PATCH) {
+      heart.mode = 'native'; heart.enabled = false;
+      hlog('mode=native: nothing patched (model draws its own Screen Colour).');
+    } else {
+      try { buildHeartPatch(m); }
+      catch (e) { heart.mode = 'none'; heart.enabled = false; hlog('heart patch setup failed: ' + e.message); }
+    }
+    if (HEART_DEBUG) startHeartHud(m);
+  }
+
+  function buildHeartPatch(m) {
+    var cm = m.internalModel.coreModel;
+    var nm = cm.getModel ? cm.getModel() : cm._model;
+    var dr = nm && nm.drawables;
+    if (!dr || !dr.ids) throw new Error('Core drawables unavailable');
+    heart.dr = dr;
+    HEART_IDS.forEach(function (id) {
+      var i = dr.ids.indexOf(id);
+      if (i < 0) { hlog(id + ' not found in model'); return; }
+      heart.idx.push(i); heart.set[i] = true;
+      heart.vp.push(dr.vertexPositions ? dr.vertexPositions[i] : null);
+      heart.ix.push(dr.indices ? dr.indices[i] : null);
+    });
+    if (!heart.idx.length) throw new Error('no heart drawables found');
+
+    var renderer = m.internalModel.renderer;
+    var useMesh = !!(renderer && typeof renderer.drawMesh === 'function');
+
+    // remember which drawable the renderer loop is on (the loop reads opacity right before drawMesh)
+    if (typeof cm.getDrawableOpacity === 'function') {
+      var oOp = cm.getDrawableOpacity;
+      cm.getDrawableOpacity = function (i) {
+        heart.lastOp = i;
+        if (!useMesh) heart.cur = heart.set[i] ? i : -1;
+        return oOp.apply(this, arguments);
+      };
+    } else if (!useMesh) throw new Error('neither renderer.drawMesh nor getDrawableOpacity available');
+
+    if (useMesh) {
+      var oMesh = renderer.drawMesh;
+      renderer.drawMesh = function (tex, indexCount, vertexCount, indexArray, vertexArray) {
+        var cur = -1;
+        for (var j = 0; j < heart.idx.length; j++) {
+          if ((heart.vp[j] && vertexArray === heart.vp[j]) || (heart.ix[j] && indexArray === heart.ix[j])) { cur = heart.idx[j]; break; }
+        }
+        if (cur < 0 && heart.set[heart.lastOp]) { // identity not matched: accept only on exact count + texture match
+          var q = heart.lastOp;
+          if (dr.vertexCounts && dr.indexCounts && dr.textureIndices &&
+              dr.vertexCounts[q] === vertexCount && dr.indexCounts[q] === indexCount && dr.textureIndices[q] === tex) cur = q;
+        }
+        heart.cur = cur;
+        try { return oMesh.apply(this, arguments); }
+        finally { heart.cur = -1; }
+      };
+    }
+    heart.mode = 'renderer-patch' + (useMesh ? '' : '(opacity-hook)');
+    hlog('mode=' + heart.mode + ': ' + heart.idx.length + ' heart drawables tinted in the native draw path (clipping preserved)');
+  }
+
+  function startHeartHud(m) {
+    var box = document.createElement('div');
+    box.id = 'candyHeartDebug';
+    box.style.cssText = 'position:fixed;z-index:99999;top:8px;left:8px;max-width:96vw;background:rgba(0,0,0,.85);color:#00ffcc;padding:8px;font:11px monospace;white-space:pre-wrap;pointer-events:none;border-radius:6px;';
+    document.body.appendChild(box);
+    var copyBtn = document.createElement('button');
+    copyBtn.textContent = 'COPY DEBUG TEXT';
+    copyBtn.style.cssText = 'position:fixed;z-index:100001;top:8px;right:8px;padding:10px;background:#00ffcc;color:#000;border:0;border-radius:7px;font-weight:bold;pointer-events:auto;';
+    copyBtn.onclick = function () {
+      var value = box.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () {
+          copyBtn.textContent = 'COPIED!';
+        }).catch(function () { copyBtn.textContent = 'COPY FAILED'; });
+      } else {
+        var t = document.createElement('textarea');
+        t.value = value;
+        document.body.appendChild(t);
+        t.select();
+        try {
+          document.execCommand('copy');
+          copyBtn.textContent = 'COPIED!';
+        } catch (e) { copyBtn.textContent = 'COPY FAILED'; }
+        t.remove();
+      }
+    };
+    document.body.appendChild(copyBtn);
+    var ids = ['ParamHeartColorRainbow', 'ParamHeartMissOn', 'ParamHeartBackMissOn', 'ParamHeartDrow', 'ParamHeartSize', 'ParamHeartColorLight'];
+    var f = 0;
+    app.ticker.add(function () {
+      if (++f % 10) return;
+      var cm = m.internalModel.coreModel;
+      var L = ['CANDY HEART  mode=' + heart.mode + (heart.enabled ? '' : ' (off)') +
+               '  shadersPatched=' + heart.patched + '  heartDraws=' + heart.tinted + '  colour=' + heart.colorSrc +
+               (heart.err ? '  ERR=' + heart.err : '')];
+      ids.forEach(function (id) { try { L.push(id + ': ' + cm.getParameterValueById(id).toFixed(3)); } catch (e) { L.push(id + ': n/a'); } });
+      try {
+        var nm = cm.getModel ? cm.getModel() : cm._model, dr = nm.drawables;
+        function r(a) { return a ? a.map(function (v) { return Number(v).toFixed(2); }).join(',') : 'n/a'; }
+        HEART_IDS.forEach(function (id) {
+          var i = dr.ids.indexOf(id); if (i < 0) return;
+          var masks = dr.masks && dr.masks[i];
+          var maskText = masks == null ? 'n/a' : (Array.from(masks).join(',') || '(empty)');
+          var c = i * 4;
+          L.push(id + ' maskCount=' + (dr.maskCounts ? dr.maskCounts[i] : 'n/a') + ' maskIndices=' + maskText +
+            ' op=' + Number(dr.opacities[i]).toFixed(2) + ' vis=' + ((dr.dynamicFlags[i] & 1) ? 1 : 0) + ' ro=' + dr.renderOrders[i] +
+            ' mul=' + r(dr.multiplyColors ? Array.prototype.slice.call(dr.multiplyColors, c, c + 3) : null) +
+            ' scr=' + r(dr.screenColors ? Array.prototype.slice.call(dr.screenColors, c, c + 3) : null));
+        });
+      } catch (e) { L.push('core read error: ' + e.message); }
+      box.textContent = L.concat(heartLog).join('\n');
+    });
+  }
+
+  PIXI.live2d.Live2DModel.from(MODEL_URL, { autoInteract: false }).then(function (m) {
+    model = m;
+
+    app.stage.addChild(model);
+    fit();
+    hook();
+    try { installRainbowHeart(model); } catch (e) { console.log('heart fix: ' + e.message); }
+    app.ticker.add(tick);
+    ready = true;
+    window.__candyReady = true;
+    B && B.ready();
+  }).catch(function (e) { fail('Live2D model load: ' + ((e && e.message) || e)); });
+})();
+</script>
+</body>
+</html>

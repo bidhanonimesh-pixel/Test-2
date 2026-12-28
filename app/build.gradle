@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+	namespace "com.candy.assistant"
+    compileSdkVersion 35
+
+    defaultConfig {
+        applicationId 'com.candy.assistant'
+        minSdkVersion 26
+        //noinspection ExpiringTargetSdkVersion,ExpiredTargetSdkVersion
+        targetSdkVersion 35
+        versionCode 226
+        versionName "5.1.226"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets {
+        main {
+            // The original archive stores JNI libraries in src/main/lib, not the
+            // Android Gradle default src/main/jniLibs directory.
+            jniLibs.srcDirs = ['src/main/lib']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+
+    buildFeatures {
+        buildConfig = false
+    }
+}
+
+dependencies {
+    // The archive originally bundled decompiled Kotlin/OkHttp/Okio sources.
+    // Use their maintained artifacts instead of shipping damaged decompiler output.
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}

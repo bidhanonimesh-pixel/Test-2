@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+build/
+app/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local SDK configuration
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys / secrets (never commit!)
+*.jks
+*.keystore
+*.p12
+*.pepk
+key.properties
+google-services.json
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*~
+*.log
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
