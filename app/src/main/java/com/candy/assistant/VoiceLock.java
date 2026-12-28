@@ -737,5 +737,6 @@ public final class VoiceLock {
                 }
             }
         }
+        }
     }
 }
