@@ -204,7 +204,7 @@ public final class LogoOrbView extends View {
     }
 
     public final void setCenterProvider(Function0<? extends PointF> function0) {
-        this.centerProvider = function0;
+        this.centerProvider = (Function0<PointF>) function0;
     }
 
     /* JADX INFO: compiled from: LogoOrbView.kt */

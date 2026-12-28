@@ -308,7 +308,7 @@ public final class LicenseManager {
         Pair<Integer, String> pair;
         int iIntValue;
         try {
-            FormBody formBodyBuild = new FormBody.Builder(null, 1, 0 == true ? 1 : 0).add("action", action).add("key", key).add("device", deviceId(ctx)).build();
+            FormBody formBodyBuild = new FormBody.Builder().add("action", action).add("key", key).add("device", deviceId(ctx)).build();
             Pair<Integer, String> pairPost = post(apiUrl(), formBodyBuild, null);
             int iIntValue2 = pairPost.component1().intValue();
             String strComponent2 = pairPost.component2();

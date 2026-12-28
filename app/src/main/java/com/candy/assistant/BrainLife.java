@@ -674,16 +674,16 @@ public final class BrainLife {
             String lowerCase = strNotifText.toLowerCase(ROOT2);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
             Iterable $this$firstOrNull$iv2 = $this$firstOrNull$iv;
-            boolean z = true;
+            boolean z2 = true;
             if (!KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                 String strNotifText2 = INSTANCE.notifText(n, "android.text");
                 Locale ROOT3 = Locale.ROOT;
                 Intrinsics.checkNotNullExpressionValue(ROOT3, "ROOT");
                 String lowerCase2 = strNotifText2.toLowerCase(ROOT3);
                 Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-                z = KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null);
+                z2 = KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null);
             }
-            if (z) {
+            if (z2) {
                 obj = element$iv;
                 break;
             }

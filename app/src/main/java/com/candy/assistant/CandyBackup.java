@@ -122,7 +122,7 @@ public final class CandyBackup {
         int mem = 0;
         Map<String, ?> all = prefs(c, "candy_memory").getAll();
         Intrinsics.checkNotNullExpressionValue(all, "getAll(...)");
-        Iterator<Map.Entry<String, ?>> it = all.entrySet().iterator();
+        Iterator<? extends Map.Entry<String, ?>> it = all.entrySet().iterator();
         while (it.hasNext()) {
             Object v = it.next().getValue();
             if (v instanceof String) {
@@ -134,7 +134,7 @@ public final class CandyBackup {
         int fav = 0;
         Map<String, ?> all2 = prefs(c, "mira_places").getAll();
         Intrinsics.checkNotNullExpressionValue(all2, "getAll(...)");
-        Iterator<Map.Entry<String, ?>> it2 = all2.entrySet().iterator();
+        Iterator<? extends Map.Entry<String, ?>> it2 = all2.entrySet().iterator();
         while (it2.hasNext()) {
             Object v2 = it2.next().getValue();
             if ((v2 instanceof String) && KtCompat.contains$default((CharSequence) v2, (CharSequence) "|", false, 2, (Object) null)) {
@@ -218,7 +218,7 @@ public final class CandyBackup {
                 public final int compare(Object t, Object t2) {
                     JSONObject jSONObject = t instanceof JSONObject ? (JSONObject) t : null;
                     Object it2 = Long.valueOf(jSONObject != null ? jSONObject.optLong("ts") : 0L);
-                    Long l = (Comparable) it2;
+                    Long l = (Long) it2;
                     JSONObject jSONObject2 = t2 instanceof JSONObject ? (JSONObject) t2 : null;
                     Object it3 = Long.valueOf(jSONObject2 != null ? jSONObject2.optLong("ts") : 0L);
                     return ComparisonsKt.compareValues(l, (Comparable) it3);
@@ -278,7 +278,6 @@ public final class CandyBackup {
         JSONObject e;
         String str;
         String strOptString;
-        this = this;
         String str2 = FILTERED;
         Intrinsics.checkNotNullParameter(c, "c");
         Intrinsics.checkNotNullParameter(bytes, "bytes");
@@ -423,7 +422,6 @@ public final class CandyBackup {
                     }
                     String str3 = str2;
                     ed.apply();
-                    this = this;
                     str2 = str3;
                 }
             }

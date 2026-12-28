@@ -244,7 +244,7 @@ public final class AuroraBackgroundView extends View {
         Bitmap decoded = bitmapDecodeStream;
         Bitmap it4 = this.customImage;
         if (it4 != null) {
-            Bitmap bitmap = (it4 == decoded || it4.isRecycled()) ? false : true ? it4 : null;
+            Bitmap bitmap = (it4 != decoded && !it4.isRecycled()) ? it4 : null;
             if (bitmap != null) {
                 bitmap.recycle();
             }

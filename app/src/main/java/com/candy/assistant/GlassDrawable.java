@@ -52,7 +52,6 @@ public final class GlassDrawable extends Drawable {
         this.corner = new Paint(1);
     }
 
-    @Override // android.graphics.drawable.Drawable
     public final float getLevel() {
         return this.level;
     }

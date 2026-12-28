@@ -982,7 +982,7 @@ public final class CodingEngine {
         if (collection.isEmpty()) {
             collection = all;
         }
-        return collection;
+        return (List<Pair<String, String>>) collection;
     }
 
     private final void waitWithCountdown(int sec, String label) throws InterruptedException, GenFailure {
@@ -1026,7 +1026,7 @@ public final class CodingEngine {
         String str;
         JSONObject c;
         ResponseBody responseBodyBody = r.body();
-        if (responseBodyBody == null || (src = responseBodyBody.getBodySource()) == null) {
+        if (responseBodyBody == null || (src = responseBodyBody.source()) == null) {
             throw new GenFailure("Gemini ne khaali response diya. Dobara try karo.");
         }
         StringBuilder sb = new StringBuilder();

@@ -52,7 +52,10 @@ public final class VoskWakeEngine implements WakeEngine {
     }
 
     @Override // com.candy.assistant.WakeEngine
-    /* JADX INFO: renamed from: getNote, reason: from getter */
+    public String getNote() {
+        return this.heard;
+    }
+
     public String getHeard() {
         return this.heard;
     }

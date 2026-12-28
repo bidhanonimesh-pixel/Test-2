@@ -245,7 +245,8 @@ public final class BrainMemory {
                         while (itKeys.hasNext()) {
                             ks.add(itKeys.next());
                         }
-                        for (String k : CollectionsKt.take(ks, 50)) {
+                        for (Object _k : CollectionsKt.take(ks, 50)) {
+                            String k = (String) _k;
                             if (!Intrinsics.areEqual(k, name)) {
                                 days.remove(k);
                             }
@@ -715,7 +716,7 @@ public final class BrainMemory {
                             int total = nFacts + nProj + nSum + nDet + nLes;
                             return total == 0 ? BrainCore.INSTANCE.ok("'" + q + "' se juda kuch yaad nahi mila, kuch mitaya nahi.") : BrainCore.INSTANCE.ok("Bhula diya: " + nFacts + " facts, " + nDet + " details, " + nProj + " projects, " + nSum + " past talks, " + nLes + " lessons. Chhote vakya me confirm karo.");
                         } catch (Throwable th2) {
-                            th = th2;
+                            throw th2;
                         }
                     }
                     break;

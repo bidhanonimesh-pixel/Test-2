@@ -57,7 +57,7 @@ public final class CodeEditText extends EditText {
     }
 
     public final void setOnCursor(Function2<? super Integer, ? super Integer, Unit> function2) {
-        this.onCursor = function2;
+        this.onCursor = (Function2<Integer, Integer, Unit>) function2;
     }
 
     public final void refreshGutter() {
