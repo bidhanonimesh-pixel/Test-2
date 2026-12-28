@@ -53,7 +53,7 @@ public final class IntroActivity extends Activity {
     private boolean busy;
     private LinearLayout card;
     private float downX;
-    private IconView iconView;
+    IconView iconView;
     private int index;
     private TextView nextBtn;
     private boolean resumed;
@@ -75,10 +75,10 @@ public final class IntroActivity extends Activity {
     private static final int PURPLE = -6595329;
     private static final int PINK = -45096;
     private final List<Page> pages = CollectionsKt.listOf(new Page[]{new Page(0, PURPLE, "नमस्ते, मैं Candy हूँ", "मैं आपकी अपनी AI असिस्टेंट हूँ। मैं आपसे हिंदी में बात करती हूँ, आपकी बात समझती हूँ और हर काम में आपका साथ देती हूँ।", "नमस्ते! मैं कैंडी हूँ। आपकी अपनी ए आई असिस्टेंट। मैं आपसे हिंदी में बात करती हूँ, आपकी बात समझती हूँ, और हर काम में आपका साथ देती हूँ।"), new Page(1, CYAN, "बोलिए, काम हो जाएगा", "बस \"Hey Candy\" बोलिए और WhatsApp, YouTube, Chrome या Settings जैसे काम अपनी आवाज़ से करवाइए। फ़ोन मैं चलाती हूँ।", "बस, हे कैंडी, बोलिए। और व्हाट्सऐप, यूट्यूब, क्रोम या सेटिंग्स के काम, अपनी आवाज़ से करवाइए। फ़ोन मैं चलाती हूँ।"), new Page(2, BLUE, "देखती भी हूँ, बनाती भी हूँ", "कैमरे से मैं आपके सामने की चीज़ें देखकर समझ सकती हूँ। रिज़्यूमे, बायोडाटा और वेबसाइट भी आपके कहने पर बना देती हूँ।", "कैमरे से मैं आपके सामने की चीज़ें देखकर समझ सकती हूँ। रिज़्यूमे, बायोडाटा और वेबसाइट भी, आपके कहने पर बना देती हूँ।"), new Page(3, PINK, "आपकी सुरक्षा, सबसे पहले", "भेजने, इंस्टॉल या डिलीट करने जैसे काम से पहले मैं आपसे पूछती हूँ। वॉइस लॉक से सिर्फ़ आपकी आवाज़ की बात मानी जाती है।", "आपकी सुरक्षा मेरे लिए सबसे पहले है। कुछ भी भेजने, इंस्टॉल या डिलीट करने से पहले मैं आपसे पूछती हूँ। और वॉइस लॉक से, सिर्फ़ आपकी आवाज़ मानी जाती है। चलिए, शुरू करते हैं!")});
-    private final Handler handler = new Handler(Looper.getMainLooper());
+    final Handler handler = new Handler(Looper.getMainLooper());
     private boolean soundOn = true;
-    private String currentId = "";
-    private final Runnable advance = new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda9
+    String currentId = "";
+    final Runnable advance = new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda9
         @Override // java.lang.Runnable
         public final void run() {
             IntroActivity.advance$lambda$0(IntroActivity.this);

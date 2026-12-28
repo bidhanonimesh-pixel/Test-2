@@ -82,22 +82,25 @@ public final class CodeHighlighter {
                 break;
             case 114276:
                 if (!ext.equals("svg")) {
+                    break;
                 }
-                while (r3.hasNext()) {
+                for (MatchResult m3 : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(html, text, 0, 2, null))) {
                     paint(e, m3, new int[]{0, cComment, cString, cTag, cProp});
                 }
                 break;
             case 3213227:
                 if (!ext.equals("html")) {
+                    break;
                 }
-                while (r3.hasNext()) {
+                for (MatchResult m3 : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(html, text, 0, 2, null))) {
                     paint(e, m3, new int[]{0, cComment, cString, cTag, cProp});
                 }
                 break;
             case 3271912:
                 if (!ext.equals("json")) {
+                    break;
                 }
-                while (r3.hasNext()) {
+                for (MatchResult m : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(js, text, 0, 2, null))) {
                     paint(e, m, new int[]{0, cComment, cString, cKeyword, cNumber});
                 }
                 break;

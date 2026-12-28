@@ -249,7 +249,7 @@ public final class IntruderShot {
             } catch (SecurityException e12) {
                 reader = reader3;
             } catch (Throwable th6) {
-                r11 = onDone;
+                r11 = h;
                 reader = reader2;
             }
         } catch (CameraAccessException e13) {

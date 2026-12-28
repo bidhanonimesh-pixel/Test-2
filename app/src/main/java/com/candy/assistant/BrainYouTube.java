@@ -425,7 +425,7 @@ public final class BrainYouTube {
     }
 
     private final boolean startView(Context c, Uri uri, String pkg) {
-        CandyAccessibilityService starter;
+        Context starter;
         Intent i = new Intent("android.intent.action.VIEW", uri).addFlags(268435456);
         Intrinsics.checkNotNullExpressionValue(i, "addFlags(...)");
         if (pkg != null) {
@@ -553,7 +553,6 @@ public final class BrainYouTube {
     }
 
     private final ActionResult ytSearch(String q, int countRaw) throws YtApiException {
-        this = this;
         if (q.length() == 0) {
             return BrainCore.INSTANCE.fail("Kya search karna hai? Gaane ya video ka naam bolo.");
         }

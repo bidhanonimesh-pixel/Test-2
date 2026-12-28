@@ -187,7 +187,7 @@ public final class VoskShared {
             Intrinsics.checkNotNullParameter(src, "src");
             Intrinsics.checkNotNullParameter(onPct, "onPct");
             this.total = total;
-            this.onPct = onPct;
+            this.onPct = (Function1<Integer, Unit>) onPct;
             this.lastPct = -1;
         }
 
@@ -248,7 +248,7 @@ public final class VoskShared {
             if (body == null) {
                 throw new IllegalStateException("empty response");
             }
-            ZipInputStream zipInputStream = new ZipInputStream(new CountingStream(body.byteStream(), body.getContentLength(), onPct));
+            ZipInputStream zipInputStream = new ZipInputStream(new CountingStream(body.byteStream(), body.contentLength(), onPct));
             try {
                 ZipInputStream zin = zipInputStream;
                 int i = 0;

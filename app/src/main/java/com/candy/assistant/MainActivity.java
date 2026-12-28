@@ -679,7 +679,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code duplicated, block: B:67:0x033b  */
     @Override // android.app.Activity
-    protected void onCreate(Bundle savedInstanceState) throws JSONException {
+    protected void onCreate(Bundle savedInstanceState) {
+        try {
         Uri uri;
         List<DocField> listEmptyList;
         Object objM310constructorimpl;
@@ -722,17 +723,10 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         String it = sharedPreferences4.getString("tools_doc_photo_uri", null);
         if (it != null) {
             try {
-                Result.Companion companion = Result.INSTANCE;
-                MainActivity mainActivity = this;
-                objM310constructorimpl = Result.m310constructorimpl(Uri.parse(it));
+                uri = Uri.parse(it);
             } catch (Throwable th) {
-                Result.Companion companion2 = Result.INSTANCE;
-                objM310constructorimpl = Result.m310constructorimpl(ResultKt.createFailure(th));
+                uri = null;
             }
-            if (Result.m316isFailureimpl(objM310constructorimpl)) {
-                objM310constructorimpl = null;
-            }
-            uri = (Uri) objM310constructorimpl;
         } else {
             uri = null;
         }
@@ -1177,6 +1171,9 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         armWelcome(getIntent());
         AssistantState.INSTANCE.addListener(this.appStateListener);
         handleWakeIntent(getIntent());
+            } catch (JSONException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1236,14 +1233,18 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     }
 
     @Override // android.app.Activity
-    protected void onNewIntent(Intent intent) throws JSONException {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        armWelcome(intent);
-        if (hasWindowFocus()) {
-            scheduleWelcome();
+    protected void onNewIntent(Intent intent) {
+        try {
+            super.onNewIntent(intent);
+            setIntent(intent);
+            armWelcome(intent);
+            if (hasWindowFocus()) {
+                scheduleWelcome();
+            }
+            handleWakeIntent(intent);
+        } catch (JSONException _e) {
+            throw new RuntimeException(_e);
         }
-        handleWakeIntent(intent);
     }
 
     private final void armWelcome(Intent i) {
@@ -1998,7 +1999,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         t.animate().alpha(0.0f).setDuration(90L).withEndAction(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda326
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.fadeText$lambda$46(t, s, this);
+                MainActivity.fadeText$lambda$46(t, s, MainActivity.this);
             }
         }).start();
     }

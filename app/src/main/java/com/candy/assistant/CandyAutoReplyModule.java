@@ -599,19 +599,21 @@ public final class CandyAutoReplyModule {
                                 }
                                 return record(context, Result.SENT);
                             } catch (Exception e2) {
-                                e = e2;
+                                setLastError(context, "send: " + e2.getClass().getSimpleName());
+                                return record(context, Result.FAILED);
                             }
                         } catch (Exception e3) {
-                            e = e3;
+                            setLastError(context, "send: " + e3.getClass().getSimpleName());
+                            return record(context, Result.FAILED);
                         }
                     } catch (Exception e4) {
-                        e = e4;
+                        setLastError(context, "send: " + e4.getClass().getSimpleName());
+                        return record(context, Result.FAILED);
                     }
                 } catch (Exception e5) {
-                    e = e5;
+                    setLastError(context, "send: " + e5.getClass().getSimpleName());
+                    return record(context, Result.FAILED);
                 }
-                setLastError(context, "send: " + e.getClass().getSimpleName());
-                return record(context, Result.FAILED);
             }
             return record(context, Result.NOT_ALLOWED);
         }
@@ -1189,7 +1191,7 @@ public final class CandyAutoReplyModule {
                                                             bodyJson2 = bodyJson;
                                                             stylePreference3 = stylePreference;
                                                         } catch (Exception e2) {
-                                                            e = e2;
+                                                            Exception e = e2;
                                                             tried.add(GeminiKeys.INSTANCE.m130short(model2) + ":net-" + e.getClass().getSimpleName());
                                                             attempts2 = attempts;
                                                             appName2 = appName;
@@ -1214,22 +1216,22 @@ public final class CandyAutoReplyModule {
                                         th = th14;
                                     }
                                 } catch (Exception e3) {
-                                    e = e3;
+                                    Exception e = e3;
                                     stylePreference = stylePreference3;
                                 }
                             } catch (Exception e4) {
-                                e = e4;
+                                Exception e = e4;
                                 bodyJson = bodyJson2;
                                 stylePreference = stylePreference3;
                             }
                         } catch (Exception e5) {
-                            e = e5;
+                            Exception e = e5;
                             bodyJson = bodyJson2;
                             appName = appName2;
                             stylePreference = stylePreference3;
                         }
                     } catch (Exception e6) {
-                        e = e6;
+                        Exception e = e6;
                         bodyJson = bodyJson2;
                         attempts = attempts3;
                         appName = appName2;

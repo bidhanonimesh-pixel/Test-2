@@ -129,7 +129,7 @@ public final class LifeTools {
         Intrinsics.checkNotNullParameter(c, "c");
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
-        ActionResult actionResult = 0;
+        ActionResult actionResult = null;
         try {
             switch (name.hashCode()) {
                 case -1650169417:
@@ -210,7 +210,7 @@ public final class LifeTools {
             }
             return actionResult;
         } catch (Throwable th) {
-            return new ActionResult(actionResult, "Kaam nahi hua (" + th.getClass().getSimpleName() + "). User ko batao.");
+            return new ActionResult(false, "Kaam nahi hua (" + th.getClass().getSimpleName() + "). User ko batao.");
         }
     }
 

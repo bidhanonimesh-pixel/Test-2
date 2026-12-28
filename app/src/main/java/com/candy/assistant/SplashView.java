@@ -67,8 +67,8 @@ public final class SplashView extends View {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public SplashView(Context context) {
-        Bitmap bitmapDecodeResource;
         super(context);
+        Bitmap bitmapDecodeResource;
         Intrinsics.checkNotNullParameter(context, "context");
         this.density = getResources().getDisplayMetrics().density;
         this.cPink = -41784;

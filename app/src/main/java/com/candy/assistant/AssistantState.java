@@ -286,7 +286,7 @@ public final class AssistantState {
 
     public final void addListener(Function1<? super AssistantMode, Unit> l) {
         Intrinsics.checkNotNullParameter(l, "l");
-        uiListeners.add(l);
+        uiListeners.add((Function1<AssistantMode, Unit>) l);
     }
 
     public final void removeListener(Function1<? super AssistantMode, Unit> l) {

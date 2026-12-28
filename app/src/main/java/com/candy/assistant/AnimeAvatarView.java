@@ -323,6 +323,7 @@ public final class AnimeAvatarView extends View {
                 return AnimeAvatarView._init_$lambda$6(AnimeAvatarView.this, view);
             }
         });
+        this.BROW_L = 0;
         this.BROW_R = 1;
         this.INNER = 2;
         this.OPEN = 3;

@@ -133,17 +133,11 @@ public final class WbParser {
                 if (!t.equals("arrow")) {
                     return false;
                 }
-                $this$all$iv = CollectionsKt.listOf(new String[]{"x1", "y1", "x2", "y2"});
-                Iterator r2 = $this$all$iv.iterator();
+                List $this$all$iv2 = CollectionsKt.listOf(new String[]{"x1", "y1", "x2", "y2"});
+                Iterator r2 = $this$all$iv2.iterator();
                 while (r2.hasNext()) {
-                    element$iv = r2.next();
-                    it = (String) element$iv;
-                    if (INSTANCE.num(o, it) != null) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (!z) {
+                    String it2 = (String) r2.next();
+                    if (INSTANCE.num(o, it2) == null) {
                         return false;
                     }
                 }

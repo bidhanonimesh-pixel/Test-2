@@ -394,11 +394,10 @@ public final class CandyBackgroundAnnouncer {
                                 throw th7;
                             }
                         } catch (Throwable th8) {
-                            return str2;
+                            return null;
                         }
                     } catch (Throwable th9) {
-                        str2 = null;
-                        return str2;
+                        return null;
                     }
                 } catch (Throwable th10) {
                 }

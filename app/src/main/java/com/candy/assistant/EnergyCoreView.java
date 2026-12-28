@@ -668,7 +668,7 @@ public final class EnergyCoreView extends View {
             boolean z2 = i4 % ((this.micStyleIndex == i || this.micStyleIndex == i2) ? 4 : 6) == 0 ? z : false;
             float fSin2 = this.d * (z2 ? 5.0f : 2.0f) * ((((float) Math.sin((this.clock * 3.0f) + i4)) * 0.12f) + 1.0f);
             this.line.setShader(shader);
-            this.line.setPathEffect((this.micStyleIndex == i2 || this.micStyleIndex == 2) ? new DashPathEffect(new float[]{this.d * 1.5f, this.d * 2.8f}, this.angA) : shader);
+            this.line.setPathEffect((this.micStyleIndex == i2 || this.micStyleIndex == 2) ? new DashPathEffect(new float[]{this.d * 1.5f, this.d * 2.8f}, this.angA) : null);
             this.line.setColor(a(i4 % 3 == 0 ? p.getC1() : i4 % 3 == 1 ? p.getC2() : p.getC3(), (int) ((z2 ? 205.0f : 100.0f) * fWsum * mul)));
             this.line.setStrokeWidth(this.d * (this.micStyleIndex == 12 ? 1.8f : 0.8f));
             c.drawLine((((float) Math.cos(radians)) * f6) + this.cx, (((float) Math.sin(radians)) * f6) + this.cy, (((float) Math.cos(radians)) * (f6 + fSin2)) + this.cx, (((float) Math.sin(radians)) * (f6 + fSin2)) + this.cy, this.line);

@@ -73,7 +73,7 @@ public final class CandyNotificationListener extends NotificationListenerService
         }
 
         public final Function1<IncomingMessage, Unit> getOnIncomingMessage() {
-            return CandyNotificationListener.onIncomingMessage;
+            return (Function1<IncomingMessage, Unit>) CandyNotificationListener.onIncomingMessage;
         }
 
         public final void setOnIncomingMessage(Function1<? super IncomingMessage, Unit> function1) {

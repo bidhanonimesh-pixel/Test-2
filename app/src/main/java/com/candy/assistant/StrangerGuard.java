@@ -33,7 +33,7 @@ public final class StrangerGuard {
     }
 
     public final Function1<String, Unit> getSender() {
-        return sender;
+        return (Function1<String, Unit>) sender;
     }
 
     public final void setSender(Function1<? super String, Unit> function1) {

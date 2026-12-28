@@ -419,7 +419,7 @@ public final class BrainLlm {
                                 try {
                                     result = onTool.invoke(name, args);
                                 } catch (Throwable th) {
-                                    e = th;
+                                    Throwable e = th;
                                     String message = e.getMessage();
                                     if (message == null) {
                                         message = e.getClass().getSimpleName();
@@ -427,7 +427,7 @@ public final class BrainLlm {
                                     result = "ERROR: " + message;
                                 }
                             } catch (Throwable th2) {
-                                e = th2;
+                                Throwable e = th2;
                                 str = str3;
                                 args = args2;
                             }
@@ -530,7 +530,7 @@ public final class BrainLlm {
                                     try {
                                         result = onTool.invoke(name, args);
                                     } catch (Throwable th) {
-                                        e = th;
+                                        Throwable e = th;
                                         String message = e.getMessage();
                                         if (message == null) {
                                             message = e.getClass().getSimpleName();
@@ -538,7 +538,7 @@ public final class BrainLlm {
                                         result = "ERROR: " + message;
                                     }
                                 } catch (Throwable th2) {
-                                    e = th2;
+                                    Throwable e = th2;
                                 }
                                 msgs.put(new JSONObject().put("role", "tool").put("tool_call_id", tc.optString("id")).put("content", StringsKt.take(result, MAX_TOOL_RESULT)));
                             }
@@ -691,12 +691,12 @@ public final class BrainLlm {
             List<String> $this$map$iv = listAll;
             Collection destination$iv$iv2 = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
             for (Object item$iv$iv : $this$map$iv) {
-                Iterable $this$flatMap$iv2 = $this$flatMap$iv;
+                List<String> $this$flatMap$iv2 = $this$flatMap$iv;
                 String k = (String) item$iv$iv;
                 destination$iv$iv2.add(TuplesKt.to(m, k));
                 $this$flatMap$iv = $this$flatMap$iv2;
             }
-            Iterable $this$flatMap$iv3 = $this$flatMap$iv;
+            List<String> $this$flatMap$iv3 = $this$flatMap$iv;
             Iterable list$iv$iv = (List) destination$iv$iv2;
             CollectionsKt.addAll(destination$iv$iv, list$iv$iv);
             $this$flatMap$iv = $this$flatMap$iv3;
@@ -714,7 +714,7 @@ public final class BrainLlm {
         if (collection.isEmpty()) {
             collection = all;
         }
-        List pairs = collection;
+        List pairs = (List) collection;
         int i = 0;
         int transientRetries = 0;
         String lastErr = "Gemini se jawab nahi mila.";
@@ -812,10 +812,10 @@ public final class BrainLlm {
                     listAll = listAll;
                     models = models;
                 } catch (Throwable th4) {
-                    th = th4;
+                    throw th4;
                 }
-            } catch (Exception e5) {
-                e = e5;
+            } catch (Throwable th5) {
+                Throwable e = th5;
                 listAll = listAll;
                 models = models;
             }

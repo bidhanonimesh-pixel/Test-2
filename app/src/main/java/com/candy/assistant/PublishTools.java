@@ -375,6 +375,7 @@ public final class PublishTools {
     /* JADX WARN: Unreachable blocks removed: 2, instructions: 3 */
     private final ActionResult telegramSend(String textRaw, String typeRaw, String chatOverride) throws Throwable {
         Throwable th = null;
+        ActionResult actionResultFail;
         String token = PublishConfig.INSTANCE.get(getApp(), PublishConfig.TG_TOKEN);
         String string = StringsKt.trim((CharSequence) chatOverride).toString();
         if (string.length() == 0) {
@@ -752,7 +753,7 @@ public final class PublishTools {
                                                 try {
                                                     JSONObject jSONObjectOptJSONObject = jSONArrayOptJSONArray.optJSONObject(0);
                                                     String strOptString2 = jSONObjectOptJSONObject != null ? jSONObjectOptJSONObject.optString("source") : null;
-                                                    imgUrl = strOptString2 != null ? strOptString2 : "";
+                                                    imgUrl = "";
                                                     if (imgUrl.length() == 0) {
                                                         z3 = true;
                                                     } else {
@@ -816,7 +817,7 @@ public final class PublishTools {
                                             } else {
                                                 z2 = false;
                                             }
-                                            imgUrl = strOptString2 != null ? strOptString2 : "";
+                                            imgUrl = "";
                                             if (imgUrl.length() == 0) {
                                                 z3 = true;
                                             } else {
@@ -1024,9 +1025,9 @@ public final class PublishTools {
                                         }
                                     } catch (Exception e2) {
                                     }
-                                } catch (Throwable th) {
+                                } catch (Throwable th0) {
                                     ytPolling = false;
-                                    throw th;
+                                    throw th0;
                                 }
                             } catch (Exception e3) {
                             } catch (Throwable th2) {

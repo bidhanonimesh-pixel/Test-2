@@ -628,6 +628,7 @@ public final class BrainMacros {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     private final ActionResult editStep(Context c, JSONObject args) throws Throwable {
+        Throwable th = null;
         int step;
         JSONArray out;
         Iterator it;

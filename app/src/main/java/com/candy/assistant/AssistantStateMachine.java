@@ -89,7 +89,7 @@ public final class AssistantStateMachine {
         Intrinsics.checkNotNullParameter(mirrorActive, "mirrorActive");
         this.store = store;
         this.clock = clock;
-        this.mirrorActive = mirrorActive;
+        this.mirrorActive = (Function1<Boolean, Unit>) mirrorActive;
         this.mode = AssistantMode.STOPPED;
         this.lastUserStopAt = Long.MIN_VALUE;
         this.stopReason = StopReason.USER;
@@ -398,7 +398,8 @@ public final class AssistantStateMachine {
             this.events.clear();
             Unit unit = Unit.INSTANCE;
         }
-        for (Triple e : (List) batch) {
+        for (Object _e : (List) batch) {
+            Triple e = (Triple) _e;
             Iterator<Function3<AssistantMode, AssistantMode, String, Unit>> it = this.listeners.iterator();
             Intrinsics.checkNotNullExpressionValue(it, "iterator(...)");
             while (it.hasNext()) {

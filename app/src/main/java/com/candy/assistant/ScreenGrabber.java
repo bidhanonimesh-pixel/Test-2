@@ -43,7 +43,7 @@ public final class ScreenGrabber {
     }
 
     public final String ensureReady(Context ctx, long waitMs, boolean forceProjection) {
-        CandyAccessibilityService starter;
+        Context starter;
         Intrinsics.checkNotNullParameter(ctx, "ctx");
         CandyAccessibilityService.INSTANCE.setAppCtxForHeal(ctx.getApplicationContext());
         if (!forceProjection && Build.VERSION.SDK_INT >= 30 && CandyAccessibilityService.INSTANCE.getInstance() == null) {

@@ -358,7 +358,7 @@ public final class CallAssist {
     }
 
     public final Function1<String, Unit> getOnCallEvent() {
-        return onCallEvent;
+        return (Function1<String, Unit>) onCallEvent;
     }
 
     public final void setOnCallEvent(Function1<? super String, Unit> function1) {

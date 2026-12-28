@@ -75,7 +75,6 @@ public final class IconGuide {
         for (int i2 = 0; i2 < size; i2++) {
             out[i2] = "";
         }
-        List<Pair<Rect, String>> $this$forEachIndexed$iv;
         List<Pair<Rect, String>> $this$forEachIndexed$iv2 = items2;
         int index$iv = 0;
         for (Object item$iv : $this$forEachIndexed$iv2) {
