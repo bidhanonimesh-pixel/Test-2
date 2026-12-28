@@ -159,7 +159,7 @@ public final class DocumentPdf {
         ArrayList result = new ArrayList();
         int i3 = 1;
         int i4 = 0;
-        Iterable $this$forEach$iv3 = StringsKt.split$default((CharSequence) text, new String[]{"\n"}, false, 0, 6, (Object) null);
+        Iterable $this$forEach$iv3 = KtCompat.split$default((CharSequence) text, new String[]{"\n"}, false, 0, 6, (Object) null);
         int $i$f$forEach3 = 0;
         Iterator it3 = $this$forEach$iv3.iterator();
         while (it3.hasNext()) {
@@ -340,7 +340,7 @@ public final class DocumentPdf {
                 destination$iv$iv.add(element$iv$iv);
             }
         }
-        String strJoinToString$default = CollectionsKt.joinToString$default(CollectionsKt.take((List) destination$iv$iv, 2), "", null, null, 0, null, new Function1() { // from class: com.candy.assistant.DocumentPdf$$ExternalSyntheticLambda0
+        String strJoinToString$default = KtCompat.joinToString$default(CollectionsKt.take((List) destination$iv$iv, 2), "", null, null, 0, null, new Function1() { // from class: com.candy.assistant.DocumentPdf$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return DocumentPdf.initials$lambda$10((String) obj);
@@ -434,10 +434,10 @@ public final class DocumentPdf {
                     list = listLines;
                 } else {
                     list = listLines;
-                    if (title.element != 0) {
+                    if (title.element != null) {
                         buf.append(raw).append('\n');
                     } else if (!StringsKt.isBlank((CharSequence) string2)) {
-                        Iterable $this$map$iv = StringsKt.split$default((CharSequence) string2, new String[]{"|"}, false, 0, 6, (Object) null);
+                        Iterable $this$map$iv = KtCompat.split$default((CharSequence) string2, new String[]{"|"}, false, 0, 6, (Object) null);
                         Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
                         Iterable $this$mapTo$iv$iv = $this$map$iv;
                         for (Object item$iv$iv : $this$mapTo$iv$iv) {
@@ -497,7 +497,7 @@ public final class DocumentPdf {
         String name = resume.component1();
         List<String> listComponent2 = resume.component2();
         Iterable iterable = (List) resume.component3();
-        Set sideKeys = SetsKt.setOf((Object[]) new String[]{"SKILLS", "LANGUAGES"});
+        Set sideKeys = SetsKt.setOf(new String[]{"SKILLS", "LANGUAGES"});
         Iterable $this$filter$iv = iterable;
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
@@ -757,7 +757,7 @@ public final class DocumentPdf {
                 $i$f$forEachIndexed = $i$f$forEachIndexed2;
             } else {
                 $this$forEachIndexed$iv = $this$forEachIndexed$iv2;
-                int idx = StringsKt.indexOf$default((CharSequence) line, ':', 0, false, 6, (Object) null);
+                int idx = KtCompat.indexOf$default((CharSequence) line, ':', 0, false, 6, (Object) null);
                 if (1 <= idx && idx < 31) {
                     $i$f$forEachIndexed = $i$f$forEachIndexed2;
                     String strSubstring = line.substring(0, idx);

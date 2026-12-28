@@ -101,7 +101,7 @@ public final class VoiceLock {
         STRANGER,
         TOO_SHORT;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Verdict> getEntries() {
             return $ENTRIES;

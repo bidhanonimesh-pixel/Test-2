@@ -320,7 +320,7 @@ public final class AnimeAvatarView extends View {
         setOnLongClickListener(new View.OnLongClickListener() { // from class: com.candy.assistant.AnimeAvatarView$$ExternalSyntheticLambda0
             @Override // android.view.View.OnLongClickListener
             public final boolean onLongClick(View view) {
-                return AnimeAvatarView._init_$lambda$6(this.f$0, view);
+                return AnimeAvatarView._init_$lambda$6(AnimeAvatarView.this, view);
             }
         });
         this.BROW_R = 1;
@@ -413,7 +413,7 @@ public final class AnimeAvatarView extends View {
         Bitmap na = load("avatar_neon_a");
         Bitmap nb = load("avatar_neon_b");
         boolean z = false;
-        Iterable all = CollectionsKt.listOf((Object[]) new Bitmap[]{a, g, na, nb});
+        Iterable all = CollectionsKt.listOf(new Bitmap[]{a, g, na, nb});
         Iterable $this$any$iv = all;
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it = $this$any$iv.iterator();
@@ -1022,7 +1022,7 @@ public final class AnimeAvatarView extends View {
         withHead(c, 380.0f, new Function0() { // from class: com.candy.assistant.AnimeAvatarView$$ExternalSyntheticLambda5
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AnimeAvatarView.drawBlush$lambda$12(this.f$0, b, r, g, bl, c);
+                return AnimeAvatarView.drawBlush$lambda$12(AnimeAvatarView.this, b, r, g, bl, c);
             }
         });
     }

@@ -79,7 +79,7 @@ public final class GeminiKeys {
             String it2 = (String) element$iv$iv2;
             if (it2.length() >= 20) {
                 z = false;
-                if (!StringsKt.startsWith$default(it2, "PASTE_", false, 2, (Object) null)) {
+                if (!KtCompat.startsWith$default(it2, "PASTE_", false, 2, (Object) null)) {
                     z2 = true;
                 }
                 if (z2) {

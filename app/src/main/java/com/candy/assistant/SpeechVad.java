@@ -25,10 +25,8 @@ public final class SpeechVad {
     private final int minStartChunks;
     private int run;
 
-    /* JADX WARN: Illegal instructions before constructor call */
     public SpeechVad() {
-        int i = 0;
-        this(i, i, 3, null);
+        this(0, 0, 3, null);
     }
 
     public SpeechVad(int minStartChunks, int hangoverMs) {

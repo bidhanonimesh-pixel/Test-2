@@ -18,7 +18,7 @@ import kotlin.text.StringsKt;
 public final class ReplyMode {
     private static final String PREFS = "mira_reply_mode";
     public static final ReplyMode INSTANCE = new ReplyMode();
-    private static final List<Mode> ALL = CollectionsKt.listOf((Object[]) new Mode[]{new Mode("normal", "Normal", ""), new Mode("busy", "Busy", "The owner is busy right now and cannot chat. Say that politely and that they will reply personally when free."), new Mode("meeting", "Meeting", "The owner is in a meeting and cannot talk or call. Say they will reply after the meeting. Do not promise a time."), new Mode("study", "Padhai", "The owner is studying (padhai) and does not want to be disturbed. Say they will reply after studying. Do not promise a time."), new Mode("driving", "Driving", "The owner is driving and cannot read or call now. Say they will reply when they reach / stop. Do not promise a time."), new Mode("sleep", "Sleep", "The owner is sleeping / resting. Say they will reply when they wake up (do not promise a time).")});
+    private static final List<Mode> ALL = CollectionsKt.listOf(new Mode[]{new Mode("normal", "Normal", ""), new Mode("busy", "Busy", "The owner is busy right now and cannot chat. Say that politely and that they will reply personally when free."), new Mode("meeting", "Meeting", "The owner is in a meeting and cannot talk or call. Say they will reply after the meeting. Do not promise a time."), new Mode("study", "Padhai", "The owner is studying (padhai) and does not want to be disturbed. Say they will reply after studying. Do not promise a time."), new Mode("driving", "Driving", "The owner is driving and cannot read or call now. Say they will reply when they reach / stop. Do not promise a time."), new Mode("sleep", "Sleep", "The owner is sleeping / resting. Say they will reply when they wake up (do not promise a time).")});
 
     private ReplyMode() {
     }
@@ -92,7 +92,7 @@ public final class ReplyMode {
         if (mode != null) {
             return mode;
         }
-        if (SetsKt.setOf((Object[]) new String[]{"padhai", "studying", "study mode", "exam"}).contains(k)) {
+        if (SetsKt.setOf(new String[]{"padhai", "studying", "study mode", "exam"}).contains(k)) {
             Iterable $this$first$iv = ALL;
             for (Object element$iv2 : $this$first$iv) {
                 Mode it3 = (Mode) element$iv2;
@@ -102,7 +102,7 @@ public final class ReplyMode {
             }
             throw new NoSuchElementException("Collection contains no element matching the predicate.");
         }
-        if (SetsKt.setOf((Object[]) new String[]{"drive", "driving mode", "gaadi"}).contains(k)) {
+        if (SetsKt.setOf(new String[]{"drive", "driving mode", "gaadi"}).contains(k)) {
             Iterable $this$first$iv2 = ALL;
             for (Object element$iv3 : $this$first$iv2) {
                 Mode it4 = (Mode) element$iv3;
@@ -112,7 +112,7 @@ public final class ReplyMode {
             }
             throw new NoSuchElementException("Collection contains no element matching the predicate.");
         }
-        if (SetsKt.setOf((Object[]) new String[]{"sleeping", "so raha", "neend", "sleep mode"}).contains(k)) {
+        if (SetsKt.setOf(new String[]{"sleeping", "so raha", "neend", "sleep mode"}).contains(k)) {
             Iterable $this$first$iv3 = ALL;
             for (Object element$iv4 : $this$first$iv3) {
                 Mode it5 = (Mode) element$iv4;
@@ -122,7 +122,7 @@ public final class ReplyMode {
             }
             throw new NoSuchElementException("Collection contains no element matching the predicate.");
         }
-        if (!SetsKt.setOf((Object[]) new String[]{"off", "none", "normal mode", "band"}).contains(k)) {
+        if (!SetsKt.setOf(new String[]{"off", "none", "normal mode", "band"}).contains(k)) {
             return null;
         }
         Iterable $this$first$iv4 = ALL;

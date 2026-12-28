@@ -509,12 +509,12 @@ public final class VoiceOrbView extends View {
                 if (this.pd[i2] >= 1.0f) {
                     this.pl[i2] = 0.0f;
                 }
-            } else if (Random.INSTANCE.nextFloat() < rate * dt) {
-                this.pa[i2] = Random.INSTANCE.nextFloat() * 6.2831855f;
+            } else if (Random.Default.nextFloat() < rate * dt) {
+                this.pa[i2] = Random.Default.nextFloat() * 6.2831855f;
                 this.pd[i2] = 0.0f;
-                this.ps[i2] = (Random.INSTANCE.nextFloat() * 0.45f) + 0.3f;
-                this.pz[i2] = this.d * ((Random.INSTANCE.nextFloat() * 1.8f) + 1.1f);
-                this.pc[i2] = Random.INSTANCE.nextInt(3);
+                this.ps[i2] = (Random.Default.nextFloat() * 0.45f) + 0.3f;
+                this.pz[i2] = this.d * ((Random.Default.nextFloat() * 1.8f) + 1.1f);
+                this.pc[i2] = Random.Default.nextInt(3);
                 this.pl[i2] = 1.0f;
             }
         }

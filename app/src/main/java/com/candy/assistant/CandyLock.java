@@ -32,7 +32,7 @@ public final class CandyLock {
     private static long lockedOutUntil;
     private static View view;
     public static final CandyLock INSTANCE = new CandyLock();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"candy_lock", "candy_unlock"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"candy_lock", "candy_unlock"});
     private static final Handler main = new Handler(Looper.getMainLooper());
 
     private CandyLock() {
@@ -184,7 +184,7 @@ public final class CandyLock {
         int i3 = 3;
         int i4 = 4;
         char c = 6;
-        List keys = CollectionsKt.listOf((Object[]) new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"});
+        List keys = CollectionsKt.listOf(new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"});
         int r = 0;
         while (r < i4) {
             LinearLayout row = new LinearLayout(svc);

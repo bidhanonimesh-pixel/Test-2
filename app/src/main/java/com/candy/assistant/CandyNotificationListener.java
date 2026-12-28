@@ -38,7 +38,7 @@ public final class CandyNotificationListener extends NotificationListenerService
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final Set<String> MESSAGING_PACKAGES = SetsKt.setOf((Object[]) new String[]{"com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", "org.telegram.messenger.web", "com.google.android.apps.messaging", "com.android.mms", "com.samsung.android.messaging", ImageTools.MESSENGER_PKG, ImageTools.INSTAGRAM_PKG, "org.thoughtcrime.securesms"});
+    private static final Set<String> MESSAGING_PACKAGES = SetsKt.setOf(new String[]{"com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", "org.telegram.messenger.web", "com.google.android.apps.messaging", "com.android.mms", "com.samsung.android.messaging", ImageTools.MESSENGER_PKG, ImageTools.INSTAGRAM_PKG, "org.thoughtcrime.securesms"});
     private static final Regex NOISE = new Regex("(\\d+\\s+(new\\s+)?messages?)|checking for new messages|web is currently active|backup in progress", RegexOption.IGNORE_CASE);
     private static volatile boolean connected;
     private static volatile Function1<? super IncomingMessage, Unit> onIncomingMessage;
@@ -92,7 +92,7 @@ public final class CandyNotificationListener extends NotificationListenerService
                 return false;
             }
             ComponentName me = new ComponentName(context, (Class<?>) CandyNotificationListener.class);
-            Iterable $this$any$iv = StringsKt.split$default((CharSequence) flat, new char[]{':'}, false, 0, 6, (Object) null);
+            Iterable $this$any$iv = KtCompat.split$default((CharSequence) flat, new char[]{':'}, false, 0, 6, (Object) null);
             if (($this$any$iv instanceof Collection) && ((Collection) $this$any$iv).isEmpty()) {
                 return false;
             }
@@ -106,7 +106,7 @@ public final class CandyNotificationListener extends NotificationListenerService
         }
 
         private final String clean(String s, int max) {
-            return StringsKt.take(StringsKt.trim((CharSequence) StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(s, '\n', ' ', false, 4, (Object) null), '\r', ' ', false, 4, (Object) null), Typography.quote, '\'', false, 4, (Object) null)).toString(), max);
+            return StringsKt.take(StringsKt.trim((CharSequence) KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(s, '\n', ' ', false, 4, (Object) null), '\r', ' ', false, 4, (Object) null), Typography.quote, '\'', false, 4, (Object) null)).toString(), max);
         }
 
         public static /* synthetic */ String buildPrompt$default(Companion companion, List list, String str, int i, Object obj) {
@@ -333,7 +333,7 @@ public final class CandyNotificationListener extends NotificationListenerService
                                                     this.pendingReplies.put(key, this.autoReplyExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyNotificationListener$$ExternalSyntheticLambda0
                                                         @Override // java.lang.Runnable
                                                         public final void run() {
-                                                            CandyNotificationListener.handle$lambda$7(this.f$0, key, delayMs, sbn, settings);
+                                                            CandyNotificationListener.handle$lambda$7(CandyNotificationListener.this, key, delayMs, sbn, settings);
                                                         }
                                                     }, delayMs, TimeUnit.MILLISECONDS));
                                                 } catch (Exception e) {
@@ -352,7 +352,7 @@ public final class CandyNotificationListener extends NotificationListenerService
                                     this.pendingReplies.put(key, this.autoReplyExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyNotificationListener$$ExternalSyntheticLambda0
                                         @Override // java.lang.Runnable
                                         public final void run() {
-                                            CandyNotificationListener.handle$lambda$7(this.f$0, key, delayMs, sbn, settings);
+                                            CandyNotificationListener.handle$lambda$7(CandyNotificationListener.this, key, delayMs, sbn, settings);
                                         }
                                     }, delayMs, TimeUnit.MILLISECONDS));
                                 }

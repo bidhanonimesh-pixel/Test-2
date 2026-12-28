@@ -13,7 +13,7 @@ public enum VoiceState {
     THINKING,
     SPEAKING;
 
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     public static EnumEntries<VoiceState> getEntries() {
         return $ENTRIES;

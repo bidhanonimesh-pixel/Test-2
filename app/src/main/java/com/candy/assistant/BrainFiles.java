@@ -64,9 +64,9 @@ public final class BrainFiles {
     public static final String PROMPT = "\n\nFILES: 'meri file dhoondo' -> find_file (naam ka hissa kaafi). Folder dekhna -> list_folder (downloads, documents, dcim, pictures, music, movies, root). Kholna -> open_file. Naam badalna -> rename_files: pehle confirm=false preview, user haan kahe to confirm=true. zip_files / unzip_file: compress ya extract. sort_folder: Images, Videos, Audio, Documents, Archives me sort. trash_file sirf user ke kehne par, pehle confirm; trash me jaati hai. read_file text, file_info size/date. Shared storage ke liye All files access chahiye.";
     private static final long SCAN_MS = 8000;
     public static final BrainFiles INSTANCE = new BrainFiles();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("files", SetsKt.setOf((Object[]) new String[]{"find_file", "list_folder", "open_file", "rename_files", "zip_files", "unzip_file", "sort_folder", "trash_file", "read_file", "file_info"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("files", SetsKt.setOf(new String[]{"find_file", "list_folder", "open_file", "rename_files", "zip_files", "unzip_file", "sort_folder", "trash_file", "read_file", "file_info"})));
     private static final Map<String, String> FRIENDLY = MapsKt.mapOf(TuplesKt.to("downloads", "Download"), TuplesKt.to("documents", "Documents"), TuplesKt.to("dcim", "DCIM"), TuplesKt.to("pictures", "Pictures"), TuplesKt.to("music", "Music"), TuplesKt.to("movies", "Movies"), TuplesKt.to("root", ""), TuplesKt.to("internal", ""));
-    private static final List<Pair<String, Set<String>>> CATEGORY_EXTS = CollectionsKt.listOf((Object[]) new Pair[]{new Pair("Images", SetsKt.setOf((Object[]) new String[]{"jpg", "jpeg", "png", "gif", "webp", "heic", "bmp"})), new Pair("Videos", SetsKt.setOf((Object[]) new String[]{"mp4", "mkv", "3gp", "mov", "avi", "webm"})), new Pair("Audio", SetsKt.setOf((Object[]) new String[]{"mp3", "m4a", "wav", "ogg", "aac", "flac", "opus"})), new Pair("Documents", SetsKt.setOf((Object[]) new String[]{"pdf", "doc", "docx", "txt", "md", "xls", "xlsx", "csv", "ppt", "pptx", "odt", "rtf"})), new Pair("Archives", SetsKt.setOf((Object[]) new String[]{"zip", "rar", "7z", "tar", "gz"})), new Pair("Apps", SetsKt.setOf("apk"))});
+    private static final List<Pair<String, Set<String>>> CATEGORY_EXTS = CollectionsKt.listOf(new Pair[]{new Pair("Images", SetsKt.setOf(new String[]{"jpg", "jpeg", "png", "gif", "webp", "heic", "bmp"})), new Pair("Videos", SetsKt.setOf(new String[]{"mp4", "mkv", "3gp", "mov", "avi", "webm"})), new Pair("Audio", SetsKt.setOf(new String[]{"mp3", "m4a", "wav", "ogg", "aac", "flac", "opus"})), new Pair("Documents", SetsKt.setOf(new String[]{"pdf", "doc", "docx", "txt", "md", "xls", "xlsx", "csv", "ppt", "pptx", "odt", "rtf"})), new Pair("Archives", SetsKt.setOf(new String[]{"zip", "rar", "7z", "tar", "gz"})), new Pair("Apps", SetsKt.setOf("apk"))});
 
     private BrainFiles() {
     }
@@ -76,7 +76,7 @@ public final class BrainFiles {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("find_file", "Find files by a part of their name (fuzzy) in shared storage or a folder.", new JSONObject().put("query", BrainCore.INSTANCE.str("Part of the file name")).put("folder", BrainCore.INSTANCE.str("Folder to search, may be empty for all storage")), CollectionsKt.listOf("query")), BrainCore.INSTANCE.decl("list_folder", "List the files and folders in a phone folder.", new JSONObject().put("path", BrainCore.INSTANCE.str("Folder name (downloads, dcim, root ...) or path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("open_file", "Open a file in the phone's app for it.", new JSONObject().put("path", BrainCore.INSTANCE.str("File path or friendly folder + name")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("rename_files", "Batch rename files in a folder to prefix_001 style. Preview first, then confirm.", new JSONObject().put("folder", BrainCore.INSTANCE.str("Folder path")).put("prefix", BrainCore.INSTANCE.str("New name prefix, for example photo")).put("start", BrainCore.INSTANCE.m46int("First number, default 1")).put("confirm", BrainCore.INSTANCE.bool("false = preview only, true = rename")), CollectionsKt.listOf((Object[]) new String[]{"folder", "prefix"})), BrainCore.INSTANCE.decl("zip_files", "Zip a file or folder into a .zip next to it.", new JSONObject().put("path", BrainCore.INSTANCE.str("File or folder path")).put("name", BrainCore.INSTANCE.str("Zip file name, may be empty")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("unzip_file", "Extract a .zip file into a folder.", new JSONObject().put("path", BrainCore.INSTANCE.str("Zip file path")).put("dest", BrainCore.INSTANCE.str("Destination folder, may be empty")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("sort_folder", "Move files in a folder into Images, Videos, Audio, Documents, Archives, Apps, Other.", new JSONObject().put("path", BrainCore.INSTANCE.str("Folder path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("trash_file", "Move a file or folder to the trash. Only when the user clearly asks.", new JSONObject().put("path", BrainCore.INSTANCE.str("File or folder path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("read_file", "Read the text of a plain text file (txt, md, csv, json, html, code).", new JSONObject().put("path", BrainCore.INSTANCE.str("File path")).put("max_chars", BrainCore.INSTANCE.m46int("Max characters, default 6000")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("file_info", "Show a file's or folder's size, type, date and location.", new JSONObject().put("path", BrainCore.INSTANCE.str("File or folder path")), CollectionsKt.listOf("path")));
+        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("find_file", "Find files by a part of their name (fuzzy) in shared storage or a folder.", new JSONObject().put("query", BrainCore.INSTANCE.str("Part of the file name")).put("folder", BrainCore.INSTANCE.str("Folder to search, may be empty for all storage")), CollectionsKt.listOf("query")), BrainCore.INSTANCE.decl("list_folder", "List the files and folders in a phone folder.", new JSONObject().put("path", BrainCore.INSTANCE.str("Folder name (downloads, dcim, root ...) or path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("open_file", "Open a file in the phone's app for it.", new JSONObject().put("path", BrainCore.INSTANCE.str("File path or friendly folder + name")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("rename_files", "Batch rename files in a folder to prefix_001 style. Preview first, then confirm.", new JSONObject().put("folder", BrainCore.INSTANCE.str("Folder path")).put("prefix", BrainCore.INSTANCE.str("New name prefix, for example photo")).put("start", BrainCore.INSTANCE.m46int("First number, default 1")).put("confirm", BrainCore.INSTANCE.bool("false = preview only, true = rename")), CollectionsKt.listOf(new String[]{"folder", "prefix"})), BrainCore.INSTANCE.decl("zip_files", "Zip a file or folder into a .zip next to it.", new JSONObject().put("path", BrainCore.INSTANCE.str("File or folder path")).put("name", BrainCore.INSTANCE.str("Zip file name, may be empty")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("unzip_file", "Extract a .zip file into a folder.", new JSONObject().put("path", BrainCore.INSTANCE.str("Zip file path")).put("dest", BrainCore.INSTANCE.str("Destination folder, may be empty")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("sort_folder", "Move files in a folder into Images, Videos, Audio, Documents, Archives, Apps, Other.", new JSONObject().put("path", BrainCore.INSTANCE.str("Folder path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("trash_file", "Move a file or folder to the trash. Only when the user clearly asks.", new JSONObject().put("path", BrainCore.INSTANCE.str("File or folder path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("read_file", "Read the text of a plain text file (txt, md, csv, json, html, code).", new JSONObject().put("path", BrainCore.INSTANCE.str("File path")).put("max_chars", BrainCore.INSTANCE.m46int("Max characters, default 6000")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("file_info", "Show a file's or folder's size, type, date and location.", new JSONObject().put("path", BrainCore.INSTANCE.str("File or folder path")), CollectionsKt.listOf("path")));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -202,7 +202,7 @@ public final class BrainFiles {
             if (Intrinsics.areEqual(p, it)) {
                 z = true;
             } else {
-                if (StringsKt.startsWith$default(p, it + File.separator, false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(p, it + File.separator, false, 2, (Object) null)) {
                     z = true;
                 } else {
                     z = false;
@@ -228,11 +228,11 @@ public final class BrainFiles {
             return null;
         }
         String root = storageRoot();
-        boolean inShared = Intrinsics.areEqual(p, root) || StringsKt.startsWith$default(p, new StringBuilder().append(root).append("/").toString(), false, 2, (Object) null);
+        boolean inShared = Intrinsics.areEqual(p, root) || KtCompat.startsWith$default(p, new StringBuilder().append(root).append("/").toString(), false, 2, (Object) null);
         if (!inShared) {
             return "Ye jagah Candy ki allowed list me nahi hai (system ya kisi app ka private folder): " + p;
         }
-        if (Intrinsics.areEqual(p, root + "/Android") || StringsKt.startsWith$default(p, root + "/Android/", false, 2, (Object) null)) {
+        if (Intrinsics.areEqual(p, root + "/Android") || KtCompat.startsWith$default(p, root + "/Android/", false, 2, (Object) null)) {
             return "Android folder (app data) ko Candy nahi chhedta.";
         }
         if (destructive && Intrinsics.areEqual(p, root)) {
@@ -248,7 +248,7 @@ public final class BrainFiles {
         String strSubstring;
         String strSubstring2;
         String s = StringsKt.trim(StringsKt.trim((CharSequence) raw).toString(), Typography.quote);
-        int slash = StringsKt.indexOf$default((CharSequence) s, '/', 0, false, 6, (Object) null);
+        int slash = KtCompat.indexOf$default((CharSequence) s, '/', 0, false, 6, (Object) null);
         if (slash >= 0) {
             strSubstring = s.substring(0, slash);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
@@ -258,7 +258,7 @@ public final class BrainFiles {
         String first = strSubstring.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(first, "toLowerCase(...)");
         String mapped = FRIENDLY.get(first);
-        if (mapped != null && !StringsKt.startsWith$default(s, "/", false, 2, (Object) null)) {
+        if (mapped != null && !KtCompat.startsWith$default(s, "/", false, 2, (Object) null)) {
             if (slash >= 0) {
                 strSubstring2 = s.substring(slash + 1);
                 Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
@@ -286,10 +286,10 @@ public final class BrainFiles {
                 if (Intrinsics.areEqual(n, q)) {
                     return 100;
                 }
-                if (StringsKt.contains$default((CharSequence) n, (CharSequence) q, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) n, (CharSequence) q, false, 2, (Object) null)) {
                     return 70;
                 }
-                Iterable $this$filter$iv = StringsKt.split$default((CharSequence) q, new String[]{" "}, false, 0, 6, (Object) null);
+                Iterable $this$filter$iv = KtCompat.split$default((CharSequence) q, new String[]{" "}, false, 0, 6, (Object) null);
                 Collection destination$iv$iv = new ArrayList();
                 for (Object element$iv$iv : $this$filter$iv) {
                     String it = (String) element$iv$iv;
@@ -303,7 +303,7 @@ public final class BrainFiles {
                     if (!($this$all$iv instanceof Collection) || !((Collection) $this$all$iv).isEmpty()) {
                         for (Object element$iv : $this$all$iv) {
                             String it2 = (String) element$iv;
-                            if (!StringsKt.contains$default((CharSequence) n, (CharSequence) it2, false, 2, (Object) null)) {
+                            if (!KtCompat.contains$default((CharSequence) n, (CharSequence) it2, false, 2, (Object) null)) {
                                 z = false;
                                 break;
                             }
@@ -313,8 +313,8 @@ public final class BrainFiles {
                         return 50;
                     }
                 }
-                String squeezed = StringsKt.replace$default(q, " ", "", false, 4, (Object) null);
-                return (squeezed.length() < 4 || !isSubsequence(squeezed, StringsKt.replace$default(n, " ", "", false, 4, (Object) null))) ? 0 : 25;
+                String squeezed = KtCompat.replace$default(q, " ", "", false, 4, (Object) null);
+                return (squeezed.length() < 4 || !isSubsequence(squeezed, KtCompat.replace$default(n, " ", "", false, 4, (Object) null))) ? 0 : 25;
             }
         }
         return 0;
@@ -351,7 +351,7 @@ public final class BrainFiles {
         String strOptString = args.optString("folder");
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         String folderArg = StringsKt.trim((CharSequence) strOptString).toString();
-        List<File> roots = StringsKt.isBlank(folderArg) ? CollectionsKt.listOf((Object[]) new File[]{new File(storageRoot()), BrainCore.INSTANCE.docsDir(c)}) : CollectionsKt.listOf(resolvePath(c, folderArg));
+        List<File> roots = StringsKt.isBlank(folderArg) ? CollectionsKt.listOf(new File[]{new File(storageRoot()), BrainCore.INSTANCE.docsDir(c)}) : CollectionsKt.listOf(resolvePath(c, folderArg));
         for (File r : roots) {
             if (!r.isDirectory()) {
                 return BrainCore.INSTANCE.fail("Folder nahi mila: " + r.getPath());
@@ -396,7 +396,7 @@ public final class BrainFiles {
                         List roots2 = roots;
                         File[] kids2 = kids;
                         long deadline2 = deadline;
-                        if (!StringsKt.startsWith$default(name, ".", false, 2, (Object) null) && !Intrinsics.areEqual(k.getName(), "Android")) {
+                        if (!KtCompat.startsWith$default(name, ".", false, 2, (Object) null) && !Intrinsics.areEqual(k.getName(), "Android")) {
                             String name2 = k.getName();
                             Intrinsics.checkNotNullExpressionValue(name2, "getName(...)");
                             int score = matchScore(q, normalize(name2));
@@ -430,7 +430,7 @@ public final class BrainFiles {
         final Comparator comparator = new Comparator() { // from class: com.candy.assistant.BrainFiles$findFile$$inlined$compareByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 Pair it = (Pair) t2;
                 Comparable comparable = (Comparable) it.getFirst();
                 Pair it2 = (Pair) t;
@@ -440,7 +440,7 @@ public final class BrainFiles {
         CollectionsKt.sortWith(hits, new Comparator() { // from class: com.candy.assistant.BrainFiles$findFile$$inlined$thenByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 int previousCompare = comparator.compare(t, t2);
                 if (previousCompare != 0) {
                     return previousCompare;
@@ -492,7 +492,7 @@ public final class BrainFiles {
             String name = file.getName();
             Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
             String raw2 = raw;
-            if (!StringsKt.startsWith$default(name, ".", false, 2, (Object) null)) {
+            if (!KtCompat.startsWith$default(name, ".", false, 2, (Object) null)) {
                 destination$iv$iv.add(file);
             }
             i++;
@@ -501,7 +501,7 @@ public final class BrainFiles {
         final Comparator comparator = new Comparator() { // from class: com.candy.assistant.BrainFiles$listFolder$$inlined$compareBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 File it = (File) t;
                 Boolean boolValueOf = Boolean.valueOf(!it.isDirectory());
                 File it2 = (File) t2;
@@ -511,7 +511,7 @@ public final class BrainFiles {
         List kids = CollectionsKt.sortedWith((List) destination$iv$iv, new Comparator() { // from class: com.candy.assistant.BrainFiles$listFolder$$inlined$thenBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 int previousCompare = comparator.compare(t, t2);
                 if (previousCompare != 0) {
                     return previousCompare;
@@ -681,7 +681,7 @@ public final class BrainFiles {
             if (file.isFile()) {
                 String name = file.getName();
                 Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-                if (StringsKt.startsWith$default(name, ".", false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(name, ".", false, 2, (Object) null)) {
                     z2 = false;
                 } else {
                     z2 = true;
@@ -697,7 +697,7 @@ public final class BrainFiles {
         List<File> files = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.BrainFiles$renameFiles$$inlined$sortedBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 File it = (File) t;
                 String name2 = it.getName();
                 Intrinsics.checkNotNullExpressionValue(name2, "getName(...)");
@@ -822,7 +822,7 @@ public final class BrainFiles {
         Intrinsics.checkNotNull(base);
         String lowerCase = base.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        String zipName = StringsKt.endsWith$default(lowerCase, ".zip", false, 2, (Object) null) ? base : base + ".zip";
+        String zipName = KtCompat.endsWith$default(lowerCase, ".zip", false, 2, (Object) null) ? base : base + ".zip";
         ArrayList<File> arrayList = new ArrayList<>();
         if (src.isDirectory()) {
             collectFiles(src, arrayList);
@@ -872,7 +872,7 @@ public final class BrainFiles {
                                     String given2 = given;
                                     String base2 = base;
                                     try {
-                                        ByteStreamsKt.copyTo$default(ins, zos, 0, 2, null);
+                                        KtCompat.copyTo$default(ins, zos, 0, 2, null);
                                         try {
                                             CloseableKt.closeFinally(fileInputStream, null);
                                             zos.closeEntry();
@@ -939,7 +939,7 @@ public final class BrainFiles {
                 for (File k : kids) {
                     String name = k.getName();
                     Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-                    if (!StringsKt.startsWith$default(name, ".", false, 2, (Object) null)) {
+                    if (!KtCompat.startsWith$default(name, ".", false, 2, (Object) null)) {
                         if (k.isDirectory()) {
                             stack.add(k);
                         } else if (k.isFile()) {
@@ -990,7 +990,7 @@ public final class BrainFiles {
                         if (!Intrinsics.areEqual(oc, destCanon)) {
                             try {
                                 try {
-                                    if (!StringsKt.startsWith$default(oc, destCanon + File.separator, false, 2, (Object) null)) {
+                                    if (!KtCompat.startsWith$default(oc, destCanon + File.separator, false, 2, (Object) null)) {
                                         throw new SecurityException("zip-slip");
                                     }
                                 } catch (Throwable th4) {
@@ -1149,7 +1149,7 @@ public final class BrainFiles {
                 String name = file.getName();
                 Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
                 i = 0;
-                if (!StringsKt.startsWith$default(name, ".", false, 2, (Object) null)) {
+                if (!KtCompat.startsWith$default(name, ".", false, 2, (Object) null)) {
                     i2 = 1;
                 }
                 if (i2 != 0) {
@@ -1198,7 +1198,7 @@ public final class BrainFiles {
         }
         Set setEntrySet = counts.entrySet();
         Intrinsics.checkNotNullExpressionValue(setEntrySet, "<get-entries>(...)");
-        String summary = CollectionsKt.joinToString$default(setEntrySet, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainFiles$$ExternalSyntheticLambda0
+        String summary = KtCompat.joinToString$default(setEntrySet, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainFiles$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return BrainFiles.sortFolder$lambda$20((Map.Entry) obj);
@@ -1257,10 +1257,10 @@ public final class BrainFiles {
         }
         try {
             if (src.isDirectory()) {
-                FilesKt.copyRecursively$default(src, dst, false, null, 4, null);
+                KtCompat.copyRecursively$default(src, dst, false, null, 4, null);
                 zDelete = FilesKt.deleteRecursively(src);
             } else {
-                FilesKt.copyTo$default(src, dst, false, 0, 4, null);
+                KtCompat.copyTo$default(src, dst, false, 0, 4, null);
                 zDelete = src.delete();
             }
             return zDelete;
@@ -1272,7 +1272,7 @@ public final class BrainFiles {
     private final File uniqueFile(File dir, String name) {
         String stem;
         String strSubstring;
-        int dot = StringsKt.lastIndexOf$default((CharSequence) name, '.', 0, false, 6, (Object) null);
+        int dot = KtCompat.lastIndexOf$default((CharSequence) name, '.', 0, false, 6, (Object) null);
         if (dot > 0) {
             stem = name.substring(0, dot);
             Intrinsics.checkNotNullExpressionValue(stem, "substring(...)");

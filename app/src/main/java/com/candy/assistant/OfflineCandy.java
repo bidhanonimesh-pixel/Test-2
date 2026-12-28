@@ -78,11 +78,11 @@ public final class OfflineCandy {
         this.netCheck = new Runnable() { // from class: com.candy.assistant.OfflineCandy$netCheck$1
             @Override // java.lang.Runnable
             public void run() {
-                if (this.this$0.running) {
-                    if (OfflineCandy.INSTANCE.hasInternet(this.this$0.app)) {
-                        this.this$0.cb.onBackOnline();
+                if (OfflineCandy.this.running) {
+                    if (OfflineCandy.INSTANCE.hasInternet(OfflineCandy.this.app)) {
+                        OfflineCandy.this.cb.onBackOnline();
                     } else {
-                        this.this$0.main.postDelayed(this, 6000L);
+                        OfflineCandy.this.main.postDelayed(this, 6000L);
                     }
                 }
             }
@@ -150,7 +150,7 @@ public final class OfflineCandy {
         this.main.post(new Runnable() { // from class: com.candy.assistant.OfflineCandy$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
-                OfflineCandy.start$lambda$1(this.f$0);
+                OfflineCandy.start$lambda$1(OfflineCandy.this);
             }
         });
         this.main.postDelayed(this.netCheck, 6000L);
@@ -158,7 +158,7 @@ public final class OfflineCandy {
         Thread it = new Thread(new Runnable() { // from class: com.candy.assistant.OfflineCandy$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.listenLoop();
+                OfflineCandy.this.listenLoop();
             }
         });
         it.start();
@@ -171,7 +171,7 @@ public final class OfflineCandy {
             this$0.tts = new TextToSpeech(this$0.app, new TextToSpeech.OnInitListener() { // from class: com.candy.assistant.OfflineCandy$$ExternalSyntheticLambda1
                 @Override // android.speech.tts.TextToSpeech.OnInitListener
                 public final void onInit(int i) {
-                    OfflineCandy.start$lambda$1$lambda$0(this.f$0, i);
+                    OfflineCandy.start$lambda$1$lambda$0(this$0, i);
                 }
             });
         } catch (Throwable th) {
@@ -231,9 +231,13 @@ public final class OfflineCandy {
         try {
             this.worker.execute(new Runnable() { // from class: com.candy.assistant.OfflineCandy$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
-                public final void run() throws JSONException, IOException {
-                    this.f$0.handle(text, true);
+                public final void run() {
+                try {
+                    OfflineCandy.this.handle(text, true);
+                                } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
                 }
+            }
             });
         } catch (Throwable th) {
         }
@@ -284,9 +288,13 @@ public final class OfflineCandy {
                             final String t = text;
                             this.worker.execute(new Runnable() { // from class: com.candy.assistant.OfflineCandy$$ExternalSyntheticLambda6
                                 @Override // java.lang.Runnable
-                                public final void run() throws JSONException, IOException {
-                                    OfflineCandy.listenLoop$lambda$6(this.f$0, t);
-                                }
+                                public final void run() {
+                try {
+                                    OfflineCandy.listenLoop$lambda$6(OfflineCandy.this, t);
+                                                } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
+                }
+            }
                             });
                         }
                     }
@@ -373,7 +381,7 @@ public final class OfflineCandy {
 
     private final boolean has(String t, String... w) {
         for (String x : w) {
-            if (StringsKt.contains$default((CharSequence) t, (CharSequence) x, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) t, (CharSequence) x, false, 2, (Object) null)) {
                 return true;
             }
         }
@@ -416,7 +424,7 @@ public final class OfflineCandy {
                 this.main.postDelayed(new Runnable() { // from class: com.candy.assistant.OfflineCandy$$ExternalSyntheticLambda2
                     @Override // java.lang.Runnable
                     public final void run() {
-                        OfflineCandy.handle$lambda$7(this.f$0);
+                        OfflineCandy.handle$lambda$7(OfflineCandy.this);
                     }
                 }, AssistantStateMachine.QUIET_SLEEP_MS);
                 return;
@@ -453,7 +461,7 @@ public final class OfflineCandy {
                     call(t2);
                     return;
                 }
-                if (Regex.find$default(new Regex("^(yaad rakho|yaad rakh|remember|note kar|याद रखो)\\s+(.+)"), t2, 0, 2, null) == null) {
+                if (KtCompat.find$default(new Regex("^(yaad rakho|yaad rakh|remember|note kar|याद रखो)\\s+(.+)"), t2, 0, 2, null) == null) {
                     if (has(t2, "mera naam", "my name")) {
                         String n = LocalMemory.INSTANCE.userName(this.app);
                         say$default(this, !StringsKt.isBlank(n) ? "Tumhara naam " + n + " hai." : "Mujhe abhi tumhara naam pata nahi hai.", null, 2, null);
@@ -477,7 +485,7 @@ public final class OfflineCandy {
                     openOrTap(t2);
                     return;
                 }
-                MatchResult matchResultFind$default = Regex.find$default(new Regex("^(yaad rakho|yaad rakh|remember|note kar|याद रखो)\\s+(.+)"), t2, 0, 2, null);
+                MatchResult matchResultFind$default = KtCompat.find$default(new Regex("^(yaad rakho|yaad rakh|remember|note kar|याद रखो)\\s+(.+)"), t2, 0, 2, null);
                 Intrinsics.checkNotNull(matchResultFind$default);
                 String fact = matchResultFind$default.getGroupValues().get(2);
                 CandyMemory.INSTANCE.addFact(this.app, fact, 2);
@@ -497,34 +505,34 @@ public final class OfflineCandy {
         String str;
         List<String> groupValues;
         List<String> groupValues2;
-        Set filler = SetsKt.setOf((Object[]) new String[]{"please", "plz", "zara", "jara", "ek", "baar", "ab", "bhai", "yaar", "mujhe", AssistantState.OWNER_APP, "ko", "ka", "ki", "ke", "me", "mein", "par", "pe"});
-        List<String> openVerbs = CollectionsKt.listOf((Object[]) new String[]{"khol do", "khol de", "kholo", "khol", "open karo", "open kar do", "open kar", "chalu karo", "chalu kar do", "start karo", "खोलो", "खोल दो", "खोल"});
+        Set filler = SetsKt.setOf(new String[]{"please", "plz", "zara", "jara", "ek", "baar", "ab", "bhai", "yaar", "mujhe", AssistantState.OWNER_APP, "ko", "ka", "ki", "ke", "me", "mein", "par", "pe"});
+        List<String> openVerbs = CollectionsKt.listOf(new String[]{"khol do", "khol de", "kholo", "khol", "open karo", "open kar do", "open kar", "chalu karo", "chalu kar do", "start karo", "खोलो", "खोल दो", "खोल"});
         String appName = null;
-        if (StringsKt.startsWith$default(t, "open ", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(t, "open ", false, 2, (Object) null)) {
             appName = openOrTap$clean(filler, StringsKt.removePrefix(t, (CharSequence) "open "));
         } else {
             for (String v : openVerbs) {
-                if (StringsKt.endsWith$default(t, " " + v, false, 2, (Object) null)) {
+                if (KtCompat.endsWith$default(t, " " + v, false, 2, (Object) null)) {
                     appName = openOrTap$clean(filler, StringsKt.removeSuffix(t, (CharSequence) (" " + v)));
                     break;
                 }
             }
         }
         String str2 = appName;
-        if (!(str2 == null || StringsKt.isBlank(str2)) && StringsKt.split$default((CharSequence) appName, new String[]{" "}, false, 0, 6, (Object) null).size() <= 3) {
+        if (!(str2 == null || StringsKt.isBlank(str2)) && KtCompat.split$default((CharSequence) appName, new String[]{" "}, false, 0, 6, (Object) null).size() <= 3) {
             JSONObject jSONObjectPut = new JSONObject().put("app_name", appName);
             Intrinsics.checkNotNullExpressionValue(jSONObjectPut, "put(...)");
             ActionResult r = run("open_app", jSONObjectPut);
             say$default(this, r.getOk() ? appName + " khol diya." : StringsKt.take(r.getMessage(), 120), null, 2, null);
             return;
         }
-        MatchResult m1 = Regex.find$default(new Regex("^(.+?) (par|pe|पर) (click|tap|touch|dabao|क्लिक|टैप|दबाओ)"), t, 0, 2, null);
-        MatchResult m2 = Regex.find$default(new Regex("^(click|tap|क्लिक|टैप) (.+)$"), t, 0, 2, null);
+        MatchResult m1 = KtCompat.find$default(new Regex("^(.+?) (par|pe|पर) (click|tap|touch|dabao|क्लिक|टैप|दबाओ)"), t, 0, 2, null);
+        MatchResult m2 = KtCompat.find$default(new Regex("^(click|tap|क्लिक|टैप) (.+)$"), t, 0, 2, null);
         if (m1 == null || (groupValues2 = m1.getGroupValues()) == null || (str = groupValues2.get(1)) == null) {
             str = (m2 == null || (groupValues = m2.getGroupValues()) == null) ? "" : groupValues.get(2);
         }
         String target = openOrTap$clean(filler, str);
-        if (StringsKt.isBlank(target) || StringsKt.split$default((CharSequence) target, new String[]{" "}, false, 0, 6, (Object) null).size() > 4) {
+        if (StringsKt.isBlank(target) || KtCompat.split$default((CharSequence) target, new String[]{" "}, false, 0, 6, (Object) null).size() > 4) {
             say$default(this, "Abhi internet nahi hai, isliye main sirf phone ke kaam kar sakti hu: app kholna, time, battery, alarm, timer, call, torch, volume ya yaad rakhna. Baaki baat net aane par karungi.", null, 2, null);
             return;
         }
@@ -538,7 +546,7 @@ public final class OfflineCandy {
     }
 
     private static final String openOrTap$clean(Set<String> set, String x) {
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) StringsKt.trim((CharSequence) x).toString(), new String[]{" "}, false, 0, 6, (Object) null);
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) StringsKt.trim((CharSequence) x).toString(), new String[]{" "}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             String it = (String) element$iv$iv;
@@ -553,7 +561,7 @@ public final class OfflineCandy {
         while (!w.isEmpty() && set.contains(CollectionsKt.last(w))) {
             w.remove(w.size() - 1);
         }
-        return CollectionsKt.joinToString$default(w, " ", null, null, 0, null, null, 62, null);
+        return KtCompat.joinToString$default(w, " ", null, null, 0, null, null, 62, null);
     }
 
     private final void volume(String t) throws JSONException {
@@ -579,7 +587,7 @@ public final class OfflineCandy {
 
     private final void alarm(String t) throws JSONException {
         String strTake;
-        MatchResult m = Regex.find$default(new Regex("(\\d{1,2})(?::| )?(\\d{2})?"), t, 0, 2, null);
+        MatchResult m = KtCompat.find$default(new Regex("(\\d{1,2})(?::| )?(\\d{2})?"), t, 0, 2, null);
         if (m == null) {
             say$default(this, "Alarm kitne baje ka lagana hai?", null, 2, null);
             return;
@@ -613,7 +621,7 @@ public final class OfflineCandy {
 
     private final void timer(String t) throws JSONException {
         int sec;
-        MatchResult m = Regex.find$default(new Regex("(\\d{1,4})"), t, 0, 2, null);
+        MatchResult m = KtCompat.find$default(new Regex("(\\d{1,4})"), t, 0, 2, null);
         if (m == null) {
             say$default(this, "Timer kitni der ka lagana hai?", null, 2, null);
             return;
@@ -653,8 +661,8 @@ public final class OfflineCandy {
             return;
         }
         String strReplace$default = t;
-        for (String w : CollectionsKt.listOf((Object[]) new String[]{"call karo", "call kar do", "call laga do", "call laga", "ko call", "call", "dial", "phone laga", "karo", "kar do", "फोन"})) {
-            strReplace$default = StringsKt.replace$default(strReplace$default, w, " ", false, 4, (Object) null);
+        for (String w : CollectionsKt.listOf(new String[]{"call karo", "call kar do", "call laga do", "call laga", "ko call", "call", "dial", "phone laga", "karo", "kar do", "फोन"})) {
+            strReplace$default = KtCompat.replace$default(strReplace$default, w, " ", false, 4, (Object) null);
         }
         Object name = StringsKt.trim((CharSequence) new Regex("\\s+").replace(strReplace$default, " ")).toString();
         if (StringsKt.isBlank((CharSequence) name)) {
@@ -671,8 +679,8 @@ public final class OfflineCandy {
     }
 
     private final void recall(String t) {
-        Set stop = SetsKt.setOf((Object[]) new String[]{"kya", "hai", "he", "mere", "mera", "baare", "me", "mein", "yaad", "tumhe", "tumko", "pata", "maine", "bataya", "tha", "kab", "ko", "ki", "ka", "ke"});
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) t, new String[]{" "}, false, 0, 6, (Object) null);
+        Set stop = SetsKt.setOf(new String[]{"kya", "hai", "he", "mere", "mera", "baare", "me", "mein", "yaad", "tumhe", "tumko", "pata", "maine", "bataya", "tha", "kab", "ko", "ki", "ka", "ke"});
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) t, new String[]{" "}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             String it = (String) element$iv$iv;
@@ -680,13 +688,13 @@ public final class OfflineCandy {
                 destination$iv$iv.add(element$iv$iv);
             }
         }
-        String q = CollectionsKt.joinToString$default((List) destination$iv$iv, " ", null, null, 0, null, null, 62, null);
+        String q = KtCompat.joinToString$default((List) destination$iv$iv, " ", null, null, 0, null, null, 62, null);
         String res = CandyMemory.INSTANCE.search(this.app, StringsKt.isBlank(q) ? t : q, 4);
         Iterable $this$filter$iv2 = StringsKt.lines(res);
         Collection destination$iv$iv2 = new ArrayList();
         for (Object element$iv$iv2 : $this$filter$iv2) {
             String it2 = (String) element$iv$iv2;
-            if (StringsKt.startsWith$default(it2, "- ", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(it2, "- ", false, 2, (Object) null)) {
                 destination$iv$iv2.add(element$iv$iv2);
             }
         }
@@ -697,6 +705,6 @@ public final class OfflineCandy {
             destination$iv$iv3.add(StringsKt.trim((CharSequence) StringsKt.removePrefix(it3, (CharSequence) "- ")).toString());
         }
         List lines = CollectionsKt.take((List) destination$iv$iv3, 3);
-        say$default(this, lines.isEmpty() ? "Is baare me mujhe kuch yaad nahi aa raha." : "Mujhe ye yaad hai: " + CollectionsKt.joinToString$default(lines, ". ", null, null, 0, null, null, 62, null), null, 2, null);
+        say$default(this, lines.isEmpty() ? "Is baare me mujhe kuch yaad nahi aa raha." : "Mujhe ye yaad hai: " + KtCompat.joinToString$default(lines, ". ", null, null, 0, null, null, 62, null), null, 2, null);
     }
 }

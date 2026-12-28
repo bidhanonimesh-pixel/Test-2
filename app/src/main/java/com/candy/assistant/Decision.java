@@ -17,7 +17,7 @@ public enum Decision {
     DENIED_AFTER_OFF(false);
 
     private final boolean ok;
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     Decision(boolean ok) {
         this.ok = ok;

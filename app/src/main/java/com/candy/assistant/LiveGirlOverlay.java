@@ -161,27 +161,27 @@ public final class LiveGirlOverlay {
             this.longPress = new Runnable() { // from class: com.candy.assistant.LiveGirlOverlay$Holder$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    LiveGirlOverlay.Holder.longPress$lambda$1(this.f$0);
+                    LiveGirlOverlay.Holder.longPress$lambda$1(LiveGirlOverlay.this);
                 }
             };
             this.scale = new ScaleGestureDetector(ctx, new ScaleGestureDetector.SimpleOnScaleGestureListener() { // from class: com.candy.assistant.LiveGirlOverlay$Holder$scale$1
                 @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
                 public boolean onScale(ScaleGestureDetector d) {
                     Intrinsics.checkNotNullParameter(d, "d");
-                    WindowManager.LayoutParams p = this.this$0.getLp();
+                    WindowManager.LayoutParams p = LiveGirlOverlay.this.getLp();
                     if (p == null) {
                         return true;
                     }
-                    int w = RangesKt.coerceIn((int) (p.width * d.getScaleFactor()), (int) (70 * this.this$0.dm.density), (int) (280 * this.this$0.dm.density));
+                    int w = RangesKt.coerceIn((int) (p.width * d.getScaleFactor()), (int) (70 * LiveGirlOverlay.this.dm.density), (int) (280 * LiveGirlOverlay.this.dm.density));
                     p.x += (p.width - w) / 2;
                     p.width = w;
                     p.height = (w * 16) / 9;
-                    this.this$0.clamp(p);
+                    LiveGirlOverlay.this.clamp(p);
                     try {
-                        this.this$0.manager.updateViewLayout(this.this$0, p);
+                        LiveGirlOverlay.this.manager.updateViewLayout(LiveGirlOverlay.this, p);
                     } catch (Throwable th) {
                     }
-                    this.this$0.moved = true;
+                    LiveGirlOverlay.this.moved = true;
                     return true;
                 }
             });

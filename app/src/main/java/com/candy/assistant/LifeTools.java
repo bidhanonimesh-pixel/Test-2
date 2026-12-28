@@ -42,7 +42,7 @@ import org.json.JSONObject;
 public final class LifeTools {
     public static final String PROMPT = "\n\nLIFE: TASKS: 'task add karo ...', 'kal ye karna hai' -> add_task (due me jab bataye). 'mere tasks kya hain' -> list_tasks. 'ho gaya' -> complete_task. NOTES: 'ye yaad rakhna / note kar lo' -> save_note (secret=true agar password, PIN, private ya user 'secret' bole). 'wo note kya tha' -> find_notes. EXPENSE: 'maine 200 rupaye chai pe kharch kiye' -> add_expense(amount, category, note). 'aaj / is hafte / is mahine kitna kharch hua' -> expense_summary. BRIEFING: 'good morning', 'aaj ka briefing', 'aaj kya hai' -> daily_briefing call karo, phir 4-5 chhote vakyon me bolo: tarikh/samay, tasks, naye zaroori messages (VIP aur [KAAM] pehle), kharch. Mausam poochhe to browse_web se dekho. Lamba mat bolo. CALENDAR: 'kal 5 baje meeting daal do' -> add_calendar_event (date YYYY-MM-DD, time HH:mm 24-hour); calendar khulega, user Save dabata hai, ye bata do. EMERGENCY: 'emergency', 'bachao', 'help' -> pehle send_emergency_location call karo, phir emergency_dial. Shaant, chhote vakya me bolo. SCREEN HELP: 'isko translate karo', 'ye kya likha hai', 'is message ka reply likh do' -> pehle look_at_screen / describe_screen se screen padho, phir translate/samjhao/reply ka draft do; user bole tabhi type karo.";
     public static final LifeTools INSTANCE = new LifeTools();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"add_task", "list_tasks", "complete_task", "save_note", "find_notes", "add_expense", "expense_summary", "daily_briefing", "add_calendar_event", "emergency_dial"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"add_task", "list_tasks", "complete_task", "save_note", "find_notes", "add_expense", "expense_summary", "daily_briefing", "add_calendar_event", "emergency_dial"});
     private static final Object lock = new Object();
 
     private LifeTools() {
@@ -106,7 +106,7 @@ public final class LifeTools {
     }
 
     public final JSONArray declarations() {
-        JSONArray jSONArrayPut = new JSONArray().put(decl("add_task", "Add a to-do task for the user.", new JSONObject().put("text", s("The task, short")).put("due", s("When it is due in the user's words, e.g. 'kal shaam', empty if none")), CollectionsKt.listOf("text"))).put(decl("list_tasks", "Read the user's pending tasks (and optionally done ones).", new JSONObject().put("include_done", bl("true to include finished tasks")), CollectionsKt.emptyList())).put(decl("complete_task", "Mark a task as done. text = part of the task text.", new JSONObject().put("text", s("Part of the task text")), CollectionsKt.listOf("text"))).put(decl("save_note", "Save a note for the user. secret=true for passwords, PINs or private things: it is then readable only after fingerprint/PIN.", new JSONObject().put("title", s("Short title")).put("text", s("The note")).put("secret", bl("true if private / password")), CollectionsKt.listOf((Object[]) new String[]{"title", "text"}))).put(decl("find_notes", "Find saved notes. query = part of title or text; empty lists the latest notes. Secret notes need fingerprint/PIN.", new JSONObject().put("query", s("Words to look for, may be empty")), CollectionsKt.emptyList())).put(decl("add_expense", "Record money the user spent.", new JSONObject().put("amount", n("Amount in rupees")).put("category", s("food, travel, shopping, bills, other ...")).put("note", s("What it was for")), CollectionsKt.listOf("amount"))).put(decl("expense_summary", "Total spending for a period with a split by category. period: today, week or month.", new JSONObject().put("period", s("today | week | month")), CollectionsKt.emptyList())).put(decl$default(this, "daily_briefing", "One call that returns today's date/time, battery, pending tasks, new messages (VIP and [KAAM] first) and today's spending, for a spoken morning briefing.", null, null, 8, null)).put(decl("add_calendar_event", "Open the calendar with a new event prefilled; the user only taps Save.", new JSONObject().put("title", s("Event title")).put("date", s("YYYY-MM-DD")).put("time", s("HH:mm, 24-hour")).put("minutes", n("Length in minutes, default 60")), CollectionsKt.listOf((Object[]) new String[]{"title", "date", "time"}))).put(decl$default(this, "emergency_dial", "Open the phone dialer with the emergency number 112 ready (the user presses call). Use in an emergency after send_emergency_location.", null, null, 8, null));
+        JSONArray jSONArrayPut = new JSONArray().put(decl("add_task", "Add a to-do task for the user.", new JSONObject().put("text", s("The task, short")).put("due", s("When it is due in the user's words, e.g. 'kal shaam', empty if none")), CollectionsKt.listOf("text"))).put(decl("list_tasks", "Read the user's pending tasks (and optionally done ones).", new JSONObject().put("include_done", bl("true to include finished tasks")), CollectionsKt.emptyList())).put(decl("complete_task", "Mark a task as done. text = part of the task text.", new JSONObject().put("text", s("Part of the task text")), CollectionsKt.listOf("text"))).put(decl("save_note", "Save a note for the user. secret=true for passwords, PINs or private things: it is then readable only after fingerprint/PIN.", new JSONObject().put("title", s("Short title")).put("text", s("The note")).put("secret", bl("true if private / password")), CollectionsKt.listOf(new String[]{"title", "text"}))).put(decl("find_notes", "Find saved notes. query = part of title or text; empty lists the latest notes. Secret notes need fingerprint/PIN.", new JSONObject().put("query", s("Words to look for, may be empty")), CollectionsKt.emptyList())).put(decl("add_expense", "Record money the user spent.", new JSONObject().put("amount", n("Amount in rupees")).put("category", s("food, travel, shopping, bills, other ...")).put("note", s("What it was for")), CollectionsKt.listOf("amount"))).put(decl("expense_summary", "Total spending for a period with a split by category. period: today, week or month.", new JSONObject().put("period", s("today | week | month")), CollectionsKt.emptyList())).put(decl$default(this, "daily_briefing", "One call that returns today's date/time, battery, pending tasks, new messages (VIP and [KAAM] first) and today's spending, for a spoken morning briefing.", null, null, 8, null)).put(decl("add_calendar_event", "Open the calendar with a new event prefilled; the user only taps Save.", new JSONObject().put("title", s("Event title")).put("date", s("YYYY-MM-DD")).put("time", s("HH:mm, 24-hour")).put("minutes", n("Length in minutes, default 60")), CollectionsKt.listOf(new String[]{"title", "date", "time"}))).put(decl$default(this, "emergency_dial", "Open the phone dialer with the emergency number 112 ready (the user presses call). Use in an emergency after send_emergency_location.", null, null, 8, null));
         Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
         return jSONArrayPut;
     }
@@ -268,7 +268,7 @@ public final class LifeTools {
                     Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                     String lowerCase = strOptString.toLowerCase(Locale.ROOT);
                     Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-                    if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) f, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) f, false, 2, (Object) null)) {
                         o.put("done", true);
                         done = o.optString("text");
                         break;
@@ -330,14 +330,14 @@ public final class LifeTools {
                     Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                     String lowerCase = strOptString.toLowerCase(Locale.ROOT);
                     Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-                    if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                         hits.add(o);
                     } else {
                         String strOptString2 = o.optString("text");
                         Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
                         String lowerCase2 = strOptString2.toLowerCase(Locale.ROOT);
                         Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-                        if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null)) {
                             hits.add(o);
                         }
                     }
@@ -512,9 +512,9 @@ public final class LifeTools {
         Iterable iterableEntrySet = byCat.entrySet();
         Intrinsics.checkNotNullExpressionValue(iterableEntrySet, "<get-entries>(...)");
         Iterable $this$sortedByDescending$iv = iterableEntrySet;
-        String split = CollectionsKt.joinToString$default(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.LifeTools$expenseSummary$$inlined$sortedByDescending$1
+        String split = KtCompat.joinToString$default(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.LifeTools$expenseSummary$$inlined$sortedByDescending$1
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 Map.Entry it = (Map.Entry) t2;
                 Double d2 = (Double) it.getValue();
                 Map.Entry it2 = (Map.Entry) t;
@@ -570,11 +570,11 @@ public final class LifeTools {
         if (StringsKt.isBlank(t)) {
             return new ActionResult(false, "Event ka naam chahiye.");
         }
-        MatchResult d = Regex.find$default(new Regex("(\\d{4})-(\\d{1,2})-(\\d{1,2})"), date, 0, 2, null);
+        MatchResult d = KtCompat.find$default(new Regex("(\\d{4})-(\\d{1,2})-(\\d{1,2})"), date, 0, 2, null);
         if (d == null) {
             return new ActionResult(false, "Date YYYY-MM-DD me chahiye. User se date poochho.");
         }
-        MatchResult tm = Regex.find$default(new Regex("(\\d{1,2}):(\\d{2})"), time, 0, 2, null);
+        MatchResult tm = KtCompat.find$default(new Regex("(\\d{1,2}):(\\d{2})"), time, 0, 2, null);
         if (tm == null) {
             return new ActionResult(false, "Time HH:mm me chahiye. User se time poochho.");
         }

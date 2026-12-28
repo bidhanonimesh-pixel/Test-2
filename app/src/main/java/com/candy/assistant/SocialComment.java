@@ -83,7 +83,7 @@ public final class SocialComment {
         final String pkg = svc.currentPackage();
         if (pkg != null) {
             String string = null;
-            if (StringsKt.startsWith$default(pkg, "com.google.android.youtube", false, 2, (Object) null) || StringsKt.startsWith$default(pkg, "com.instagram", false, 2, (Object) null) || StringsKt.startsWith$default(pkg, "com.facebook", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(pkg, "com.google.android.youtube", false, 2, (Object) null) || KtCompat.startsWith$default(pkg, "com.instagram", false, 2, (Object) null) || KtCompat.startsWith$default(pkg, "com.facebook", false, 2, (Object) null)) {
                 AccessibilityNodeInfo field = editableComment(svc);
                 if (field == null) {
                     AccessibilityNodeInfo btn = (AccessibilityNodeInfo) CollectionsKt.firstOrNull((List) svc.findNodes(pkg, new Function1() { // from class: com.candy.assistant.SocialComment$$ExternalSyntheticLambda1
@@ -274,7 +274,7 @@ public final class SocialComment {
             return new ActionResult(false, "Accessibility band hai, isliye " + action + " nahi kar paya. Settings me Candy Phone Control ON karo.");
         }
         String pkg = svc.currentPackage();
-        if (pkg == null || !(StringsKt.startsWith$default(pkg, "com.google.android.youtube", false, 2, (Object) null) || StringsKt.startsWith$default(pkg, "com.instagram", false, 2, (Object) null) || StringsKt.startsWith$default(pkg, "com.facebook", false, 2, (Object) null))) {
+        if (pkg == null || !(KtCompat.startsWith$default(pkg, "com.google.android.youtube", false, 2, (Object) null) || KtCompat.startsWith$default(pkg, "com.instagram", false, 2, (Object) null) || KtCompat.startsWith$default(pkg, "com.facebook", false, 2, (Object) null))) {
             return new ActionResult(false, "Abhi screen par YouTube / Instagram / Facebook khula nahi hai (abhi: " + (pkg == null ? "unknown" : pkg) + "). Pehle open_app se kholo.");
         }
         switch (action.hashCode()) {

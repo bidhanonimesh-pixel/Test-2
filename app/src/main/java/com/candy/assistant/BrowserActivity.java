@@ -200,7 +200,7 @@ public final class BrowserActivity extends Activity {
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.BrowserActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                BrowserActivity.js$lambda$6(this.f$0, script, latch, out);
+                BrowserActivity.js$lambda$6(BrowserActivity.this, script, latch, out);
             }
         });
         if (!latch.await(timeoutMs, TimeUnit.MILLISECONDS)) {
@@ -301,7 +301,7 @@ public final class BrowserActivity extends Activity {
 
         public final ActionResult scroll(String direction) {
             Intrinsics.checkNotNullParameter(direction, "direction");
-            Set of = SetsKt.setOf((Object[]) new String[]{"up", "down"});
+            Set of = SetsKt.setOf(new String[]{"up", "down"});
             String lowerCase = direction.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
             if (!of.contains(lowerCase)) {
@@ -351,7 +351,7 @@ public final class BrowserActivity extends Activity {
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.BrowserActivity$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                BrowserActivity.runBack$lambda$7(this.f$0);
+                BrowserActivity.runBack$lambda$7(BrowserActivity.this);
             }
         });
         return new ActionResult(true, "Candy Browser mein previous page par ja raha hai.");

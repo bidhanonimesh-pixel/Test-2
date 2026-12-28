@@ -120,7 +120,7 @@ public final class LicenseManager {
         Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
         byte[] d = messageDigest.digest(bytes);
         Intrinsics.checkNotNull(d);
-        return StringsKt.take(ArraysKt.joinToString$default(d, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.LicenseManager$$ExternalSyntheticLambda0
+        return StringsKt.take(KtCompat.joinToString$default(d, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.LicenseManager$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return LicenseManager.deviceId$lambda$2(((Byte) obj).byteValue());
@@ -231,12 +231,12 @@ public final class LicenseManager {
     }
 
     private final boolean isJson(String t) {
-        return StringsKt.startsWith$default(StringsKt.trimStart((CharSequence) t).toString(), "{", false, 2, (Object) null);
+        return KtCompat.startsWith$default(StringsKt.trimStart((CharSequence) t).toString(), "{", false, 2, (Object) null);
     }
 
     private final String solveHostChallenge(String html) {
         try {
-            List v = SequencesKt.toList(SequencesKt.map(Regex.findAll$default(new Regex("toNumbers\\(\"([0-9a-fA-F]+)\"\\)"), html, 0, 2, null), new Function1() { // from class: com.candy.assistant.LicenseManager$$ExternalSyntheticLambda2
+            List v = SequencesKt.toList(SequencesKt.map(KtCompat.findAll$default(new Regex("toNumbers\\(\"([0-9a-fA-F]+)\"\\)"), html, 0, 2, null), new Function1() { // from class: com.candy.assistant.LicenseManager$$ExternalSyntheticLambda2
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return LicenseManager.solveHostChallenge$lambda$5((MatchResult) obj);
@@ -249,7 +249,7 @@ public final class LicenseManager {
             c.init(2, new SecretKeySpec(solveHostChallenge$hex((String) v.get(0)), "AES"), new IvParameterSpec(solveHostChallenge$hex((String) v.get(1))));
             byte[] bArrDoFinal = c.doFinal(solveHostChallenge$hex((String) v.get(2)));
             Intrinsics.checkNotNullExpressionValue(bArrDoFinal, "doFinal(...)");
-            return ArraysKt.joinToString$default(bArrDoFinal, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.LicenseManager$$ExternalSyntheticLambda3
+            return KtCompat.joinToString$default(bArrDoFinal, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.LicenseManager$$ExternalSyntheticLambda3
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return LicenseManager.solveHostChallenge$lambda$6(((Byte) obj).byteValue());
@@ -319,7 +319,7 @@ public final class LicenseManager {
                         String strApiUrl = apiUrl();
                         str2 = "net";
                         try {
-                            Pair<Integer, String> pairPost2 = post((StringsKt.contains$default((CharSequence) strApiUrl, (CharSequence) "?", false, 2, (Object) null) ? new StringBuilder().append(strApiUrl).append("&i=1") : new StringBuilder().append(strApiUrl).append("?i=1")).toString(), formBodyBuild, strSolveHostChallenge);
+                            Pair<Integer, String> pairPost2 = post((KtCompat.contains$default((CharSequence) strApiUrl, (CharSequence) "?", false, 2, (Object) null) ? new StringBuilder().append(strApiUrl).append("&i=1") : new StringBuilder().append(strApiUrl).append("?i=1")).toString(), formBodyBuild, strSolveHostChallenge);
                             iIntValue2 = pairPost2.getFirst().intValue();
                             strComponent2 = pairPost2.getSecond();
                         } catch (Exception e) {
@@ -341,14 +341,14 @@ public final class LicenseManager {
             try {
                 if (!isJson(strComponent2)) {
                     String str4 = "action=" + action + "&key=" + key + "&device=" + deviceId(ctx);
-                    Pair<Integer, String> pair2 = get(apiUrl() + (StringsKt.contains$default((CharSequence) apiUrl(), (CharSequence) "?", false, 2, (Object) null) ? "&" : "?") + str4, strSolveHostChallenge);
+                    Pair<Integer, String> pair2 = get(apiUrl() + (KtCompat.contains$default((CharSequence) apiUrl(), (CharSequence) "?", false, 2, (Object) null) ? "&" : "?") + str4, strSolveHostChallenge);
                     if (!isJson(pair2.getSecond())) {
                         String strSolveHostChallenge2 = solveHostChallenge(pair2.getSecond());
                         if (strSolveHostChallenge2 == null) {
                             strSolveHostChallenge2 = strSolveHostChallenge;
                         }
                         if (strSolveHostChallenge2 != null) {
-                            pair = get(apiUrl() + (StringsKt.contains$default((CharSequence) apiUrl(), (CharSequence) "?", false, 2, (Object) null) ? "&" : "?") + str4 + "&i=1", strSolveHostChallenge2);
+                            pair = get(apiUrl() + (KtCompat.contains$default((CharSequence) apiUrl(), (CharSequence) "?", false, 2, (Object) null) ? "&" : "?") + str4 + "&i=1", strSolveHostChallenge2);
                         }
                         if (!isJson(pair.getSecond()) || StringsKt.isBlank(strComponent2)) {
                             iIntValue = pair.getFirst().intValue();
@@ -503,7 +503,7 @@ public final class LicenseManager {
         String string = ((StringBuilder) destination$iv$iv).toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
         String k = string;
-        if (k.length() == 16 && StringsKt.startsWith$default(k, "CANDY", false, 2, (Object) null)) {
+        if (k.length() == 16 && KtCompat.startsWith$default(k, "CANDY", false, 2, (Object) null)) {
             String strSubstring = k.substring(4);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             k = strSubstring;

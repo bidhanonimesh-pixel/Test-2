@@ -21,7 +21,7 @@ import org.json.JSONObject;
 public final class CandyWakeMatcher {
     public static final CandyWakeMatcher INSTANCE = new CandyWakeMatcher();
     private static final Regex CANDY = new Regex("(?<![\\p{L}])(candy|kandy|candi|kandi|kendi|candie|kaindi|candee|kandee|kenddy|cundy|कैंडी|केंडी|कैन्डी|कैंडि)(?![\\p{L}])", RegexOption.IGNORE_CASE);
-    private static final Set<String> FILLERS = SetsKt.setOf((Object[]) new String[]{"hey", "hay", "hi", "hello", "helo", "hlo", "hallo", "ok", "okay", "oye", "sun", "suno", "sunno", "he", "हे", "हाय", "हेलो", "हैलो", "ओके", "सुनो", "सुन"});
+    private static final Set<String> FILLERS = SetsKt.setOf(new String[]{"hey", "hay", "hi", "hello", "helo", "hlo", "hallo", "ok", "okay", "oye", "sun", "suno", "sunno", "he", "हे", "हाय", "हेलो", "हैलो", "ओके", "सुनो", "सुन"});
 
     private CandyWakeMatcher() {
     }

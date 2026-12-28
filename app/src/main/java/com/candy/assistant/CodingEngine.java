@@ -76,7 +76,7 @@ public final class CodingEngine {
     private static volatile int runId;
     private static volatile long startedMs;
     public static final CodingEngine INSTANCE = new CodingEngine();
-    private static final Set<String> ALLOWED_EXT = SetsKt.setOf((Object[]) new String[]{"html", "css", "js", "json", "svg", "txt", "md"});
+    private static final Set<String> ALLOWED_EXT = SetsKt.setOf(new String[]{"html", "css", "js", "json", "svg", "txt", "md"});
     private static final Handler ui = new Handler(Looper.getMainLooper());
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final OkHttpClient http = new OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS).readTimeout(420, TimeUnit.SECONDS).build();
@@ -104,7 +104,7 @@ public final class CodingEngine {
         FAILED,
         CANCELLED;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Stage> getEntries() {
             return $ENTRIES;
@@ -246,9 +246,13 @@ public final class CodingEngine {
             setStage(Stage.PLANNING, "Preparing your request");
             executor.execute(new Runnable() { // from class: com.candy.assistant.CodingEngine$$ExternalSyntheticLambda7
                 @Override // java.lang.Runnable
-                public final void run() throws Throwable {
+                public final void run() {
+                try {
                     CodingEngine.start$lambda$0(app, request, base, myRun);
+                                } catch (Throwable _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
                 }
+            }
             });
             return true;
         }
@@ -281,7 +285,7 @@ public final class CodingEngine {
             str = "";
         }
         String str2 = null;
-        MatchResult matchResultFind$default = Regex.find$default(regex, str, 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(regex, str, 0, 2, null);
         if (matchResultFind$default != null && (groupValues = matchResultFind$default.getGroupValues()) != null) {
             str2 = groupValues.get(1);
         }
@@ -626,7 +630,7 @@ public final class CodingEngine {
             note("Gemini se connect: " + GeminiKeys.INSTANCE.m130short(model) + " (key " + keyNo + "/" + keys.size() + ")");
             int retries3 = retries2;
             List<String> list3 = listCodingCandidates;
-            Request req = new Request.Builder().url(ENDPOINT + model + ":streamGenerateContent?alt=sse").header("x-goog-api-key", key).post(RequestBody.INSTANCE.create(callGemini$body(contents, maxTok2, withConfig3), MediaType.INSTANCE.get("application/json"))).build();
+            Request req = new Request.Builder().url(ENDPOINT + model + ":streamGenerateContent?alt=sse").header("x-goog-api-key", key).post(RequestBody.Companion.create(callGemini$body(contents, maxTok2, withConfig3), MediaType.Companion.get("application/json"))).build();
             Call call = http.newCall(req);
             activeCall = call;
             GeminiResult geminiResult = null;
@@ -730,7 +734,7 @@ public final class CodingEngine {
                                                     throw new GenFailure(friendly(code, msg));
                                                 }
                                                 int retries4 = retries + 1;
-                                                int waitSec = Math.min(30, (1 << (retries4 - 1)) * 3) + RangesKt.random(new IntRange(0, 2), Random.INSTANCE);
+                                                int waitSec = Math.min(30, (1 << (retries4 - 1)) * 3) + RangesKt.random(new IntRange(0, 2), Random.Default);
                                                 waitWithCountdown(waitSec, "Gemini busy hai (HTTP " + code + "). Auto-retry " + retries4 + "/5");
                                                 retries2 = retries4;
                                                 listCodingCandidates = list;
@@ -1033,7 +1037,7 @@ public final class CodingEngine {
             if (line == null) {
                 break;
             }
-            if (StringsKt.startsWith$default(line, "data:", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(line, "data:", false, 2, (Object) null)) {
                 String strSubstring = line.substring(5);
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 String json = StringsKt.trim((CharSequence) strSubstring).toString();
@@ -1223,7 +1227,7 @@ public final class CodingEngine {
         String out = s;
         for (String k : keys) {
             if (k.length() >= 8) {
-                out = StringsKt.replace$default(out, k, "***", false, 4, (Object) null);
+                out = KtCompat.replace$default(out, k, "***", false, 4, (Object) null);
             }
         }
         return StringsKt.take(out, WhiteboardState.MAX_OPS);
@@ -1232,7 +1236,7 @@ public final class CodingEngine {
     private final String redact(String s, String key) {
         String out = s;
         if (key.length() >= 8) {
-            out = StringsKt.replace$default(out, key, "***", false, 4, (Object) null);
+            out = KtCompat.replace$default(out, key, "***", false, 4, (Object) null);
         }
         return StringsKt.take(out, WhiteboardState.MAX_OPS);
     }
@@ -1309,8 +1313,8 @@ public final class CodingEngine {
 
     public final String safePath(String p) {
         Intrinsics.checkNotNullParameter(p, "p");
-        String s = StringsKt.trimStart(StringsKt.removePrefix(StringsKt.replace$default(StringsKt.trim((CharSequence) p).toString(), '\\', '/', false, 4, (Object) null), (CharSequence) "./"), '/');
-        if ((s.length() == 0) || s.length() > MAX_PATH || StringsKt.contains$default((CharSequence) s, (CharSequence) "..", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) s, (CharSequence) "//", false, 2, (Object) null) || !new Regex("^[A-Za-z0-9._/-]+$").matches(s)) {
+        String s = StringsKt.trimStart(StringsKt.removePrefix(KtCompat.replace$default(StringsKt.trim((CharSequence) p).toString(), '\\', '/', false, 4, (Object) null), (CharSequence) "./"), '/');
+        if ((s.length() == 0) || s.length() > MAX_PATH || KtCompat.contains$default((CharSequence) s, (CharSequence) "..", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) s, (CharSequence) "//", false, 2, (Object) null) || !new Regex("^[A-Za-z0-9._/-]+$").matches(s)) {
             return null;
         }
         String ext = StringsKt.substringAfterLast(s, '.', "").toLowerCase(Locale.ROOT);
@@ -1335,14 +1339,14 @@ public final class CodingEngine {
 
     private final String stripFences(String text) {
         String t = StringsKt.trim(text, '\r', '\n');
-        List lines = CollectionsKt.toMutableList((Collection) StringsKt.split$default((CharSequence) t, new String[]{"\n"}, false, 0, 6, (Object) null));
-        if (!lines.isEmpty() && StringsKt.startsWith$default(StringsKt.trim((CharSequence) CollectionsKt.first(lines)).toString(), "```", false, 2, (Object) null)) {
+        List lines = CollectionsKt.toMutableList((Collection) KtCompat.split$default((CharSequence) t, new String[]{"\n"}, false, 0, 6, (Object) null));
+        if (!lines.isEmpty() && KtCompat.startsWith$default(StringsKt.trim((CharSequence) CollectionsKt.first(lines)).toString(), "```", false, 2, (Object) null)) {
             lines.remove(0);
         }
         if (!lines.isEmpty() && Intrinsics.areEqual(StringsKt.trim((CharSequence) CollectionsKt.last(lines)).toString(), "```")) {
             lines.remove(CollectionsKt.getLastIndex(lines));
         }
-        String t2 = CollectionsKt.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null);
+        String t2 = KtCompat.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null);
         return StringsKt.trimEnd((CharSequence) t2).toString() + "\n";
     }
 
@@ -1355,8 +1359,8 @@ public final class CodingEngine {
         ArrayList unclosed = new ArrayList();
         ArrayList skipped = new ArrayList();
         String str3 = PROJECT_END;
-        boolean endProject = StringsKt.contains$default((CharSequence) raw, (CharSequence) PROJECT_END, false, 2, (Object) null);
-        List starts = SequencesKt.toList(Regex.findAll$default(FILE_START, raw, 0, 2, null));
+        boolean endProject = KtCompat.contains$default((CharSequence) raw, (CharSequence) PROJECT_END, false, 2, (Object) null);
+        List starts = SequencesKt.toList(KtCompat.findAll$default(FILE_START, raw, 0, 2, null));
         Iterator it = starts.iterator();
         int i = 0;
         while (it.hasNext()) {
@@ -1366,14 +1370,14 @@ public final class CodingEngine {
             String rawPath = m.getGroupValues().get(1);
             int contentStart = m.getRange().getLast() + 1;
             int nextStart = i2 + 1 < starts.size() ? ((MatchResult) starts.get(i2 + 1)).getRange().getFirst() : raw.length();
-            int endIdx = StringsKt.indexOf$default((CharSequence) raw, FILE_END, contentStart, false, 4, (Object) null);
+            int endIdx = KtCompat.indexOf$default((CharSequence) raw, FILE_END, contentStart, false, 4, (Object) null);
             boolean closed = endIdx >= 0 && endIdx < nextStart;
             List starts2 = starts;
             String strSubstring = closed ? raw.substring(contentStart, endIdx) : raw.substring(contentStart, nextStart);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             String body = strSubstring;
             if (!closed) {
-                body = StringsKt.substringBefore$default(body, str3, (String) null, 2, (Object) null);
+                body = KtCompat.substringBefore$default(body, str3, (String) null, 2, (Object) null);
             }
             String path = safePath(rawPath);
             if (path != null) {
@@ -1396,7 +1400,7 @@ public final class CodingEngine {
             str3 = str2;
         }
         if (files.isEmpty()) {
-            MatchResult fence = Regex.find$default(new Regex("(?s)```(?:html|HTML)?\\s*\\n(.*?)(?:```|$)"), raw, 0, 2, null);
+            MatchResult fence = KtCompat.find$default(new Regex("(?s)```(?:html|HTML)?\\s*\\n(.*?)(?:```|$)"), raw, 0, 2, null);
             if (fence == null || (groupValues = fence.getGroupValues()) == null || (str = groupValues.get(1)) == null) {
                 str = raw;
             }
@@ -1420,7 +1424,7 @@ public final class CodingEngine {
             return "index.html generate nahi hui. Partial output save hai (status par tap karke dekho).";
         }
         if (!p.getUnclosed().isEmpty()) {
-            return "Output adhoora reh gaya (incomplete: " + CollectionsKt.joinToString$default(p.getUnclosed(), ", ", null, null, 0, null, null, 62, null) + "). Partial output save hai, status par tap karke editor mein dekho; fir Update se complete karwao.";
+            return "Output adhoora reh gaya (incomplete: " + KtCompat.joinToString$default(p.getUnclosed(), ", ", null, null, 0, null, null, 62, null) + "). Partial output save hai, status par tap karke editor mein dekho; fir Update se complete karwao.";
         }
         if (!StringsKt.contains((CharSequence) index, (CharSequence) "</html>", true)) {
             return "index.html adhoori hai (</html> missing). Partial output save hai, dobara Generate karo.";

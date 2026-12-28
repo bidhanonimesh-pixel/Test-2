@@ -64,7 +64,7 @@ public final class GameCommentary {
     private static int quality = 64;
     private static final long MIN_FRAME_MS = 2000;
     private static long frameMs = MIN_FRAME_MS;
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"start_game_commentary", "stop_game_commentary"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"start_game_commentary", "stop_game_commentary"});
     private static final Runnable tick = new Runnable() { // from class: com.candy.assistant.GameCommentary$tick$1
         @Override // java.lang.Runnable
         public void run() {
@@ -87,7 +87,7 @@ public final class GameCommentary {
             }
         }
     };
-    private static final List<String> FLAVOURS = CollectionsKt.listOf((Object[]) new String[]{"IPL final ka josheela cricket commentator (chauka-chhakka wali energy)", "filmy hero-heroine ka dramatic dialogue (slow-motion wali feeling)", "news channel ka 'BREAKING NEWS' anchor, over-excited", "masti karne wali best friend jo seat ke kinare baithi hai", "WWE style hype commentator, awaaz me gunj", "nani-dadi ki bhola-bhaala hairaani ('haye ram, ye kya ho gaya!')", "horror-movie narrator jo thoda daraya hua hai par maze le raha hai", "football ka 'GOOOAL' wala pagal commentator", "shaadi ka DJ-MC jo har move pe mic uthata hai"});
+    private static final List<String> FLAVOURS = CollectionsKt.listOf(new String[]{"IPL final ka josheela cricket commentator (chauka-chhakka wali energy)", "filmy hero-heroine ka dramatic dialogue (slow-motion wali feeling)", "news channel ka 'BREAKING NEWS' anchor, over-excited", "masti karne wali best friend jo seat ke kinare baithi hai", "WWE style hype commentator, awaaz me gunj", "nani-dadi ki bhola-bhaala hairaani ('haye ram, ye kya ho gaya!')", "horror-movie narrator jo thoda daraya hua hai par maze le raha hai", "football ka 'GOOOAL' wala pagal commentator", "shaadi ka DJ-MC jo har move pe mic uthata hai"});
     private static int lastFlavour = -1;
 
     private GameCommentary() {
@@ -142,11 +142,11 @@ public final class GameCommentary {
         String x = v.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(x, "toLowerCase(...)");
         String str = "funny";
-        if (!StringsKt.contains$default((CharSequence) x, (CharSequence) "funny", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) x, (CharSequence) "comedy", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) x, (CharSequence) "masti", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) x, (CharSequence) "mazak", false, 2, (Object) null)) {
+        if (!KtCompat.contains$default((CharSequence) x, (CharSequence) "funny", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) x, (CharSequence) "comedy", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) x, (CharSequence) "masti", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) x, (CharSequence) "mazak", false, 2, (Object) null)) {
             str = "coach";
-            if (!StringsKt.contains$default((CharSequence) x, (CharSequence) "coach", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) x, (CharSequence) "serious", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) x, (CharSequence) "pro", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) x, (CharSequence) "help", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) x, (CharSequence) "coach", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) x, (CharSequence) "serious", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) x, (CharSequence) "pro", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) x, (CharSequence) "help", false, 2, (Object) null)) {
                 str = "both";
-                if (!StringsKt.contains$default((CharSequence) x, (CharSequence) "both", false, 2, (Object) null)) {
+                if (!KtCompat.contains$default((CharSequence) x, (CharSequence) "both", false, 2, (Object) null)) {
                     str = vibe;
                 }
             }

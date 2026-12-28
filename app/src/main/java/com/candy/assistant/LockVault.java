@@ -79,7 +79,7 @@ public final class LockVault {
             if (stored == null) {
                 return null;
             }
-            List parts = StringsKt.split$default((CharSequence) stored, new String[]{":"}, false, 0, 6, (Object) null);
+            List parts = KtCompat.split$default((CharSequence) stored, new String[]{":"}, false, 0, 6, (Object) null);
             if (parts.size() != 2) {
                 return null;
             }

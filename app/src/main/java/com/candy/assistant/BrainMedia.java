@@ -42,7 +42,7 @@ public final class BrainMedia {
     public static final String PROMPT = "\n\nMUSIC: 'gaana band karo / agla gaana / pichla gaana / pause / resume' -> media_control. 'abhi kya chal raha hai' -> now_playing. 'ye gaana favourite me daal do' -> music_favorite_add (song khali = abhi wala). 'meri favourite list' -> music_favorite_list. 'focus ke liye gaana' ya 'chill mood' -> play_for_mood. 'focus ke liye lofi rakho' -> music_taste_set. 'aaj kaunse gaane sune' -> music_session_log. Gaana play karne ke liye sirf play_music / play_favorite_song (ActionExecutor) use karo, yahan dobara nahi.";
     private static final int TASTE_MAX = 40;
     public static final BrainMedia INSTANCE = new BrainMedia();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("music", SetsKt.setOf((Object[]) new String[]{"media_control", "now_playing", "music_favorite_add", "music_favorite_list", "music_favorite_remove", "music_taste_set", "play_for_mood", "music_session_log"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("music", SetsKt.setOf(new String[]{"media_control", "now_playing", "music_favorite_add", "music_favorite_list", "music_favorite_remove", "music_taste_set", "play_for_mood", "music_session_log"})));
     private static final Map<String, String> DEFAULT_MOOD = MapsKt.mapOf(TuplesKt.to("focus", "lofi instrumental focus music"), TuplesKt.to("study", "lofi study beats"), TuplesKt.to("sleep", "relaxing sleep music"), TuplesKt.to("workout", "workout motivation songs"), TuplesKt.to("party", "party hits"), TuplesKt.to("chill", "chill vibes playlist"), TuplesKt.to("happy", "feel good songs"), TuplesKt.to("sad", "sad songs playlist"), TuplesKt.to(GirlfriendMode.ROMANTIC, "romantic songs"), TuplesKt.to("morning", "morning acoustic songs"));
 
     private BrainMedia() {
@@ -257,7 +257,7 @@ public final class BrainMedia {
                     if (packageName == null) {
                         packageName = "";
                     }
-                    boolean isYt = StringsKt.contains$default((CharSequence) packageName, (CharSequence) "youtube", false, 2, (Object) null);
+                    boolean isYt = KtCompat.contains$default((CharSequence) packageName, (CharSequence) "youtube", false, 2, (Object) null);
                     boolean playing = st.getState() == 3;
                     if (pick2 == null || (isYt && playing)) {
                         pick2 = s;
@@ -341,7 +341,7 @@ public final class BrainMedia {
                 string = "";
             }
             String pkg = string;
-            if (!StringsKt.contains$default((CharSequence) pkg, (CharSequence) "youtube", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) pkg, (CharSequence) "youtube", false, 2, (Object) null)) {
                 return null;
             }
             DisplayMetrics dm = svc.getResources().getDisplayMetrics();

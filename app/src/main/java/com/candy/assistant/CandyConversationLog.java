@@ -40,7 +40,7 @@ public final class CandyConversationLog {
         Intrinsics.checkNotNullParameter(c, "c");
         Intrinsics.checkNotNullParameter(role, "role");
         Intrinsics.checkNotNullParameter(text, "text");
-        String t = StringsKt.take(StringsKt.trim((CharSequence) StringsKt.replace$default(StringsKt.replace$default(text, "\n", " ", false, 4, (Object) null), "\r", " ", false, 4, (Object) null)).toString(), WhiteboardState.MAX_OPS);
+        String t = StringsKt.take(StringsKt.trim((CharSequence) KtCompat.replace$default(KtCompat.replace$default(text, "\n", " ", false, 4, (Object) null), "\r", " ", false, 4, (Object) null)).toString(), WhiteboardState.MAX_OPS);
         if (StringsKt.isBlank(t)) {
             return;
         }
@@ -95,7 +95,7 @@ public final class CandyConversationLog {
             } catch (Exception e) {
                 old = new JSONArray();
             }
-            String summary = PRIVATE_RESULT.containsMatchIn(name) ? "" : StringsKt.take(StringsKt.trim((CharSequence) StringsKt.replace$default(StringsKt.replace$default(result, "\n", " ", false, 4, (Object) null), "\r", " ", false, 4, (Object) null)).toString(), 100);
+            String summary = PRIVATE_RESULT.containsMatchIn(name) ? "" : StringsKt.take(StringsKt.trim((CharSequence) KtCompat.replace$default(KtCompat.replace$default(result, "\n", " ", false, 4, (Object) null), "\r", " ", false, 4, (Object) null)).toString(), 100);
             long now = System.currentTimeMillis();
             JSONObject last = old.optJSONObject(old.length() - 1);
             if (last != null && Intrinsics.areEqual(last.optString("name"), name) && Intrinsics.areEqual(last.optString("sum"), summary) && now - last.optLong("ts") < 5000) {
@@ -327,7 +327,7 @@ public final class CandyConversationLog {
         } while (Intrinsics.areEqual(((Triple) element$iv).getFirst(), "user"));
         Triple<String, String, Long> triple2 = (Triple) element$iv;
         if (triple2 != null) {
-            sb.append("Your last reply was: \"").append(StringsKt.replace$default(StringsKt.take(triple2.getSecond(), 160), Typography.quote, ' ', false, 4, (Object) null)).append("\" -> do not say the same thing again.\n");
+            sb.append("Your last reply was: \"").append(KtCompat.replace$default(StringsKt.take(triple2.getSecond(), 160), Typography.quote, ' ', false, 4, (Object) null)).append("\" -> do not say the same thing again.\n");
         }
         ListIterator<Triple<String, String, Long>> listIterator2 = listTurns.listIterator(listTurns.size());
         while (true) {
@@ -344,7 +344,7 @@ public final class CandyConversationLog {
         }
         Triple<String, String, Long> triple3 = (Triple) element$iv2;
         if (triple3 != null && now - triple3.getThird().longValue() < 7200000 && isGreeting(triple3.getSecond())) {
-            sb.append("GREETING GUARD: user ne ").append(ago(now - triple3.getThird().longValue())).append(" sirf greeting bola tha (").append(StringsKt.replace$default(StringsKt.take(triple3.getSecond(), 30), Typography.quote, ' ', false, 4, (Object) null)).append("). Agar wo phir hi/hello/hey bole to wahi purana jawab bilkul mat dohrao: chhota, naye shabdon me, jaise 'haan haan, sun rahi hu... bolo na kya karna hai?', aur seedha kaam ki taraf jao.\n");
+            sb.append("GREETING GUARD: user ne ").append(ago(now - triple3.getThird().longValue())).append(" sirf greeting bola tha (").append(KtCompat.replace$default(StringsKt.take(triple3.getSecond(), 30), Typography.quote, ' ', false, 4, (Object) null)).append("). Agar wo phir hi/hello/hey bole to wahi purana jawab bilkul mat dohrao: chhota, naye shabdon me, jaise 'haan haan, sun rahi hu... bolo na kya karna hai?', aur seedha kaam ki taraf jao.\n");
         }
         sb.append(toolBlock$default(this, c, 0, 2, null));
         sb.append("CONTINUITY RULE: you are CONTINUING one relationship, not starting fresh. If the user talked to you within the last few minutes (even only a \"hello\"), never answer with the same greeting again: acknowledge it naturally (for example \"arre abhi toh bola tha na... haan bolo\") and go straight to what he wants. Continue unfinished topics from the conversation above instead of asking everything again.\n");

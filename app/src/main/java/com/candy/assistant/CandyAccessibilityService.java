@@ -76,23 +76,23 @@ public final class CandyAccessibilityService extends AccessibilityService {
     private final Runnable evaluateRunnable = new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$$ExternalSyntheticLambda5
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.evaluateForeground();
+            CandyAccessibilityService.this.evaluateForeground();
         }
     };
     private final Runnable pollRunnable = new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$pollRunnable$1
         @Override // java.lang.Runnable
         public void run() {
-            this.this$0.pollScheduled = false;
-            if (CandyAccessibilityService.INSTANCE.getInstance() == this.this$0 && this.this$0.isCandySessionActive()) {
-                this.this$0.evaluateForeground();
-                this.this$0.ensurePoll();
+            CandyAccessibilityService.this.pollScheduled = false;
+            if (CandyAccessibilityService.INSTANCE.getInstance() == CandyAccessibilityService.this && CandyAccessibilityService.this.isCandySessionActive()) {
+                CandyAccessibilityService.this.evaluateForeground();
+                CandyAccessibilityService.this.ensurePoll();
             }
         }
     };
     private final SharedPreferences.OnSharedPreferenceChangeListener sessionListener = new SharedPreferences.OnSharedPreferenceChangeListener() { // from class: com.candy.assistant.CandyAccessibilityService$$ExternalSyntheticLambda6
         @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener
         public final void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String str) {
-            CandyAccessibilityService.sessionListener$lambda$2(this.f$0, sharedPreferences, str);
+            CandyAccessibilityService.sessionListener$lambda$2(CandyAccessibilityService.this, sharedPreferences, str);
         }
     };
     private final AtomicBoolean patternBusy = new AtomicBoolean(false);
@@ -183,7 +183,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 if (string == null) {
                     string = "";
                 }
-                Iterable $this$filter$iv2 = StringsKt.split$default((CharSequence) string, new char[]{':'}, false, 0, 6, (Object) null);
+                Iterable $this$filter$iv2 = KtCompat.split$default((CharSequence) string, new char[]{':'}, false, 0, 6, (Object) null);
                 Collection destination$iv$iv = new ArrayList();
                 for (Object element$iv$iv : $this$filter$iv2) {
                     String it = (String) element$iv$iv;
@@ -196,11 +196,11 @@ public final class CandyAccessibilityService extends AccessibilityService {
                             $this$filter$iv = $this$filter$iv2;
                             now = now2;
                             try {
-                                if (StringsKt.startsWith$default(it, app.getPackageName() + "/", false, 2, (Object) null)) {
+                                if (KtCompat.startsWith$default(it, app.getPackageName() + "/", false, 2, (Object) null)) {
                                     try {
                                         z2 = false;
                                         try {
-                                            if (!StringsKt.contains$default((CharSequence) it, (CharSequence) "CandyAccessibilityService", false, 2, (Object) null)) {
+                                            if (!KtCompat.contains$default((CharSequence) it, (CharSequence) "CandyAccessibilityService", false, 2, (Object) null)) {
                                             }
                                             if (z) {
                                                 destination$iv$iv.add(element$iv$iv);
@@ -237,13 +237,13 @@ public final class CandyAccessibilityService extends AccessibilityService {
                     }
                 }
                 List others = (List) destination$iv$iv;
-                Settings.Secure.putString(cr, "enabled_accessibility_services", CollectionsKt.joinToString$default(others, ":", null, null, 0, null, null, 62, null));
+                Settings.Secure.putString(cr, "enabled_accessibility_services", KtCompat.joinToString$default(others, ":", null, null, 0, null, null, 62, null));
                 Settings.Secure.putInt(cr, "accessibility_enabled", 1);
                 try {
                     Thread.sleep(500L);
                 } catch (InterruptedException e) {
                 }
-                Settings.Secure.putString(cr, "enabled_accessibility_services", CollectionsKt.joinToString$default(CollectionsKt.plus((Collection<? extends String>) others, me), ":", null, null, 0, null, null, 62, null));
+                Settings.Secure.putString(cr, "enabled_accessibility_services", KtCompat.joinToString$default(CollectionsKt.plus((Collection<? extends String>) others, me), ":", null, null, 0, null, null, 62, null));
                 long end = System.currentTimeMillis() + EnergyCoreView.ERROR_MS;
                 while (getInstance() == null && System.currentTimeMillis() < end) {
                     try {
@@ -304,7 +304,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         this$0.main.post(new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$$ExternalSyntheticLambda11
             @Override // java.lang.Runnable
             public final void run() {
-                CandyAccessibilityService.sessionListener$lambda$2$lambda$1(this.f$0);
+                CandyAccessibilityService.sessionListener$lambda$2$lambda$1(this$0);
             }
         });
     }
@@ -395,7 +395,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             return;
         }
         boolean z = true;
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"assist", "gemini", "bard", "robin", "hotword", "voiceinteraction"});
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"assist", "gemini", "bard", "robin", "hotword", "voiceinteraction"});
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it2 = $this$any$iv.iterator();
             do {
@@ -406,7 +406,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                     Object element$iv = it2.next();
                     it = (String) element$iv;
                 }
-            } while (!StringsKt.contains$default((CharSequence) cls, (CharSequence) it, false, 2, (Object) null));
+            } while (!KtCompat.contains$default((CharSequence) cls, (CharSequence) it, false, 2, (Object) null));
         } else {
             z = false;
         }
@@ -420,7 +420,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             this.main.post(new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$$ExternalSyntheticLambda9
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyAccessibilityService.maybeReplaceGemini$lambda$5(this.f$0);
+                    CandyAccessibilityService.maybeReplaceGemini$lambda$5(CandyAccessibilityService.this);
                 }
             });
         }
@@ -434,8 +434,12 @@ public final class CandyAccessibilityService extends AccessibilityService {
         }
         this$0.main.postDelayed(new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$$ExternalSyntheticLambda12
             @Override // java.lang.Runnable
-            public final void run() throws JSONException {
-                CandyAccessibilityService.maybeReplaceGemini$lambda$5$lambda$4(this.f$0);
+            public final void run() {
+                try {
+                CandyAccessibilityService.maybeReplaceGemini$lambda$5$lambda$4(this$0);
+                            } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
+                }
             }
         }, 250L);
     }
@@ -814,7 +818,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
     /* JADX WARN: Type inference failed for: r0v4, types: [android.graphics.Rect] */
     /* JADX WARN: Type inference failed for: r0v6 */
     private final Rect realScreenBounds() {
-        Rect rect = 0;
+        Rect rect = null;
         try {
             if (Build.VERSION.SDK_INT >= 30) {
                 Object systemService = getSystemService("window");
@@ -830,7 +834,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             return rect;
         } catch (Exception e) {
             DisplayMetrics displayMetrics2 = getResources().getDisplayMetrics();
-            return new Rect(rect, rect, displayMetrics2.widthPixels, displayMetrics2.heightPixels);
+            return new Rect(0, 0, displayMetrics2.widthPixels, displayMetrics2.heightPixels);
         }
     }
 
@@ -898,7 +902,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
         }
         String cls = lowerCase != null ? lowerCase : "";
-        boolean looksLikePattern = StringsKt.contains$default((CharSequence) id, (CharSequence) "lockpatternview", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "lock_pattern_view", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "patternview", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) cls, (CharSequence) "lockpatternview", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) cls, (CharSequence) "patternview", false, 2, (Object) null);
+        boolean looksLikePattern = KtCompat.contains$default((CharSequence) id, (CharSequence) "lockpatternview", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "lock_pattern_view", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "patternview", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) cls, (CharSequence) "lockpatternview", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) cls, (CharSequence) "patternview", false, 2, (Object) null);
         if (looksLikePattern) {
             var rect = new Rect();
             accessibilityNodeInfo.getBoundsInScreen(rect);
@@ -1158,7 +1162,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                             return Boolean.valueOf(CandyAccessibilityService.tapDigits$lambda$16(target, d, (AccessibilityNodeInfo) obj));
                         }
                     });
-                    if (target.element != 0) {
+                    if (target.element != null) {
                         break;
                     }
                 }
@@ -1194,13 +1198,13 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 clickable = false;
             }
         }
-        if ($target.element == 0) {
+        if ($target.element == null) {
             CharSequence text = n.getText();
             if (Intrinsics.areEqual(text != null ? text.toString() : null, $d) && clickable) {
                 $target.element = n;
             }
         }
-        return $target.element == 0;
+        return $target.element == null;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1221,7 +1225,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                         return Boolean.valueOf(CandyAccessibilityService.typeIntoLockField$lambda$17(field, (AccessibilityNodeInfo) obj));
                     }
                 });
-                if (field.element != 0) {
+                if (field.element != null) {
                     break;
                 }
             }
@@ -1241,13 +1245,13 @@ public final class CandyAccessibilityService extends AccessibilityService {
     public static final boolean typeIntoLockField$lambda$17(Ref.ObjectRef $field, AccessibilityNodeInfo n) {
         String string;
         Intrinsics.checkNotNullParameter(n, "n");
-        if ($field.element == 0) {
+        if ($field.element == null) {
             CharSequence className = n.getClassName();
-            if ((className == null || (string = className.toString()) == null || !StringsKt.contains$default((CharSequence) string, (CharSequence) "EditText", false, 2, (Object) null)) ? false : true) {
+            if ((className == null || (string = className.toString()) == null || !KtCompat.contains$default((CharSequence) string, (CharSequence) "EditText", false, 2, (Object) null)) ? false : true) {
                 $field.element = n;
             }
         }
-        return $field.element == 0;
+        return $field.element == null;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1268,7 +1272,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                         return Boolean.valueOf(CandyAccessibilityService.clickByText$lambda$19(target, labels, (AccessibilityNodeInfo) obj));
                     }
                 });
-                if (target.element != 0) {
+                if (target.element != null) {
                     break;
                 }
             }
@@ -1294,7 +1298,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         Intrinsics.checkNotNullParameter(n, "n");
         CharSequence text = n.getText();
         String t = (text == null || (string = text.toString()) == null) ? null : StringsKt.trim((CharSequence) string).toString();
-        if ($target.element == 0 && t != null && $labels.contains(t)) {
+        if ($target.element == null && t != null && $labels.contains(t)) {
             if (n.isClickable()) {
                 $target.element = n;
             } else {
@@ -1304,7 +1308,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 }
             }
         }
-        return $target.element == 0;
+        return $target.element == null;
     }
 
     public final String currentPackage() {
@@ -1361,7 +1365,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 return false;
             }
             String strCurrentPackage = currentPackage();
-            if (strCurrentPackage != null && StringsKt.startsWith$default(strCurrentPackage, prefix, false, 2, (Object) null)) {
+            if (strCurrentPackage != null && KtCompat.startsWith$default(strCurrentPackage, prefix, false, 2, (Object) null)) {
                 z = true;
             }
             if (z) {
@@ -1466,7 +1470,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                     return Boolean.valueOf(CandyAccessibilityService.findByText$lambda$21(q, exact, partial, (AccessibilityNodeInfo) obj));
                 }
             });
-            if (exact.element != 0) {
+            if (exact.element != null) {
                 break;
             }
         }
@@ -1496,7 +1500,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 $exact.element = node;
                 return false;
             }
-            if ($partial.element == 0 && StringsKt.contains$default((CharSequence) v, (CharSequence) $q, false, 2, (Object) null)) {
+            if ($partial.element == null && KtCompat.contains$default((CharSequence) v, (CharSequence) $q, false, 2, (Object) null)) {
                 $partial.element = node;
             }
         }
@@ -1536,7 +1540,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                     return Boolean.valueOf(CandyAccessibilityService.findEditable$lambda$23(found, (AccessibilityNodeInfo) obj));
                 }
             });
-            if (found.element != 0) {
+            if (found.element != null) {
                 break;
             }
         }
@@ -1764,8 +1768,8 @@ public final class CandyAccessibilityService extends AccessibilityService {
             return true;
         }
         String now = normTxt(currentTextOf(node));
-        if (now.length() >= want.length() * 2 && StringsKt.startsWith$default(now, want, false, 2, (Object) null)) {
-            if (StringsKt.replace$default(now, want, "", false, 4, (Object) null).length() == 0) {
+        if (now.length() >= want.length() * 2 && KtCompat.startsWith$default(now, want, false, 2, (Object) null)) {
+            if (KtCompat.replace$default(now, want, "", false, 4, (Object) null).length() == 0) {
                 Bundle a = new Bundle();
                 a.putCharSequence("ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE", text);
                 node.performAction(2097152, a);
@@ -1877,7 +1881,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                     return Boolean.valueOf(CandyAccessibilityService.findEditorLike$lambda$35(found, (AccessibilityNodeInfo) obj));
                 }
             });
-            if (found.element != 0) {
+            if (found.element != null) {
                 break;
             }
         }
@@ -1927,7 +1931,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             strCurrentPackage = "";
         }
         String pkg = strCurrentPackage;
-        boolean shortVideo = StringsKt.contains$default((CharSequence) pkg, (CharSequence) "instagram", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "youtube", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "facebook", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "musically", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "tiktok", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "snapchat", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "reel", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) pkg, (CharSequence) "shorts", false, 2, (Object) null) || screenHasShortsUi();
+        boolean shortVideo = KtCompat.contains$default((CharSequence) pkg, (CharSequence) "instagram", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "youtube", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "facebook", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "musically", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "tiktok", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "snapchat", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "reel", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) pkg, (CharSequence) "shorts", false, 2, (Object) null) || screenHasShortsUi();
         if (!shortVideo) {
             if (swipeScroll$default(this, dir, false, 0.0f, 0.0f, 0.0f, 30, null)) {
                 return true;
@@ -1942,7 +1946,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             }
             return nodeScroll(dir);
         }
-        List<Triple> tries = CollectionsKt.listOf((Object[]) new Triple[]{new Triple(true, TuplesKt.to(Float.valueOf(0.75f), Float.valueOf(0.25f)), Float.valueOf(0.5f)), new Triple(true, TuplesKt.to(Float.valueOf(0.85f), Float.valueOf(0.18f)), Float.valueOf(0.35f)), null, new Triple(false, TuplesKt.to(Float.valueOf(0.8f), Float.valueOf(0.3f)), Float.valueOf(0.62f))});
+        List<Triple> tries = CollectionsKt.listOf(new Triple[]{new Triple(true, TuplesKt.to(Float.valueOf(0.75f), Float.valueOf(0.25f)), Float.valueOf(0.5f)), new Triple(true, TuplesKt.to(Float.valueOf(0.85f), Float.valueOf(0.18f)), Float.valueOf(0.35f)), null, new Triple(false, TuplesKt.to(Float.valueOf(0.8f), Float.valueOf(0.3f)), Float.valueOf(0.62f))});
         for (Triple t : tries) {
             if (t == null) {
                 nodeScroll(dir);
@@ -1989,7 +1993,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         if (id == null) {
             id = "";
         }
-        if ((id.length() > 0) && n.isVisibleToUser() && (StringsKt.contains$default((CharSequence) id, (CharSequence) "reel", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "shorts", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "clips_viewer", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "clips_video", false, 2, (Object) null))) {
+        if ((id.length() > 0) && n.isVisibleToUser() && (KtCompat.contains$default((CharSequence) id, (CharSequence) "reel", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "shorts", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "clips_viewer", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "clips_video", false, 2, (Object) null))) {
             $hit.element = true;
         }
         return !$hit.element;
@@ -2255,7 +2259,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                 return Boolean.valueOf(CandyAccessibilityService.readScreen$lambda$41(seen, total, maxChars, (AccessibilityNodeInfo) obj));
             }
         });
-        return StringsKt.take(CollectionsKt.joinToString$default(seen, " | ", null, null, 0, null, null, 62, null), maxChars);
+        return StringsKt.take(KtCompat.joinToString$default(seen, " | ", null, null, 0, null, null, 62, null), maxChars);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

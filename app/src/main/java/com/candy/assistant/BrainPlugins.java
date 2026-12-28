@@ -58,7 +58,7 @@ public final class BrainPlugins {
     private static final String TOOL_PREFIX = "plug_";
     public static final BrainPlugins INSTANCE = new BrainPlugins();
     private static final String KEY = "plugins";
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to(KEY, SetsKt.setOf((Object[]) new String[]{"plugin_install", "plugin_list", "plugin_remove"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to(KEY, SetsKt.setOf(new String[]{"plugin_install", "plugin_list", "plugin_remove"})));
     private static final Regex NAME_RE = new Regex("^[a-z][a-z0-9_]{1,39}$");
     private static final Regex PARAM_RE = new Regex("^[a-zA-Z][a-zA-Z0-9_]{0,29}$");
     private static final Regex PH = new Regex("\\{([a-zA-Z][a-zA-Z0-9_]{0,29})\\}");
@@ -67,8 +67,8 @@ public final class BrainPlugins {
     private static final Regex PKG_RE = new Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$");
     private static final Regex TOOL_RE = new Regex("^[a-z][a-z0-9_]{2,60}$");
     private static final Regex GITHUB_BLOB_RE = new Regex("^https://github\\.com/([^/]+)/([^/]+)/blob/(.+)$");
-    private static final Set<String> ALLOWED_SCHEMES = SetsKt.setOf((Object[]) new String[]{"https", "tel", "mailto", "geo", "sms"});
-    private static final List<String> DENIED_INTENT_WORDS = CollectionsKt.listOf((Object[]) new String[]{"CALL", "DELETE", "UNINSTALL", "INSTALL", "REBOOT", "SHUTDOWN"});
+    private static final Set<String> ALLOWED_SCHEMES = SetsKt.setOf(new String[]{"https", "tel", "mailto", "geo", "sms"});
+    private static final List<String> DENIED_INTENT_WORDS = CollectionsKt.listOf(new String[]{"CALL", "DELETE", "UNINSTALL", "INSTALL", "REBOOT", "SHUTDOWN"});
     private static final Object lock = new Object();
     private static volatile Map<String, ? extends JSONObject> byTool = MapsKt.emptyMap();
 
@@ -79,7 +79,7 @@ public final class BrainPlugins {
             return BrainPlugins.client_delegate$lambda$0();
         }
     });
-    private static final MediaType JSON_TYPE = MediaType.INSTANCE.get("application/json; charset=utf-8");
+    private static final MediaType JSON_TYPE = MediaType.Companion.get("application/json; charset=utf-8");
 
     private BrainPlugins() {
     }
@@ -114,7 +114,7 @@ public final class BrainPlugins {
     public final boolean owns(String name) {
         Intrinsics.checkNotNullParameter(name, "name");
         try {
-            return StringsKt.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null) && byTool.containsKey(name);
+            return KtCompat.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null) && byTool.containsKey(name);
         } catch (Throwable th) {
             return false;
         }
@@ -157,7 +157,7 @@ public final class BrainPlugins {
                         String strOptString = args.optString("source");
                         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                         actionResultFail = install(c, StringsKt.trim((CharSequence) strOptString).toString());
-                    } else if (StringsKt.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
+                    } else if (KtCompat.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
                         actionResultFail = fail("Ye plugin tool nahi mila: " + name);
                     } else {
                         actionResultFail = runPlugin(c, name, args);
@@ -168,7 +168,7 @@ public final class BrainPlugins {
                         String strOptString2 = args.optString("name");
                         Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
                         actionResultFail = remove(c, StringsKt.trim((CharSequence) strOptString2).toString());
-                    } else if (StringsKt.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
+                    } else if (KtCompat.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
                         actionResultFail = fail("Ye plugin tool nahi mila: " + name);
                     } else {
                         actionResultFail = runPlugin(c, name, args);
@@ -177,14 +177,14 @@ public final class BrainPlugins {
                 case 897221162:
                     if (name.equals("plugin_list")) {
                         actionResultFail = list(c);
-                    } else if (StringsKt.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
+                    } else if (KtCompat.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
                         actionResultFail = fail("Ye plugin tool nahi mila: " + name);
                     } else {
                         actionResultFail = runPlugin(c, name, args);
                     }
                     break;
                 default:
-                    if (StringsKt.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
+                    if (KtCompat.startsWith$default(name, TOOL_PREFIX, false, 2, (Object) null)) {
                         actionResultFail = fail("Ye plugin tool nahi mila: " + name);
                     } else {
                         actionResultFail = runPlugin(c, name, args);
@@ -202,7 +202,7 @@ public final class BrainPlugins {
     }
 
     private final List<JSONObject> staticDecls() {
-        return CollectionsKt.listOf((Object[]) new JSONObject[]{BrainCore.INSTANCE.decl("plugin_install", "Naya plugin install karo (https JSON link ya JSON text). Fingerprint/PIN lagega.", new JSONObject().put("source", BrainCore.INSTANCE.str("https link ya JSON text")), CollectionsKt.listOf("source")), BrainCore.decl$default(BrainCore.INSTANCE, "plugin_list", "Installed plugins ki list batao.", null, null, 12, null), BrainCore.INSTANCE.decl("plugin_remove", "Installed plugin hatao (naam se).", new JSONObject().put("name", BrainCore.INSTANCE.str("Plugin ka naam")), CollectionsKt.listOf("name"))});
+        return CollectionsKt.listOf(new JSONObject[]{BrainCore.INSTANCE.decl("plugin_install", "Naya plugin install karo (https JSON link ya JSON text). Fingerprint/PIN lagega.", new JSONObject().put("source", BrainCore.INSTANCE.str("https link ya JSON text")), CollectionsKt.listOf("source")), BrainCore.decl$default(BrainCore.INSTANCE, "plugin_list", "Installed plugins ki list batao.", null, null, 12, null), BrainCore.INSTANCE.decl("plugin_remove", "Installed plugin hatao (naam se).", new JSONObject().put("name", BrainCore.INSTANCE.str("Plugin ka naam")), CollectionsKt.listOf("name"))});
     }
 
     private final JSONObject dynamicDecl(JSONObject o) throws JSONException {
@@ -249,11 +249,11 @@ public final class BrainPlugins {
         if (!AuthGate.INSTANCE.require(c, "Plugin install karna")) {
             return fail("Fingerprint/PIN verify nahi hua, isliye plugin install NAHI hua. User ko batao.");
         }
-        if (StringsKt.startsWith$default(source, "{", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(source, "{", false, 2, (Object) null)) {
             text = source;
         } else {
             String url = toRawUrl(source);
-            if (!StringsKt.startsWith$default(url, "https://", false, 2, (Object) null)) {
+            if (!KtCompat.startsWith$default(url, "https://", false, 2, (Object) null)) {
                 return fail("source ek https link ya JSON text hona chahiye.");
             }
             text = fetchText(url);
@@ -453,7 +453,7 @@ public final class BrainPlugins {
         String strOptString = action.optString("url");
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         String url = fill(strOptString, values, true);
-        HttpUrl parsed = HttpUrl.INSTANCE.parse(url);
+        HttpUrl parsed = HttpUrl.Companion.parse(url);
         if (parsed == null) {
             return fail("Plugin '" + name + "' ka URL bana hi nahi.");
         }
@@ -462,7 +462,7 @@ public final class BrainPlugins {
         }
         Request.Builder rb = new Request.Builder().url(parsed);
         if (Intrinsics.areEqual(method, "POST")) {
-            RequestBody.Companion companion = RequestBody.INSTANCE;
+            RequestBody.Companion companion = RequestBody.Companion;
             String strOptString2 = action.optString("body");
             Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
             rb.post(companion.create(fill(strOptString2, values, false), JSON_TYPE));
@@ -539,7 +539,7 @@ public final class BrainPlugins {
         String strOptString = action.optString("uri");
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         String uri = fill(strOptString, values, true);
-        String scheme = StringsKt.substringBefore$default(uri, ':', (String) null, 2, (Object) null).toLowerCase(Locale.ROOT);
+        String scheme = KtCompat.substringBefore$default(uri, ':', (String) null, 2, (Object) null).toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(scheme, "toLowerCase(...)");
         if (!ALLOWED_SCHEMES.contains(scheme)) {
             return fail("Plugin '" + name + "': link scheme allowed nahi (" + scheme + ").");
@@ -577,8 +577,8 @@ public final class BrainPlugins {
                 final String tool = s.optString("tool");
                 Regex regex = TOOL_RE;
                 Intrinsics.checkNotNull(tool);
-                if (regex.matches(tool) && !StringsKt.startsWith$default(tool, TOOL_PREFIX, false, 2, (Object) null)) {
-                    if (!StringsKt.startsWith$default(tool, "plugin_", false, 2, (Object) null)) {
+                if (regex.matches(tool) && !KtCompat.startsWith$default(tool, TOOL_PREFIX, false, 2, (Object) null)) {
+                    if (!KtCompat.startsWith$default(tool, "plugin_", false, 2, (Object) null)) {
                         JSONObject tpl = s.optJSONObject("args");
                         if (tpl == null) {
                             tpl = new JSONObject();
@@ -755,7 +755,7 @@ public final class BrainPlugins {
                 if (!regex.matches(k)) {
                     return "header naam galat: " + k;
                 }
-                Set of = SetsKt.setOf((Object[]) new String[]{"host", "content-length", "transfer-encoding"});
+                Set of = SetsKt.setOf(new String[]{"host", "content-length", "transfer-encoding"});
                 String lowerCase = k.toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
                 if (of.contains(lowerCase)) {
@@ -764,7 +764,7 @@ public final class BrainPlugins {
                 String v = h.optString(k);
                 if (v.length() <= 500) {
                     Intrinsics.checkNotNull(v);
-                    if (!StringsKt.contains$default((CharSequence) v, '\r', false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) v, '\n', false, 2, (Object) null)) {
+                    if (!KtCompat.contains$default((CharSequence) v, '\r', false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) v, '\n', false, 2, (Object) null)) {
                         String pe2 = unknownPlaceholder(v, params);
                         if (pe2 != null) {
                             return pe2;
@@ -789,7 +789,7 @@ public final class BrainPlugins {
         if (StringsKt.isBlank(uri) || uri.length() > 500) {
             return "uri chahiye (max 500 chars)";
         }
-        String scheme = StringsKt.substringBefore$default(uri, ':', (String) null, 2, (Object) null).toLowerCase(Locale.ROOT);
+        String scheme = KtCompat.substringBefore$default(uri, ':', (String) null, 2, (Object) null).toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(scheme, "toLowerCase(...)");
         if (!ALLOWED_SCHEMES.contains(scheme)) {
             return "uri scheme sirf https, tel, mailto, geo ya sms ho sakti hai";
@@ -827,7 +827,7 @@ public final class BrainPlugins {
             if (!regex.matches(tool)) {
                 return "step tool naam galat: " + tool;
             }
-            if (StringsKt.startsWith$default(tool, TOOL_PREFIX, false, 2, (Object) null) || StringsKt.startsWith$default(tool, "plugin_", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(tool, TOOL_PREFIX, false, 2, (Object) null) || KtCompat.startsWith$default(tool, "plugin_", false, 2, (Object) null)) {
                 return "plugin ke andar plugin tool nahi chal sakta";
             }
             JSONObject args = s.optJSONObject("args");
@@ -851,16 +851,16 @@ public final class BrainPlugins {
         if (StringsKt.isBlank(url) || url.length() > 500) {
             return "url chahiye (max 500 chars)";
         }
-        if (!StringsKt.startsWith$default(url, "https://", false, 2, (Object) null)) {
+        if (!KtCompat.startsWith$default(url, "https://", false, 2, (Object) null)) {
             return "URL sirf https:// se shuru hona chahiye";
         }
         String strSubstring = url.substring(8);
         Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
-        String authority = StringsKt.substringBefore$default(StringsKt.substringBefore$default(StringsKt.substringBefore$default(strSubstring, '/', (String) null, 2, (Object) null), '?', (String) null, 2, (Object) null), '#', (String) null, 2, (Object) null);
-        if (StringsKt.contains$default((CharSequence) authority, '{', false, 2, (Object) null) || StringsKt.contains$default((CharSequence) authority, '}', false, 2, (Object) null)) {
+        String authority = KtCompat.substringBefore$default(KtCompat.substringBefore$default(KtCompat.substringBefore$default(strSubstring, '/', (String) null, 2, (Object) null), '?', (String) null, 2, (Object) null), '#', (String) null, 2, (Object) null);
+        if (KtCompat.contains$default((CharSequence) authority, '{', false, 2, (Object) null) || KtCompat.contains$default((CharSequence) authority, '}', false, 2, (Object) null)) {
             return "host me placeholder allowed nahi";
         }
-        HttpUrl probe = HttpUrl.INSTANCE.parse(PH.replace(url, new Function1() { // from class: com.candy.assistant.BrainPlugins$$ExternalSyntheticLambda0
+        HttpUrl probe = HttpUrl.Companion.parse(PH.replace(url, new Function1() { // from class: com.candy.assistant.BrainPlugins$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return BrainPlugins.checkUrl$lambda$5((MatchResult) obj);
@@ -879,7 +879,7 @@ public final class BrainPlugins {
     }
 
     private final String unknownPlaceholder(String s, Set<String> params) {
-        for (MatchResult m : Regex.findAll$default(PH, s, 0, 2, null)) {
+        for (MatchResult m : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(PH, s, 0, 2, null))) {
             String n = m.getGroupValues().get(1);
             if (!params.contains(n)) {
                 return "placeholder {" + n + "} ka param nahi hai";
@@ -893,10 +893,10 @@ public final class BrainPlugins {
         String lowerCase = host.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
         String h = StringsKt.trim(lowerCase, '.');
-        if ((h.length() == 0) || Intrinsics.areEqual(h, "localhost") || StringsKt.endsWith$default(h, ".localhost", false, 2, (Object) null) || StringsKt.endsWith$default(h, ".local", false, 2, (Object) null) || StringsKt.endsWith$default(h, ".internal", false, 2, (Object) null) || StringsKt.endsWith$default(h, ".lan", false, 2, (Object) null) || StringsKt.endsWith$default(h, ".home.arpa", false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) h, '.', false, 2, (Object) null) || StringsKt.contains$default((CharSequence) h, ':', false, 2, (Object) null)) {
+        if ((h.length() == 0) || Intrinsics.areEqual(h, "localhost") || KtCompat.endsWith$default(h, ".localhost", false, 2, (Object) null) || KtCompat.endsWith$default(h, ".local", false, 2, (Object) null) || KtCompat.endsWith$default(h, ".internal", false, 2, (Object) null) || KtCompat.endsWith$default(h, ".lan", false, 2, (Object) null) || KtCompat.endsWith$default(h, ".home.arpa", false, 2, (Object) null) || !KtCompat.contains$default((CharSequence) h, '.', false, 2, (Object) null) || KtCompat.contains$default((CharSequence) h, ':', false, 2, (Object) null)) {
             return false;
         }
-        List parts = StringsKt.split$default((CharSequence) h, new char[]{'.'}, false, 0, 6, (Object) null);
+        List parts = KtCompat.split$default((CharSequence) h, new char[]{'.'}, false, 0, 6, (Object) null);
         if (parts.size() == 4) {
             List $this$all$iv = parts;
             if (!($this$all$iv instanceof Collection) || !$this$all$iv.isEmpty()) {
@@ -953,7 +953,7 @@ public final class BrainPlugins {
         }
         for (Object element$iv : $this$any$iv) {
             String it = (String) element$iv;
-            if (StringsKt.contains$default((CharSequence) up, (CharSequence) it, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) up, (CharSequence) it, false, 2, (Object) null)) {
                 return true;
             }
         }
@@ -981,12 +981,12 @@ public final class BrainPlugins {
         }
         String strEncode = URLEncoder.encode(v, "UTF-8");
         Intrinsics.checkNotNullExpressionValue(strEncode, "encode(...)");
-        return StringsKt.replace$default(strEncode, "+", "%20", false, 4, (Object) null);
+        return KtCompat.replace$default(strEncode, "+", "%20", false, 4, (Object) null);
     }
 
     private final String fetchText(String url) throws IOException {
         BufferedSource src;
-        HttpUrl parsed = HttpUrl.INSTANCE.parse(url);
+        HttpUrl parsed = HttpUrl.Companion.parse(url);
         if (parsed == null) {
             throw new IllegalStateException("link galat hai");
         }
@@ -1027,7 +1027,7 @@ public final class BrainPlugins {
     }
 
     private final String toRawUrl(String u) {
-        MatchResult m = Regex.find$default(GITHUB_BLOB_RE, u, 0, 2, null);
+        MatchResult m = KtCompat.find$default(GITHUB_BLOB_RE, u, 0, 2, null);
         if (m == null) {
             return u;
         }
@@ -1044,7 +1044,7 @@ public final class BrainPlugins {
             case "intent":
                 String strOptString2 = a.optString("uri");
                 Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
-                return "link/app khole: " + StringsKt.take(StringsKt.substringBefore$default(strOptString2, '?', (String) null, 2, (Object) null), 120);
+                return "link/app khole: " + StringsKt.take(KtCompat.substringBefore$default(strOptString2, '?', (String) null, 2, (Object) null), 120);
             case "http":
                 JSONObject jSONObjectOptJSONObject = a.optJSONObject("headers");
                 int hc = jSONObjectOptJSONObject != null ? jSONObjectOptJSONObject.length() : 0;
@@ -1052,7 +1052,7 @@ public final class BrainPlugins {
                 String strOptString3 = a.optString("method");
                 String strOptString4 = a.optString("url");
                 Intrinsics.checkNotNullExpressionValue(strOptString4, "optString(...)");
-                return strOptString3 + " " + StringsKt.take(StringsKt.substringBefore$default(strOptString4, '?', (String) null, 2, (Object) null), 160) + hdr;
+                return strOptString3 + " " + StringsKt.take(KtCompat.substringBefore$default(strOptString4, '?', (String) null, 2, (Object) null), 160) + hdr;
             case "chain":
                 JSONArray steps = a.optJSONArray("steps");
                 if (steps == null) {
@@ -1066,7 +1066,7 @@ public final class BrainPlugins {
                         names.add(it.optString("tool"));
                     }
                 }
-                return "Candy tools chalao: " + CollectionsKt.joinToString$default(names, " -> ", null, null, 0, null, null, 62, null);
+                return "Candy tools chalao: " + KtCompat.joinToString$default(names, " -> ", null, null, 0, null, null, 62, null);
             default:
                 return "?";
         }
@@ -1085,7 +1085,7 @@ public final class BrainPlugins {
                 parts.add(p.optString("name") + " (" + p.optString("type") + (p.optBoolean("required", false) ? ", required" : "") + ")");
             }
         }
-        return CollectionsKt.joinToString$default(parts, ", ", null, null, 0, null, null, 62, null);
+        return KtCompat.joinToString$default(parts, ", ", null, null, 0, null, null, 62, null);
     }
 
     private final ActionResult ok(String msg) {

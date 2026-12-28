@@ -36,7 +36,7 @@ public final class BrainRegistry {
             return BrainRegistry.MODS_delegate$lambda$39();
         }
     });
-    private static final Set<String> CORE = SetsKt.setOf((Object[]) new String[]{"agents", "memory", "scheduler", "web", "accessibility", "support"});
+    private static final Set<String> CORE = SetsKt.setOf(new String[]{"agents", "memory", "scheduler", "web", "accessibility", "support"});
 
     private BrainRegistry() {
     }
@@ -103,7 +103,7 @@ public final class BrainRegistry {
     public static final List MODS_delegate$lambda$39() {
         int i = 8;
         DefaultConstructorMarker defaultConstructorMarker = null;
-        return CollectionsKt.listOf((Object[]) new Mod[]{new Mod(BrainAgents.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda0
+        return CollectionsKt.listOf(new Mod[]{new Mod(BrainAgents.INSTANCE.getCATEGORIES(), new Function0() { // from class: com.candy.assistant.BrainRegistry$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return BrainRegistry.MODS_delegate$lambda$39$lambda$0();
@@ -577,7 +577,7 @@ public final class BrainRegistry {
     }
 
     private final String categoryOf(String name) {
-        if (StringsKt.startsWith$default(name, "plug_", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(name, "plug_", false, 2, (Object) null)) {
             return "plugins";
         }
         for (Mod m : getMODS()) {
@@ -710,7 +710,7 @@ public final class BrainRegistry {
         if (parts.isEmpty()) {
             return "";
         }
-        return "\n\n" + CollectionsKt.joinToString$default(parts, "\n", null, null, 0, null, null, 62, null);
+        return "\n\n" + KtCompat.joinToString$default(parts, "\n", null, null, 0, null, null, 62, null);
     }
 
     private static final void dynamicPrompt$add(ArrayList<String> arrayList, Function0<String> function0) {

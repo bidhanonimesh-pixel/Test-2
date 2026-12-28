@@ -60,13 +60,13 @@ public final class CandyOverlayService extends Service {
     private final SharedPreferences.OnSharedPreferenceChangeListener sessionListener = new SharedPreferences.OnSharedPreferenceChangeListener() { // from class: com.candy.assistant.CandyOverlayService$$ExternalSyntheticLambda0
         @Override // android.content.SharedPreferences.OnSharedPreferenceChangeListener
         public final void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String str) {
-            CandyOverlayService.sessionListener$lambda$1(this.f$0, sharedPreferences, str);
+            CandyOverlayService.sessionListener$lambda$1(CandyOverlayService.this, sharedPreferences, str);
         }
     };
     private final Runnable endRunnable = new Runnable() { // from class: com.candy.assistant.CandyOverlayService$$ExternalSyntheticLambda1
         @Override // java.lang.Runnable
         public final void run() {
-            CandyOverlayService.endRunnable$lambda$2(this.f$0);
+            CandyOverlayService.endRunnable$lambda$2(CandyOverlayService.this);
         }
     };
 
@@ -158,7 +158,7 @@ public final class CandyOverlayService extends Service {
             this$0.handler.post(new Runnable() { // from class: com.candy.assistant.CandyOverlayService$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyOverlayService.sessionListener$lambda$1$lambda$0(this.f$0);
+                    CandyOverlayService.sessionListener$lambda$1$lambda$0(this$0);
                 }
             });
         }

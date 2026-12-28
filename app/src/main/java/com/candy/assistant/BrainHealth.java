@@ -45,7 +45,7 @@ import org.json.JSONObject;
 public final class BrainHealth {
     public static final String PROMPT = "\n\nPHONE HEALTH: 'phone slow kyun hai', 'phone ki health', 'battery/RAM/storage kaisa hai' -> system_health. 'Storage me kya jagah le raha hai' -> storage_report. CANDY crash/voice/phone-control issue -> candy_reliability_report. User explicitly says recover/reconnect Candy voice -> candy_safe_recover. Result ka verdict 2-3 chhote vakyon me batao.";
     public static final BrainHealth INSTANCE = new BrainHealth();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("health", SetsKt.setOf((Object[]) new String[]{"system_health", "storage_report"})), TuplesKt.to("reliability", SetsKt.setOf((Object[]) new String[]{"candy_reliability_report", "candy_safe_recover"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("health", SetsKt.setOf(new String[]{"system_health", "storage_report"})), TuplesKt.to("reliability", SetsKt.setOf(new String[]{"candy_reliability_report", "candy_safe_recover"})));
 
     private BrainHealth() {
     }
@@ -141,7 +141,7 @@ public final class BrainHealth {
         sb.append("Last crash log: ").append(str4 == null || StringsKt.isBlank(str4) ? "none pending" : "available (" + crash.length() + " chars)").append('\n');
         String str5 = crash;
         if (!(str5 == null || StringsKt.isBlank(str5))) {
-            String tail = StringsKt.take(CollectionsKt.joinToString$default(CollectionsKt.takeLast(SequencesKt.toList(SequencesKt.filter(StringsKt.lineSequence(crash), new Function1() { // from class: com.candy.assistant.BrainHealth$$ExternalSyntheticLambda0
+            String tail = StringsKt.take(KtCompat.joinToString$default(CollectionsKt.takeLast(SequencesKt.toList(SequencesKt.filter(StringsKt.lineSequence(crash), new Function1() { // from class: com.candy.assistant.BrainHealth$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return Boolean.valueOf(BrainHealth.reliability$lambda$1((String) obj));
@@ -321,7 +321,7 @@ public final class BrainHealth {
                 } catch (Throwable th) {
                     net = "pata nahi (permission)";
                     sb.append("Network: ").append(net).append('\n');
-                    if (StringsKt.startsWith$default(net, "internet nahi", false, 2, (Object) null)) {
+                    if (KtCompat.startsWith$default(net, "internet nahi", false, 2, (Object) null)) {
                         issues.add("internet nahi hai");
                     }
                     long up = SystemClock.elapsedRealtime() / ((long) 1000);
@@ -372,7 +372,7 @@ public final class BrainHealth {
         } catch (Throwable th3) {
         }
         sb.append("Network: ").append(net).append('\n');
-        if (StringsKt.startsWith$default(net, "internet nahi", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(net, "internet nahi", false, 2, (Object) null)) {
             issues.add("internet nahi hai");
         }
         long up2 = SystemClock.elapsedRealtime() / ((long) 1000);
@@ -495,7 +495,7 @@ public final class BrainHealth {
             List<Pair> top = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainHealth$storage$$inlined$sortedByDescending$1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.util.Comparator
-                public final int compare(T t, T t2) {
+                public final int compare(Object t, Object t2) {
                     Pair it4 = (Pair) t2;
                     Long l = (Long) it4.getSecond();
                     Pair it5 = (Pair) t;

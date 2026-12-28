@@ -77,8 +77,8 @@ public final class BrainLife {
     private static volatile Context appCtx;
     private static volatile boolean watching;
     public static final BrainLife INSTANCE = new BrainLife();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("clipboard", SetsKt.setOf((Object[]) new String[]{"clipboard_read", "clipboard_history", "clipboard_clear", "clipboard_write"})), TuplesKt.to("email", SetsKt.setOf((Object[]) new String[]{"email_unread", "email_send", "email_reply", "email_search"})), TuplesKt.to("expenses", SetsKt.setOf((Object[]) new String[]{"expenses_scan", "spend_report"})));
-    private static final Set<String> MAIL_PACKAGES = SetsKt.setOf((Object[]) new String[]{"com.google.android.gm", "com.google.android.gm.lite", "com.microsoft.office.outlook", "com.yahoo.mobile.client.android.mail", "ch.protonmail.android", "com.samsung.android.email.provider"});
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("clipboard", SetsKt.setOf(new String[]{"clipboard_read", "clipboard_history", "clipboard_clear", "clipboard_write"})), TuplesKt.to("email", SetsKt.setOf(new String[]{"email_unread", "email_send", "email_reply", "email_search"})), TuplesKt.to("expenses", SetsKt.setOf(new String[]{"expenses_scan", "spend_report"})));
+    private static final Set<String> MAIL_PACKAGES = SetsKt.setOf(new String[]{"com.google.android.gm", "com.google.android.gm.lite", "com.microsoft.office.outlook", "com.yahoo.mobile.client.android.mail", "ch.protonmail.android", "com.samsung.android.email.provider"});
     private static final Object clipLock = new Object();
     private static final Object readLock = new Object();
     private static final ClipboardManager.OnPrimaryClipChangedListener clipListener = new ClipboardManager.OnPrimaryClipChangedListener() { // from class: com.candy.assistant.BrainLife$$ExternalSyntheticLambda2
@@ -98,8 +98,8 @@ public final class BrainLife {
     private static final Regex OTP_RE = new Regex("(?i)\\b(otp|one time password|do not share|never share)\\b");
     private static final Regex MERCH_RE = new Regex("(?i)\\b(?:paid to|sent to|payment to|towards|at|to|from|info:?|merchant:?)\\s+([A-Za-z0-9&._' -]{2,40})");
     private static final Regex MERCH_CUT_RE = new Regex("(?i)\\s+(?:via|on|ref|using|upi|txn|from|for|a/c|acct|card|dated|with|bal)\\b|[.,;]");
-    private static final Set<String> BAD_MERCH = SetsKt.setOf((Object[]) new String[]{"your a/c", "a/c", "account", "bank", "card", "your account", "upi", "unknown"});
-    private static final List<Pair<String, Regex>> CAT_RULES = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("food", INSTANCE.rule("zomato", "swiggy", "restaurant", "cafe", "chai", "coffee", "dominos", "pizza", "burger", "mcdonald", "kfc", "starbucks", "biryani", "bakery", "food")), TuplesKt.to("groceries", INSTANCE.rule("blinkit", "zepto", "bigbasket", "dmart", "instamart", "grocery", "supermarket", "kirana", "more retail")), TuplesKt.to("transport", INSTANCE.rule("uber", "ola", "rapido", "metro", "irctc", "petrol", "diesel", "fuel", "hpcl", "bpcl", "iocl", "indian oil", "parking", "fastag", "railway")), TuplesKt.to("shopping", INSTANCE.rule("amazon", "flipkart", "myntra", "ajio", "meesho", "nykaa", "shop", "store")), TuplesKt.to("bills", INSTANCE.rule("electricity", "bescom", "recharge", "airtel", "jio", "vodafone", "bsnl", "broadband", "bill", "insurance", "emi", "loan", "rent")), TuplesKt.to("entertainment", INSTANCE.rule("netflix", "prime video", "hotstar", "spotify", "bookmyshow", "movie", "youtube", "inox", "pvr")), TuplesKt.to("health", INSTANCE.rule("pharmacy", "medical", "apollo", "hospital", "clinic", "medplus", "1mg", "netmeds", "doctor")), TuplesKt.to("travel", INSTANCE.rule("makemytrip", "goibibo", "indigo", "flight", "agoda", "oyo", "yatra", "cleartrip"))});
+    private static final Set<String> BAD_MERCH = SetsKt.setOf(new String[]{"your a/c", "a/c", "account", "bank", "card", "your account", "upi", "unknown"});
+    private static final List<Pair<String, Regex>> CAT_RULES = CollectionsKt.listOf(new Pair[]{TuplesKt.to("food", INSTANCE.rule("zomato", "swiggy", "restaurant", "cafe", "chai", "coffee", "dominos", "pizza", "burger", "mcdonald", "kfc", "starbucks", "biryani", "bakery", "food")), TuplesKt.to("groceries", INSTANCE.rule("blinkit", "zepto", "bigbasket", "dmart", "instamart", "grocery", "supermarket", "kirana", "more retail")), TuplesKt.to("transport", INSTANCE.rule("uber", "ola", "rapido", "metro", "irctc", "petrol", "diesel", "fuel", "hpcl", "bpcl", "iocl", "indian oil", "parking", "fastag", "railway")), TuplesKt.to("shopping", INSTANCE.rule("amazon", "flipkart", "myntra", "ajio", "meesho", "nykaa", "shop", "store")), TuplesKt.to("bills", INSTANCE.rule("electricity", "bescom", "recharge", "airtel", "jio", "vodafone", "bsnl", "broadband", "bill", "insurance", "emi", "loan", "rent")), TuplesKt.to("entertainment", INSTANCE.rule("netflix", "prime video", "hotstar", "spotify", "bookmyshow", "movie", "youtube", "inox", "pvr")), TuplesKt.to("health", INSTANCE.rule("pharmacy", "medical", "apollo", "hospital", "clinic", "medplus", "1mg", "netmeds", "doctor")), TuplesKt.to("travel", INSTANCE.rule("makemytrip", "goibibo", "indigo", "flight", "agoda", "oyo", "yatra", "cleartrip"))});
 
     private BrainLife() {
     }
@@ -124,7 +124,7 @@ public final class BrainLife {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_read", "Read what is in the phone clipboard now (Candy may open briefly).", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_history", "Recent copied texts, newest first.", props(TuplesKt.to("count", BrainCore.INSTANCE.m46int("How many, 1-30 (default 5)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_clear", "Clear the phone clipboard and Candy's clipboard history.", null, null, 12, null), BrainCore.INSTANCE.decl("clipboard_write", "Copy text to the phone clipboard.", props(TuplesKt.to("text", BrainCore.INSTANCE.str("Text to copy"))), CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "email_unread", "List active email notifications (Gmail, Outlook, Yahoo, Proton, Samsung Mail).", props(TuplesKt.to("limit", BrainCore.INSTANCE.m46int("How many, 1-20 (default 8)"))), null, 8, null), BrainCore.INSTANCE.decl("email_send", "Compose an email and send it once the owner confirms.", props(TuplesKt.to("to", BrainCore.INSTANCE.str("Recipient email address")), TuplesKt.to("subject", BrainCore.INSTANCE.str("Subject line")), TuplesKt.to("body", BrainCore.INSTANCE.str("Email body text"))), CollectionsKt.listOf((Object[]) new String[]{"to", "body"})), BrainCore.INSTANCE.decl("email_reply", "Reply to an email from its notification once the owner confirms.", props(TuplesKt.to("sender_or_subject", BrainCore.INSTANCE.str("Sender name or subject words")), TuplesKt.to("body", BrainCore.INSTANCE.str("Reply text"))), CollectionsKt.listOf((Object[]) new String[]{"sender_or_subject", "body"})), BrainCore.INSTANCE.decl("email_search", "Open Gmail search for a word or sender.", props(TuplesKt.to("query", BrainCore.INSTANCE.str("Search words"))), CollectionsKt.listOf("query")), BrainCore.decl$default(BrainCore.INSTANCE, "expenses_scan", "Scan SMS, chat and bank notifications for debits and credits.", props(TuplesKt.to("days", BrainCore.INSTANCE.m46int("Days back to scan (default 30, max 365)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "spend_report", "Spending totals for a period, by total, merchant, category or list.", props(TuplesKt.to("period", BrainCore.INSTANCE.strEnum("Period", "today", "week", "month", "year", "all")), TuplesKt.to("by", BrainCore.INSTANCE.strEnum("Grouping", "total", "merchant", "category", "list")), TuplesKt.to("limit", BrainCore.INSTANCE.m46int("Rows to show, 1-50 (default 10)"))), null, 8, null));
+        return BrainCore.INSTANCE.declList(BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_read", "Read what is in the phone clipboard now (Candy may open briefly).", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_history", "Recent copied texts, newest first.", props(TuplesKt.to("count", BrainCore.INSTANCE.m46int("How many, 1-30 (default 5)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "clipboard_clear", "Clear the phone clipboard and Candy's clipboard history.", null, null, 12, null), BrainCore.INSTANCE.decl("clipboard_write", "Copy text to the phone clipboard.", props(TuplesKt.to("text", BrainCore.INSTANCE.str("Text to copy"))), CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "email_unread", "List active email notifications (Gmail, Outlook, Yahoo, Proton, Samsung Mail).", props(TuplesKt.to("limit", BrainCore.INSTANCE.m46int("How many, 1-20 (default 8)"))), null, 8, null), BrainCore.INSTANCE.decl("email_send", "Compose an email and send it once the owner confirms.", props(TuplesKt.to("to", BrainCore.INSTANCE.str("Recipient email address")), TuplesKt.to("subject", BrainCore.INSTANCE.str("Subject line")), TuplesKt.to("body", BrainCore.INSTANCE.str("Email body text"))), CollectionsKt.listOf(new String[]{"to", "body"})), BrainCore.INSTANCE.decl("email_reply", "Reply to an email from its notification once the owner confirms.", props(TuplesKt.to("sender_or_subject", BrainCore.INSTANCE.str("Sender name or subject words")), TuplesKt.to("body", BrainCore.INSTANCE.str("Reply text"))), CollectionsKt.listOf(new String[]{"sender_or_subject", "body"})), BrainCore.INSTANCE.decl("email_search", "Open Gmail search for a word or sender.", props(TuplesKt.to("query", BrainCore.INSTANCE.str("Search words"))), CollectionsKt.listOf("query")), BrainCore.decl$default(BrainCore.INSTANCE, "expenses_scan", "Scan SMS, chat and bank notifications for debits and credits.", props(TuplesKt.to("days", BrainCore.INSTANCE.m46int("Days back to scan (default 30, max 365)"))), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "spend_report", "Spending totals for a period, by total, merchant, category or list.", props(TuplesKt.to("period", BrainCore.INSTANCE.strEnum("Period", "today", "week", "month", "year", "all")), TuplesKt.to("by", BrainCore.INSTANCE.strEnum("Grouping", "total", "merchant", "category", "list")), TuplesKt.to("limit", BrainCore.INSTANCE.m46int("Rows to show, 1-50 (default 10)"))), null, 8, null));
     }
 
     public final ActionResult execute(final Context c, final String name, final JSONObject args) throws InterruptedException {
@@ -334,7 +334,7 @@ public final class BrainLife {
                     break;
                 }
             }
-            if (!z && !StringsKt.contains$default((CharSequence) s, (CharSequence) "://", false, 2, (Object) null)) {
+            if (!z && !KtCompat.contains$default((CharSequence) s, (CharSequence) "://", false, 2, (Object) null)) {
                 String $this$any$iv2 = s;
                 int i3 = 0;
                 while (true) {
@@ -551,7 +551,7 @@ public final class BrainLife {
         return CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainLife$mailNotifications$$inlined$sortedByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 StatusBarNotification it2 = (StatusBarNotification) t2;
                 StatusBarNotification it3 = (StatusBarNotification) t;
                 return ComparisonsKt.compareValues(Long.valueOf(it2.getPostTime()), Long.valueOf(it3.getPostTime()));
@@ -608,7 +608,7 @@ public final class BrainLife {
             return fail("Background agent email nahi bhej sakta. User ko khud bolna padega.");
         }
         String addr = StringsKt.trim((CharSequence) to).toString();
-        if (addr.length() < 5 || !StringsKt.contains$default((CharSequence) addr, '@', false, 2, (Object) null)) {
+        if (addr.length() < 5 || !KtCompat.contains$default((CharSequence) addr, '@', false, 2, (Object) null)) {
             return fail("Email address samajh nahi aaya. User se poochho.");
         }
         String text = StringsKt.take(StringsKt.trim((CharSequence) body).toString(), 4000);
@@ -666,13 +666,13 @@ public final class BrainLife {
             String lowerCase = strNotifText.toLowerCase(ROOT2);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
             Iterable $this$firstOrNull$iv2 = $this$firstOrNull$iv;
-            if (!StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                 String strNotifText2 = INSTANCE.notifText(n, "android.text");
                 Locale ROOT3 = Locale.ROOT;
                 Intrinsics.checkNotNullExpressionValue(ROOT3, "ROOT");
                 String lowerCase2 = strNotifText2.toLowerCase(ROOT3);
                 Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-                z = StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null);
+                z = KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null);
             }
             if (z) {
                 obj = element$iv;
@@ -928,7 +928,7 @@ public final class BrainLife {
     }
 
     private final Regex rule(String... words) {
-        return new Regex("(?i)\\b(?:" + ArraysKt.joinToString$default(words, "|", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.BrainLife$$ExternalSyntheticLambda3
+        return new Regex("(?i)\\b(?:" + KtCompat.joinToString$default(words, "|", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.BrainLife$$ExternalSyntheticLambda3
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return BrainLife.rule$lambda$19((String) obj);
@@ -939,7 +939,7 @@ public final class BrainLife {
     /* JADX INFO: Access modifiers changed from: private */
     public static final CharSequence rule$lambda$19(String it) {
         Intrinsics.checkNotNullParameter(it, "it");
-        return Regex.INSTANCE.escape(it);
+        return Regex.Companion.escape(it);
     }
 
     private final String categoryOf(String t) {
@@ -962,14 +962,14 @@ public final class BrainLife {
 
     private final String merchantOf(String t) {
         List<String> groupValues;
-        MatchResult matchResultFind$default = Regex.find$default(MERCH_RE, t, 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(MERCH_RE, t, 0, 2, null);
         boolean z = true;
         String raw = (matchResultFind$default == null || (groupValues = matchResultFind$default.getGroupValues()) == null) ? null : (String) CollectionsKt.getOrNull(groupValues, 1);
         if (raw == null) {
             raw = "";
         }
         String str = (String) CollectionsKt.firstOrNull((List) MERCH_CUT_RE.split(raw, 0));
-        String m = StringsKt.trim(StringsKt.trim((CharSequence) StringsKt.substringBefore$default(str != null ? str : "", '@', (String) null, 2, (Object) null)).toString(), '.', '-', ' ');
+        String m = StringsKt.trim(StringsKt.trim((CharSequence) KtCompat.substringBefore$default(str != null ? str : "", '@', (String) null, 2, (Object) null)).toString(), '.', '-', ' ');
         if (m.length() < 2) {
             return "Unknown";
         }
@@ -988,7 +988,7 @@ public final class BrainLife {
         Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
         String lowerCase = m.toLowerCase(ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        if (!StringsKt.startsWith$default(lowerCase, "your", false, 2, (Object) null)) {
+        if (!KtCompat.startsWith$default(lowerCase, "your", false, 2, (Object) null)) {
             Set<String> set = BAD_MERCH;
             Locale ROOT2 = Locale.ROOT;
             Intrinsics.checkNotNullExpressionValue(ROOT2, "ROOT");
@@ -1005,15 +1005,15 @@ public final class BrainLife {
     private final Tx parseTx(String text, long ts, String src) {
         String dir;
         Double doubleOrNull;
-        String t = StringsKt.trim((CharSequence) StringsKt.replace$default(text, '\n', ' ', false, 4, (Object) null)).toString();
+        String t = StringsKt.trim((CharSequence) KtCompat.replace$default(text, '\n', ' ', false, 4, (Object) null)).toString();
         if (t.length() < 12 || t.length() > 600 || OTP_RE.containsMatchIn(t) || PROMO_RE.containsMatchIn(t)) {
             return null;
         }
         double amt = -1.0d;
-        for (MatchResult m : Regex.findAll$default(AMT_RE, t, 0, 2, null)) {
+        for (MatchResult m : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(AMT_RE, t, 0, 2, null))) {
             String before = t.substring(Math.max(0, m.getRange().getFirst() - 14), m.getRange().getFirst());
             Intrinsics.checkNotNullExpressionValue(before, "substring(...)");
-            if (!BAL_BEFORE_RE.containsMatchIn(before) && (doubleOrNull = StringsKt.toDoubleOrNull(StringsKt.replace$default(m.getGroupValues().get(1), ",", "", false, 4, (Object) null))) != null) {
+            if (!BAL_BEFORE_RE.containsMatchIn(before) && (doubleOrNull = StringsKt.toDoubleOrNull(KtCompat.replace$default(m.getGroupValues().get(1), ",", "", false, 4, (Object) null))) != null) {
                 double v = doubleOrNull.doubleValue();
                 if (v > 0.0d && v <= 1.0E7d) {
                     amt = v;
@@ -1267,7 +1267,7 @@ public final class BrainLife {
             CollectionsKt.sortWith(listLoadTx, new Comparator() { // from class: com.candy.assistant.BrainLife$expensesScan$$inlined$sortBy$1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.util.Comparator
-                public final int compare(T t2, T t3) {
+                public final int compare(Object t2, Object t3) {
                     BrainLife.Tx it3 = (BrainLife.Tx) t2;
                     BrainLife.Tx it4 = (BrainLife.Tx) t3;
                     return ComparisonsKt.compareValues(Long.valueOf(it3.getTs()), Long.valueOf(it4.getTs()));
@@ -1364,7 +1364,7 @@ public final class BrainLife {
         Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
         String it = period.toLowerCase(ROOT);
         Intrinsics.checkNotNullExpressionValue(it, "toLowerCase(...)");
-        if (!SetsKt.setOf((Object[]) new String[]{"today", "week", "month", "year", "all"}).contains(it)) {
+        if (!SetsKt.setOf(new String[]{"today", "week", "month", "year", "all"}).contains(it)) {
             it = "month";
         }
         switch (it) {
@@ -1508,7 +1508,7 @@ public final class BrainLife {
                     List groups = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainLife$spendReport$$inlined$sortedByDescending$1
                         /* JADX WARN: Multi-variable type inference failed */
                         @Override // java.util.Comparator
-                        public final int compare(T t3, T t4) {
+                        public final int compare(Object t3, Object t4) {
                             Triple it5 = (Triple) t4;
                             Double d = (Double) it5.getSecond();
                             Triple it6 = (Triple) t3;
@@ -1535,7 +1535,7 @@ public final class BrainLife {
                         $this$mapIndexedTo$iv$iv = $this$mapIndexedTo$iv$iv;
                         $i$f$mapIndexedTo = $i$f$mapIndexedTo;
                     }
-                    String strJoinToString$default = CollectionsKt.joinToString$default((List) destination$iv$iv5, "\n", null, null, 0, null, null, 62, null);
+                    String strJoinToString$default = KtCompat.joinToString$default((List) destination$iv$iv5, "\n", null, null, 0, null, null, 62, null);
                     if (!StringsKt.isBlank(strJoinToString$default)) {
                         str = strJoinToString$default;
                     }
@@ -1547,10 +1547,10 @@ public final class BrainLife {
                 if (lowerCase.equals("list")) {
                     final SimpleDateFormat sdf = new SimpleDateFormat("dd MMM", Locale.ENGLISH);
                     ArrayList $this$sortedByDescending$iv2 = items;
-                    String strJoinToString$default2 = CollectionsKt.joinToString$default(CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv2, new Comparator() { // from class: com.candy.assistant.BrainLife$spendReport$$inlined$sortedByDescending$3
+                    String strJoinToString$default2 = KtCompat.joinToString$default(CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv2, new Comparator() { // from class: com.candy.assistant.BrainLife$spendReport$$inlined$sortedByDescending$3
                         /* JADX WARN: Multi-variable type inference failed */
                         @Override // java.util.Comparator
-                        public final int compare(T t3, T t4) {
+                        public final int compare(Object t3, Object t4) {
                             BrainLife.Tx it5 = (BrainLife.Tx) t4;
                             BrainLife.Tx it6 = (BrainLife.Tx) t3;
                             return ComparisonsKt.compareValues(Long.valueOf(it5.getTs()), Long.valueOf(it6.getTs()));
@@ -1611,7 +1611,7 @@ public final class BrainLife {
                 Iterable $this$sortedByDescending$iv4 = CollectionsKt.sortedWith($this$sortedByDescending$iv3, new Comparator() { // from class: com.candy.assistant.BrainLife$spendReport$$inlined$sortedByDescending$2
                     /* JADX WARN: Multi-variable type inference failed */
                     @Override // java.util.Comparator
-                    public final int compare(T t3, T t4) {
+                    public final int compare(Object t3, Object t4) {
                         Pair it6 = (Pair) t4;
                         Double d = (Double) it6.getSecond();
                         Pair it7 = (Pair) t3;
@@ -1624,7 +1624,7 @@ public final class BrainLife {
                     dDoubleValue += ((Number) ((Pair) it6.next()).getSecond()).doubleValue();
                 }
                 final double sum = dDoubleValue;
-                String strJoinToString$default3 = CollectionsKt.joinToString$default($this$sortedByDescending$iv4, "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainLife$$ExternalSyntheticLambda4
+                String strJoinToString$default3 = KtCompat.joinToString$default($this$sortedByDescending$iv4, "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainLife$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return BrainLife.spendReport$lambda$52(sum, (Pair) obj);

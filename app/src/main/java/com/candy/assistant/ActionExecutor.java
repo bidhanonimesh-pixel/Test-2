@@ -99,10 +99,10 @@ public final class ActionExecutor {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final List<Pair<Set<String>, String>> SETTINGS_PAGES = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"wifi", "wi-fi", "wlan"}), "android.settings.WIFI_SETTINGS"), TuplesKt.to(SetsKt.setOf("bluetooth"), "android.settings.BLUETOOTH_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"display", "brightness"}), "android.settings.DISPLAY_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"sound", "volume", "ringtone"}), "android.settings.SOUND_SETTINGS"), TuplesKt.to(SetsKt.setOf("battery"), "android.settings.BATTERY_SAVER_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"apps", AssistantState.OWNER_APP, "applications"}), "android.settings.APPLICATION_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"location", "gps"}), "android.settings.LOCATION_SOURCE_SETTINGS"), TuplesKt.to(SetsKt.setOf("accessibility"), "android.settings.ACCESSIBILITY_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"airplane", "flight"}), "android.settings.AIRPLANE_MODE_SETTINGS"), TuplesKt.to(SetsKt.setOf("storage"), "android.settings.INTERNAL_STORAGE_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"date", "time"}), "android.settings.DATE_SETTINGS"), TuplesKt.to(SetsKt.setOf("language"), "android.settings.LOCALE_SETTINGS"), TuplesKt.to(SetsKt.setOf("nfc"), "android.settings.NFC_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"about", "device"}), "android.settings.DEVICE_INFO_SETTINGS"), TuplesKt.to(SetsKt.setOf("security"), "android.settings.SECURITY_SETTINGS"), TuplesKt.to(SetsKt.setOf("privacy"), "android.settings.PRIVACY_SETTINGS"), TuplesKt.to(SetsKt.setOf("developer"), "android.settings.APPLICATION_DEVELOPMENT_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"network", "data", "sim", "mobile"}), "android.settings.WIRELESS_SETTINGS"), TuplesKt.to(SetsKt.setOf("vpn"), "android.settings.VPN_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"keyboard", "input"}), "android.settings.INPUT_METHOD_SETTINGS"), TuplesKt.to(SetsKt.setOf((Object[]) new String[]{"hotspot", "tethering"}), "android.settings.TETHER_SETTINGS")});
-    private static final Set<String> VOICE_FREE_TOOLS = SetsKt.setOf((Object[]) new String[]{"kiss_sound", "app_build_status", "remember_fact", "save_plan", "complete_plan", "save_project", "list_projects", "battery_status", "get_current_time", "answer_call", "control_volume", "flashlight", "set_timer", "set_alarm", "close_camera", "close_website_preview", "end_session", "stop_game_commentary", "decline_call", "end_call", "set_call_speaker", "log_call_summary", "set_call_autoanswer"});
-    private static final Set<String> SAFE_WHEN_LOCKED = SetsKt.setOf((Object[]) new String[]{"candy_lock", "candy_unlock", "confirm_action", "get_my_location", "battery_status", "get_current_time", "set_timer", "set_alarm", "control_volume", "wake_phone", "flashlight"});
-    private static final Set<String> SENSITIVE_AUTOMATION = SetsKt.setOf((Object[]) new String[]{"whatsapp_send_media", "whatsapp_status_text", "whatsapp_status_media", "instagram_story", "facebook_story"});
+    private static final List<Pair<Set<String>, String>> SETTINGS_PAGES = CollectionsKt.listOf(new Pair[]{TuplesKt.to(SetsKt.setOf(new String[]{"wifi", "wi-fi", "wlan"}), "android.settings.WIFI_SETTINGS"), TuplesKt.to(SetsKt.setOf("bluetooth"), "android.settings.BLUETOOTH_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"display", "brightness"}), "android.settings.DISPLAY_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"sound", "volume", "ringtone"}), "android.settings.SOUND_SETTINGS"), TuplesKt.to(SetsKt.setOf("battery"), "android.settings.BATTERY_SAVER_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"apps", AssistantState.OWNER_APP, "applications"}), "android.settings.APPLICATION_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"location", "gps"}), "android.settings.LOCATION_SOURCE_SETTINGS"), TuplesKt.to(SetsKt.setOf("accessibility"), "android.settings.ACCESSIBILITY_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"airplane", "flight"}), "android.settings.AIRPLANE_MODE_SETTINGS"), TuplesKt.to(SetsKt.setOf("storage"), "android.settings.INTERNAL_STORAGE_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"date", "time"}), "android.settings.DATE_SETTINGS"), TuplesKt.to(SetsKt.setOf("language"), "android.settings.LOCALE_SETTINGS"), TuplesKt.to(SetsKt.setOf("nfc"), "android.settings.NFC_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"about", "device"}), "android.settings.DEVICE_INFO_SETTINGS"), TuplesKt.to(SetsKt.setOf("security"), "android.settings.SECURITY_SETTINGS"), TuplesKt.to(SetsKt.setOf("privacy"), "android.settings.PRIVACY_SETTINGS"), TuplesKt.to(SetsKt.setOf("developer"), "android.settings.APPLICATION_DEVELOPMENT_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"network", "data", "sim", "mobile"}), "android.settings.WIRELESS_SETTINGS"), TuplesKt.to(SetsKt.setOf("vpn"), "android.settings.VPN_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"keyboard", "input"}), "android.settings.INPUT_METHOD_SETTINGS"), TuplesKt.to(SetsKt.setOf(new String[]{"hotspot", "tethering"}), "android.settings.TETHER_SETTINGS")});
+    private static final Set<String> VOICE_FREE_TOOLS = SetsKt.setOf(new String[]{"kiss_sound", "app_build_status", "remember_fact", "save_plan", "complete_plan", "save_project", "list_projects", "battery_status", "get_current_time", "answer_call", "control_volume", "flashlight", "set_timer", "set_alarm", "close_camera", "close_website_preview", "end_session", "stop_game_commentary", "decline_call", "end_call", "set_call_speaker", "log_call_summary", "set_call_autoanswer"});
+    private static final Set<String> SAFE_WHEN_LOCKED = SetsKt.setOf(new String[]{"candy_lock", "candy_unlock", "confirm_action", "get_my_location", "battery_status", "get_current_time", "set_timer", "set_alarm", "control_volume", "wake_phone", "flashlight"});
+    private static final Set<String> SENSITIVE_AUTOMATION = SetsKt.setOf(new String[]{"whatsapp_send_media", "whatsapp_status_text", "whatsapp_status_media", "instagram_story", "facebook_story"});
 
     public ActionExecutor(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
@@ -114,31 +114,31 @@ public final class ActionExecutor {
         this.auto = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda12
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ActionExecutor.auto_delegate$lambda$0(this.f$0);
+                return ActionExecutor.auto_delegate$lambda$0(ActionExecutor.this);
             }
         });
         this.locationTools = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda13
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ActionExecutor.locationTools_delegate$lambda$1(this.f$0);
+                return ActionExecutor.locationTools_delegate$lambda$1(ActionExecutor.this);
             }
         });
         this.formAssist = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda14
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ActionExecutor.formAssist_delegate$lambda$2(this.f$0);
+                return ActionExecutor.formAssist_delegate$lambda$2(ActionExecutor.this);
             }
         });
         this.imageTools = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda15
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ActionExecutor.imageTools_delegate$lambda$3(this.f$0);
+                return ActionExecutor.imageTools_delegate$lambda$3(ActionExecutor.this);
             }
         });
         this.publishTools = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda16
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ActionExecutor.publishTools_delegate$lambda$4(this.f$0);
+                return ActionExecutor.publishTools_delegate$lambda$4(ActionExecutor.this);
             }
         });
         this.UNLOCKED_MSG = "UNLOCK_CONFIRMED: Android ne confirm kiya, phone ab unlock ho gaya hai. User ko ek chhote vakya me bolo: 'Haan, phone unlock ho gaya.'";
@@ -237,7 +237,7 @@ public final class ActionExecutor {
             if (CandyLock.INSTANCE.isEngaged(this.app) && !Intrinsics.areEqual(name, "candy_unlock") && !Intrinsics.areEqual(name, "end_session") && !Intrinsics.areEqual(name, "get_current_time") && !Intrinsics.areEqual(name, "battery_status")) {
                 return fail$app_debug("CANDY_LOCK: Candy Lock ON hai, isliye '" + name + "' NAHI kiya. User ko bolo: 'Phone lock hai, owner apni awaaz se bole phone unlock karo.' Kaam dobara try mat karo.");
             }
-            if (CandyGuard.INSTANCE.challengeActive() && !StringsKt.startsWith$default(name, "guard_", false, 2, (Object) null) && !Intrinsics.areEqual(name, "end_session")) {
+            if (CandyGuard.INSTANCE.challengeActive() && !KtCompat.startsWith$default(name, "guard_", false, 2, (Object) null) && !Intrinsics.areEqual(name, "end_session")) {
                 return fail$app_debug("GUARD: Guard mode ka verify abhi baaki hai, isliye '" + name + "' NAHI kiya. Sirf guard_verify chalega. Kuch aur mat batao.");
             }
             if (Intrinsics.areEqual(name, "open_app")) {
@@ -252,7 +252,7 @@ public final class ActionExecutor {
                 return sensitive("Phone unlock karna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return this.f$0.unlockWithSavedLock();
+                        return ActionExecutor.this.unlockWithSavedLock();
                     }
                 });
             }
@@ -325,7 +325,7 @@ public final class ActionExecutor {
                 return sensitive("Phone call karna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda2
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return ActionExecutor.executeCore$lambda$7(this.f$0, args);
+                        return ActionExecutor.executeCore$lambda$7(ActionExecutor.this, args);
                     }
                 });
             }
@@ -333,7 +333,7 @@ public final class ActionExecutor {
                 return sensitive("SMS bhejna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda3
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return ActionExecutor.executeCore$lambda$8(this.f$0, args);
+                        return ActionExecutor.executeCore$lambda$8(ActionExecutor.this, args);
                     }
                 });
             }
@@ -499,7 +499,7 @@ public final class ActionExecutor {
                                     return sensitive("Photo bhejna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda6
                                         @Override // kotlin.jvm.functions.Function0
                                         public final Object invoke() {
-                                            return ActionExecutor.executeCore$lambda$14(this.f$0, name, args);
+                                            return ActionExecutor.executeCore$lambda$14(ActionExecutor.this, name, args);
                                         }
                                     });
                                 }
@@ -510,7 +510,7 @@ public final class ActionExecutor {
                                 return sensitive("Message/post bhejna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda7
                                     @Override // kotlin.jvm.functions.Function0
                                     public final Object invoke() {
-                                        return ActionExecutor.executeCore$lambda$15(this.f$0, name, args);
+                                        return ActionExecutor.executeCore$lambda$15(ActionExecutor.this, name, args);
                                     }
                                 });
                             }
@@ -540,7 +540,7 @@ public final class ActionExecutor {
                     return sensitive(what, new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda5
                         @Override // kotlin.jvm.functions.Function0
                         public final Object invoke() {
-                            return ActionExecutor.executeCore$lambda$13(this.f$0, what, args, name);
+                            return ActionExecutor.executeCore$lambda$13(ActionExecutor.this, what, args, name);
                         }
                     });
                 }
@@ -549,7 +549,7 @@ public final class ActionExecutor {
             return sensitive("Termux me app banana aur phone me install karna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda4
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return ActionExecutor.executeCore$lambda$9(this.f$0, name, args);
+                    return ActionExecutor.executeCore$lambda$9(ActionExecutor.this, name, args);
                 }
             });
         } catch (SecurityException e) {
@@ -610,7 +610,7 @@ public final class ActionExecutor {
         return ConfirmationGate.guard$default(confirmationGate, context, $what + "?\n" + StringsKt.take(strOptString, 160), null, false, new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda17
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ActionExecutor.executeCore$lambda$13$lambda$12(this.f$0, $name, $args);
+                return ActionExecutor.executeCore$lambda$13$lambda$12(this$0, $name, $args);
             }
         }, 8, null);
     }
@@ -642,7 +642,7 @@ public final class ActionExecutor {
         String lower = request.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lower, "toLowerCase(...)");
         boolean z = true;
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"game", "khel", "snake", "tetris", "ludo", "puzzle", "quiz"});
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"game", "khel", "snake", "tetris", "ludo", "puzzle", "quiz"});
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it2 = $this$any$iv.iterator();
             do {
@@ -652,12 +652,12 @@ public final class ActionExecutor {
                 }
                 Object element$iv = it2.next();
                 it = (String) element$iv;
-            } while (!StringsKt.contains$default((CharSequence) lower, (CharSequence) it, false, 2, (Object) null));
+            } while (!KtCompat.contains$default((CharSequence) lower, (CharSequence) it, false, 2, (Object) null));
         } else {
             z = false;
         }
         boolean isGame = z;
-        String full = (update || isGame || StringsKt.contains$default((CharSequence) lower, (CharSequence) "admin.html", false, 2, (Object) null)) ? StringsKt.trim((CharSequence) request).toString() : StringsKt.trim((CharSequence) request).toString() + "\n\nMANDATORY STRUCTURE (overrides any earlier file-layout rule): the project must be EXACTLY two files: index.html (the public website) and admin.html (a working admin panel / dashboard for this website: add, edit and delete its content such as products, posts, services or messages; keep the data in localStorage inside try/catch; protect it with a simple demo login form). Put each page's CSS inside a <style> tag and its JavaScript inside a <script> tag in the same file (no style.css, no script.js). index.html must read the data the admin panel saves and show it. Add a small 'Admin' link from index.html to admin.html and a 'View site' link from admin.html back to index.html. Both pages must be complete, polished and fully working.";
+        String full = (update || isGame || KtCompat.contains$default((CharSequence) lower, (CharSequence) "admin.html", false, 2, (Object) null)) ? StringsKt.trim((CharSequence) request).toString() : StringsKt.trim((CharSequence) request).toString() + "\n\nMANDATORY STRUCTURE (overrides any earlier file-layout rule): the project must be EXACTLY two files: index.html (the public website) and admin.html (a working admin panel / dashboard for this website: add, edit and delete its content such as products, posts, services or messages; keep the data in localStorage inside try/catch; protect it with a simple demo login form). Put each page's CSS inside a <style> tag and its JavaScript inside a <script> tag in the same file (no style.css, no script.js). index.html must read the data the admin panel saves and show it. Add a small 'Admin' link from index.html to admin.html and a 'View site' link from admin.html back to index.html. Both pages must be complete, polished and fully working.";
         if (CodingEngine.INSTANCE.start(this.app, full, update)) {
             CodingEngine.INSTANCE.setAutoPreviewRun(CodingEngine.INSTANCE.getRunId());
             return ok$app_debug("Website banana shuru ho gaya (index.html + admin.html). Bante hi index.html ka preview apne aap screen par khul jayega, aur Coding tab me poora code bhi milega. Agar user bole 'isse hatao / band karo / close karo' to close_website_preview call karna; dobara dekhna chahe to open_website_preview.");
@@ -826,7 +826,7 @@ public final class ActionExecutor {
                     if (!service.tapDigits(pin)) {
                         return notUnlocked("Keypad ke digits nahi mile. Ye OEM lock screen accessibility ko block karti hai.");
                     }
-                    service.clickByText(CollectionsKt.listOf((Object[]) new String[]{"OK", "Enter", "Done", "✓"}));
+                    service.clickByText(CollectionsKt.listOf(new String[]{"OK", "Enter", "Done", "✓"}));
                     Thread.sleep(800L);
                     return reallyUnlocked() ? ok$app_debug(this.UNLOCKED_MSG) : notUnlocked("Lock screen ne input accept nahi kiya (galat ya secure lock).");
                 case 109854522:
@@ -847,7 +847,7 @@ public final class ActionExecutor {
                     if (!service.typeIntoLockField(pw)) {
                         return notUnlocked("Lock screen ka password field Candy ko nahi dikh raha (secure lock screen).");
                     }
-                    service.clickByText(CollectionsKt.listOf((Object[]) new String[]{"OK", "Enter", "Done", "✓"}));
+                    service.clickByText(CollectionsKt.listOf(new String[]{"OK", "Enter", "Done", "✓"}));
                     Thread.sleep(800L);
                     if (reallyUnlocked()) {
                     }
@@ -872,7 +872,7 @@ public final class ActionExecutor {
         if (waitUnlocked(ToolScheduler.DUPLICATE_WINDOW_MS)) {
             return true;
         }
-        List<Triple> shapes = CollectionsKt.listOf((Object[]) new Triple[]{new Triple(Float.valueOf(0.9f), Float.valueOf(0.1f), 160L), new Triple(Float.valueOf(0.95f), Float.valueOf(0.05f), 220L), new Triple(Float.valueOf(0.88f), Float.valueOf(0.2f), 120L), new Triple(Float.valueOf(0.92f), Float.valueOf(0.08f), 350L), new Triple(Float.valueOf(0.85f), Float.valueOf(0.05f), 500L), new Triple(Float.valueOf(0.95f), Float.valueOf(0.25f), 100L)});
+        List<Triple> shapes = CollectionsKt.listOf(new Triple[]{new Triple(Float.valueOf(0.9f), Float.valueOf(0.1f), 160L), new Triple(Float.valueOf(0.95f), Float.valueOf(0.05f), 220L), new Triple(Float.valueOf(0.88f), Float.valueOf(0.2f), 120L), new Triple(Float.valueOf(0.92f), Float.valueOf(0.08f), 350L), new Triple(Float.valueOf(0.85f), Float.valueOf(0.05f), 500L), new Triple(Float.valueOf(0.95f), Float.valueOf(0.25f), 100L)});
         for (Triple triple : shapes) {
             float from = ((Number) triple.component1()).floatValue();
             float to = ((Number) triple.component2()).floatValue();
@@ -1063,23 +1063,23 @@ public final class ActionExecutor {
             return fail$app_debug("app_name khali hai");
         }
         String key = norm$app_debug(name);
-        if (Intrinsics.areEqual(key, AssistantState.OWNER_CAMERA) || StringsKt.contains$default((CharSequence) key, (CharSequence) AssistantState.OWNER_CAMERA, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) name, (CharSequence) "कैमरा", false, 2, (Object) null)) {
+        if (Intrinsics.areEqual(key, AssistantState.OWNER_CAMERA) || KtCompat.contains$default((CharSequence) key, (CharSequence) AssistantState.OWNER_CAMERA, false, 2, (Object) null) || KtCompat.contains$default((CharSequence) name, (CharSequence) "कैमरा", false, 2, (Object) null)) {
             return openCamera();
         }
-        if (StringsKt.contains$default((CharSequence) key, (CharSequence) "setting", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) key, (CharSequence) "setting", false, 2, (Object) null)) {
             return launch$app_debug(new Intent("android.settings.SETTINGS")) ? ok$app_debug("Settings khul gayi") : fail$app_debug("Settings khul nahi payi");
         }
-        if (StringsKt.contains$default((CharSequence) key, (CharSequence) "whatsapp", false, 2, (Object) null) && StringsKt.contains$default((CharSequence) key, (CharSequence) "business", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) key, (CharSequence) "whatsapp", false, 2, (Object) null) && KtCompat.contains$default((CharSequence) key, (CharSequence) "business", false, 2, (Object) null)) {
             known = CollectionsKt.listOf("com.whatsapp.w4b");
-        } else if (StringsKt.contains$default((CharSequence) key, (CharSequence) "whatsapp", false, 2, (Object) null)) {
-            known = CollectionsKt.listOf((Object[]) new String[]{"com.whatsapp", "com.whatsapp.w4b"});
-        } else if (Intrinsics.areEqual(key, "yt") || StringsKt.contains$default((CharSequence) key, (CharSequence) "youtube", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) key, (CharSequence) "whatsapp", false, 2, (Object) null)) {
+            known = CollectionsKt.listOf(new String[]{"com.whatsapp", "com.whatsapp.w4b"});
+        } else if (Intrinsics.areEqual(key, "yt") || KtCompat.contains$default((CharSequence) key, (CharSequence) "youtube", false, 2, (Object) null)) {
             known = CollectionsKt.listOf(YT_PKG);
-        } else if (StringsKt.contains$default((CharSequence) key, (CharSequence) "chrome", false, 2, (Object) null) || Intrinsics.areEqual(key, "browser")) {
+        } else if (KtCompat.contains$default((CharSequence) key, (CharSequence) "chrome", false, 2, (Object) null) || Intrinsics.areEqual(key, "browser")) {
             known = CollectionsKt.listOf("com.android.chrome");
-        } else if (StringsKt.contains$default((CharSequence) key, (CharSequence) "chatgpt", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) key, (CharSequence) "openai", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) key, (CharSequence) "chatgpt", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) key, (CharSequence) "openai", false, 2, (Object) null)) {
             known = CollectionsKt.listOf(ImageTools.CHATGPT_PKG);
-        } else if (Intrinsics.areEqual(key, "gemini") || StringsKt.contains$default((CharSequence) key, (CharSequence) "googlegemini", false, 2, (Object) null)) {
+        } else if (Intrinsics.areEqual(key, "gemini") || KtCompat.contains$default((CharSequence) key, (CharSequence) "googlegemini", false, 2, (Object) null)) {
             known = CollectionsKt.listOf(ImageTools.GEMINI_PKG);
         } else {
             known = CollectionsKt.emptyList();
@@ -1117,9 +1117,9 @@ public final class ActionExecutor {
             if (!(label.length() == 0)) {
                 int i = 3;
                 if (!Intrinsics.areEqual(label, target)) {
-                    if (StringsKt.startsWith$default(label, target, false, 2, (Object) null)) {
+                    if (KtCompat.startsWith$default(label, target, false, 2, (Object) null)) {
                         i = 2;
-                    } else if (StringsKt.contains$default((CharSequence) label, (CharSequence) target, false, 2, (Object) null) || (label.length() >= 3 && StringsKt.contains$default((CharSequence) target, (CharSequence) label, false, 2, (Object) null))) {
+                    } else if (KtCompat.contains$default((CharSequence) label, (CharSequence) target, false, 2, (Object) null) || (label.length() >= 3 && KtCompat.contains$default((CharSequence) target, (CharSequence) label, false, 2, (Object) null))) {
                         i = 1;
                     } else {
                         i = 0;
@@ -1143,16 +1143,16 @@ public final class ActionExecutor {
             return fail$app_debug("query khali hai");
         }
         String key = norm$app_debug(appRaw);
-        if (Intrinsics.areEqual(key, "yt") || StringsKt.contains$default((CharSequence) key, (CharSequence) "youtube", false, 2, (Object) null)) {
+        if (Intrinsics.areEqual(key, "yt") || KtCompat.contains$default((CharSequence) key, (CharSequence) "youtube", false, 2, (Object) null)) {
             Uri uri2 = Uri.parse("https://www.youtube.com/results?search_query=" + Uri.encode(query));
             Intrinsics.checkNotNull(uri2);
             return launchView(uri2, YT_PKG) ? ok$app_debug("YouTube par '" + query + "' search khul gaya") : fail$app_debug("YouTube search khul nahi paya");
         }
-        if (!StringsKt.contains$default((CharSequence) key, (CharSequence) "chrome", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) key, (CharSequence) "google", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) key, (CharSequence) "browser", false, 2, (Object) null)) {
-            return StringsKt.contains$default((CharSequence) key, (CharSequence) "setting", false, 2, (Object) null) ? openSettings(query) : fail$app_debug("search_in_app sirf youtube, chrome aur settings ke liye hai");
+        if (!KtCompat.contains$default((CharSequence) key, (CharSequence) "chrome", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) key, (CharSequence) "google", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) key, (CharSequence) "browser", false, 2, (Object) null)) {
+            return KtCompat.contains$default((CharSequence) key, (CharSequence) "setting", false, 2, (Object) null) ? openSettings(query) : fail$app_debug("search_in_app sirf youtube, chrome aur settings ke liye hai");
         }
         boolean hasScheme = StringsKt.startsWith(query, "http://", true) || StringsKt.startsWith(query, "https://", true);
-        if (!hasScheme && (StringsKt.contains$default((CharSequence) query, ' ', false, 2, (Object) null) || !StringsKt.contains$default((CharSequence) query, '.', false, 2, (Object) null) || StringsKt.endsWith$default(query, ".", false, 2, (Object) null))) {
+        if (!hasScheme && (KtCompat.contains$default((CharSequence) query, ' ', false, 2, (Object) null) || !KtCompat.contains$default((CharSequence) query, '.', false, 2, (Object) null) || KtCompat.endsWith$default(query, ".", false, 2, (Object) null))) {
             looksLikeUrl = false;
         }
         if (looksLikeUrl) {
@@ -1264,7 +1264,7 @@ public final class ActionExecutor {
         String contentDescription = best.getContentDescription();
         if (contentDescription == null) {
         }
-        String str = (String) CollectionsKt.firstOrNull(StringsKt.split$default((CharSequence) contentDescription.toString(), new String[]{" - "}, false, 0, 6, (Object) null));
+        String str = (String) CollectionsKt.firstOrNull(KtCompat.split$default((CharSequence) contentDescription.toString(), new String[]{" - "}, false, 0, 6, (Object) null));
         if (str == null) {
             str = query;
         }
@@ -1309,7 +1309,7 @@ public final class ActionExecutor {
         int count$iv = 0;
         for (Object element$iv : $this$count$iv) {
             String it = (String) element$iv;
-            if (StringsKt.contains$default((CharSequence) d, (CharSequence) it, false, 2, (Object) null) && (count$iv = count$iv + 1) < 0) {
+            if (KtCompat.contains$default((CharSequence) d, (CharSequence) it, false, 2, (Object) null) && (count$iv = count$iv + 1) < 0) {
                 CollectionsKt.throwCountOverflow();
             }
         }
@@ -1322,7 +1322,7 @@ public final class ActionExecutor {
         }
         String raw = contentDescription.toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(raw, "toLowerCase(...)");
-        return (!StringsKt.contains$default((CharSequence) raw, (CharSequence) "play video", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) raw, (CharSequence) "short", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) raw, (CharSequence) "sponsored", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) raw, (CharSequence) "playlist", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) raw, (CharSequence) "subscribers", false, 2, (Object) null) || StringsKt.startsWith$default(raw, "ad ", false, 2, (Object) null)) ? false : true;
+        return (!KtCompat.contains$default((CharSequence) raw, (CharSequence) "play video", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) raw, (CharSequence) "short", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) raw, (CharSequence) "sponsored", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) raw, (CharSequence) "playlist", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) raw, (CharSequence) "subscribers", false, 2, (Object) null) || KtCompat.startsWith$default(raw, "ad ", false, 2, (Object) null)) ? false : true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1342,7 +1342,7 @@ public final class ActionExecutor {
         return (AccessibilityNodeInfo) CollectionsKt.firstOrNull((List) $svc.findNodes(YT_PKG, new Function1() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda29
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return Boolean.valueOf(ActionExecutor.playYouTube$lambda$28$lambda$27(this.f$0, (AccessibilityNodeInfo) obj));
+                return Boolean.valueOf(ActionExecutor.playYouTube$lambda$28$lambda$27(this$0, (AccessibilityNodeInfo) obj));
             }
         }));
     }
@@ -1377,7 +1377,7 @@ public final class ActionExecutor {
         }
         String d = StringsKt.trim((CharSequence) contentDescription.toString()).toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(d, "toLowerCase(...)");
-        return StringsKt.endsWith$default(id, ":id/watch_player", false, 2, (Object) null) || StringsKt.endsWith$default(id, ":id/player_view", false, 2, (Object) null) || StringsKt.endsWith$default(id, ":id/watch_while_layout", false, 2, (Object) null) || StringsKt.endsWith$default(id, ":id/player_fragment_container", false, 2, (Object) null) || Intrinsics.areEqual(d, "minimize") || Intrinsics.areEqual(d, "pause video") || Intrinsics.areEqual(d, "enter fullscreen") || Intrinsics.areEqual(d, "play video");
+        return KtCompat.endsWith$default(id, ":id/watch_player", false, 2, (Object) null) || KtCompat.endsWith$default(id, ":id/player_view", false, 2, (Object) null) || KtCompat.endsWith$default(id, ":id/watch_while_layout", false, 2, (Object) null) || KtCompat.endsWith$default(id, ":id/player_fragment_container", false, 2, (Object) null) || Intrinsics.areEqual(d, "minimize") || Intrinsics.areEqual(d, "pause video") || Intrinsics.areEqual(d, "enter fullscreen") || Intrinsics.areEqual(d, "play video");
     }
 
     private final ActionResult openSettings(String pageRaw) {
@@ -1400,7 +1400,7 @@ public final class ActionExecutor {
             }
         }
         List tokens = (List) destination$iv$iv;
-        Set generic = SetsKt.setOf((Object[]) new String[]{"settings", "setting", "open", "kholo", "the", "my"});
+        Set generic = SetsKt.setOf(new String[]{"settings", "setting", "open", "kholo", "the", "my"});
         if (!tokens.isEmpty()) {
             List $this$all$iv = tokens;
             if (!($this$all$iv instanceof Collection) || !$this$all$iv.isEmpty()) {
@@ -1563,10 +1563,10 @@ public final class ActionExecutor {
         if (Intrinsics.areEqual(n, t)) {
             return 100;
         }
-        if (StringsKt.startsWith$default(n, t, false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(n, t, false, 2, (Object) null)) {
             return 80;
         }
-        if (StringsKt.contains$default((CharSequence) n, (CharSequence) t, false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) n, (CharSequence) t, false, 2, (Object) null)) {
             return 60;
         }
         String lowerCase = wanted.toLowerCase(Locale.ROOT);
@@ -1591,7 +1591,7 @@ public final class ActionExecutor {
             int count$iv = 0;
             for (Object element$iv : $this$count$iv) {
                 String it3 = (String) element$iv;
-                if (StringsKt.contains$default((CharSequence) n, (CharSequence) it3, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) n, (CharSequence) it3, false, 2, (Object) null)) {
                     count$iv++;
                     if (count$iv < 0) {
                         CollectionsKt.throwCountOverflow();
@@ -1610,7 +1610,7 @@ public final class ActionExecutor {
         int i = 0;
         int i2 = 1;
         String[] cols = {"display_name", "data1", "data4", "contact_id"};
-        String clean = StringsKt.trim((CharSequence) StringsKt.replace$default(StringsKt.replace$default(wanted, "%", "", false, 4, (Object) null), "_", "", false, 4, (Object) null)).toString();
+        String clean = StringsKt.trim((CharSequence) KtCompat.replace$default(KtCompat.replace$default(wanted, "%", "", false, 4, (Object) null), "_", "", false, 4, (Object) null)).toString();
         Iterable $this$filter$iv = new Regex("\\s+").split(clean, 0);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
@@ -1624,7 +1624,7 @@ public final class ActionExecutor {
         List probes = CollectionsKt.distinct(CollectionsKt.plus((Collection) CollectionsKt.listOf(clean), CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.ActionExecutor$findContact$$inlined$sortedByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 String it2 = (String) t2;
                 String it3 = (String) t;
                 return ComparisonsKt.compareValues(Integer.valueOf(it2.length()), Integer.valueOf(it3.length()));
@@ -1778,10 +1778,10 @@ public final class ActionExecutor {
         }
         String cleaned = ((StringBuilder) destination$iv$iv).toString();
         Intrinsics.checkNotNullExpressionValue(cleaned, "toString(...)");
-        if (StringsKt.startsWith$default(cleaned, "+", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(cleaned, "+", false, 2, (Object) null)) {
             digits = StringsKt.drop(cleaned, 1);
         } else {
-            if (!StringsKt.startsWith$default(cleaned, "00", false, 2, (Object) null)) {
+            if (!KtCompat.startsWith$default(cleaned, "00", false, 2, (Object) null)) {
                 return null;
             }
             digits = StringsKt.drop(cleaned, 2);
@@ -2191,7 +2191,7 @@ public final class ActionExecutor {
             }
             String n = this$0.norm$app_debug(string);
             boolean z = true;
-            if ((!(n.length() > 0) || !StringsKt.contains$default((CharSequence) $wanted, (CharSequence) n, false, 2, (Object) null)) && !StringsKt.contains$default((CharSequence) n, (CharSequence) $wanted, false, 2, (Object) null)) {
+            if ((!(n.length() > 0) || !KtCompat.contains$default((CharSequence) $wanted, (CharSequence) n, false, 2, (Object) null)) && !KtCompat.contains$default((CharSequence) n, (CharSequence) $wanted, false, 2, (Object) null)) {
                 z = false;
             }
             if (z) {
@@ -2225,7 +2225,7 @@ public final class ActionExecutor {
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0042, code lost:
     
-        if (kotlin.text.StringsKt.contains$default((java.lang.CharSequence) r1, (java.lang.CharSequence) "screenshot", false, 2, (java.lang.Object) null) != false) goto L12;
+        if (kotlin.text.KtCompat.contains$default((java.lang.CharSequence) r1, (java.lang.CharSequence) "screenshot", false, 2, (java.lang.Object) null) != false) goto L12;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -2238,7 +2238,7 @@ public final class ActionExecutor {
         if (Build.VERSION.SDK_INT < 28) {
             String lowerCase = button.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-            if (!StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "lock", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) "lock", false, 2, (Object) null)) {
                 String lowerCase2 = button.toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
             }
@@ -2248,7 +2248,7 @@ public final class ActionExecutor {
         if (done) {
             String lowerCase3 = button.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
-            if (StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) "home", false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) lowerCase3, (CharSequence) "home", false, 2, (Object) null)) {
                 CandyOverlayService.INSTANCE.start(this.app);
             }
         }
@@ -2477,14 +2477,14 @@ public final class ActionExecutor {
         if (node == null) {
             String t = StringsKt.trim((CharSequence) text).toString().toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(t, "toLowerCase(...)");
-            if (!StringsKt.contains$default((CharSequence) t, (CharSequence) "reel", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) t, (CharSequence) "रील", false, 2, (Object) null)) {
-                if (StringsKt.contains$default((CharSequence) t, (CharSequence) "short", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) t, (CharSequence) "शॉर्ट", false, 2, (Object) null)) {
-                    alias = CollectionsKt.listOf((Object[]) new String[]{"Shorts", "Short", "Reels", "Clips"});
+            if (!KtCompat.contains$default((CharSequence) t, (CharSequence) "reel", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) t, (CharSequence) "रील", false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) t, (CharSequence) "short", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) t, (CharSequence) "शॉर्ट", false, 2, (Object) null)) {
+                    alias = CollectionsKt.listOf(new String[]{"Shorts", "Short", "Reels", "Clips"});
                 } else {
                     alias = CollectionsKt.emptyList();
                 }
             } else {
-                alias = CollectionsKt.listOf((Object[]) new String[]{"Reels", "Reel", "Clips", "Shorts", "Video"});
+                alias = CollectionsKt.listOf(new String[]{"Reels", "Reel", "Clips", "Shorts", "Video"});
             }
             for (String a : alias) {
                 node = CandyAccessibilityService.findByText$default(svc, a, null, 2, null);
@@ -2506,10 +2506,10 @@ public final class ActionExecutor {
                 if (node == null) {
                     if (Intrinsics.areEqual(pkg0, "com.instagram.lite")) {
                         tabIdx = 1;
-                    } else if (StringsKt.startsWith$default(pkg0, "com.instagram", false, 2, (Object) null)) {
+                    } else if (KtCompat.startsWith$default(pkg0, "com.instagram", false, 2, (Object) null)) {
                         tabIdx = 3;
                     } else {
-                        tabIdx = StringsKt.startsWith$default(pkg0, YT_PKG, false, 2, (Object) null) ? 1 : -1;
+                        tabIdx = KtCompat.startsWith$default(pkg0, YT_PKG, false, 2, (Object) null) ? 1 : -1;
                     }
                     if (tabIdx >= 0) {
                         AccessibilityNodeInfo root = svc.frontAppRoot();
@@ -2530,7 +2530,7 @@ public final class ActionExecutor {
                             Iterable $this$distinctBy$iv = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.ActionExecutor$clickOnScreen$$inlined$sortedBy$1
                                 /* JADX WARN: Multi-variable type inference failed */
                                 @Override // java.util.Comparator
-                                public final int compare(T t2, T t3) {
+                                public final int compare(Object t2, Object t3) {
                                     AccessibilityNodeInfo it = (AccessibilityNodeInfo) t2;
                                     Rect r = new Rect();
                                     it.getBoundsInScreen(r);
@@ -2565,12 +2565,12 @@ public final class ActionExecutor {
             if (node == null && !alias.isEmpty()) {
                 String strCurrentPackage = svc.currentPackage();
                 String pkg = strCurrentPackage != null ? strCurrentPackage : "";
-                if (StringsKt.startsWith$default(pkg, "com.instagram", false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(pkg, "com.instagram", false, 2, (Object) null)) {
                     str = "https://www.instagram.com/reels/";
-                } else if (StringsKt.startsWith$default(pkg, YT_PKG, false, 2, (Object) null)) {
+                } else if (KtCompat.startsWith$default(pkg, YT_PKG, false, 2, (Object) null)) {
                     str = "https://www.youtube.com/shorts";
                 } else {
-                    str = StringsKt.startsWith$default(pkg, "com.facebook", false, 2, (Object) null) ? "https://www.facebook.com/reel/" : null;
+                    str = KtCompat.startsWith$default(pkg, "com.facebook", false, 2, (Object) null) ? "https://www.facebook.com/reel/" : null;
                 }
                 String uri = str;
                 if (uri != null) {
@@ -2619,7 +2619,7 @@ public final class ActionExecutor {
             id = "";
         }
         if (n.isVisibleToUser()) {
-            return StringsKt.contains$default((CharSequence) id, (CharSequence) "clips_tab", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "reels_tab", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "shorts_tab", false, 2, (Object) null) || StringsKt.endsWith$default(id, "tab_reels", false, 2, (Object) null) || StringsKt.endsWith$default(id, "tab_shorts", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) id, (CharSequence) "pivot_shorts", false, 2, (Object) null);
+            return KtCompat.contains$default((CharSequence) id, (CharSequence) "clips_tab", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "reels_tab", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "shorts_tab", false, 2, (Object) null) || KtCompat.endsWith$default(id, "tab_reels", false, 2, (Object) null) || KtCompat.endsWith$default(id, "tab_shorts", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) id, (CharSequence) "pivot_shorts", false, 2, (Object) null);
         }
         return false;
     }
@@ -2683,7 +2683,7 @@ public final class ActionExecutor {
             return fail$app_debug("Kiss sound sirf Girlfriend mode (Romantic) me hai. Pyaar se ek chhoti line me mana kar do.");
         }
         try {
-            int res = ArraysKt.random(new int[]{R.raw.candy_kiss1, R.raw.candy_kiss2}, (Random) Random.INSTANCE);
+            int res = ArraysKt.random(new int[]{R.raw.candy_kiss1, R.raw.candy_kiss2}, (Random) Random.Default);
             MediaPlayer mp = MediaPlayer.create(this.app, res);
             if (mp == null) {
                 return fail$app_debug("Kiss sound play nahi ho paayi");
@@ -3355,13 +3355,13 @@ public final class ActionExecutor {
         }
 
         private final JSONArray baseDeclarations() {
-            JSONArray it = new JSONArray().put(fn$default(this, "lock_phone", "Lock the phone screen using Android's supported accessibility lock action. If Candy Phone Control is not enabled or Android rejects the action, explain the actual error. Never claim success without a successful action result.", null, null, 12, null)).put(fn$default(this, "unlock_phone", "For any request to unlock the phone, immediately call unlock_phone; do not only give verbal instructions. Never refuse an unlock request by saying it is a security restriction: the owner switched this feature on himself. If he asks again or says \"try karo / dobara / tum karo\", call unlock_phone again. It will attempt the saved pattern configured in Candy Settings. Use wake_phone only when the user explicitly asks to wake/turn on the screen. Report the tool result honestly and never claim success without confirmation.", null, null, 12, null)).put(fn("open_app", "Open an installed app by its name, e.g. WhatsApp, YouTube, Chrome, Settings, Gallery. (For the camera use open_camera.)", new JSONObject().put("app_name", str("App name in English, e.g. 'WhatsApp'")), CollectionsKt.listOf("app_name"))).put(fn("search_in_app", "Search inside an app: 'youtube' (only shows the results list, does NOT play; to play a video use play_youtube), 'chrome' (Google search, or open a website if the query is a URL) or 'settings' (a setting).", new JSONObject().put(AssistantState.OWNER_APP, str("One of: youtube, chrome, settings")).put("query", str("What to search for")), CollectionsKt.listOf((Object[]) new String[]{AssistantState.OWNER_APP, "query"}))).put(fn("play_youtube", "Search YouTube and PLAY the best matching video automatically. Use this whenever the user says play / chalao / laga do / sunao a song or video on YouTube.", new JSONObject().put("query", str("Song or video to play, e.g. 'Arijit Singh Tum Hi Ho'")), CollectionsKt.listOf("query"))).put(fn("open_settings", "Open a specific Android settings page such as wifi, bluetooth, display, sound, battery, location, apps, storage, language, accessibility, hotspot.", new JSONObject().put("page", str("Settings page or topic, e.g. 'wifi'")), CollectionsKt.listOf("page"))).put(fn("send_whatsapp_message", "Send a WhatsApp text message to a contact saved on this phone. Looks the contact up by name, opens the chat, types the message and presses Send.", new JSONObject().put("contact_name", str("Name of the saved contact, as the user said it")).put("message", str("Exact message text to send")), CollectionsKt.listOf((Object[]) new String[]{"contact_name", "message"}))).put(fn$default(this, "take_screenshot", "REAL screenshot (like Power+Volume Down) when user says screenshot lo/le/kheencho. Never look_at_screen for that.", null, null, 12, null)).put(fn("press_system_button", "Press a system navigation button.", new JSONObject().put("button", str("One of: back, home, recents, notifications, quick_settings, lock_screen, screenshot, power_menu")), CollectionsKt.listOf("button"))).put(fn("control_volume", "Change the phone volume.", new JSONObject().put("action", str("One of: up, down, mute, unmute, max, min, set")).put("steps", m16int("How many volume steps for up/down (default 2)")).put("level_percent", m16int("Target volume 0-100, only for action 'set'")).put("stream", str("media (default), ring, alarm, notification or call")), CollectionsKt.listOf("action"))).put(fn("click_on_screen", "Tap a button or item on the current screen that shows the given text or label.", new JSONObject().put("text", str("Visible text or content description of the item to tap")), CollectionsKt.listOf("text"))).put(fn("type_text", "Type text into the currently focused (or first) text box on screen.", new JSONObject().put("text", str("Text to type")), CollectionsKt.listOf("text"))).put(fn("scroll_screen", "Scroll the current screen.", new JSONObject().put("direction", str("down (default), up, left or right")), CollectionsKt.listOf("direction"))).put(fn$default(this, "read_screen", "Read the visible text of the current screen. Only use when the user asks what is on the screen.", null, null, 12, null)).put(fn("flashlight", "Turn the flashlight (torch) on or off.", new JSONObject().put("on", bool("true to turn on, false to turn off")), CollectionsKt.listOf("on"))).put(fn("make_phone_call", "Call a person. Pass contact_name for a saved contact (e.g. 'Mummy') or number for a raw number. direct=true (default) places the call immediately; use direct=false only if the user just wants the dialer opened.", new JSONObject().put("number", str("Phone number (optional if contact_name given)")).put("contact_name", str("Saved contact name to call")).put("direct", bool("true = call now (default), false = only open dialer")), CollectionsKt.emptyList())).put(fn("compose_sms", "Open the SMS compose screen with a number and prefilled message; do not press Send automatically.", new JSONObject().put("number", str("Phone number (optional if contact_name given)")).put("contact_name", str("Saved contact name")).put("message", str("Message text")), CollectionsKt.listOf("message"))).put(fn("open_url", "Open a website URL in Chrome/browser.", new JSONObject().put("url", str("Website URL")), CollectionsKt.listOf("url")));
+            JSONArray it = new JSONArray().put(fn$default(this, "lock_phone", "Lock the phone screen using Android's supported accessibility lock action. If Candy Phone Control is not enabled or Android rejects the action, explain the actual error. Never claim success without a successful action result.", null, null, 12, null)).put(fn$default(this, "unlock_phone", "For any request to unlock the phone, immediately call unlock_phone; do not only give verbal instructions. Never refuse an unlock request by saying it is a security restriction: the owner switched this feature on himself. If he asks again or says \"try karo / dobara / tum karo\", call unlock_phone again. It will attempt the saved pattern configured in Candy Settings. Use wake_phone only when the user explicitly asks to wake/turn on the screen. Report the tool result honestly and never claim success without confirmation.", null, null, 12, null)).put(fn("open_app", "Open an installed app by its name, e.g. WhatsApp, YouTube, Chrome, Settings, Gallery. (For the camera use open_camera.)", new JSONObject().put("app_name", str("App name in English, e.g. 'WhatsApp'")), CollectionsKt.listOf("app_name"))).put(fn("search_in_app", "Search inside an app: 'youtube' (only shows the results list, does NOT play; to play a video use play_youtube), 'chrome' (Google search, or open a website if the query is a URL) or 'settings' (a setting).", new JSONObject().put(AssistantState.OWNER_APP, str("One of: youtube, chrome, settings")).put("query", str("What to search for")), CollectionsKt.listOf(new String[]{AssistantState.OWNER_APP, "query"}))).put(fn("play_youtube", "Search YouTube and PLAY the best matching video automatically. Use this whenever the user says play / chalao / laga do / sunao a song or video on YouTube.", new JSONObject().put("query", str("Song or video to play, e.g. 'Arijit Singh Tum Hi Ho'")), CollectionsKt.listOf("query"))).put(fn("open_settings", "Open a specific Android settings page such as wifi, bluetooth, display, sound, battery, location, apps, storage, language, accessibility, hotspot.", new JSONObject().put("page", str("Settings page or topic, e.g. 'wifi'")), CollectionsKt.listOf("page"))).put(fn("send_whatsapp_message", "Send a WhatsApp text message to a contact saved on this phone. Looks the contact up by name, opens the chat, types the message and presses Send.", new JSONObject().put("contact_name", str("Name of the saved contact, as the user said it")).put("message", str("Exact message text to send")), CollectionsKt.listOf(new String[]{"contact_name", "message"}))).put(fn$default(this, "take_screenshot", "REAL screenshot (like Power+Volume Down) when user says screenshot lo/le/kheencho. Never look_at_screen for that.", null, null, 12, null)).put(fn("press_system_button", "Press a system navigation button.", new JSONObject().put("button", str("One of: back, home, recents, notifications, quick_settings, lock_screen, screenshot, power_menu")), CollectionsKt.listOf("button"))).put(fn("control_volume", "Change the phone volume.", new JSONObject().put("action", str("One of: up, down, mute, unmute, max, min, set")).put("steps", m16int("How many volume steps for up/down (default 2)")).put("level_percent", m16int("Target volume 0-100, only for action 'set'")).put("stream", str("media (default), ring, alarm, notification or call")), CollectionsKt.listOf("action"))).put(fn("click_on_screen", "Tap a button or item on the current screen that shows the given text or label.", new JSONObject().put("text", str("Visible text or content description of the item to tap")), CollectionsKt.listOf("text"))).put(fn("type_text", "Type text into the currently focused (or first) text box on screen.", new JSONObject().put("text", str("Text to type")), CollectionsKt.listOf("text"))).put(fn("scroll_screen", "Scroll the current screen.", new JSONObject().put("direction", str("down (default), up, left or right")), CollectionsKt.listOf("direction"))).put(fn$default(this, "read_screen", "Read the visible text of the current screen. Only use when the user asks what is on the screen.", null, null, 12, null)).put(fn("flashlight", "Turn the flashlight (torch) on or off.", new JSONObject().put("on", bool("true to turn on, false to turn off")), CollectionsKt.listOf("on"))).put(fn("make_phone_call", "Call a person. Pass contact_name for a saved contact (e.g. 'Mummy') or number for a raw number. direct=true (default) places the call immediately; use direct=false only if the user just wants the dialer opened.", new JSONObject().put("number", str("Phone number (optional if contact_name given)")).put("contact_name", str("Saved contact name to call")).put("direct", bool("true = call now (default), false = only open dialer")), CollectionsKt.emptyList())).put(fn("compose_sms", "Open the SMS compose screen with a number and prefilled message; do not press Send automatically.", new JSONObject().put("number", str("Phone number (optional if contact_name given)")).put("contact_name", str("Saved contact name")).put("message", str("Message text")), CollectionsKt.listOf("message"))).put(fn("open_url", "Open a website URL in Chrome/browser.", new JSONObject().put("url", str("Website URL")), CollectionsKt.listOf("url")));
             JSONArray browser = BrowserIntelligence.INSTANCE.declarations();
             int length = browser.length();
             for (int i = 0; i < length; i++) {
                 it.put(browser.get(i));
             }
-            JSONArray it2 = it.put(fn("build_website", "Build a complete working website or browser game (HTML/CSS/JS) with Candy's Coding mode. Use this whenever the user asks to make/create/build a website, web page, landing page, portfolio, web app or browser game. Never say you cannot build websites.", new JSONObject().put("request", str("Full description of the website/game to build, in the user's own words plus any details they gave")).put("update", bool("true only if the user wants to modify the website already built in Coding mode; false for a new one")), CollectionsKt.listOf("request"))).put(fn("share_text", "Open Android's share sheet with text. Do not choose a recipient automatically.", new JSONObject().put("text", str("Text to share")).put("title", str("Share sheet title")), CollectionsKt.listOf("text"))).put(fn$default(this, "play_favorite_song", "Play the user's saved favourite song (they say e.g. 'mera favourite song bajao'). Works with YouTube / YouTube Music / Spotify links, or a saved song name. Optionally pass app if the user names one.", new JSONObject().put(AssistantState.OWNER_APP, str("Optional: youtube, youtube music or spotify")), null, 8, null)).put(fn("play_music", "Play any song by name or link on YouTube, YouTube Music or Spotify.", new JSONObject().put("query", str("Song name or link")).put(AssistantState.OWNER_APP, str("Optional: youtube, youtube music or spotify")), CollectionsKt.listOf("query"))).put(fn("save_favorite_song", "Save a song link or name as the user's favourite song.", new JSONObject().put("song", str("Song link or name")), CollectionsKt.listOf("song"))).put(fn("open_social_link", "Open the user's saved YouTube / Instagram / Facebook / Telegram profile link.", new JSONObject().put("platform", str("youtube, instagram, facebook or telegram")), CollectionsKt.listOf("platform"))).put(fn("set_timer", "Start a countdown timer.", new JSONObject().put("seconds", new JSONObject().put("type", "INTEGER").put("description", "Timer length in seconds")).put("label", str("Optional label")), CollectionsKt.listOf("seconds"))).put(fn("set_alarm", "Set an alarm at a 24-hour time.", new JSONObject().put("hour", new JSONObject().put("type", "INTEGER").put("description", "Hour 0-23")).put("minute", new JSONObject().put("type", "INTEGER").put("description", "Minute 0-59")).put("label", str("Optional label")), CollectionsKt.listOf((Object[]) new String[]{"hour", "minute"}))).put(fn$default(this, "battery_status", "Tell the battery percentage and whether the phone is charging.", null, null, 12, null)).put(fn$default(this, "kiss_sound", "Play a real kiss sound. Call this whenever the user asks for a kiss, flying kiss, 'kiss do', 'muah' or 'pappi' (Girlfriend style only). Then say one short sweet line.", null, null, 12, null)).put(fn$default(this, "get_current_time", "Returns the phone's REAL current date, day and time (local timezone). ALWAYS call this for any question about the time, date, day, month or year (\"time kya hua\", \"aaj kya date hai\", \"kitne baje\"); never guess or use a remembered time.", null, null, 12, null)).put(fn("navigate_to", "Start live Google Maps navigation from the user's current location to a place. Use for 'Delhi/Kerala/Gujarat jana hai', 'rasta dikhao', 'live location set karo' (destination). Also understands saved places like home/office.", new JSONObject().put("place", str("Destination name, address or a saved place name")).put("mode", str("driving (default), two_wheeler, walking, bicycling or transit")).put("avoid_tolls", bool("true to avoid toll roads")), CollectionsKt.listOf("place"))).put(fn$default(this, "open_camera", "Open CANDY's own in-app camera so you can SEE through it. Call it EVERY time the user says things like \"camera kholo / camera on karo / camera open karo\" (even if you opened it before) or \"ye dekho Candy / ye object dekho\" about something in the REAL world in front of the phone. NEVER call it when the user asks about the PHONE SCREEN (\"screen par kya dikh raha hai / yahan kya hai / is page, post, video, reel, chat me kya hai / ye kya likha hai\"): for those call look_at_screen. The camera stays on after you answer, until the user asks to close it. This never opens the phone's own camera app. Never call it on your own.", null, null, 12, null)).put(fn$default(this, "close_camera", "Close CANDY's in-app camera and return to Candy Home. Call it when the user says things like \"camera band karo / camera off karo / camera hatao / ye band karo\" while the camera is open.", null, null, 12, null)).put(fn$default(this, "close_website_preview", "Close the website preview (index.html) that Candy showed on screen after building a website. Call it when the user says things like \"isse hatao / ye hatao / preview band karo / close karo\".", null, null, 12, null)).put(fn$default(this, "open_website_preview", "Show the finished website's index.html preview on screen again. Call it when the user asks to see / open the website preview again.", null, null, 12, null)).put(fn$default(this, "open_gallery", "Open the phone photo gallery/Photos app.", null, null, 12, null)).put(fn$default(this, "open_contacts", "Open the phone Contacts app.", null, null, 12, null));
+            JSONArray it2 = it.put(fn("build_website", "Build a complete working website or browser game (HTML/CSS/JS) with Candy's Coding mode. Use this whenever the user asks to make/create/build a website, web page, landing page, portfolio, web app or browser game. Never say you cannot build websites.", new JSONObject().put("request", str("Full description of the website/game to build, in the user's own words plus any details they gave")).put("update", bool("true only if the user wants to modify the website already built in Coding mode; false for a new one")), CollectionsKt.listOf("request"))).put(fn("share_text", "Open Android's share sheet with text. Do not choose a recipient automatically.", new JSONObject().put("text", str("Text to share")).put("title", str("Share sheet title")), CollectionsKt.listOf("text"))).put(fn$default(this, "play_favorite_song", "Play the user's saved favourite song (they say e.g. 'mera favourite song bajao'). Works with YouTube / YouTube Music / Spotify links, or a saved song name. Optionally pass app if the user names one.", new JSONObject().put(AssistantState.OWNER_APP, str("Optional: youtube, youtube music or spotify")), null, 8, null)).put(fn("play_music", "Play any song by name or link on YouTube, YouTube Music or Spotify.", new JSONObject().put("query", str("Song name or link")).put(AssistantState.OWNER_APP, str("Optional: youtube, youtube music or spotify")), CollectionsKt.listOf("query"))).put(fn("save_favorite_song", "Save a song link or name as the user's favourite song.", new JSONObject().put("song", str("Song link or name")), CollectionsKt.listOf("song"))).put(fn("open_social_link", "Open the user's saved YouTube / Instagram / Facebook / Telegram profile link.", new JSONObject().put("platform", str("youtube, instagram, facebook or telegram")), CollectionsKt.listOf("platform"))).put(fn("set_timer", "Start a countdown timer.", new JSONObject().put("seconds", new JSONObject().put("type", "INTEGER").put("description", "Timer length in seconds")).put("label", str("Optional label")), CollectionsKt.listOf("seconds"))).put(fn("set_alarm", "Set an alarm at a 24-hour time.", new JSONObject().put("hour", new JSONObject().put("type", "INTEGER").put("description", "Hour 0-23")).put("minute", new JSONObject().put("type", "INTEGER").put("description", "Minute 0-59")).put("label", str("Optional label")), CollectionsKt.listOf(new String[]{"hour", "minute"}))).put(fn$default(this, "battery_status", "Tell the battery percentage and whether the phone is charging.", null, null, 12, null)).put(fn$default(this, "kiss_sound", "Play a real kiss sound. Call this whenever the user asks for a kiss, flying kiss, 'kiss do', 'muah' or 'pappi' (Girlfriend style only). Then say one short sweet line.", null, null, 12, null)).put(fn$default(this, "get_current_time", "Returns the phone's REAL current date, day and time (local timezone). ALWAYS call this for any question about the time, date, day, month or year (\"time kya hua\", \"aaj kya date hai\", \"kitne baje\"); never guess or use a remembered time.", null, null, 12, null)).put(fn("navigate_to", "Start live Google Maps navigation from the user's current location to a place. Use for 'Delhi/Kerala/Gujarat jana hai', 'rasta dikhao', 'live location set karo' (destination). Also understands saved places like home/office.", new JSONObject().put("place", str("Destination name, address or a saved place name")).put("mode", str("driving (default), two_wheeler, walking, bicycling or transit")).put("avoid_tolls", bool("true to avoid toll roads")), CollectionsKt.listOf("place"))).put(fn$default(this, "open_camera", "Open CANDY's own in-app camera so you can SEE through it. Call it EVERY time the user says things like \"camera kholo / camera on karo / camera open karo\" (even if you opened it before) or \"ye dekho Candy / ye object dekho\" about something in the REAL world in front of the phone. NEVER call it when the user asks about the PHONE SCREEN (\"screen par kya dikh raha hai / yahan kya hai / is page, post, video, reel, chat me kya hai / ye kya likha hai\"): for those call look_at_screen. The camera stays on after you answer, until the user asks to close it. This never opens the phone's own camera app. Never call it on your own.", null, null, 12, null)).put(fn$default(this, "close_camera", "Close CANDY's in-app camera and return to Candy Home. Call it when the user says things like \"camera band karo / camera off karo / camera hatao / ye band karo\" while the camera is open.", null, null, 12, null)).put(fn$default(this, "close_website_preview", "Close the website preview (index.html) that Candy showed on screen after building a website. Call it when the user says things like \"isse hatao / ye hatao / preview band karo / close karo\".", null, null, 12, null)).put(fn$default(this, "open_website_preview", "Show the finished website's index.html preview on screen again. Call it when the user asks to see / open the website preview again.", null, null, 12, null)).put(fn$default(this, "open_gallery", "Open the phone photo gallery/Photos app.", null, null, 12, null)).put(fn$default(this, "open_contacts", "Open the phone Contacts app.", null, null, 12, null));
             LocationTools.Companion companion = LocationTools.Companion;
             Intrinsics.checkNotNull(it2);
             companion.declarations(it2);

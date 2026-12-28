@@ -38,7 +38,7 @@ public final class CrashLog {
                 it = null;
             }
             if (it != null) {
-                return FilesKt.readText$default(it, null, 1, null);
+                return KtCompat.readText$default(it, null, 1, null);
             }
             return null;
         } catch (Throwable th) {
@@ -62,7 +62,7 @@ public final class CrashLog {
             if (!it.exists()) {
                 it = null;
             }
-            return (it == null || (lines$default = FilesKt.readLines$default(it, null, 1, null)) == null || (listTakeLast = CollectionsKt.takeLast(lines$default, RangesKt.coerceIn(limit, 1, 10))) == null) ? CollectionsKt.emptyList() : listTakeLast;
+            return (it == null || (lines$default = KtCompat.readLines$default(it, null, 1, null)) == null || (listTakeLast = CollectionsKt.takeLast(lines$default, RangesKt.coerceIn(limit, 1, 10))) == null) ? CollectionsKt.emptyList() : listTakeLast;
         } catch (Throwable th) {
             return CollectionsKt.emptyList();
         }
@@ -73,9 +73,9 @@ public final class CrashLog {
         Intrinsics.checkNotNullParameter(c, "c");
         Intrinsics.checkNotNullParameter(stack, "stack");
         try {
-            FilesKt.writeText$default(file(c), StringsKt.take(stack, 12000), null, 2, null);
+            KtCompat.writeText$default(file(c), StringsKt.take(stack, 12000), null, 2, null);
             File h = historyFile(c);
-            List old = h.exists() ? CollectionsKt.takeLast(FilesKt.readLines$default(h, null, 1, null), 4) : CollectionsKt.emptyList();
+            List old = h.exists() ? CollectionsKt.takeLast(KtCompat.readLines$default(h, null, 1, null), 4) : CollectionsKt.emptyList();
             Object last$iv = null;
             for (Object element$iv : StringsKt.lineSequence(stack)) {
                 String it = (String) element$iv;
@@ -88,8 +88,8 @@ public final class CrashLog {
                 strTake = "Unknown crash";
             }
             String summary = strTake;
-            String line = System.currentTimeMillis() + " | " + StringsKt.replace$default(summary, '\n', ' ', false, 4, (Object) null);
-            FilesKt.writeText$default(h, CollectionsKt.joinToString$default(CollectionsKt.plus((Collection<? extends String>) old, line), "\n", null, null, 0, null, null, 62, null) + "\n", null, 2, null);
+            String line = System.currentTimeMillis() + " | " + KtCompat.replace$default(summary, '\n', ' ', false, 4, (Object) null);
+            KtCompat.writeText$default(h, KtCompat.joinToString$default(CollectionsKt.plus((Collection<? extends String>) old, line), "\n", null, null, 0, null, null, 62, null) + "\n", null, 2, null);
         } catch (Throwable th) {
         }
     }

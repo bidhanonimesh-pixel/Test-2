@@ -21,7 +21,7 @@ public final class BrainRecorder {
     private static final long POPUP_WAIT_MS = 45000;
     public static final String PROMPT = "\n\nRECORDING: User screen ki video banane bole to screen_record_start(audio) call karo; popup par 'Start now' dabana padta hai. Pause/resume ke liye screen_record_pause / screen_record_resume, khatam karne ke liye screen_record_stop (file path aur length milega). Kitni der chali ya chal rahi hai, ye screen_record_status se batao. Recording ka result hi batao, andaza mat lagao.";
     public static final BrainRecorder INSTANCE = new BrainRecorder();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("recording", SetsKt.setOf((Object[]) new String[]{"screen_record_start", "screen_record_pause", "screen_record_resume", "screen_record_stop", "screen_record_status"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("recording", SetsKt.setOf(new String[]{"screen_record_start", "screen_record_pause", "screen_record_resume", "screen_record_stop", "screen_record_status"})));
 
     private BrainRecorder() {
     }

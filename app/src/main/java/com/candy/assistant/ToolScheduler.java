@@ -42,7 +42,7 @@ public final class ToolScheduler {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final Set<String> READ_ONLY_TOOLS = SetsKt.setOf((Object[]) new String[]{"get_current_time", "battery_status", "get_my_location", "app_build_status", "list_projects", "get_recent_messages", "guard_status"});
+    private static final Set<String> READ_ONLY_TOOLS = SetsKt.setOf(new String[]{"get_current_time", "battery_status", "get_my_location", "app_build_status", "list_projects", "get_recent_messages", "guard_status"});
 
     /* JADX WARN: Multi-variable type inference failed */
     public ToolScheduler(ExecutorService serialExecutor, ExecutorService parallelExecutor, Function1<? super String, Boolean> isReadOnly) {
@@ -396,7 +396,7 @@ public final class ToolScheduler {
         Future<Result> futureSubmit = this.parallelExecutor.submit(new Callable() { // from class: com.candy.assistant.ToolScheduler$$ExternalSyntheticLambda0
             @Override // java.util.concurrent.Callable
             public final Object call() {
-                return ToolScheduler.submitReadOnly$lambda$7(this.f$0, call);
+                return ToolScheduler.submitReadOnly$lambda$7(ToolScheduler.this, call);
             }
         });
         Intrinsics.checkNotNullExpressionValue(futureSubmit, "submit(...)");
@@ -415,7 +415,7 @@ public final class ToolScheduler {
         Future<Result> futureSubmit = this.serialExecutor.submit(new Callable() { // from class: com.candy.assistant.ToolScheduler$$ExternalSyntheticLambda2
             @Override // java.util.concurrent.Callable
             public final Object call() {
-                return ToolScheduler.submitSerial$lambda$8(this.f$0, call);
+                return ToolScheduler.submitSerial$lambda$8(ToolScheduler.this, call);
             }
         });
         Intrinsics.checkNotNullExpressionValue(futureSubmit, "submit(...)");

@@ -14,7 +14,7 @@ public enum SpeakerState {
     BACKGROUND_NOISE,
     NO_SPEECH;
 
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     public static EnumEntries<SpeakerState> getEntries() {
         return $ENTRIES;

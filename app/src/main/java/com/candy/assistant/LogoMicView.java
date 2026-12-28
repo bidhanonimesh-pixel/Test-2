@@ -45,8 +45,8 @@ public final class LogoMicView extends View {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final List<String> NAMES = CollectionsKt.listOf((Object[]) new String[]{"Neon Halo", "Royal Gold", "Plasma Pulse", "Emerald Prism", "Crimson Flare", "Ice Crystal", "Cosmic Orbit", "Rose Quartz", "Quantum Ripple"});
-    private static final List<String> HINTS = CollectionsKt.listOf((Object[]) new String[]{"Cyan-violet sweeping halo with voice bars", "Golden crown rays on a deep black core", "Magenta plasma ring that surges with sound", "Emerald facets with a prism glow", "Fiery flare spikes that burst when Candy speaks", "Frozen crystal spikes with icy shimmer", "Indigo orbits with travelling stars", "Rose-gold petals that bloom with your voice", "Rainbow ripples spreading from the logo"});
+    private static final List<String> NAMES = CollectionsKt.listOf(new String[]{"Neon Halo", "Royal Gold", "Plasma Pulse", "Emerald Prism", "Crimson Flare", "Ice Crystal", "Cosmic Orbit", "Rose Quartz", "Quantum Ripple"});
+    private static final List<String> HINTS = CollectionsKt.listOf(new String[]{"Cyan-violet sweeping halo with voice bars", "Golden crown rays on a deep black core", "Magenta plasma ring that surges with sound", "Emerald facets with a prism glow", "Fiery flare spikes that burst when Candy speaks", "Frozen crystal spikes with icy shimmer", "Indigo orbits with travelling stars", "Rose-gold petals that bloom with your voice", "Rainbow ripples spreading from the logo"});
     private static final int[][] PAL = {new int[]{-14489857, -9806593, -5223169}, new int[]{-10645, -26066, -3656}, new int[]{-49717, -7656449, -12747777}, new int[]{-13893712, -16731228, -4784277}, new int[]{-46531, -24804, -7558}, new int[]{-4197121, -11553025, -1}, new int[]{-8754177, -13747201, -8588289}, new int[]{-19513, -41837, -9816}, new int[]{-45715, -13246209, -7536819}};
 
     /* JADX INFO: compiled from: LogoMicView.kt */

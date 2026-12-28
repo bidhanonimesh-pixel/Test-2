@@ -101,7 +101,7 @@ public final class VoskWakeEngine implements WakeEngine {
     }
 
     static {
-        Iterable $this$map$iv = CollectionsKt.listOf((Object[]) new String[]{"hey", "hello", "hi", "ok", "okay", "sun", "suno", "hlo", "helo"});
+        Iterable $this$map$iv = CollectionsKt.listOf(new String[]{"hey", "hello", "hi", "ok", "okay", "sun", "suno", "hlo", "helo"});
         Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
         for (Object item$iv$iv : $this$map$iv) {
             String it = (String) item$iv$iv;

@@ -68,33 +68,33 @@ public final class ScreenCaptureService extends Service {
     private final ImageReader.OnImageAvailableListener onImage = new ImageReader.OnImageAvailableListener() { // from class: com.candy.assistant.ScreenCaptureService$$ExternalSyntheticLambda0
         @Override // android.media.ImageReader.OnImageAvailableListener
         public final void onImageAvailable(ImageReader imageReader) {
-            ScreenCaptureService.onImage$lambda$4(this.f$0, imageReader);
+            ScreenCaptureService.onImage$lambda$4(ScreenCaptureService.this, imageReader);
         }
     };
     private final Runnable sizeCheck = new Runnable() { // from class: com.candy.assistant.ScreenCaptureService$sizeCheck$1
         @Override // java.lang.Runnable
         public void run() {
-            if (!ScreenCaptureService.INSTANCE.getActive() || this.this$0.closing) {
+            if (!ScreenCaptureService.INSTANCE.getActive() || ScreenCaptureService.this.closing) {
                 return;
             }
             if (GameCommentary.INSTANCE.getActive() || ScreenGrabber.INSTANCE.idleMs() <= 600000) {
                 try {
-                    int[] s = this.this$0.captureSize();
-                    if (s[0] != this.this$0.curW || s[1] != this.this$0.curH) {
-                        ImageReader old = this.this$0.reader;
-                        ImageReader nr = this.this$0.newReader(s[0], s[1]);
-                        VirtualDisplay virtualDisplay = this.this$0.display;
+                    int[] s = ScreenCaptureService.this.captureSize();
+                    if (s[0] != ScreenCaptureService.this.curW || s[1] != ScreenCaptureService.this.curH) {
+                        ImageReader old = ScreenCaptureService.this.reader;
+                        ImageReader nr = ScreenCaptureService.this.newReader(s[0], s[1]);
+                        VirtualDisplay virtualDisplay = ScreenCaptureService.this.display;
                         if (virtualDisplay != null) {
                             virtualDisplay.resize(s[0], s[1], s[2]);
                         }
-                        VirtualDisplay virtualDisplay2 = this.this$0.display;
+                        VirtualDisplay virtualDisplay2 = ScreenCaptureService.this.display;
                         if (virtualDisplay2 != null) {
                             virtualDisplay2.setSurface(nr.getSurface());
                         }
-                        this.this$0.reader = nr;
-                        this.this$0.curW = s[0];
-                        this.this$0.curH = s[1];
-                        this.this$0.dpi = s[2];
+                        ScreenCaptureService.this.reader = nr;
+                        ScreenCaptureService.this.curW = s[0];
+                        ScreenCaptureService.this.curH = s[1];
+                        ScreenCaptureService.this.dpi = s[2];
                         if (old != null) {
                             try {
                                 old.close();
@@ -113,15 +113,15 @@ public final class ScreenCaptureService extends Service {
                     }
                 } catch (Throwable th2) {
                 }
-                Handler handler = this.this$0.handler;
+                Handler handler = ScreenCaptureService.this.handler;
                 if (handler != null) {
                     handler.postDelayed(this, 1000L);
                     return;
                 }
                 return;
             }
-            this.this$0.teardown();
-            this.this$0.stopSelf();
+            ScreenCaptureService.this.teardown();
+            ScreenCaptureService.this.stopSelf();
         }
     };
 
@@ -385,7 +385,7 @@ public final class ScreenCaptureService extends Service {
                 handler.postDelayed(new Runnable() { // from class: com.candy.assistant.ScreenCaptureService$$ExternalSyntheticLambda1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        ScreenCaptureService.onImage$lambda$4$lambda$3(this.f$0);
+                        ScreenCaptureService.onImage$lambda$4$lambda$3(this$0);
                     }
                 }, RangesKt.coerceAtLeast(gap - (now - this$0.lastStore), 30L));
             }

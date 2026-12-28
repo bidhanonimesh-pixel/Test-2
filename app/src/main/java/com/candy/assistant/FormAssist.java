@@ -343,16 +343,16 @@ public final class FormAssist {
         if (c == null) {
             c = "";
         }
-        if (n.isEditable() || StringsKt.contains$default((CharSequence) c, (CharSequence) "EditText", false, 2, (Object) null)) {
+        if (n.isEditable() || KtCompat.contains$default((CharSequence) c, (CharSequence) "EditText", false, 2, (Object) null)) {
             return "text";
         }
-        if (StringsKt.contains$default((CharSequence) c, (CharSequence) "Spinner", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) c, (CharSequence) "AutoCompleteTextView", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) c, (CharSequence) "Spinner", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) c, (CharSequence) "AutoCompleteTextView", false, 2, (Object) null)) {
             return "dropdown";
         }
-        if (StringsKt.contains$default((CharSequence) c, (CharSequence) "RadioButton", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) c, (CharSequence) "RadioButton", false, 2, (Object) null)) {
             return "radio";
         }
-        if (StringsKt.contains$default((CharSequence) c, (CharSequence) "Switch", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) c, (CharSequence) "ToggleButton", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) c, (CharSequence) "Switch", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) c, (CharSequence) "ToggleButton", false, 2, (Object) null)) {
             return "switch";
         }
         if (n.isCheckable()) {
@@ -462,7 +462,7 @@ public final class FormAssist {
             }
             if (n.isClickable()) {
                 CharSequence className = n.getClassName();
-                if ((className == null || (string = className.toString()) == null || !StringsKt.contains$default((CharSequence) string, (CharSequence) "Button", false, 2, (Object) null)) ? false : true) {
+                if ((className == null || (string = className.toString()) == null || !KtCompat.contains$default((CharSequence) string, (CharSequence) "Button", false, 2, (Object) null)) ? false : true) {
                     String t = this$0.shortText(n);
                     if (!(t.length() > 0) || $buttons.size() >= 14) {
                         return true;
@@ -522,7 +522,7 @@ public final class FormAssist {
             }
         }
         if (!s.getButtons().isEmpty()) {
-            sb.append("Buttons: ").append(CollectionsKt.joinToString$default(s.getButtons(), ", ", null, null, 0, null, null, 62, null)).append('\n');
+            sb.append("Buttons: ").append(KtCompat.joinToString$default(s.getButtons(), ", ", null, null, 0, null, null, 62, null)).append('\n');
         }
         if (s.getPasswords() > 0) {
             sb.append("Password fields: " + s.getPasswords() + " (Candy inhe kabhi nahi padhti/bharti, user khud bhare)\n");
@@ -552,7 +552,7 @@ public final class FormAssist {
         CandyAccessibilityService.forEachNode$default(svc, null, new Function1() { // from class: com.candy.assistant.FormAssist$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return Boolean.valueOf(FormAssist.locate$lambda$18(this.f$0, f, byBounds, byLabel, want, (AccessibilityNodeInfo) obj));
+                return Boolean.valueOf(FormAssist.locate$lambda$18(FormAssist.this, f, byBounds, byLabel, want, (AccessibilityNodeInfo) obj));
             }
         }, 1, null);
         AccessibilityNodeInfo accessibilityNodeInfo = (AccessibilityNodeInfo) byBounds.element;
@@ -569,12 +569,12 @@ public final class FormAssist {
         }
         Rect r = new Rect();
         n.getBoundsInScreen(r);
-        if ($byBounds.element == 0 && Intrinsics.areEqual(r, $f.getBounds())) {
+        if ($byBounds.element == null && Intrinsics.areEqual(r, $f.getBounds())) {
             if (($f.getFullId().length() == 0) || Intrinsics.areEqual(n.getViewIdResourceName(), $f.getFullId())) {
                 $byBounds.element = n;
             }
         }
-        if ($byLabel.element == 0) {
+        if ($byLabel.element == null) {
             if (($want.length() > 0) && Intrinsics.areEqual(this$0.norm(this$0.fieldLabel(n, kind)), $want)) {
                 $byLabel.element = n;
             }
@@ -583,7 +583,7 @@ public final class FormAssist {
     }
 
     private final boolean truthy(String v) {
-        Set of = SetsKt.setOf((Object[]) new String[]{"true", "yes", "y", "haan", "ha", "han", "on", "1", "check", "checked", "tick", "select", "selected"});
+        Set of = SetsKt.setOf(new String[]{"true", "yes", "y", "haan", "ha", "han", "on", "1", "check", "checked", "tick", "select", "selected"});
         String lowerCase = StringsKt.trim((CharSequence) v).toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
         return of.contains(lowerCase);
@@ -654,7 +654,7 @@ public final class FormAssist {
                         pkgNow2 = pkgNow3;
                         i2 = length;
                         entry = entry2;
-                        z2 = StringsKt.contains$default((CharSequence) norm(it.getLabel()), (CharSequence) wantLabel, false, 2, (Object) null);
+                        z2 = KtCompat.contains$default((CharSequence) norm(it.getLabel()), (CharSequence) wantLabel, false, 2, (Object) null);
                         if (z2) {
                             destination$iv$iv.add(element$iv$iv);
                         }
@@ -735,7 +735,7 @@ public final class FormAssist {
                     if (node != null) {
                         Intrinsics.checkNotNull(value);
                         String out = fillOne(svc, node, field2, value);
-                        if (StringsKt.startsWith$default(out, "✓", false, 2, (Object) null)) {
+                        if (KtCompat.startsWith$default(out, "✓", false, 2, (Object) null)) {
                             done++;
                         }
                         results.add(out);
@@ -761,7 +761,7 @@ public final class FormAssist {
             str = " field bhare.";
         }
         String head = sbAppend.append(str).toString();
-        return new ActionResult(done > 0, head + "\n" + CollectionsKt.joinToString$default(results, "\n", null, null, 0, null, null, 62, null) + "\nAb read_form dobara call karke dekho kya bhara/khali hai, phir user ko batao. Submit/Pay/Send khud mat dabana.");
+        return new ActionResult(done > 0, head + "\n" + KtCompat.joinToString$default(results, "\n", null, null, 0, null, null, 62, null) + "\nAb read_form dobara call karke dekho kya bhara/khali hai, phir user ko batao. Submit/Pay/Send khud mat dabana.");
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -864,10 +864,10 @@ public final class FormAssist {
         String t;
         Object it$iv$iv = StringsKt.trim((CharSequence) topic).toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(it$iv$iv, "toLowerCase(...)");
-        boolean all = (((CharSequence) it$iv$iv).length() == 0) || Intrinsics.areEqual(it$iv$iv, "all") || StringsKt.contains$default((CharSequence) it$iv$iv, (CharSequence) "sab", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) it$iv$iv, (CharSequence) "everything", false, 2, (Object) null);
+        boolean all = (((CharSequence) it$iv$iv).length() == 0) || Intrinsics.areEqual(it$iv$iv, "all") || KtCompat.contains$default((CharSequence) it$iv$iv, (CharSequence) "sab", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) it$iv$iv, (CharSequence) "everything", false, 2, (Object) null);
         if (all) {
             JSONObject p = PersonalProfileStore.INSTANCE.readAll(this.app);
-            Iterable keys = CollectionsKt.listOf((Object[]) new String[]{"name", "preferred_name", "date_of_birth", "birthday", "age", "phone", "email", "address", "city", "state", "country", "class_or_education", "course", "school_or_college", "occupation", "workplace", "languages"});
+            Iterable keys = CollectionsKt.listOf(new String[]{"name", "preferred_name", "date_of_birth", "birthday", "age", "phone", "email", "address", "city", "state", "country", "class_or_education", "course", "school_or_college", "occupation", "workplace", "languages"});
             Iterable $this$mapNotNull$iv = keys;
             Collection destination$iv$iv = new ArrayList();
             for (Object element$iv$iv$iv : $this$mapNotNull$iv) {
@@ -897,7 +897,7 @@ public final class FormAssist {
                     lines.add(k2 + ": " + StringsKt.take(v, 200));
                 }
             }
-            text = CollectionsKt.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null);
+            text = KtCompat.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null);
         } else {
             text = PersonalProfileStore.INSTANCE.answerContextForQuestion(this.app, topic);
         }
@@ -1009,7 +1009,7 @@ public final class FormAssist {
             FutureTask task = new FutureTask(new Callable() { // from class: com.candy.assistant.FormAssist$$ExternalSyntheticLambda2
                 @Override // java.util.concurrent.Callable
                 public final Object call() {
-                    return FormAssist.lookAtScreen$lambda$27(this.f$0, src);
+                    return FormAssist.lookAtScreen$lambda$27(FormAssist.this, src);
                 }
             });
             Thread $this$lookAtScreen_u24lambda_u2428 = new Thread(task, "candy-screen-desc");
@@ -1037,7 +1037,7 @@ public final class FormAssist {
     /* JADX INFO: Access modifiers changed from: private */
     public static final String lookAtScreen$lambda$27(FormAssist this$0, byte[] $src) {
         try {
-            return BrainLlm.INSTANCE.askWithImage(this$0.app, "You describe phone screenshots for a blind-friendly voice assistant. Be accurate; never invent text.", "Describe this phone screen: which app and which page/screen it is; the main content (what the post / video / chat / page shows, who or what is in it, any caption); if there is a big picture / photo / poster: describe it in detail (subject, clothes, objects, setting, style - photo, AI art or cartoon) and read EVERY name, watermark, channel/account name and text on or around it; do not name a real person from the face alone; ALL readable text exactly (Hindi / English); and the buttons or icons visible with what each one does (heart = like, paper plane = share/message, etc). Be brief and structured. If something is too small or blurry to read, say so instead of guessing.", CollectionsKt.listOf($src), 0.2d, 500);
+            return BrainLlm.INSTANCE.askWithImage(this$0.app, "You describe phone screenshots for a blind-friendly voice assistant. Be accurate; never invent text.", "Describe this$0 phone screen: which app and which page/screen it is; the main content (what the post / video / chat / page shows, who or what is in it, any caption); if there is a big picture / photo / poster: describe it in detail (subject, clothes, objects, setting, style - photo, AI art or cartoon) and read EVERY name, watermark, channel/account name and text on or around it; do not name a real person from the face alone; ALL readable text exactly (Hindi / English); and the buttons or icons visible with what each one does (heart = like, paper plane = share/message, etc). Be brief and structured. If something is too small or blurry to read, say so instead of guessing.", CollectionsKt.listOf($src), 0.2d, 500);
         } catch (Throwable th) {
             return "";
         }

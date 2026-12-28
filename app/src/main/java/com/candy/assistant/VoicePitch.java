@@ -34,7 +34,7 @@ public final class VoicePitch {
         CHILD_LIKE,
         UNKNOWN;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Verdict> getEntries() {
             return $ENTRIES;

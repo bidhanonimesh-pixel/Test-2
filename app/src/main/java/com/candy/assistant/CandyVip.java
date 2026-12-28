@@ -64,7 +64,7 @@ public final class CandyVip {
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filterNot$iv) {
             String it = (String) element$iv$iv;
-            if (!(Intrinsics.areEqual(it, n) || (n.length() >= 3 && StringsKt.contains$default((CharSequence) it, (CharSequence) n, false, 2, (Object) null)))) {
+            if (!(Intrinsics.areEqual(it, n) || (n.length() >= 3 && KtCompat.contains$default((CharSequence) it, (CharSequence) n, false, 2, (Object) null)))) {
                 destination$iv$iv.add(element$iv$iv);
             }
         }
@@ -89,7 +89,7 @@ public final class CandyVip {
         }
         for (Object element$iv : $this$any$iv) {
             String it = (String) element$iv;
-            if (Intrinsics.areEqual(it, s) || StringsKt.contains$default((CharSequence) s, (CharSequence) it, false, 2, (Object) null)) {
+            if (Intrinsics.areEqual(it, s) || KtCompat.contains$default((CharSequence) s, (CharSequence) it, false, 2, (Object) null)) {
                 return true;
             }
         }

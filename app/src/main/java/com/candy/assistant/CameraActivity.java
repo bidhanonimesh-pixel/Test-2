@@ -87,50 +87,58 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
     private final Runnable goHome = new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda6
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.returnHome$app_debug();
+            CameraActivity.this.returnHome$app_debug();
         }
     };
     private final Runnable frameLoop = new Runnable() { // from class: com.candy.assistant.CameraActivity$frameLoop$1
         @Override // java.lang.Runnable
-        public void run() throws JSONException {
+        public void run() {
+                try {
             byte[] frame;
-            if (this.this$0.attached) {
-                CandyLiveClient c = this.this$0.client;
-                if (c != null && c.isReady() && (frame = this.this$0.grabFrame()) != null) {
+            if (CameraActivity.this.attached) {
+                CandyLiveClient c = CameraActivity.this.client;
+                if (c != null && c.isReady() && (frame = CameraActivity.this.grabFrame()) != null) {
                     c.sendVideoFrame(frame);
-                    if (this.this$0.autoMode && !this.this$0.injected) {
-                        this.this$0.injected = true;
-                        this.this$0.awaitingAnswer = true;
-                        this.this$0.spoke = false;
+                    if (CameraActivity.this.autoMode && !CameraActivity.this.injected) {
+                        CameraActivity.this.injected = true;
+                        CameraActivity.this.awaitingAnswer = true;
+                        CameraActivity.this.spoke = false;
                         CandyLiveClient.sendText$default(c, "Candy ka camera ab on hai aur frames aa rahe hain. User ne jo camera ke baare me kaha ya poocha (jaise 'ye dekho', 'ye kya hai') uska jawab ab jo dikh raha hai use dekh kar short me do. Agar kuch specific nahi poocha to short me batao kya dikh raha hai. Camera on hi rahega; user 'camera band karo' bole tab close_camera call karna.", false, 2, null);
                     }
                 }
-                this.this$0.ui.postDelayed(this, 1000L);
+                CameraActivity.this.ui.postDelayed(this, 1000L);
             }
-        }
+                        } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
+                }
+            }
     };
     private final Runnable describeLoop = new Runnable() { // from class: com.candy.assistant.CameraActivity$describeLoop$1
         @Override // java.lang.Runnable
-        public void run() throws JSONException {
+        public void run() {
+                try {
             byte[] jpg;
-            if (this.this$0.pendingDescribe) {
-                CandyLiveClient c = this.this$0.client;
-                if (c == null || !c.isReady() || (jpg = this.this$0.grabFrame()) == null) {
-                    this.this$0.describeWaitMs += 400;
-                    if (this.this$0.describeWaitMs > 15000) {
-                        this.this$0.pendingDescribe = false;
-                        this.this$0.showCaption("Candy", "Connect nahi ho paya. API key / internet check karo.");
+            if (CameraActivity.this.pendingDescribe) {
+                CandyLiveClient c = CameraActivity.this.client;
+                if (c == null || !c.isReady() || (jpg = CameraActivity.this.grabFrame()) == null) {
+                    CameraActivity.this.describeWaitMs += 400;
+                    if (CameraActivity.this.describeWaitMs > 15000) {
+                        CameraActivity.this.pendingDescribe = false;
+                        CameraActivity.this.showCaption("Candy", "Connect nahi ho paya. API key / internet check karo.");
                         return;
                     } else {
-                        this.this$0.ui.postDelayed(this, 400L);
+                        CameraActivity.this.ui.postDelayed(this, 400L);
                         return;
                     }
                 }
                 c.sendVideoFrame(jpg);
                 CandyLiveClient.sendText$default(c, "Meri camera me abhi jo dikh raha hai use short me describe karo.", false, 2, null);
-                this.this$0.pendingDescribe = false;
+                CameraActivity.this.pendingDescribe = false;
             }
-        }
+                        } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
+                }
+            }
     };
 
     @Override // com.candy.assistant.CandyLiveClient.Listener
@@ -365,7 +373,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         frameLayout2.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda11
             @Override // android.view.View.OnLayoutChangeListener
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                this.f$0.fitPreview();
+                CameraActivity.this.fitPreview();
             }
         });
         FrameLayout frameLayout3 = this.host;
@@ -383,7 +391,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         back.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda12
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.finish();
+                CameraActivity.this.finish();
             }
         });
         $this$buildUi_u24lambda_u245.addView(back, new LinearLayout.LayoutParams(dp(44), dp(44)));
@@ -444,7 +452,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         flip.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda13
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.switchCamera();
+                CameraActivity.this.switchCamera();
             }
         });
         $this$buildUi_u24lambda_u2413.addView(flip, new LinearLayout.LayoutParams(dp(56), dp(56)));
@@ -457,7 +465,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         textView4.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda14
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.describeNow();
+                CameraActivity.this.describeNow();
             }
         });
         TextView textView5 = this.describeButton;
@@ -720,7 +728,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda8
             @Override // java.lang.Runnable
             public final void run() {
-                CameraActivity.onStatus$lambda$23(this.f$0, connected, text);
+                CameraActivity.onStatus$lambda$23(CameraActivity.this, connected, text);
             }
         });
     }
@@ -742,7 +750,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.showCaption("You", text);
+                CameraActivity.this.showCaption("You", text);
             }
         });
     }
@@ -757,7 +765,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda10
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.showCaption("Candy", text);
+                CameraActivity.this.showCaption("Candy", text);
             }
         });
     }
@@ -772,7 +780,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                CameraActivity.onError$lambda$26(this.f$0, text);
+                CameraActivity.onError$lambda$26(CameraActivity.this, text);
             }
         });
     }
@@ -795,7 +803,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                CameraActivity.onSleepCommand$lambda$27(this.f$0);
+                CameraActivity.onSleepCommand$lambda$27(CameraActivity.this);
             }
         });
     }
@@ -820,7 +828,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda5
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.setStatus("Live vision stopped");
+                CameraActivity.this.setStatus("Live vision stopped");
             }
         });
     }
@@ -880,7 +888,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         this.ui.postDelayed(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda2
             @Override // java.lang.Runnable
             public final void run() {
-                CameraActivity.switchCamera$lambda$30(this.f$0);
+                CameraActivity.switchCamera$lambda$30(CameraActivity.this);
             }
         }, 180L);
     }
@@ -1014,7 +1022,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
             runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda7
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CameraActivity.openCamera$lambda$34(this.f$0);
+                    CameraActivity.openCamera$lambda$34(CameraActivity.this);
                 }
             });
             this.opening = true;
@@ -1144,7 +1152,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
             runOnUiThread(new Runnable() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda9
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.setStatus("Preview start nahi hua");
+                    CameraActivity.this.setStatus("Preview start nahi hua");
                 }
             });
         }

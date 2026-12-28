@@ -49,7 +49,7 @@ public final class BrainCamera {
     public static final String PROMPT = "\n\nCAMERA: capture_photo camera ki current photo gallery me save karta hai (pehle 'camera kholo' bolna padta hai). introduce_person(name, relation) se user kisi insaan ko sikhaye (jaise 'ye meri mummy hai': name=Mummy, relation=meri mummy; 'ye mera dost Rahul': name=Rahul, relation=dost; 'ye main hu': name=owner ka naam, relation=khud)  to use yaad rakho; who_is_this sirf un logon ko pehchanta hai jinhe pehle introduce kiya gaya ho, aur andaza nahi lagata. list_people se dekho kaun kaun yaad hai, forget_person se hatao. Data phone par rehta hai.";
     private static final int REF_MAX_SIDE = 512;
     public static final BrainCamera INSTANCE = new BrainCamera();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to(AssistantState.OWNER_CAMERA, SetsKt.setOf((Object[]) new String[]{"capture_photo", "introduce_person", "who_is_this", "list_people", "forget_person"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to(AssistantState.OWNER_CAMERA, SetsKt.setOf(new String[]{"capture_photo", "introduce_person", "who_is_this", "list_people", "forget_person"})));
 
     private BrainCamera() {
     }
@@ -205,7 +205,7 @@ public final class BrainCamera {
             return null;
         }
         try {
-            return new JSONObject(FilesKt.readText$default(f, null, 1, null));
+            return new JSONObject(KtCompat.readText$default(f, null, 1, null));
         } catch (Exception e) {
             return null;
         }
@@ -215,7 +215,7 @@ public final class BrainCamera {
         File file = new File(d, "meta.json");
         String string = o.toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
-        FilesKt.writeText$default(file, string, null, 2, null);
+        KtCompat.writeText$default(file, string, null, 2, null);
     }
 
     private final List<Pair<File, JSONObject>> allPeople(Context c) {
@@ -227,7 +227,7 @@ public final class BrainCamera {
         for (File d : ArraysKt.sortedWith(kids, new Comparator() { // from class: com.candy.assistant.BrainCamera$allPeople$$inlined$sortedBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 File it = (File) t;
                 File it2 = (File) t2;
                 return ComparisonsKt.compareValues(it.getName(), it2.getName());
@@ -402,10 +402,10 @@ public final class BrainCamera {
             destination$iv$iv2.add(((JSONObject) it4.getSecond()).optString("name"));
         }
         Iterable names = (List) destination$iv$iv2;
-        String user = ((Object) labels) + "Known names: " + CollectionsKt.joinToString$default(names, ", ", null, null, 0, null, null, 62, null) + ". Who is the person in Image 1?";
+        String user = ((Object) labels) + "Known names: " + KtCompat.joinToString$default(names, ", ", null, null, 0, null, null, 62, null) + ". Who is the person in Image 1?";
         String raw = BrainLlm.INSTANCE.askWithImage(c, "You compare faces. Image 1 is the live camera view; the other images are reference photos of known people. Answer ONLY with JSON: {\"name\":\"<one of the known names or unknown>\",\"confidence\":\"high|medium|low\",\"reason\":\"short\"}. Say unknown unless the match is clear. Never guess. Use only the listed names.", user, images, 0.1d, WhiteboardState.MAX_OPS);
         try {
-            String strSubstring = raw.substring(RangesKt.coerceAtLeast(StringsKt.indexOf$default((CharSequence) raw, '{', 0, false, 6, (Object) null), 0), RangesKt.coerceAtLeast(StringsKt.lastIndexOf$default((CharSequence) raw, '}', 0, false, 6, (Object) null) + 1, 1));
+            String strSubstring = raw.substring(RangesKt.coerceAtLeast(KtCompat.indexOf$default((CharSequence) raw, '{', 0, false, 6, (Object) null), 0), RangesKt.coerceAtLeast(KtCompat.lastIndexOf$default((CharSequence) raw, '}', 0, false, 6, (Object) null) + 1, 1));
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             json = new JSONObject(strSubstring);
             while (true) {
@@ -480,7 +480,7 @@ public final class BrainCamera {
         if (listAllPeople.isEmpty()) {
             return BrainCore.INSTANCE.ok("Abhi koi insaan yaad nahi hai.");
         }
-        String names = CollectionsKt.joinToString$default(listAllPeople, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainCamera$$ExternalSyntheticLambda0
+        String names = KtCompat.joinToString$default(listAllPeople, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainCamera$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return BrainCamera.listPeople$lambda$10((Pair) obj);

@@ -59,8 +59,8 @@ public final class LogoOrbView extends View {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final List<String> NAMES = CollectionsKt.listOf((Object[]) new String[]{"Ember", "Neon Sky", "Violet", "Aurora", "Crimson", "Orbit", "Prism", "Pulse", "Echo", "Volt", "Silk", "Nova"});
-    private static final List<String> HINTS = CollectionsKt.listOf((Object[]) new String[]{"Red glow ring with a sharp C", "Cyan neon ring with a rounded C", "Purple haze with an curved C", "Mint green waves with a flowing C", "Deep crimson with a solid bold C", "Blue orbit with a dotted C", "Magenta prism with a split C", "Voice bars that dance with sound", "Teal double-line C with echo", "Golden amber with a slashed C", "Indigo silk ribbon C", "Coral nova with a spark above the C"});
+    private static final List<String> NAMES = CollectionsKt.listOf(new String[]{"Ember", "Neon Sky", "Violet", "Aurora", "Crimson", "Orbit", "Prism", "Pulse", "Echo", "Volt", "Silk", "Nova"});
+    private static final List<String> HINTS = CollectionsKt.listOf(new String[]{"Red glow ring with a sharp C", "Cyan neon ring with a rounded C", "Purple haze with an curved C", "Mint green waves with a flowing C", "Deep crimson with a solid bold C", "Blue orbit with a dotted C", "Magenta prism with a split C", "Voice bars that dance with sound", "Teal double-line C with echo", "Golden amber with a slashed C", "Indigo silk ribbon C", "Coral nova with a spark above the C"});
     private static final int[][] PAL = {new int[]{-50354, -26005, -50354}, new int[]{-14490369, -11694593, -14494738}, new int[]{-5011201, -34087, -6591489}, new int[]{-12714072, -14494738, -14688096}, new int[]{-53931, -4124129, -2024120}, new int[]{-9787137, -5796870, -11564033}, new int[]{-42031, -19605, -45117}, new int[]{-45715, -11930, -45715}, new int[]{-13773633, -10443270, -15419226}, new int[]{-11702, -30147, -20448}, new int[]{-7627777, -2055169, -9602049}, new int[]{-34215, -49791, -42386}};
 
     /* JADX INFO: compiled from: LogoOrbView.kt */

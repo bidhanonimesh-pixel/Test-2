@@ -77,7 +77,7 @@ public final class BrainCore {
     }
 
     public final String cleanMultiline(String s, int max) {
-        return StringsKt.take(StringsKt.trim((CharSequence) StringsKt.replace$default(StringsKt.replace$default(s == null ? "" : s, "\r\n", "\n", false, 4, (Object) null), '\r', '\n', false, 4, (Object) null)).toString(), max);
+        return StringsKt.take(StringsKt.trim((CharSequence) KtCompat.replace$default(KtCompat.replace$default(s == null ? "" : s, "\r\n", "\n", false, 4, (Object) null), '\r', '\n', false, 4, (Object) null)).toString(), max);
     }
 
     public static /* synthetic */ String untrusted$default(BrainCore brainCore, String str, String str2, int i, int i2, Object obj) {

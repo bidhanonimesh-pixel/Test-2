@@ -53,7 +53,7 @@ public final class AuthActivity extends Activity {
                 b.setNegativeButton("Cancel", getMainExecutor(), new DialogInterface.OnClickListener() { // from class: com.candy.assistant.AuthActivity$$ExternalSyntheticLambda0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i) {
-                        this.f$0.done(false);
+                        AuthActivity.this.done(false);
                     }
                 });
             } else if (Build.VERSION.SDK_INT >= 30) {
@@ -64,7 +64,7 @@ public final class AuthActivity extends Activity {
                 b.setNegativeButton("Cancel", getMainExecutor(), new DialogInterface.OnClickListener() { // from class: com.candy.assistant.AuthActivity$$ExternalSyntheticLambda1
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i) {
-                        this.f$0.done(false);
+                        AuthActivity.this.done(false);
                     }
                 });
             }

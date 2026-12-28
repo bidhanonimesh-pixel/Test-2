@@ -21,7 +21,7 @@ import org.json.JSONObject;
 @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000bJ\u001f\u0010\f\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0006H\u0002¢\u0006\u0002\u0010\u0011J\u0018\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0018\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0018\u001a\u00020\u0016R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lcom/candy/assistant/WbParser;", "", "<init>", "()V", "TYPES", "", "", "parse", "", "Lcom/candy/assistant/WbOp;", "arr", "Lorg/json/JSONArray;", "num", "", "o", "Lorg/json/JSONObject;", "k", "(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/Float;", "valid", "", "t", "color", "", "s", "fallback", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
 public final class WbParser {
     public static final WbParser INSTANCE = new WbParser();
-    private static final Set<String> TYPES = SetsKt.setOf((Object[]) new String[]{"text", "line", "arrow", "rect", "circle", "eq", "pen"});
+    private static final Set<String> TYPES = SetsKt.setOf(new String[]{"text", "line", "arrow", "rect", "circle", "eq", "pen"});
 
     private WbParser() {
     }
@@ -96,7 +96,7 @@ public final class WbParser {
                 if (!t.equals("line")) {
                     return false;
                 }
-                $this$all$iv = CollectionsKt.listOf((Object[]) new String[]{"x1", "y1", "x2", "y2"});
+                $this$all$iv = CollectionsKt.listOf(new String[]{"x1", "y1", "x2", "y2"});
                 if (!($this$all$iv instanceof Collection) && ((Collection) $this$all$iv).isEmpty()) {
                     return true;
                 }
@@ -133,7 +133,7 @@ public final class WbParser {
                 if (!t.equals("arrow")) {
                     return false;
                 }
-                $this$all$iv = CollectionsKt.listOf((Object[]) new String[]{"x1", "y1", "x2", "y2"});
+                $this$all$iv = CollectionsKt.listOf(new String[]{"x1", "y1", "x2", "y2"});
                 if (!($this$all$iv instanceof Collection)) {
                     break;
                 }

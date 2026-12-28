@@ -117,7 +117,7 @@ public final class GeminiModels {
                     final Comparator comparator = new Comparator() { // from class: com.candy.assistant.GeminiModels$discover$lambda$2$$inlined$compareBy$1
                         /* JADX WARN: Multi-variable type inference failed */
                         @Override // java.util.Comparator
-                        public final int compare(T t, T t2) {
+                        public final int compare(Object t, Object t2) {
                             String it = (String) t;
                             Integer num = (!StringsKt.contains((CharSequence) it, (CharSequence) "flash", true) || StringsKt.contains((CharSequence) it, (CharSequence) "lite", true)) ? (Comparable) 1 : (Comparable) 0;
                             String it2 = (String) t2;
@@ -127,7 +127,7 @@ public final class GeminiModels {
                     CollectionsKt.sortWith(out, new Comparator() { // from class: com.candy.assistant.GeminiModels$discover$lambda$2$$inlined$thenByDescending$1
                         /* JADX WARN: Multi-variable type inference failed */
                         @Override // java.util.Comparator
-                        public final int compare(T t, T t2) {
+                        public final int compare(Object t, Object t2) {
                             int previousCompare = comparator.compare(t, t2);
                             if (previousCompare != 0) {
                                 return previousCompare;
@@ -160,6 +160,6 @@ public final class GeminiModels {
 
     public final List<String> codingCandidates(String key) {
         Intrinsics.checkNotNullParameter(key, "key");
-        return CollectionsKt.take(CollectionsKt.distinct(CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) CollectionsKt.listOfNotNull((Object[]) new String[]{goodCoding, ApiConfig.CODING_MODEL, "gemini-4-hydrogen", ApiConfig.TEXT_LITE_MODEL}), (Iterable) CollectionsKt.take(discover(key), 6)), (Iterable) CollectionsKt.listOf((Object[]) new String[]{"gemini-flash-latest", "gemini-2.5-flash"}))), 9);
+        return CollectionsKt.take(CollectionsKt.distinct(CollectionsKt.plus((Collection) CollectionsKt.plus((Collection) CollectionsKt.listOfNotNull((Object[]) new String[]{goodCoding, ApiConfig.CODING_MODEL, "gemini-4-hydrogen", ApiConfig.TEXT_LITE_MODEL}), (Iterable) CollectionsKt.take(discover(key), 6)), (Iterable) CollectionsKt.listOf(new String[]{"gemini-flash-latest", "gemini-2.5-flash"}))), 9);
     }
 }

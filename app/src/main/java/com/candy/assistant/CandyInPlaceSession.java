@@ -393,10 +393,10 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
     /* JADX INFO: Access modifiers changed from: private */
     public static final void onStatus$lambda$9(String $text) {
         if (running) {
-            if (StringsKt.startsWith$default($text, "Listening", false, 2, (Object) null) || StringsKt.startsWith$default($text, "Speaking", false, 2, (Object) null) || StringsKt.startsWith$default($text, "Doing", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default($text, "Listening", false, 2, (Object) null) || KtCompat.startsWith$default($text, "Speaking", false, 2, (Object) null) || KtCompat.startsWith$default($text, "Doing", false, 2, (Object) null)) {
                 INSTANCE.touch();
             }
-            if (StringsKt.startsWith$default($text, "Listening", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default($text, "Listening", false, 2, (Object) null)) {
                 LiveGirlOverlay.INSTANCE.setState(VoiceState.LISTENING);
                 Pill pill2 = pill;
                 if (pill2 != null) {
@@ -409,7 +409,7 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
                 }
                 return;
             }
-            if (StringsKt.startsWith$default($text, "Speaking", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default($text, "Speaking", false, 2, (Object) null)) {
                 LiveGirlOverlay.INSTANCE.setState(VoiceState.SPEAKING);
                 Pill pill3 = pill;
                 if (pill3 != null) {
@@ -418,7 +418,7 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
                 }
                 return;
             }
-            if (!StringsKt.startsWith$default($text, "Doing", false, 2, (Object) null)) {
+            if (!KtCompat.startsWith$default($text, "Doing", false, 2, (Object) null)) {
                 Pill pill4 = pill;
                 if (pill4 != null) {
                     pill4.setState(3, StringsKt.take($text, 80));
@@ -429,7 +429,7 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
             LiveGirlOverlay.INSTANCE.setState(VoiceState.THINKING);
             Pill pill5 = pill;
             if (pill5 != null) {
-                pill5.setState(2, StringsKt.take(StringsKt.replace$default($text, "Doing:", "Kaam:", false, 4, (Object) null), 80));
+                pill5.setState(2, StringsKt.take(KtCompat.replace$default($text, "Doing:", "Kaam:", false, 4, (Object) null), 80));
             }
         }
     }

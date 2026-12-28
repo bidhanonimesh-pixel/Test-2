@@ -80,7 +80,7 @@ public final class CandyHeart {
         if (!Intrinsics.areEqual(name, "set_nudges")) {
             return new ActionResult(false, "Unknown action: " + name);
         }
-        Set of = SetsKt.setOf((Object[]) new String[]{"true", "on", "yes", "haan", "1"});
+        Set of = SetsKt.setOf(new String[]{"true", "on", "yes", "haan", "1"});
         String strOptString = args.optString("on");
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         String lowerCase = StringsKt.trim((CharSequence) strOptString).toString().toLowerCase(Locale.ROOT);
@@ -177,7 +177,7 @@ public final class CandyHeart {
                                 Object element$iv = it.next();
                                 String it2 = (String) element$iv;
                                 arr = arr2;
-                                if (StringsKt.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
                                     z = true;
                                     break;
                                 }
@@ -239,9 +239,9 @@ public final class CandyHeart {
         Iterable iterableEntrySet = counts.entrySet();
         Intrinsics.checkNotNullExpressionValue(iterableEntrySet, "<get-entries>(...)");
         Iterable $this$sortedByDescending$iv = iterableEntrySet;
-        return CollectionsKt.joinToString$default(CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.CandyHeart$moodPattern$$inlined$sortedByDescending$1
+        return KtCompat.joinToString$default(CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.CandyHeart$moodPattern$$inlined$sortedByDescending$1
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 Map.Entry it = (Map.Entry) t2;
                 Integer num2 = (Integer) it.getValue();
                 Map.Entry it2 = (Map.Entry) t;
@@ -356,13 +356,13 @@ public final class CandyHeart {
     public final boolean isLowMood(String label) {
         String l = (label == null ? "" : label).toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(l, "toLowerCase(...)");
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"udaas", "sad", "thak", "tired", "tension", "stress", "pareshan", "anxious", "gussa", "angry", "low", "akela", "lonely", "dukhi", "irritat", "chinta", "ghabra"});
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"udaas", "sad", "thak", "tired", "tension", "stress", "pareshan", "anxious", "gussa", "angry", "low", "akela", "lonely", "dukhi", "irritat", "chinta", "ghabra"});
         if (($this$any$iv instanceof Collection) && ((Collection) $this$any$iv).isEmpty()) {
             return false;
         }
         for (Object element$iv : $this$any$iv) {
             String it = (String) element$iv;
-            if (StringsKt.contains$default((CharSequence) l, (CharSequence) it, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) l, (CharSequence) it, false, 2, (Object) null)) {
                 return true;
             }
         }

@@ -118,7 +118,7 @@ public final class MessageInbox {
                 if (CandyVip.INSTANCE.isVip(c, who)) {
                     item.put("vip", true);
                 }
-                if (FOLLOW_UP.containsMatchIn(t) && !StringsKt.startsWith$default(t, "(OTP", false, 2, (Object) null)) {
+                if (FOLLOW_UP.containsMatchIn(t) && !KtCompat.startsWith$default(t, "(OTP", false, 2, (Object) null)) {
                     item.put("todo", true);
                 }
             }
@@ -208,9 +208,9 @@ public final class MessageInbox {
             Iterable iterableEntrySet = inFrom.entrySet();
             Intrinsics.checkNotNullExpressionValue(iterableEntrySet, "<get-entries>(...)");
             Iterable $this$sortedByDescending$iv = iterableEntrySet;
-            str = " (" + CollectionsKt.joinToString$default(CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.MessageInbox$activitySummary$$inlined$sortedByDescending$1
+            str = " (" + KtCompat.joinToString$default(CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.MessageInbox$activitySummary$$inlined$sortedByDescending$1
                 @Override // java.util.Comparator
-                public final int compare(T t, T t2) {
+                public final int compare(Object t, Object t2) {
                     Map.Entry it = (Map.Entry) t2;
                     Integer num2 = (Integer) it.getValue();
                     Map.Entry it2 = (Map.Entry) t;
@@ -223,7 +223,7 @@ public final class MessageInbox {
                 }
             }, 31, null) + ")";
         }
-        return "Pichhle " + hours + " ghante: " + inN + " message aaye" + str + ". Candy ne " + out + " auto-reply diye" + (repTo.isEmpty() ? "" : " (" + CollectionsKt.joinToString$default(CollectionsKt.take(repTo, 5), null, null, null, 0, null, null, 63, null) + ")") + ". Aapke bole hue " + me + " reply bheje gaye. Isse chhota karke bolo.";
+        return "Pichhle " + hours + " ghante: " + inN + " message aaye" + str + ". Candy ne " + out + " auto-reply diye" + (repTo.isEmpty() ? "" : " (" + KtCompat.joinToString$default(CollectionsKt.take(repTo, 5), null, null, null, 0, null, null, 63, null) + ")") + ". Aapke bole hue " + me + " reply bheje gaye. Isse chhota karke bolo.";
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -277,7 +277,7 @@ public final class MessageInbox {
         if (inN == 0) {
             return "Messages: pichhle 24 ghante me koi message nahi aaya.";
         }
-        return "Messages: " + inN + " aaye (VIP: " + vip + ", kaam wale: " + todo + ")." + (who.isEmpty() ? "" : " Khaas: " + CollectionsKt.joinToString$default(CollectionsKt.take(who, 4), null, null, null, 0, null, null, 63, null) + ". Detail ke liye get_recent_messages call karo.");
+        return "Messages: " + inN + " aaye (VIP: " + vip + ", kaam wale: " + todo + ")." + (who.isEmpty() ? "" : " Khaas: " + KtCompat.joinToString$default(CollectionsKt.take(who, 4), null, null, null, 0, null, null, 63, null) + ". Detail ke liye get_recent_messages call karo.");
     }
 
     /* JADX WARN: Code duplicated, block: B:19:0x0073 A[Catch: all -> 0x009b, TryCatch #0 {, blocks: (B:5:0x0025, B:7:0x0032, B:20:0x007a, B:10:0x0039, B:12:0x0041, B:17:0x0050, B:19:0x0073, B:22:0x007f, B:23:0x0096), top: B:29:0x0025 }] */
@@ -301,7 +301,7 @@ public final class MessageInbox {
                         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                         String lowerCase = strOptString.toLowerCase(Locale.ROOT);
                         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-                        if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) f, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) f, false, 2, (Object) null)) {
                             o.put("todo", false);
                             k++;
                         }
@@ -407,7 +407,7 @@ public final class MessageInbox {
                         Intrinsics.checkNotNullExpressionValue(lowerCase, str5);
                         str = str4;
                         str2 = str5;
-                        if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) filter, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) filter, false, 2, (Object) null)) {
                         }
                     } else {
                         since = since2;
@@ -466,7 +466,7 @@ public final class MessageInbox {
         Iterable $this$sortedBy$iv = iterableEntrySet;
         List ordered = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.MessageInbox$execute$$inlined$sortedBy$1
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 boolean z;
                 int i3;
                 boolean z2;

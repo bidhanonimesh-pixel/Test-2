@@ -85,10 +85,10 @@ public final class BrainDocs {
     private static final String WORKBOOK_XLSX = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets><sheet name=\"Sheet1\" sheetId=\"1\" r:id=\"rId1\"/></sheets></workbook>";
     private static final String WRITER_SYSTEM = "Tum ek document writer ho. Clear headings aur chhote paragraphs ke saath poora document likho, jahan zaroori ho wahan bullet points. Sirf document ka text do, koi extra baat nahi. Language brief wali language ho.";
     public static final BrainDocs INSTANCE = new BrainDocs();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("documents", SetsKt.setOf((Object[]) new String[]{"create_document", "create_spreadsheet", "sheet_edit", "sheet_dashboard", "read_document", "summarize_document", "list_documents", "open_document", "share_document", "delete_document", "index_folder", "ask_documents"})));
-    private static final Set<String> TEXT_EXTS = SetsKt.setOf((Object[]) new String[]{"txt", "md", "csv", "json", "html", "htm", "docx", "pdf"});
-    private static final Set<String> INDEX_EXTS = SetsKt.setOf((Object[]) new String[]{"txt", "md", "csv", "json", "html", "htm"});
-    private static final Set<String> STOP = SetsKt.setOf((Object[]) new String[]{"kya", "kaise", "hai", "hain", "ka", "ki", "ke", "ko", "se", "mein", "me", "par", "aur", "the", "and", "what", "how", "is", "are", "for", "with", "this", "that"});
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("documents", SetsKt.setOf(new String[]{"create_document", "create_spreadsheet", "sheet_edit", "sheet_dashboard", "read_document", "summarize_document", "list_documents", "open_document", "share_document", "delete_document", "index_folder", "ask_documents"})));
+    private static final Set<String> TEXT_EXTS = SetsKt.setOf(new String[]{"txt", "md", "csv", "json", "html", "htm", "docx", "pdf"});
+    private static final Set<String> INDEX_EXTS = SetsKt.setOf(new String[]{"txt", "md", "csv", "json", "html", "htm"});
+    private static final Set<String> STOP = SetsKt.setOf(new String[]{"kya", "kaise", "hai", "hain", "ka", "ki", "ke", "ko", "se", "mein", "me", "par", "aur", "the", "and", "what", "how", "is", "are", "for", "with", "this", "that"});
 
     private BrainDocs() {
     }
@@ -98,7 +98,7 @@ public final class BrainDocs {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("create_document", "Create a Word, PDF, text or HTML document from content, or from a brief Candy writes.", new JSONObject().put("title", BrainCore.INSTANCE.str("Document title")).put("content", BrainCore.INSTANCE.str("Full text, may be empty if brief is given")).put("brief", BrainCore.INSTANCE.str("What the document should cover, if no content")).put("format", BrainCore.INSTANCE.strEnum("File format", "pdf", "docx", "txt", "md", "html")), CollectionsKt.listOf((Object[]) new String[]{"title", "format"})), BrainCore.INSTANCE.decl("create_spreadsheet", "Create a spreadsheet (xlsx or csv) from rows of data.", new JSONObject().put("title", BrainCore.INSTANCE.str("Sheet title")).put("rows_json", BrainCore.INSTANCE.str("JSON array of rows, each row an array of cells")).put("format", BrainCore.INSTANCE.strEnum("File format", "xlsx", "csv")), CollectionsKt.listOf((Object[]) new String[]{"title", "rows_json", "format"})), BrainCore.INSTANCE.decl("sheet_edit", "Edit a CSV sheet: set one cell or add a row. XLSX editing is not supported.", new JSONObject().put("file", BrainCore.INSTANCE.str("CSV file name or path")).put("action", BrainCore.INSTANCE.strEnum("What to do", "set_cell", "add_row")).put("cell", BrainCore.INSTANCE.str("Cell like B3, for set_cell")).put("value", BrainCore.INSTANCE.str("New cell value, for set_cell")).put("row_json", BrainCore.INSTANCE.str("JSON array of cells, for add_row")), CollectionsKt.listOf((Object[]) new String[]{"file", "action"})), BrainCore.INSTANCE.decl("sheet_dashboard", "Make an HTML dashboard with stats and bar charts from a CSV sheet, and open it.", new JSONObject().put("file", BrainCore.INSTANCE.str("CSV file name or path")), CollectionsKt.listOf("file")), BrainCore.INSTANCE.decl("read_document", "Read a document's text. PDF, Word, text, CSV, JSON, HTML are supported.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")).put("max_chars", BrainCore.INSTANCE.m46int("Max characters, default 6000")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("summarize_document", "Summarise a document, optionally focused on one topic.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")).put("focus", BrainCore.INSTANCE.str("Topic to focus on, may be empty")), CollectionsKt.listOf("path")), BrainCore.decl$default(BrainCore.INSTANCE, "list_documents", "List documents in the Candy docs folder or in a given folder.", new JSONObject().put("folder", BrainCore.INSTANCE.str("Folder path, empty for Candy docs")), null, 8, null), BrainCore.INSTANCE.decl("open_document", "Open a document in the phone's app for it.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("share_document", "Share a document with another app (WhatsApp, email ...). User picks the target.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("delete_document", "Move a document to the trash folder. Only when the user clearly asks.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("index_folder", "Index a folder's text files (txt, md, csv, json, html) so questions can be asked across them.", new JSONObject().put("path", BrainCore.INSTANCE.str("Folder path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("ask_documents", "Answer a question using the indexed documents, citing file names.", new JSONObject().put("question", BrainCore.INSTANCE.str("The question")), CollectionsKt.listOf("question")));
+        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("create_document", "Create a Word, PDF, text or HTML document from content, or from a brief Candy writes.", new JSONObject().put("title", BrainCore.INSTANCE.str("Document title")).put("content", BrainCore.INSTANCE.str("Full text, may be empty if brief is given")).put("brief", BrainCore.INSTANCE.str("What the document should cover, if no content")).put("format", BrainCore.INSTANCE.strEnum("File format", "pdf", "docx", "txt", "md", "html")), CollectionsKt.listOf(new String[]{"title", "format"})), BrainCore.INSTANCE.decl("create_spreadsheet", "Create a spreadsheet (xlsx or csv) from rows of data.", new JSONObject().put("title", BrainCore.INSTANCE.str("Sheet title")).put("rows_json", BrainCore.INSTANCE.str("JSON array of rows, each row an array of cells")).put("format", BrainCore.INSTANCE.strEnum("File format", "xlsx", "csv")), CollectionsKt.listOf(new String[]{"title", "rows_json", "format"})), BrainCore.INSTANCE.decl("sheet_edit", "Edit a CSV sheet: set one cell or add a row. XLSX editing is not supported.", new JSONObject().put("file", BrainCore.INSTANCE.str("CSV file name or path")).put("action", BrainCore.INSTANCE.strEnum("What to do", "set_cell", "add_row")).put("cell", BrainCore.INSTANCE.str("Cell like B3, for set_cell")).put("value", BrainCore.INSTANCE.str("New cell value, for set_cell")).put("row_json", BrainCore.INSTANCE.str("JSON array of cells, for add_row")), CollectionsKt.listOf(new String[]{"file", "action"})), BrainCore.INSTANCE.decl("sheet_dashboard", "Make an HTML dashboard with stats and bar charts from a CSV sheet, and open it.", new JSONObject().put("file", BrainCore.INSTANCE.str("CSV file name or path")), CollectionsKt.listOf("file")), BrainCore.INSTANCE.decl("read_document", "Read a document's text. PDF, Word, text, CSV, JSON, HTML are supported.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")).put("max_chars", BrainCore.INSTANCE.m46int("Max characters, default 6000")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("summarize_document", "Summarise a document, optionally focused on one topic.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")).put("focus", BrainCore.INSTANCE.str("Topic to focus on, may be empty")), CollectionsKt.listOf("path")), BrainCore.decl$default(BrainCore.INSTANCE, "list_documents", "List documents in the Candy docs folder or in a given folder.", new JSONObject().put("folder", BrainCore.INSTANCE.str("Folder path, empty for Candy docs")), null, 8, null), BrainCore.INSTANCE.decl("open_document", "Open a document in the phone's app for it.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("share_document", "Share a document with another app (WhatsApp, email ...). User picks the target.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("delete_document", "Move a document to the trash folder. Only when the user clearly asks.", new JSONObject().put("path", BrainCore.INSTANCE.str("File name or full path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("index_folder", "Index a folder's text files (txt, md, csv, json, html) so questions can be asked across them.", new JSONObject().put("path", BrainCore.INSTANCE.str("Folder path")), CollectionsKt.listOf("path")), BrainCore.INSTANCE.decl("ask_documents", "Answer a question using the indexed documents, citing file names.", new JSONObject().put("question", BrainCore.INSTANCE.str("The question")), CollectionsKt.listOf("question")));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -196,7 +196,7 @@ public final class BrainDocs {
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         String format = strOptString.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(format, "toLowerCase(...)");
-        if (!SetsKt.setOf((Object[]) new String[]{"pdf", "docx", "txt", "md", "html"}).contains(format)) {
+        if (!SetsKt.setOf(new String[]{"pdf", "docx", "txt", "md", "html"}).contains(format)) {
             return BrainCore.INSTANCE.fail("Format pdf, docx, txt, md ya html me se chuno.");
         }
         String content2 = BrainCore.INSTANCE.cleanMultiline(args.optString("content"), 60000);
@@ -246,7 +246,7 @@ public final class BrainDocs {
     private final File uniqueFile(File dir, String name) {
         String stem;
         String strSubstring;
-        int dot = StringsKt.lastIndexOf$default((CharSequence) name, '.', 0, false, 6, (Object) null);
+        int dot = KtCompat.lastIndexOf$default((CharSequence) name, '.', 0, false, 6, (Object) null);
         if (dot > 0) {
             stem = name.substring(0, dot);
             Intrinsics.checkNotNullExpressionValue(stem, "substring(...)");
@@ -358,7 +358,7 @@ public final class BrainDocs {
 
     private final List<String> wrapText(String text, Paint p, float maxWidth) {
         ArrayList out = new ArrayList();
-        for (String raw : StringsKt.split$default((CharSequence) text, new String[]{"\n"}, false, 0, 6, (Object) null)) {
+        for (String raw : KtCompat.split$default((CharSequence) text, new String[]{"\n"}, false, 0, 6, (Object) null)) {
             if (StringsKt.isBlank(raw)) {
                 out.add("");
             } else {
@@ -406,7 +406,7 @@ public final class BrainDocs {
     private final void writeDocx(File file, String title, String text) throws IOException {
         StringBuilder paras = new StringBuilder();
         paras.append(paragraphXml(title, true));
-        for (String line : StringsKt.split$default((CharSequence) text, new String[]{"\n"}, false, 0, 6, (Object) null)) {
+        for (String line : KtCompat.split$default((CharSequence) text, new String[]{"\n"}, false, 0, 6, (Object) null)) {
             paras.append(paragraphXml(line, false));
         }
         String docXml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>" + ((Object) paras) + "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1440\" w:right=\"1440\" w:bottom=\"1440\" w:left=\"1440\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>";
@@ -444,7 +444,7 @@ public final class BrainDocs {
     }
 
     private final String htmlPage(String title, String text) {
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) text, new String[]{"\n\n"}, false, 0, 6, (Object) null);
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) text, new String[]{"\n\n"}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             String it = (String) element$iv$iv;
@@ -452,7 +452,7 @@ public final class BrainDocs {
                 destination$iv$iv.add(element$iv$iv);
             }
         }
-        String body = CollectionsKt.joinToString$default((List) destination$iv$iv, "", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainDocs$$ExternalSyntheticLambda0
+        String body = KtCompat.joinToString$default((List) destination$iv$iv, "", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainDocs$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return BrainDocs.htmlPage$lambda$6((String) obj);
@@ -464,15 +464,15 @@ public final class BrainDocs {
     /* JADX INFO: Access modifiers changed from: private */
     public static final CharSequence htmlPage$lambda$6(String it) {
         Intrinsics.checkNotNullParameter(it, "it");
-        return "<p>" + StringsKt.replace$default(INSTANCE.xmlEsc(it), "\n", "<br>", false, 4, (Object) null) + "</p>";
+        return "<p>" + KtCompat.replace$default(INSTANCE.xmlEsc(it), "\n", "<br>", false, 4, (Object) null) + "</p>";
     }
 
     private final String xmlEsc(String s) {
-        return StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(s, "&", "&amp;", false, 4, (Object) null), "<", "&lt;", false, 4, (Object) null), ">", "&gt;", false, 4, (Object) null), "\"", "&quot;", false, 4, (Object) null), "'", "&apos;", false, 4, (Object) null);
+        return KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(s, "&", "&amp;", false, 4, (Object) null), "<", "&lt;", false, 4, (Object) null), ">", "&gt;", false, 4, (Object) null), "\"", "&quot;", false, 4, (Object) null), "'", "&apos;", false, 4, (Object) null);
     }
 
     private final String xmlUnesc(String s) {
-        return StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(s, "&lt;", "<", false, 4, (Object) null), "&gt;", ">", false, 4, (Object) null), "&quot;", "\"", false, 4, (Object) null), "&apos;", "'", false, 4, (Object) null), "&amp;", "&", false, 4, (Object) null);
+        return KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(s, "&lt;", "<", false, 4, (Object) null), "&gt;", ">", false, 4, (Object) null), "&quot;", "\"", false, 4, (Object) null), "&apos;", "'", false, 4, (Object) null), "&amp;", "&", false, 4, (Object) null);
     }
 
     private final ActionResult createSpreadsheet(Context c, JSONObject args) throws IOException {
@@ -545,7 +545,7 @@ public final class BrainDocs {
         StringBuilder sb = new StringBuilder();
         Iterator<? extends List<String>> it = rows.iterator();
         while (it.hasNext()) {
-            sb.append(CollectionsKt.joinToString$default(it.next(), ",", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainDocs$$ExternalSyntheticLambda1
+            sb.append(KtCompat.joinToString$default(it.next(), ",", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainDocs$$ExternalSyntheticLambda1
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return BrainDocs.toCsv$lambda$9((String) obj);
@@ -572,7 +572,7 @@ public final class BrainDocs {
             }
         }
         if (z) {
-            return "\"" + StringsKt.replace$default(cell, "\"", "\"\"", false, 4, (Object) null) + "\"";
+            return "\"" + KtCompat.replace$default(cell, "\"", "\"\"", false, 4, (Object) null) + "\"";
         }
         return cell;
     }
@@ -700,7 +700,7 @@ public final class BrainDocs {
     }
 
     private final Pair<Integer, Integer> parseCell(String ref) {
-        MatchResult m = Regex.find$default(new Regex("^([A-Za-z]{1,3})(\\d{1,6})$"), StringsKt.trim((CharSequence) ref).toString(), 0, 2, null);
+        MatchResult m = KtCompat.find$default(new Regex("^([A-Za-z]{1,3})(\\d{1,6})$"), StringsKt.trim((CharSequence) ref).toString(), 0, 2, null);
         if (m == null) {
             return null;
         }
@@ -754,7 +754,7 @@ public final class BrainDocs {
             int iIntValue = cell.getSecond().intValue();
             String strOptString3 = args.optString("value");
             Intrinsics.checkNotNullExpressionValue(strOptString3, "optString(...)");
-            list.set(iIntValue, StringsKt.take(StringsKt.replace$default(strOptString3, "\n", " ", false, 4, (Object) null), 2000));
+            list.set(iIntValue, StringsKt.take(KtCompat.replace$default(strOptString3, "\n", " ", false, 4, (Object) null), 2000));
         } else if (Intrinsics.areEqual(action, "add_row")) {
             try {
                 JSONArray cells = new JSONArray(args.optString("row_json"));
@@ -1013,7 +1013,7 @@ public final class BrainDocs {
                     }).entrySet();
                     counts = CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainDocs$sheetDashboard$$inlined$sortedByDescending$1
                         @Override // java.util.Comparator
-                        public final int compare(T t, T t2) {
+                        public final int compare(Object t, Object t2) {
                             Map.Entry it3 = (Map.Entry) t2;
                             Integer num = (Integer) it3.getValue();
                             Map.Entry it4 = (Map.Entry) t;
@@ -1136,7 +1136,7 @@ public final class BrainDocs {
                 }).entrySet();
                 counts = CollectionsKt.sortedWith($this$sortedByDescending$iv2, new Comparator() { // from class: com.candy.assistant.BrainDocs$sheetDashboard$$inlined$sortedByDescending$1
                     @Override // java.util.Comparator
-                    public final int compare(T t, T t2) {
+                    public final int compare(Object t, Object t2) {
                         Map.Entry it4 = (Map.Entry) t2;
                         Integer num = (Integer) it4.getValue();
                         Map.Entry it5 = (Map.Entry) t;
@@ -1248,7 +1248,7 @@ public final class BrainDocs {
         boolean z;
         Context app = c.getApplicationContext();
         boolean z2 = false;
-        Iterable $this$mapNotNull$iv = CollectionsKt.listOf((Object[]) new File[]{app.getFilesDir(), BrainCore.INSTANCE.docsDir(c)});
+        Iterable $this$mapNotNull$iv = CollectionsKt.listOf(new File[]{app.getFilesDir(), BrainCore.INSTANCE.docsDir(c)});
         Collection destination$iv$iv = new ArrayList();
         Iterator it = $this$mapNotNull$iv.iterator();
         while (true) {
@@ -1279,7 +1279,7 @@ public final class BrainDocs {
                     z = true;
                 } else {
                     Intrinsics.checkNotNull(p);
-                    if (StringsKt.startsWith$default(p, it2 + File.separator, false, 2, (Object) null)) {
+                    if (KtCompat.startsWith$default(p, it2 + File.separator, false, 2, (Object) null)) {
                         z = true;
                     } else {
                         z = false;
@@ -1575,7 +1575,7 @@ public final class BrainDocs {
         List files = CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainDocs$listDocuments$$inlined$sortedByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 File it = (File) t2;
                 File it2 = (File) t;
                 return ComparisonsKt.compareValues(Long.valueOf(it.lastModified()), Long.valueOf(it2.lastModified()));
@@ -1665,7 +1665,7 @@ public final class BrainDocs {
         File target = uniqueFile(fileDir, name);
         if (!f.renameTo(target)) {
             try {
-                FilesKt.copyTo$default(f, target, false, 0, 6, null);
+                KtCompat.copyTo$default(f, target, false, 0, 6, null);
                 zDelete = f.delete();
             } catch (Exception e) {
                 zDelete = false;
@@ -1752,7 +1752,7 @@ public final class BrainDocs {
                         if (((Number) top.getSecond()).intValue() < 6) {
                             String name = k.getName();
                             Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-                            if (!StringsKt.startsWith$default(name, ".", false, 2, (Object) null)) {
+                            if (!KtCompat.startsWith$default(name, ".", false, 2, (Object) null)) {
                                 stack.add(new Pair(k, Integer.valueOf(((Number) top.getSecond()).intValue() + 1)));
                             }
                         }
@@ -1777,7 +1777,7 @@ public final class BrainDocs {
         int start = 0;
         while (start < text.length()) {
             int end = Math.min(text.length(), start + CHUNK);
-            if (end < text.length() && (sp = StringsKt.lastIndexOf$default((CharSequence) text, ' ', end, false, 4, (Object) null)) > start + WhiteboardState.MAX_OPS) {
+            if (end < text.length() && (sp = KtCompat.lastIndexOf$default((CharSequence) text, ' ', end, false, 4, (Object) null)) > start + WhiteboardState.MAX_OPS) {
                 end = sp;
             }
             String strSubstring = text.substring(start, end);
@@ -1796,7 +1796,7 @@ public final class BrainDocs {
         Regex regex = new Regex("[\\p{L}\\p{N}]+");
         String lowerCase = s.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        for (MatchResult m : Regex.findAll$default(regex, lowerCase, 0, 2, null)) {
+        for (MatchResult m : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(regex, lowerCase, 0, 2, null))) {
             if (m.getValue().length() >= 3) {
                 out.add(m.getValue());
             }
@@ -1862,7 +1862,7 @@ public final class BrainDocs {
             CollectionsKt.sortWith($this$sortByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainDocs$askDocuments$$inlined$sortByDescending$1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.util.Comparator
-                public final int compare(T t2, T t3) {
+                public final int compare(Object t2, Object t3) {
                     Pair it2 = (Pair) t3;
                     Integer num = (Integer) it2.getFirst();
                     Pair it3 = (Pair) t2;

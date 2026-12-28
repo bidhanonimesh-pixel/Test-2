@@ -83,53 +83,53 @@ public final class CandyWakeWordService extends Service {
     private final Runnable watchdog = new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$watchdog$1
         @Override // java.lang.Runnable
         public void run() {
-            if (this.this$0.destroyed) {
+            if (CandyWakeWordService.this.destroyed) {
                 return;
             }
             try {
                 long now = System.currentTimeMillis();
-                if (AssistantState.INSTANCE.wakeEnabled(this.this$0) || this.this$0.sessionOn()) {
-                    if (this.this$0.micRun || this.this$0.restartQueued) {
-                        this.this$0.acquireCpuLock();
+                if (AssistantState.INSTANCE.wakeEnabled(CandyWakeWordService.this) || CandyWakeWordService.this.sessionOn()) {
+                    if (CandyWakeWordService.this.micRun || CandyWakeWordService.this.restartQueued) {
+                        CandyWakeWordService.this.acquireCpuLock();
                     } else {
-                        this.this$0.releaseCpuLock();
+                        CandyWakeWordService.this.releaseCpuLock();
                     }
-                    if (this.this$0.sessionOn()) {
-                        this.this$0.deadSince = 0L;
-                        if (this.this$0.sessionReallyAlive()) {
-                            this.this$0.staleSince = 0L;
-                        } else if (this.this$0.staleSince == 0) {
-                            this.this$0.staleSince = now;
-                        } else if (now - this.this$0.staleSince > 12000) {
-                            this.this$0.staleSince = 0L;
-                            this.this$0.fired = false;
-                            AssistantState.INSTANCE.forceReset(this.this$0, StopReason.STALE);
+                    if (CandyWakeWordService.this.sessionOn()) {
+                        CandyWakeWordService.this.deadSince = 0L;
+                        if (CandyWakeWordService.this.sessionReallyAlive()) {
+                            CandyWakeWordService.this.staleSince = 0L;
+                        } else if (CandyWakeWordService.this.staleSince == 0) {
+                            CandyWakeWordService.this.staleSince = now;
+                        } else if (now - CandyWakeWordService.this.staleSince > 12000) {
+                            CandyWakeWordService.this.staleSince = 0L;
+                            CandyWakeWordService.this.fired = false;
+                            AssistantState.INSTANCE.forceReset(CandyWakeWordService.this, StopReason.STALE);
                         }
                     } else {
-                        this.this$0.staleSince = 0L;
-                        if (!this.this$0.micRun || this.this$0.lastBeatAt == 0 || now - this.this$0.lastBeatAt <= 10000) {
-                            if (this.this$0.micRun || this.this$0.restartQueued || CandyWakeWordService.INSTANCE.getEnrolling() || !AssistantState.INSTANCE.shouldWakeListen(this.this$0)) {
-                                this.this$0.deadSince = 0L;
-                            } else if (this.this$0.deadSince == 0) {
-                                this.this$0.deadSince = now;
-                            } else if (now - this.this$0.deadSince > ToolScheduler.DUPLICATE_WINDOW_MS) {
-                                this.this$0.deadSince = 0L;
-                                this.this$0.fired = false;
-                                this.this$0.scheduleListen(50L);
+                        CandyWakeWordService.this.staleSince = 0L;
+                        if (!CandyWakeWordService.this.micRun || CandyWakeWordService.this.lastBeatAt == 0 || now - CandyWakeWordService.this.lastBeatAt <= 10000) {
+                            if (CandyWakeWordService.this.micRun || CandyWakeWordService.this.restartQueued || CandyWakeWordService.INSTANCE.getEnrolling() || !AssistantState.INSTANCE.shouldWakeListen(CandyWakeWordService.this)) {
+                                CandyWakeWordService.this.deadSince = 0L;
+                            } else if (CandyWakeWordService.this.deadSince == 0) {
+                                CandyWakeWordService.this.deadSince = now;
+                            } else if (now - CandyWakeWordService.this.deadSince > ToolScheduler.DUPLICATE_WINDOW_MS) {
+                                CandyWakeWordService.this.deadSince = 0L;
+                                CandyWakeWordService.this.fired = false;
+                                CandyWakeWordService.this.scheduleListen(50L);
                             }
                         } else {
-                            this.this$0.lastBeatAt = 0L;
-                            this.this$0.micFailures = 0;
-                            this.this$0.stopMic();
-                            this.this$0.fired = false;
-                            this.this$0.scheduleListen(100L);
+                            CandyWakeWordService.this.lastBeatAt = 0L;
+                            CandyWakeWordService.this.micFailures = 0;
+                            CandyWakeWordService.this.stopMic();
+                            CandyWakeWordService.this.fired = false;
+                            CandyWakeWordService.this.scheduleListen(100L);
                         }
                     }
-                    this.this$0.handler.postDelayed(this, AssistantStateMachine.QUIET_SLEEP_MS);
+                    CandyWakeWordService.this.handler.postDelayed(this, AssistantStateMachine.QUIET_SLEEP_MS);
                     return;
                 }
-                this.this$0.pauseListening();
-                this.this$0.stopSelf();
+                CandyWakeWordService.this.pauseListening();
+                CandyWakeWordService.this.stopSelf();
             } catch (Exception e) {
             }
         }
@@ -137,13 +137,13 @@ public final class CandyWakeWordService extends Service {
     private final Function1<AssistantMode, Unit> stateListener = new Function1() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Object obj) {
-            return CandyWakeWordService.stateListener$lambda$2(this.f$0, (AssistantMode) obj);
+            return CandyWakeWordService.stateListener$lambda$2(CandyWakeWordService.this, (AssistantMode) obj);
         }
     };
     private final Runnable restart = new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda1
         @Override // java.lang.Runnable
         public final void run() {
-            CandyWakeWordService.restart$lambda$3(this.f$0);
+            CandyWakeWordService.restart$lambda$3(CandyWakeWordService.this);
         }
     };
     private volatile String lastFailure = "";
@@ -718,7 +718,7 @@ public final class CandyWakeWordService extends Service {
         Thread t = new Thread(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                CandyWakeWordService.startMic$lambda$12(this.f$0, gen);
+                CandyWakeWordService.startMic$lambda$12(CandyWakeWordService.this, gen);
             }
         });
         this.micThread = t;
@@ -899,7 +899,7 @@ public final class CandyWakeWordService extends Service {
                         candyWakeWordService.handler.post(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda2
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.scheduleListen(AssistantStateMachine.STOP_TIMEOUT_MS);
+                                this$0.scheduleListen(AssistantStateMachine.STOP_TIMEOUT_MS);
                             }
                         });
                     }
@@ -920,7 +920,7 @@ public final class CandyWakeWordService extends Service {
                             new Thread(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda3
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    CandyWakeWordService.startMic$lambda$12$lambda$6(this.f$0);
+                                    CandyWakeWordService.startMic$lambda$12$lambda$6(this$0);
                                 }
                             }).start();
                         }
@@ -1170,7 +1170,7 @@ public final class CandyWakeWordService extends Service {
                                                                                         candyWakeWordService.handler.post(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda5
                                                                                             @Override // java.lang.Runnable
                                                                                             public final void run() {
-                                                                                                this.f$0.onMicFailure();
+                                                                                                this$0.onMicFailure();
                                                                                             }
                                                                                         });
                                                                                     }
@@ -1392,7 +1392,7 @@ public final class CandyWakeWordService extends Service {
                                                                                                         candyWakeWordService.handler.post(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda4
                                                                                                             @Override // java.lang.Runnable
                                                                                                             public final void run() {
-                                                                                                                this.f$0.fire("");
+                                                                                                                this$0.fire("");
                                                                                                             }
                                                                                                         });
                                                                                                         candyWakeWordService = candyWakeWordService;
@@ -1472,7 +1472,7 @@ public final class CandyWakeWordService extends Service {
                                                                                                         candyWakeWordService.handler.post(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda5
                                                                                                             @Override // java.lang.Runnable
                                                                                                             public final void run() {
-                                                                                                                this.f$0.onMicFailure();
+                                                                                                                this$0.onMicFailure();
                                                                                                             }
                                                                                                         });
                                                                                                     }
@@ -1851,7 +1851,7 @@ public final class CandyWakeWordService extends Service {
                                                                                         candyWakeWordService.handler.post(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda4
                                                                                             @Override // java.lang.Runnable
                                                                                             public final void run() {
-                                                                                                this.f$0.fire("");
+                                                                                                this$0.fire("");
                                                                                             }
                                                                                         });
                                                                                         candyWakeWordService = candyWakeWordService;
@@ -2005,7 +2005,7 @@ public final class CandyWakeWordService extends Service {
                 candyWakeWordService.handler.post(new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$$ExternalSyntheticLambda5
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.onMicFailure();
+                        this$0.onMicFailure();
                     }
                 });
             }

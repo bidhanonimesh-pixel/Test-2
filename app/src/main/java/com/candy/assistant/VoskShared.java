@@ -262,10 +262,10 @@ public final class VoskShared {
                         CloseableKt.closeFinally(responseExecute, null);
                         FilesKt.deleteRecursively(dest);
                         if (!$this$downloadZip_u24lambda_u247.renameTo(dest)) {
-                            FilesKt.copyRecursively$default($this$downloadZip_u24lambda_u247, dest, true, null, 4, null);
+                            KtCompat.copyRecursively$default($this$downloadZip_u24lambda_u247, dest, true, null, 4, null);
                             FilesKt.deleteRecursively($this$downloadZip_u24lambda_u247);
                         }
-                        FilesKt.writeText$default(new File(dest, ".ok"), "ok", null, 2, null);
+                        KtCompat.writeText$default(new File(dest, ".ok"), "ok", null, 2, null);
                         return;
                     }
                     try {
@@ -276,7 +276,7 @@ public final class VoskShared {
                         Intrinsics.checkNotNullExpressionValue(canonicalPath2, str);
                         String str2 = str;
                         int i2 = i;
-                        if (!StringsKt.startsWith$default(canonicalPath, canonicalPath2, false, 2, (Object) null)) {
+                        if (!KtCompat.startsWith$default(canonicalPath, canonicalPath2, false, 2, (Object) null)) {
                             throw new SecurityException("bad zip entry");
                         }
                         if (e.isDirectory()) {
@@ -290,7 +290,7 @@ public final class VoskShared {
                             try {
                                 FileOutputStream it = fileOutputStream;
                                 try {
-                                    Long.valueOf(ByteStreamsKt.copyTo$default(zin, it, 0, 2, null));
+                                    Long.valueOf(KtCompat.copyTo$default(zin, it, 0, 2, null));
                                     CloseableKt.closeFinally(fileOutputStream, null);
                                 } catch (Throwable th3) {
                                     th2 = th3;

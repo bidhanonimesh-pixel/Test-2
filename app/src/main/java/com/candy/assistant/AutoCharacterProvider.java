@@ -127,7 +127,7 @@ public final class AutoCharacterProvider implements CharacterProvider {
         v.setOnError(new Function0() { // from class: com.candy.assistant.AutoCharacterProvider$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutoCharacterProvider.buildVideo$lambda$3$lambda$2(this.f$0);
+                return AutoCharacterProvider.buildVideo$lambda$3$lambda$2(AutoCharacterProvider.this);
             }
         });
         this.video = v;
@@ -144,7 +144,7 @@ public final class AutoCharacterProvider implements CharacterProvider {
             frameLayout.post(new Runnable() { // from class: com.candy.assistant.AutoCharacterProvider$$ExternalSyntheticLambda2
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.fallbackFromVideo();
+                    this$0.fallbackFromVideo();
                 }
             });
         }
@@ -187,7 +187,7 @@ public final class AutoCharacterProvider implements CharacterProvider {
         $this$buildImage_u24lambda_u247.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.candy.assistant.AutoCharacterProvider$$ExternalSyntheticLambda1
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                AutoCharacterProvider.buildImage$lambda$7$lambda$6(iv, this, valueAnimator);
+                AutoCharacterProvider.buildImage$lambda$7$lambda$6(iv, AutoCharacterProvider.this, valueAnimator);
             }
         });
         $this$buildImage_u24lambda_u247.start();

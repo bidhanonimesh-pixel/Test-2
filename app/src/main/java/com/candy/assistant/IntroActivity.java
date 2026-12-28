@@ -74,31 +74,31 @@ public final class IntroActivity extends Activity {
     private static final int BLUE = -12747777;
     private static final int PURPLE = -6595329;
     private static final int PINK = -45096;
-    private final List<Page> pages = CollectionsKt.listOf((Object[]) new Page[]{new Page(0, PURPLE, "नमस्ते, मैं Candy हूँ", "मैं आपकी अपनी AI असिस्टेंट हूँ। मैं आपसे हिंदी में बात करती हूँ, आपकी बात समझती हूँ और हर काम में आपका साथ देती हूँ।", "नमस्ते! मैं कैंडी हूँ। आपकी अपनी ए आई असिस्टेंट। मैं आपसे हिंदी में बात करती हूँ, आपकी बात समझती हूँ, और हर काम में आपका साथ देती हूँ।"), new Page(1, CYAN, "बोलिए, काम हो जाएगा", "बस \"Hey Candy\" बोलिए और WhatsApp, YouTube, Chrome या Settings जैसे काम अपनी आवाज़ से करवाइए। फ़ोन मैं चलाती हूँ।", "बस, हे कैंडी, बोलिए। और व्हाट्सऐप, यूट्यूब, क्रोम या सेटिंग्स के काम, अपनी आवाज़ से करवाइए। फ़ोन मैं चलाती हूँ।"), new Page(2, BLUE, "देखती भी हूँ, बनाती भी हूँ", "कैमरे से मैं आपके सामने की चीज़ें देखकर समझ सकती हूँ। रिज़्यूमे, बायोडाटा और वेबसाइट भी आपके कहने पर बना देती हूँ।", "कैमरे से मैं आपके सामने की चीज़ें देखकर समझ सकती हूँ। रिज़्यूमे, बायोडाटा और वेबसाइट भी, आपके कहने पर बना देती हूँ।"), new Page(3, PINK, "आपकी सुरक्षा, सबसे पहले", "भेजने, इंस्टॉल या डिलीट करने जैसे काम से पहले मैं आपसे पूछती हूँ। वॉइस लॉक से सिर्फ़ आपकी आवाज़ की बात मानी जाती है।", "आपकी सुरक्षा मेरे लिए सबसे पहले है। कुछ भी भेजने, इंस्टॉल या डिलीट करने से पहले मैं आपसे पूछती हूँ। और वॉइस लॉक से, सिर्फ़ आपकी आवाज़ मानी जाती है। चलिए, शुरू करते हैं!")});
+    private final List<Page> pages = CollectionsKt.listOf(new Page[]{new Page(0, PURPLE, "नमस्ते, मैं Candy हूँ", "मैं आपकी अपनी AI असिस्टेंट हूँ। मैं आपसे हिंदी में बात करती हूँ, आपकी बात समझती हूँ और हर काम में आपका साथ देती हूँ।", "नमस्ते! मैं कैंडी हूँ। आपकी अपनी ए आई असिस्टेंट। मैं आपसे हिंदी में बात करती हूँ, आपकी बात समझती हूँ, और हर काम में आपका साथ देती हूँ।"), new Page(1, CYAN, "बोलिए, काम हो जाएगा", "बस \"Hey Candy\" बोलिए और WhatsApp, YouTube, Chrome या Settings जैसे काम अपनी आवाज़ से करवाइए। फ़ोन मैं चलाती हूँ।", "बस, हे कैंडी, बोलिए। और व्हाट्सऐप, यूट्यूब, क्रोम या सेटिंग्स के काम, अपनी आवाज़ से करवाइए। फ़ोन मैं चलाती हूँ।"), new Page(2, BLUE, "देखती भी हूँ, बनाती भी हूँ", "कैमरे से मैं आपके सामने की चीज़ें देखकर समझ सकती हूँ। रिज़्यूमे, बायोडाटा और वेबसाइट भी आपके कहने पर बना देती हूँ।", "कैमरे से मैं आपके सामने की चीज़ें देखकर समझ सकती हूँ। रिज़्यूमे, बायोडाटा और वेबसाइट भी, आपके कहने पर बना देती हूँ।"), new Page(3, PINK, "आपकी सुरक्षा, सबसे पहले", "भेजने, इंस्टॉल या डिलीट करने जैसे काम से पहले मैं आपसे पूछती हूँ। वॉइस लॉक से सिर्फ़ आपकी आवाज़ की बात मानी जाती है।", "आपकी सुरक्षा मेरे लिए सबसे पहले है। कुछ भी भेजने, इंस्टॉल या डिलीट करने से पहले मैं आपसे पूछती हूँ। और वॉइस लॉक से, सिर्फ़ आपकी आवाज़ मानी जाती है। चलिए, शुरू करते हैं!")});
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean soundOn = true;
     private String currentId = "";
     private final Runnable advance = new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda9
         @Override // java.lang.Runnable
         public final void run() {
-            IntroActivity.advance$lambda$0(this.f$0);
+            IntroActivity.advance$lambda$0(IntroActivity.this);
         }
     };
     private final Runnable typer = new Runnable() { // from class: com.candy.assistant.IntroActivity$typer$1
         @Override // java.lang.Runnable
         public void run() {
-            String full = ((IntroActivity.Page) this.this$0.pages.get(this.this$0.index)).getBody();
-            this.this$0.typeIdx = RangesKt.coerceAtMost(this.this$0.typeIdx + 2, full.length());
-            TextView textView = this.this$0.bodyTv;
+            String full = ((IntroActivity.Page) IntroActivity.this.pages.get(IntroActivity.this.index)).getBody();
+            IntroActivity.this.typeIdx = RangesKt.coerceAtMost(IntroActivity.this.typeIdx + 2, full.length());
+            TextView textView = IntroActivity.this.bodyTv;
             if (textView == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("bodyTv");
                 textView = null;
             }
-            String strSubstring = full.substring(0, this.this$0.typeIdx);
+            String strSubstring = full.substring(0, IntroActivity.this.typeIdx);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             textView.setText(strSubstring);
-            if (this.this$0.typeIdx < full.length()) {
-                this.this$0.handler.postDelayed(this, 38L);
+            if (IntroActivity.this.typeIdx < full.length()) {
+                IntroActivity.this.handler.postDelayed(this, 38L);
             }
         }
     };
@@ -296,7 +296,7 @@ public final class IntroActivity extends Activity {
         $this$onCreate_u24lambda_u2412.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.toggleSound();
+                IntroActivity.this.toggleSound();
             }
         });
         this.soundBtn = $this$onCreate_u24lambda_u2412;
@@ -324,7 +324,7 @@ public final class IntroActivity extends Activity {
         $this$onCreate_u24lambda_u2416.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.finishIntro();
+                IntroActivity.this.finishIntro();
             }
         });
         this.skipBtn = $this$onCreate_u24lambda_u2416;
@@ -350,7 +350,7 @@ public final class IntroActivity extends Activity {
         $this$onCreate_u24lambda_u2420.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.goNext();
+                IntroActivity.this.goNext();
             }
         });
         this.nextBtn = $this$onCreate_u24lambda_u2420;
@@ -368,7 +368,7 @@ public final class IntroActivity extends Activity {
         root.setOnTouchListener(new View.OnTouchListener() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda7
             @Override // android.view.View.OnTouchListener
             public final boolean onTouch(View view, MotionEvent motionEvent) {
-                return IntroActivity.onCreate$lambda$22(this.f$0, view, motionEvent);
+                return IntroActivity.onCreate$lambda$22(IntroActivity.this, view, motionEvent);
             }
         });
         setContentView(root);
@@ -445,7 +445,7 @@ public final class IntroActivity extends Activity {
             this.tts = new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda2
                 @Override // android.speech.tts.TextToSpeech.OnInitListener
                 public final void onInit(int i) {
-                    IntroActivity.initTts$lambda$26(this.f$0, i);
+                    IntroActivity.initTts$lambda$26(IntroActivity.this, i);
                 }
             });
         } catch (Exception e) {
@@ -458,7 +458,7 @@ public final class IntroActivity extends Activity {
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                IntroActivity.initTts$lambda$26$lambda$25(this.f$0, status);
+                IntroActivity.initTts$lambda$26$lambda$25(this$0, status);
             }
         });
     }
@@ -524,7 +524,7 @@ public final class IntroActivity extends Activity {
         this.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                IntroActivity.maybeStart$lambda$27(this.f$0);
+                IntroActivity.maybeStart$lambda$27(IntroActivity.this);
             }
         }, 600L);
     }
@@ -662,7 +662,7 @@ public final class IntroActivity extends Activity {
         linearLayout.animate().alpha(0.0f).translationX((-dir) * dp(50.0f)).setDuration(170L).withEndAction(new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                IntroActivity.swap$lambda$29(this.f$0, dir);
+                IntroActivity.swap$lambda$29(IntroActivity.this, dir);
             }
         }).start();
         IconView iconView2 = this.iconView;
@@ -705,7 +705,7 @@ public final class IntroActivity extends Activity {
         linearLayout2.animate().alpha(1.0f).translationX(0.0f).setDuration(260L).withEndAction(new Runnable() { // from class: com.candy.assistant.IntroActivity$$ExternalSyntheticLambda8
             @Override // java.lang.Runnable
             public final void run() {
-                IntroActivity.swap$lambda$29$lambda$28(this.f$0);
+                IntroActivity.swap$lambda$29$lambda$28(this$0);
             }
         }).start();
     }

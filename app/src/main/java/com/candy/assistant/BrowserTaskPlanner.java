@@ -18,7 +18,7 @@ public final class BrowserTaskPlanner {
     private static int cursor;
     private static boolean running;
     public static final BrowserTaskPlanner INSTANCE = new BrowserTaskPlanner();
-    private static final Set<String> allowed = SetsKt.setOf((Object[]) new String[]{"browser_open_url", "browser_search", "browser_read_page", "browser_inspect_page", "browser_go_back", "browser_scroll"});
+    private static final Set<String> allowed = SetsKt.setOf(new String[]{"browser_open_url", "browser_search", "browser_read_page", "browser_inspect_page", "browser_go_back", "browser_scroll"});
     private static String task = "";
     private static JSONArray steps = new JSONArray();
 
@@ -70,7 +70,7 @@ public final class BrowserTaskPlanner {
                     }
                 }
                 if (Intrinsics.areEqual(action, "browser_scroll")) {
-                    Set of = SetsKt.setOf((Object[]) new String[]{"up", "down"});
+                    Set of = SetsKt.setOf(new String[]{"up", "down"});
                     String strOptString4 = a.optString("direction");
                     Intrinsics.checkNotNullExpressionValue(strOptString4, "optString(...)");
                     String lowerCase = strOptString4.toLowerCase(Locale.ROOT);

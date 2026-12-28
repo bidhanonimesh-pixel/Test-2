@@ -229,7 +229,7 @@ public final class CandyBackgroundAnnouncer {
                 try {
                     try {
                         try {
-                            Request req = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").header("x-goog-api-key", key).post(RequestBody.INSTANCE.create(body, MediaType.INSTANCE.get("application/json"))).build();
+                            Request req = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").header("x-goog-api-key", key).post(RequestBody.Companion.create(body, MediaType.Companion.get("application/json"))).build();
                             Response responseExecute = getHttp().newCall(req).execute();
                             try {
                                 Response resp = responseExecute;
@@ -258,7 +258,7 @@ public final class CandyBackgroundAnnouncer {
                                 Regex regex = new Regex("rate=(\\d+)");
                                 Intrinsics.checkNotNull(mime);
                                 try {
-                                    MatchResult matchResultFind$default = Regex.find$default(regex, mime, 0, 2, null);
+                                    MatchResult matchResultFind$default = KtCompat.find$default(regex, mime, 0, 2, null);
                                     if (matchResultFind$default == null) {
                                         rate = 24000;
                                         if (bytes.length > 44) {

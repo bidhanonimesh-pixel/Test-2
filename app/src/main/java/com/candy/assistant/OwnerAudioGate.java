@@ -345,7 +345,7 @@ public final class OwnerAudioGate {
                 Thread it = new Thread(new Runnable() { // from class: com.candy.assistant.OwnerAudioGate$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.work();
+                        OwnerAudioGate.this.work();
                     }
                 }, "owner-gate");
                 it.setDaemon(true);

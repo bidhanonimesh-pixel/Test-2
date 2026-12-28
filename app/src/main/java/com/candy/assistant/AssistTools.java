@@ -30,7 +30,7 @@ import org.json.JSONObject;
 @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001d\u0010\n\u001a\n \f*\u0004\u0018\u00010\u000b0\u000b2\u0006\u0010\r\u001a\u00020\u0006H\u0002¢\u0006\u0002\u0010\u000eJ\u001d\u0010\u000f\u001a\n \f*\u0004\u0018\u00010\u000b0\u000b2\u0006\u0010\r\u001a\u00020\u0006H\u0002¢\u0006\u0002\u0010\u000eJ2\u0010\u0010\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u00062\b\u0010\u0013\u001a\u0004\u0018\u00010\u000b2\u000e\b\u0002\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00060\u0015H\u0002J\u0006\u0010\u0016\u001a\u00020\u0017J\u001e\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u000bJ \u0010\u001d\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0002R\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u000e\u0010\t\u001a\u00020\u0006X\u0086T¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lcom/candy/assistant/AssistTools;", "", "<init>", "()V", "NAMES", "", "", "getNAMES", "()Ljava/util/Set;", "PROMPT", "s", "Lorg/json/JSONObject;", "kotlin.jvm.PlatformType", "d", "(Ljava/lang/String;)Lorg/json/JSONObject;", "n", "decl", "name", "desc", "props", "req", "", "declarations", "Lorg/json/JSONArray;", "execute", "Lcom/candy/assistant/ActionResult;", "c", "Landroid/content/Context;", "args", "replyToMessage", "who", "text", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
 public final class AssistTools {
     public static final AssistTools INSTANCE = new AssistTools();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"add_vip", "remove_vip", "list_vips", "set_reply_mode", "mark_messages_done", "reply_to_message"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"add_vip", "remove_vip", "list_vips", "set_reply_mode", "mark_messages_done", "reply_to_message"});
     public static final String PROMPT = "\n\nASSISTANT: VIP: jab user kahe 'Mummy ko VIP bana do' / 'Rahul VIP hai' to add_vip call karo; hataane ko remove_vip; list ke liye list_vips. VIP ka message sabse pehle aur pehle batao. MODES: jab user kahe 'meeting mode ON', 'busy mode', 'padhai mode', 'driving mode', 'sleep mode' ya 'normal mode' to set_reply_mode call karo (agar user time bataye jaise 2 ghante to minutes me do, warna 0). Mode se Auto-Reply sabko batata hai ki owner abhi kya kar raha hai. FOLLOW-UP: get_recent_messages me jo line [KAAM] se shuru ho wo kisi ka maanga hua kaam hai (call karna, urgent, time/paisa). Usko pehle batao, phir poocho 'Reminder laga dun?'. Haan par set_timer ya set_alarm se laga do. Jab user bole 'ho gaya' / 'call kar liya' to mark_messages_done call karo (sender me naam do). VOICE REPLY: jab user kahe 'Rahul ko bol do main 6 baje call karunga' to reply_to_message(sender, message) call karo, message user ke shabdon me hi, chhota. Agar tool bole ki chat ka reply option nahi mila to send_whatsapp_message use karo.";
 
     private AssistTools() {
@@ -66,7 +66,7 @@ public final class AssistTools {
     }
 
     public final JSONArray declarations() {
-        JSONArray jSONArrayPut = new JSONArray().put(decl("add_vip", "Mark a contact as VIP (important person). Their messages are announced first, even when Candy is closed.", new JSONObject().put("name", s("Contact name exactly as it appears in the chat app, e.g. 'Mummy'")), CollectionsKt.listOf("name"))).put(decl("remove_vip", "Remove a contact from the VIP list.", new JSONObject().put("name", s("Contact name")), CollectionsKt.listOf("name"))).put(decl$default(this, "list_vips", "Tell which contacts are VIP right now.", null, null, 8, null)).put(decl("set_reply_mode", "Set the Auto-Reply mode so Candy tells people what the owner is doing. mode: normal, busy, meeting, study, driving or sleep. minutes: how long the mode stays (0 = until the user changes it).", new JSONObject().put("mode", s("normal | busy | meeting | study | driving | sleep")).put("minutes", n("Minutes until the mode ends itself, 0 for no limit")), CollectionsKt.listOf("mode"))).put(decl$default(this, "mark_messages_done", "Mark the pending [KAAM] follow-ups of a person as done (user said 'ho gaya', 'call kar liya'). Leave sender empty to clear all.", new JSONObject().put("sender", s("Part of the contact name, or empty for all")), null, 8, null)).put(decl("reply_to_message", "Send a short text reply to a chat that has a recent message notification, exactly in the words the user wants (no screen control). Use when the user says e.g. 'Rahul ko bol do main 6 baje call karunga'.", new JSONObject().put("sender", s("Contact name as in the chat")).put("message", s("The reply text, short, in the user's words")), CollectionsKt.listOf((Object[]) new String[]{"sender", "message"})));
+        JSONArray jSONArrayPut = new JSONArray().put(decl("add_vip", "Mark a contact as VIP (important person). Their messages are announced first, even when Candy is closed.", new JSONObject().put("name", s("Contact name exactly as it appears in the chat app, e.g. 'Mummy'")), CollectionsKt.listOf("name"))).put(decl("remove_vip", "Remove a contact from the VIP list.", new JSONObject().put("name", s("Contact name")), CollectionsKt.listOf("name"))).put(decl$default(this, "list_vips", "Tell which contacts are VIP right now.", null, null, 8, null)).put(decl("set_reply_mode", "Set the Auto-Reply mode so Candy tells people what the owner is doing. mode: normal, busy, meeting, study, driving or sleep. minutes: how long the mode stays (0 = until the user changes it).", new JSONObject().put("mode", s("normal | busy | meeting | study | driving | sleep")).put("minutes", n("Minutes until the mode ends itself, 0 for no limit")), CollectionsKt.listOf("mode"))).put(decl$default(this, "mark_messages_done", "Mark the pending [KAAM] follow-ups of a person as done (user said 'ho gaya', 'call kar liya'). Leave sender empty to clear all.", new JSONObject().put("sender", s("Part of the contact name, or empty for all")), null, 8, null)).put(decl("reply_to_message", "Send a short text reply to a chat that has a recent message notification, exactly in the words the user wants (no screen control). Use when the user says e.g. 'Rahul ko bol do main 6 baje call karunga'.", new JSONObject().put("sender", s("Contact name as in the chat")).put("message", s("The reply text, short, in the user's words")), CollectionsKt.listOf(new String[]{"sender", "message"})));
         Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
         return jSONArrayPut;
     }
@@ -80,7 +80,7 @@ public final class AssistTools {
         switch (name.hashCode()) {
             case -1224018185:
                 if (name.equals("list_vips")) {
-                    String strJoinToString$default = CollectionsKt.joinToString$default(CandyVip.INSTANCE.list(c), null, null, null, 0, null, null, 63, null);
+                    String strJoinToString$default = KtCompat.joinToString$default(CandyVip.INSTANCE.list(c), null, null, null, 0, null, null, 63, null);
                     if (StringsKt.isBlank(strJoinToString$default)) {
                         strJoinToString$default = "abhi koi nahi";
                     }
@@ -147,7 +147,7 @@ public final class AssistTools {
                     if (candyVip2.remove(c, strOptString7)) {
                         return new ActionResult(true, "VIP list se hata diya.");
                     }
-                    String strJoinToString$default2 = CollectionsKt.joinToString$default(CandyVip.INSTANCE.list(c), null, null, null, 0, null, null, 63, null);
+                    String strJoinToString$default2 = KtCompat.joinToString$default(CandyVip.INSTANCE.list(c), null, null, null, 0, null, null, 63, null);
                     if (StringsKt.isBlank(strJoinToString$default2)) {
                         strJoinToString$default2 = "koi nahi";
                     }
@@ -224,7 +224,7 @@ public final class AssistTools {
                             str = str2;
                             c2 = 2;
                             z = true;
-                            z2 = StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) w, false, 2, (Object) null);
+                            z2 = KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) w, false, 2, (Object) null);
                         } else {
                             str = str2;
                             c2 = 2;
@@ -261,7 +261,7 @@ public final class AssistTools {
         List<StatusBarNotification> match = CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.AssistTools$replyToMessage$$inlined$sortedByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 StatusBarNotification it2 = (StatusBarNotification) t2;
                 StatusBarNotification it3 = (StatusBarNotification) t;
                 return ComparisonsKt.compareValues(Long.valueOf(it2.getPostTime()), Long.valueOf(it3.getPostTime()));

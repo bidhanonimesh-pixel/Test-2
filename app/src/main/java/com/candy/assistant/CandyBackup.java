@@ -36,7 +36,7 @@ public final class CandyBackup {
     private static final String FORMAT = "candy-backup-v1";
     private static final int MAX_BYTES = 5242880;
     public static final CandyBackup INSTANCE = new CandyBackup();
-    private static final List<String> FULL = CollectionsKt.listOf((Object[]) new String[]{"candy_memory", "candy_heart", "candy_convo", "mira_places", "mira_contact_rules"});
+    private static final List<String> FULL = CollectionsKt.listOf(new String[]{"candy_memory", "candy_heart", "candy_convo", "mira_places", "mira_contact_rules"});
     private static final Regex BLOCK = new Regex("key|licen[cs]e|token|secret|pin|pass|voice_?print|vp_|enc|cipher|sig|trial|minutes|plan|subscri|auth|lock|stranger|owner_voice|guard", RegexOption.IGNORE_CASE);
 
     private CandyBackup() {
@@ -97,14 +97,14 @@ public final class CandyBackup {
         if (t.length() == 0) {
             return 0;
         }
-        if (StringsKt.startsWith$default(t, "[", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(t, "[", false, 2, (Object) null)) {
             try {
                 return new JSONArray(t).length();
             } catch (Exception e) {
                 return 0;
             }
         }
-        Iterable $this$count$iv = StringsKt.split$default((CharSequence) t, new char[]{'|', ',', '\n'}, false, 0, 6, (Object) null);
+        Iterable $this$count$iv = KtCompat.split$default((CharSequence) t, new char[]{'|', ',', '\n'}, false, 0, 6, (Object) null);
         if (!($this$count$iv instanceof Collection) || !((Collection) $this$count$iv).isEmpty()) {
             count$iv = 0;
             for (Object element$iv : $this$count$iv) {
@@ -137,7 +137,7 @@ public final class CandyBackup {
         Iterator<Map.Entry<String, ?>> it2 = all2.entrySet().iterator();
         while (it2.hasNext()) {
             Object v2 = it2.next().getValue();
-            if ((v2 instanceof String) && StringsKt.contains$default((CharSequence) v2, (CharSequence) "|", false, 2, (Object) null)) {
+            if ((v2 instanceof String) && KtCompat.contains$default((CharSequence) v2, (CharSequence) "|", false, 2, (Object) null)) {
                 fav += countItems((String) v2);
             }
         }
@@ -180,7 +180,7 @@ public final class CandyBackup {
             a = "";
         }
         String b = StringsKt.trim((CharSequence) incoming).toString();
-        if (!StringsKt.startsWith$default(a, "[", false, 2, (Object) null) || !StringsKt.startsWith$default(b, "[", false, 2, (Object) null)) {
+        if (!KtCompat.startsWith$default(a, "[", false, 2, (Object) null) || !KtCompat.startsWith$default(b, "[", false, 2, (Object) null)) {
             return incoming;
         }
         try {
@@ -215,7 +215,7 @@ public final class CandyBackup {
             List list = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.CandyBackup$mergeList$$inlined$sortedBy$1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.util.Comparator
-                public final int compare(T t, T t2) {
+                public final int compare(Object t, Object t2) {
                     JSONObject jSONObject = t instanceof JSONObject ? (JSONObject) t : null;
                     Object it2 = Long.valueOf(jSONObject != null ? jSONObject.optLong("ts") : 0L);
                     Long l = (Comparable) it2;
@@ -238,7 +238,7 @@ public final class CandyBackup {
         if (!(o instanceof JSONObject)) {
             return String.valueOf(o);
         }
-        for (String k : CollectionsKt.listOf((Object[]) new String[]{"text", "name", "what"})) {
+        for (String k : CollectionsKt.listOf(new String[]{"text", "name", "what"})) {
             if (((JSONObject) o).has(k)) {
                 String strOptString = ((JSONObject) o).optString(k);
                 Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");

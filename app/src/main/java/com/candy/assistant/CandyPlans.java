@@ -40,7 +40,7 @@ public final class CandyPlans {
     private static final String PREFS = "candy_plans";
     public static final String PROMPT = "\n\nPLANS: Jab user kisi kaam ke liye din / date bataye ('kal project banana hai', 'parso exam hai', 'Sunday ko jaana hai'), turant save_plan(text, due_date YYYY-MM-DD) call karo (date aaj ki date se nikalo). Ho gaya ya cancel -> complete_plan. Din aane par tum khud pyaar se yaad dilati ho (neeche PLANS block me jo likha ho).";
     public static final CandyPlans INSTANCE = new CandyPlans();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"save_plan", "complete_plan"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"save_plan", "complete_plan"});
 
     private CandyPlans() {
     }
@@ -224,7 +224,7 @@ public final class CandyPlans {
         Iterable $this$map$iv = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.CandyPlans$all$$inlined$sortedBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 JSONObject it2 = (JSONObject) t;
                 JSONObject it3 = (JSONObject) t2;
                 return ComparisonsKt.compareValues(it2.optString("due"), it3.optString("due"));

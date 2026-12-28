@@ -134,7 +134,7 @@ public final class KeyTester {
             } else if (found) {
                 str = "✓ Key sahi hai aur " + model + " list me mila. (Live flag list me nahi dikha, phir bhi connect try karo.)";
             } else if (!live.isEmpty()) {
-                str = "⚠ Key sahi hai, lekin " + model + " is key pe nahi mila.\nAvailable Live models:\n" + CollectionsKt.joinToString$default(CollectionsKt.take(live, 8), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.KeyTester$$ExternalSyntheticLambda0
+                str = "⚠ Key sahi hai, lekin " + model + " is key pe nahi mila.\nAvailable Live models:\n" + KtCompat.joinToString$default(CollectionsKt.take(live, 8), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.KeyTester$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return KeyTester.run$lambda$3$lambda$2((String) obj);

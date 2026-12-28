@@ -36,7 +36,7 @@ import org.json.JSONObject;
 public final class BrainWhiteboard {
     public static final String PROMPT = "\n\nWHITEBOARD: Study/explain ke liye whiteboard_open se full-screen board kholo. whiteboard_draw se ops (text, line, arrow, rect, circle, eq, pen) draw karo, coordinates 0-100 percent. Kisi topic ko diagram se samjhana ho to whiteboard_explain(topic) call karo, wo khud draw karega aur ek chhota spoken jawab dega. whiteboard_clear se saaf karo, whiteboard_save se PNG gallery me save karo, whiteboard_close se band karo. Tool ka result hi batao, draw karne ka dikhawa mat karo.";
     public static final BrainWhiteboard INSTANCE = new BrainWhiteboard();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("whiteboard", SetsKt.setOf((Object[]) new String[]{"whiteboard_open", "whiteboard_draw", "whiteboard_explain", "whiteboard_clear", "whiteboard_save", "whiteboard_close"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("whiteboard", SetsKt.setOf(new String[]{"whiteboard_open", "whiteboard_draw", "whiteboard_explain", "whiteboard_clear", "whiteboard_save", "whiteboard_close"})));
 
     private BrainWhiteboard() {
     }
@@ -200,8 +200,8 @@ public final class BrainWhiteboard {
     }
 
     private final String extractJson(String s) {
-        int a = StringsKt.indexOf$default((CharSequence) s, '{', 0, false, 6, (Object) null);
-        int b = StringsKt.lastIndexOf$default((CharSequence) s, '}', 0, false, 6, (Object) null);
+        int a = KtCompat.indexOf$default((CharSequence) s, '{', 0, false, 6, (Object) null);
+        int b = KtCompat.lastIndexOf$default((CharSequence) s, '}', 0, false, 6, (Object) null);
         if (a < 0 || b <= a) {
             return s;
         }

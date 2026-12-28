@@ -49,7 +49,7 @@ public final class UnlockDismissActivity extends Activity {
             this.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.UnlockDismissActivity$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    UnlockDismissActivity.onCreate$lambda$0(this.f$0);
+                    UnlockDismissActivity.onCreate$lambda$0(UnlockDismissActivity.this);
                 }
             }, AssistantStateMachine.STOP_TIMEOUT_MS);
         } catch (Throwable th) {

@@ -13,7 +13,7 @@ public enum AssistantMode {
     ASSISTANT_ACTIVE,
     STOPPING;
 
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     public static EnumEntries<AssistantMode> getEntries() {
         return $ENTRIES;

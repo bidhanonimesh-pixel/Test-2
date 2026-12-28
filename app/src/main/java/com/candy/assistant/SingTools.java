@@ -27,7 +27,7 @@ public final class SingTools {
     public static final String PROMPT = "\n\nSING MODE: jab user bole 'gaana suna', 'koi song suna do', 'random song gao', 'kuch gungunao', 'antakshari ka gaana' -> sing_song call karo (song naam bola ho to song me daalo, warna khali chhodo, mood ya letter bola ho to wo daalo). Tool jo command de wahi karo: apni awaaz me gaana gao, phir ruk jao.";
     public static final SingTools INSTANCE = new SingTools();
     private static final Set<String> NAMES = SetsKt.setOf("sing_song");
-    private static final Map<String, List<String>> POOL = MapsKt.mapOf(TuplesKt.to(GirlfriendMode.ROMANTIC, CollectionsKt.listOf((Object[]) new String[]{"Tum Hi Ho", "Raabta", "Tera Ban Jaunga", "Kal Ho Naa Ho", "Pehla Nasha", "Tujhe Dekha To", "Channa Mereya", "Hawayein"})), TuplesKt.to("happy", CollectionsKt.listOf((Object[]) new String[]{"Badtameez Dil", "Gallan Goodiyan", "Zingaat", "London Thumakda", "Kar Gayi Chull", "Balam Pichkari", "Kala Chashma", "Ghungroo"})), TuplesKt.to("sad", CollectionsKt.listOf((Object[]) new String[]{"Agar Tum Saath Ho", "Tum Se Hi", "Phir Bhi Tumko Chahunga", "Tadap Tadap", "Ae Dil Hai Mushkil", "Judaai"})), TuplesKt.to("old", CollectionsKt.listOf((Object[]) new String[]{"Lag Ja Gale", "Pal Pal Dil Ke Paas", "Chura Liya Hai Tumne", "Mere Sapno Ki Rani", "Kabhi Kabhi Mere Dil Mein", "Ek Ladki Ko Dekha"})), TuplesKt.to("kids", CollectionsKt.listOf((Object[]) new String[]{"Twinkle Twinkle Little Star", "Johny Johny Yes Papa", "Chanda Mama Door Ke", "Machli Jal Ki Rani Hai", "Lakdi Ki Kathi"})));
+    private static final Map<String, List<String>> POOL = MapsKt.mapOf(TuplesKt.to(GirlfriendMode.ROMANTIC, CollectionsKt.listOf(new String[]{"Tum Hi Ho", "Raabta", "Tera Ban Jaunga", "Kal Ho Naa Ho", "Pehla Nasha", "Tujhe Dekha To", "Channa Mereya", "Hawayein"})), TuplesKt.to("happy", CollectionsKt.listOf(new String[]{"Badtameez Dil", "Gallan Goodiyan", "Zingaat", "London Thumakda", "Kar Gayi Chull", "Balam Pichkari", "Kala Chashma", "Ghungroo"})), TuplesKt.to("sad", CollectionsKt.listOf(new String[]{"Agar Tum Saath Ho", "Tum Se Hi", "Phir Bhi Tumko Chahunga", "Tadap Tadap", "Ae Dil Hai Mushkil", "Judaai"})), TuplesKt.to("old", CollectionsKt.listOf(new String[]{"Lag Ja Gale", "Pal Pal Dil Ke Paas", "Chura Liya Hai Tumne", "Mere Sapno Ki Rani", "Kabhi Kabhi Mere Dil Mein", "Ek Ladki Ko Dekha"})), TuplesKt.to("kids", CollectionsKt.listOf(new String[]{"Twinkle Twinkle Little Star", "Johny Johny Yes Papa", "Chanda Mama Door Ke", "Machli Jal Ki Rani Hai", "Lakdi Ki Kathi"})));
     private static final ArrayDeque<String> recent = new ArrayDeque<>();
 
     private SingTools() {
@@ -75,7 +75,7 @@ public final class SingTools {
             collection = list2;
         }
         List fresh = collection;
-        String choice = (String) CollectionsKt.random(fresh, Random.INSTANCE);
+        String choice = (String) CollectionsKt.random(fresh, Random.Default);
         recent.addLast(choice);
         while (recent.size() > 6) {
             recent.removeFirst();

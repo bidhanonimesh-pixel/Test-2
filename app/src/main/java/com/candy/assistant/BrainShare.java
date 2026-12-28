@@ -75,7 +75,7 @@ public final class BrainShare {
                     return true;
                 }
                 Intrinsics.checkNotNull(p);
-                if (StringsKt.startsWith$default(p, rp + File.separator, false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(p, rp + File.separator, false, 2, (Object) null)) {
                     return true;
                 }
             }
@@ -165,7 +165,7 @@ public final class BrainShare {
                 Iterable $this$forEach$iv = CollectionsKt.take(ArraysKt.sortedWith(kids, new Comparator() { // from class: com.candy.assistant.BrainShare$servable$$inlined$sortedBy$1
                     /* JADX WARN: Multi-variable type inference failed */
                     @Override // java.util.Comparator
-                    public final int compare(T t, T t2) {
+                    public final int compare(Object t, Object t2) {
                         File it = (File) t;
                         File it2 = (File) t2;
                         return ComparisonsKt.compareValues(Long.valueOf(it.lastModified()), Long.valueOf(it2.lastModified()));
@@ -180,7 +180,7 @@ public final class BrainShare {
                 }
             }
             File dst = new File(dir, cf.getName());
-            FilesKt.copyTo$default(cf, dst, true, 0, 4, null);
+            KtCompat.copyTo$default(cf, dst, true, 0, 4, null);
             return dst;
         } catch (Exception e2) {
             return null;

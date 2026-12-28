@@ -183,7 +183,7 @@ public final class AccessibilityHealth {
             raw = "";
         }
         boolean z = false;
-        Iterable $this$any$iv = StringsKt.split$default((CharSequence) raw, new char[]{':'}, false, 0, 6, (Object) null);
+        Iterable $this$any$iv = KtCompat.split$default((CharSequence) raw, new char[]{':'}, false, 0, 6, (Object) null);
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             for (Object element$iv : $this$any$iv) {
                 String e = (String) element$iv;
@@ -452,7 +452,7 @@ public final class AccessibilityHealth {
         Intrinsics.checkNotNullExpressionValue(MANUFACTURER, "MANUFACTURER");
         String maker = MANUFACTURER.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(maker, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) maker, (CharSequence) "xiaomi", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) maker, (CharSequence) "redmi", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) maker, (CharSequence) "poco", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) maker, (CharSequence) "xiaomi", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) maker, (CharSequence) "redmi", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) maker, (CharSequence) "poco", false, 2, (Object) null)) {
             return true;
         }
         return !StringsKt.isBlank(readSystemProperty("ro.miui.ui.version.name"));
@@ -567,7 +567,7 @@ public final class AccessibilityHealth {
     */
     public final boolean openAutostartSettings(Context ctx) {
         Intrinsics.checkNotNullParameter(ctx, "ctx");
-        List tries = CollectionsKt.listOf((Object[]) new Intent[]{new Intent().setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")), new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", Uri.parse("package:" + ctx.getPackageName()))});
+        List tries = CollectionsKt.listOf(new Intent[]{new Intent().setComponent(new ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")), new Intent("android.settings.APPLICATION_DETAILS_SETTINGS", Uri.parse("package:" + ctx.getPackageName()))});
         for (Object obj : tries) {
             Intrinsics.checkNotNullExpressionValue(obj, "next(...)");
             Intent i = (Intent) obj;

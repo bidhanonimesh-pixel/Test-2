@@ -53,7 +53,7 @@ public final class SlideSwitch extends View {
         $this$setChecked_u24lambda_u242.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.candy.assistant.SlideSwitch$$ExternalSyntheticLambda0
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                SlideSwitch.setChecked$lambda$2$lambda$1(this.f$0, valueAnimator2);
+                SlideSwitch.setChecked$lambda$2$lambda$1(SlideSwitch.this, valueAnimator2);
             }
         });
         $this$setChecked_u24lambda_u242.start();

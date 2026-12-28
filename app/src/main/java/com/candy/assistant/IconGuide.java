@@ -22,11 +22,11 @@ import kotlin.text.StringsKt;
 @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J@\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00070\u00052\u0006\u0010\r\u001a\u00020\u00072\u0018\u0010\u000e\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u000f\u0012\u0004\u0012\u00020\u00070\u00060\u00052\u0006\u0010\u0010\u001a\u00020\u000f2\b\b\u0002\u0010\u0011\u001a\u00020\u0012R \u0010\u0004\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u00070\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/candy/assistant/IconGuide;", "", "<init>", "()V", "ID_WORDS", "", "Lkotlin/Pair;", "", "IG_LITE_TABS", "IG_TABS", "IG_SIDE", "YT_SIDE", "name", "pkg", "items", "Landroid/graphics/Rect;", "screen", "bottomCount", "", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
 public final class IconGuide {
     public static final IconGuide INSTANCE = new IconGuide();
-    private static final List<Pair<String, String>> ID_WORDS = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("clips_tab", "Reels tab"), TuplesKt.to("reels_tab", "Reels tab"), TuplesKt.to("tab_reels", "Reels tab"), TuplesKt.to("shorts_tab", "Shorts tab"), TuplesKt.to("tab_shorts", "Shorts tab"), TuplesKt.to("pivot_shorts", "Shorts tab"), TuplesKt.to("feed_tab", "Home tab"), TuplesKt.to("tab_home", "Home tab"), TuplesKt.to("home_tab", "Home tab"), TuplesKt.to("pivot_home", "Home tab"), TuplesKt.to("search_tab", "Search tab"), TuplesKt.to("tab_search", "Search tab"), TuplesKt.to("explore", "Search/Explore"), TuplesKt.to("creation_tab", "Create (+)"), TuplesKt.to("create", "Create (+)"), TuplesKt.to(AssistantState.OWNER_CAMERA, "Camera"), TuplesKt.to("profile_tab", "Profile tab"), TuplesKt.to("tab_profile", "Profile tab"), TuplesKt.to("avatar", "Profile picture"), TuplesKt.to("direct", "Messages (DM)"), TuplesKt.to("inbox", "Messages (DM)"), TuplesKt.to("message", "Messages (DM)"), TuplesKt.to("notification", "Notifications"), TuplesKt.to("activity", "Notifications"), TuplesKt.to("like", "Like (heart/thumb)"), TuplesKt.to("dislike", "Dislike"), TuplesKt.to("comment", "Comments"), TuplesKt.to("share", "Share"), TuplesKt.to("send", "Share/Send"), TuplesKt.to("save", "Save (bookmark)"), TuplesKt.to("bookmark", "Save (bookmark)"), TuplesKt.to("remix", "Remix"), TuplesKt.to("follow", "Follow"), TuplesKt.to("more", "More (3 dots)"), TuplesKt.to("overflow", "More (3 dots)"), TuplesKt.to("menu", "Menu"), TuplesKt.to("back", "Back"), TuplesKt.to("close", "Close"), TuplesKt.to("search", "Search"), TuplesKt.to("mic", "Mic / voice search"), TuplesKt.to("cast", "Cast"), TuplesKt.to("mute", "Mute / unmute"), TuplesKt.to(BrainRecordService.EXTRA_AUDIO, "Sound / music")});
-    private static final List<String> IG_LITE_TABS = CollectionsKt.listOf((Object[]) new String[]{"Home", "Reels", "Messages (DM)", "Search", "Profile"});
-    private static final List<String> IG_TABS = CollectionsKt.listOf((Object[]) new String[]{"Home", "Search", "Create (+)", "Reels", "Profile"});
-    private static final List<String> IG_SIDE = CollectionsKt.listOf((Object[]) new String[]{"Like (heart)", "Comments", "Share/Send", "Save", "More (3 dots)"});
-    private static final List<String> YT_SIDE = CollectionsKt.listOf((Object[]) new String[]{"Like (thumb up)", "Dislike (thumb down)", "Comments", "Share", "Remix / more"});
+    private static final List<Pair<String, String>> ID_WORDS = CollectionsKt.listOf(new Pair[]{TuplesKt.to("clips_tab", "Reels tab"), TuplesKt.to("reels_tab", "Reels tab"), TuplesKt.to("tab_reels", "Reels tab"), TuplesKt.to("shorts_tab", "Shorts tab"), TuplesKt.to("tab_shorts", "Shorts tab"), TuplesKt.to("pivot_shorts", "Shorts tab"), TuplesKt.to("feed_tab", "Home tab"), TuplesKt.to("tab_home", "Home tab"), TuplesKt.to("home_tab", "Home tab"), TuplesKt.to("pivot_home", "Home tab"), TuplesKt.to("search_tab", "Search tab"), TuplesKt.to("tab_search", "Search tab"), TuplesKt.to("explore", "Search/Explore"), TuplesKt.to("creation_tab", "Create (+)"), TuplesKt.to("create", "Create (+)"), TuplesKt.to(AssistantState.OWNER_CAMERA, "Camera"), TuplesKt.to("profile_tab", "Profile tab"), TuplesKt.to("tab_profile", "Profile tab"), TuplesKt.to("avatar", "Profile picture"), TuplesKt.to("direct", "Messages (DM)"), TuplesKt.to("inbox", "Messages (DM)"), TuplesKt.to("message", "Messages (DM)"), TuplesKt.to("notification", "Notifications"), TuplesKt.to("activity", "Notifications"), TuplesKt.to("like", "Like (heart/thumb)"), TuplesKt.to("dislike", "Dislike"), TuplesKt.to("comment", "Comments"), TuplesKt.to("share", "Share"), TuplesKt.to("send", "Share/Send"), TuplesKt.to("save", "Save (bookmark)"), TuplesKt.to("bookmark", "Save (bookmark)"), TuplesKt.to("remix", "Remix"), TuplesKt.to("follow", "Follow"), TuplesKt.to("more", "More (3 dots)"), TuplesKt.to("overflow", "More (3 dots)"), TuplesKt.to("menu", "Menu"), TuplesKt.to("back", "Back"), TuplesKt.to("close", "Close"), TuplesKt.to("search", "Search"), TuplesKt.to("mic", "Mic / voice search"), TuplesKt.to("cast", "Cast"), TuplesKt.to("mute", "Mute / unmute"), TuplesKt.to(BrainRecordService.EXTRA_AUDIO, "Sound / music")});
+    private static final List<String> IG_LITE_TABS = CollectionsKt.listOf(new String[]{"Home", "Reels", "Messages (DM)", "Search", "Profile"});
+    private static final List<String> IG_TABS = CollectionsKt.listOf(new String[]{"Home", "Search", "Create (+)", "Reels", "Profile"});
+    private static final List<String> IG_SIDE = CollectionsKt.listOf(new String[]{"Like (heart)", "Comments", "Share/Send", "Save", "More (3 dots)"});
+    private static final List<String> YT_SIDE = CollectionsKt.listOf(new String[]{"Like (thumb up)", "Dislike (thumb down)", "Comments", "Share", "Remix / more"});
 
     private IconGuide() {
     }
@@ -67,9 +67,9 @@ public final class IconGuide {
         float W = screen.width() > 0 ? screen.width() : 1080.0f;
         float H2 = screen.height() > 0 ? screen.height() : 2340.0f;
         String str7 = null;
-        boolean ig = StringsKt.contains$default((CharSequence) pkg, (CharSequence) "instagram", false, 2, (Object) null);
-        boolean lite2 = StringsKt.contains$default((CharSequence) pkg, (CharSequence) "lite", false, 2, (Object) null);
-        boolean yt = StringsKt.contains$default((CharSequence) pkg, (CharSequence) "youtube", false, 2, (Object) null);
+        boolean ig = KtCompat.contains$default((CharSequence) pkg, (CharSequence) "instagram", false, 2, (Object) null);
+        boolean lite2 = KtCompat.contains$default((CharSequence) pkg, (CharSequence) "lite", false, 2, (Object) null);
+        boolean yt = KtCompat.contains$default((CharSequence) pkg, (CharSequence) "youtube", false, 2, (Object) null);
         int size = items.size();
         String[] out = new String[size];
         for (int i2 = 0; i2 < size; i2++) {
@@ -83,7 +83,7 @@ public final class IconGuide {
                 CollectionsKt.throwIndexOverflow();
             }
             String id2 = (String) ((Pair) item$iv).component2();
-            String low = StringsKt.substringAfter$default(id2, '/', str7, 2, (Object) str7).toLowerCase(Locale.ROOT);
+            String low = KtCompat.substringAfter$default(id2, '/', str7, 2, (Object) str7).toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(low, "toLowerCase(...)");
             if (low.length() > 0) {
                 Iterable $this$firstOrNull$iv = ID_WORDS;
@@ -101,7 +101,7 @@ public final class IconGuide {
                     String id3 = id2;
                     $this$forEachIndexed$iv = $this$forEachIndexed$iv2;
                     id = null;
-                    if (StringsKt.contains$default((CharSequence) low, (CharSequence) ((Pair) element$iv).getFirst(), false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) low, (CharSequence) ((Pair) element$iv).getFirst(), false, 2, (Object) null)) {
                         break;
                     }
                     str7 = null;
@@ -145,7 +145,7 @@ public final class IconGuide {
         List rightIdx = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.IconGuide$name$$inlined$sortedBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 int it5 = ((Number) t).intValue();
                 Integer numValueOf = Integer.valueOf(((Rect) ((Pair) items2.get(it5)).getFirst()).centerY());
                 int it6 = ((Number) t2).intValue();
@@ -178,7 +178,7 @@ public final class IconGuide {
         List topIdx = CollectionsKt.sortedWith($this$sortedBy$iv2, new Comparator() { // from class: com.candy.assistant.IconGuide$name$$inlined$sortedBy$2
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 int it7 = ((Number) t).intValue();
                 Integer numValueOf = Integer.valueOf(((Rect) ((Pair) items2.get(it7)).getFirst()).centerX());
                 int it8 = ((Number) t2).intValue();

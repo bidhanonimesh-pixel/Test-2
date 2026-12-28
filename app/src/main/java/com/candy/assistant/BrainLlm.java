@@ -40,7 +40,7 @@ import org.json.JSONObject;
 public final class BrainLlm {
     private static final String GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
     public static final BrainLlm INSTANCE = new BrainLlm();
-    private static final MediaType JSON = MediaType.INSTANCE.get("application/json");
+    private static final MediaType JSON = MediaType.Companion.get("application/json");
     private static final int MAX_TOOL_RESULT = 4000;
 
     /* JADX INFO: compiled from: BrainLlm.kt */
@@ -49,7 +49,7 @@ public final class BrainLlm {
         GEMINI,
         OPENAI;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Kind> getEntries() {
             return $ENTRIES;
@@ -166,7 +166,7 @@ public final class BrainLlm {
             strOptString = jSONObjectOptJSONObject.optString("finishReason");
         }
         String fr = strOptString != null ? strOptString : "";
-        return SetsKt.setOf((Object[]) new String[]{"SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "RECITATION", "IMAGE_SAFETY"}).contains(fr);
+        return SetsKt.setOf(new String[]{"SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "RECITATION", "IMAGE_SAFETY"}).contains(fr);
     }
 
     public final String ask(Context c, String system, String user, Endpoint ep, double temperature, int maxTokens, boolean grounded) {
@@ -619,7 +619,7 @@ public final class BrainLlm {
         }
         for (int attempt = 0; attempt < 3; attempt++) {
             Request.Builder builderUrl = new Request.Builder().url(ep.getBase() + "/chat/completions");
-            RequestBody.Companion companion = RequestBody.INSTANCE;
+            RequestBody.Companion companion = RequestBody.Companion;
             String string = body.toString();
             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
             Request.Builder rb = builderUrl.post(companion.create(string, JSON));
@@ -723,7 +723,7 @@ public final class BrainLlm {
             String model = (String) pair.component1();
             String key = (String) pair.component2();
             Request.Builder builderHeader = new Request.Builder().url(GEMINI_BASE + model + ":generateContent").header("x-goog-api-key", key);
-            RequestBody.Companion companion = RequestBody.INSTANCE;
+            RequestBody.Companion companion = RequestBody.Companion;
             String string = body.toString();
             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
             Request req = builderHeader.post(companion.create(string, JSON)).build();
@@ -887,6 +887,6 @@ public final class BrainLlm {
             m = body;
         }
         String t = StringsKt.take(StringsKt.isBlank(m) ? body : m, 300);
-        return key.length() >= 8 ? StringsKt.replace$default(t, key, "***", false, 4, (Object) null) : t;
+        return key.length() >= 8 ? KtCompat.replace$default(t, key, "***", false, 4, (Object) null) : t;
     }
 }

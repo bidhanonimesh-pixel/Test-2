@@ -40,7 +40,7 @@ public final class WelcomeVoice {
         this.focusListener = new AudioManager.OnAudioFocusChangeListener() { // from class: com.candy.assistant.WelcomeVoice$$ExternalSyntheticLambda3
             @Override // android.media.AudioManager.OnAudioFocusChangeListener
             public final void onAudioFocusChange(int i) {
-                WelcomeVoice.focusListener$lambda$0(this.f$0, i);
+                WelcomeVoice.focusListener$lambda$0(WelcomeVoice.this, i);
             }
         };
     }
@@ -136,19 +136,19 @@ public final class WelcomeVoice {
                         mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { // from class: com.candy.assistant.WelcomeVoice$$ExternalSyntheticLambda0
                             @Override // android.media.MediaPlayer.OnPreparedListener
                             public final void onPrepared(MediaPlayer mediaPlayer) {
-                                WelcomeVoice.playIfFirstLaunch$lambda$2(this.f$0, mediaPlayer);
+                                WelcomeVoice.playIfFirstLaunch$lambda$2(WelcomeVoice.this, mediaPlayer);
                             }
                         });
                         mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { // from class: com.candy.assistant.WelcomeVoice$$ExternalSyntheticLambda1
                             @Override // android.media.MediaPlayer.OnCompletionListener
                             public final void onCompletion(MediaPlayer mediaPlayer) {
-                                WelcomeVoice.playIfFirstLaunch$lambda$3(this.f$0, mediaPlayer);
+                                WelcomeVoice.playIfFirstLaunch$lambda$3(WelcomeVoice.this, mediaPlayer);
                             }
                         });
                         mp.setOnErrorListener(new MediaPlayer.OnErrorListener() { // from class: com.candy.assistant.WelcomeVoice$$ExternalSyntheticLambda2
                             @Override // android.media.MediaPlayer.OnErrorListener
                             public final boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-                                return WelcomeVoice.playIfFirstLaunch$lambda$4(this.f$0, mediaPlayer, i, i2);
+                                return WelcomeVoice.playIfFirstLaunch$lambda$4(WelcomeVoice.this, mediaPlayer, i, i2);
                             }
                         });
                         mp.prepareAsync();

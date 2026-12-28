@@ -211,7 +211,7 @@ public final class SplashView extends View {
                 post(new Runnable() { // from class: com.candy.assistant.SplashView$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        SplashView.onDraw$lambda$2(this.f$0);
+                        SplashView.onDraw$lambda$2(SplashView.this);
                     }
                 });
                 return;

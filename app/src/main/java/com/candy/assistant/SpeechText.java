@@ -33,7 +33,7 @@ public final class SpeechText {
     private static final Regex EMPTY_PAIRS = new Regex("\\(\\s*\\)|\\[\\s*]");
     private static final Regex SPACE_BEFORE_PUNCT = new Regex("\\s+([,.!?;:])");
     private static final Regex ANY_WS = new Regex("\\s+");
-    private static final List<Pair<Regex, String>> MATH_WORDS = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to(new Regex("(?<=\\d)\\s*°\\s*C\\b"), " degrees Celsius"), TuplesKt.to(new Regex("(?<=\\d)\\s*°\\s*F\\b"), " degrees Fahrenheit"), TuplesKt.to(new Regex("°"), " degrees"), TuplesKt.to(new Regex("÷"), " divided by "), TuplesKt.to(new Regex("[×✕]"), " times "), TuplesKt.to(new Regex("(?<=\\d)\\s*[*·⋅]\\s*(?=\\d)"), " times "), TuplesKt.to(new Regex("−"), " minus "), TuplesKt.to(new Regex("±"), " plus or minus "), TuplesKt.to(new Regex("√"), " the square root of "), TuplesKt.to(new Regex("≈"), " is about "), TuplesKt.to(new Regex("≠"), " is not equal to "), TuplesKt.to(new Regex("≤"), " is less than or equal to "), TuplesKt.to(new Regex("≥"), " is greater than or equal to "), TuplesKt.to(new Regex("π"), " pi "), TuplesKt.to(new Regex("∞"), " infinity "), TuplesKt.to(new Regex("²"), " squared "), TuplesKt.to(new Regex("³"), " cubed "), TuplesKt.to(new Regex("½"), " one half "), TuplesKt.to(new Regex("¼"), " one quarter "), TuplesKt.to(new Regex("¾"), " three quarters ")});
+    private static final List<Pair<Regex, String>> MATH_WORDS = CollectionsKt.listOf(new Pair[]{TuplesKt.to(new Regex("(?<=\\d)\\s*°\\s*C\\b"), " degrees Celsius"), TuplesKt.to(new Regex("(?<=\\d)\\s*°\\s*F\\b"), " degrees Fahrenheit"), TuplesKt.to(new Regex("°"), " degrees"), TuplesKt.to(new Regex("÷"), " divided by "), TuplesKt.to(new Regex("[×✕]"), " times "), TuplesKt.to(new Regex("(?<=\\d)\\s*[*·⋅]\\s*(?=\\d)"), " times "), TuplesKt.to(new Regex("−"), " minus "), TuplesKt.to(new Regex("±"), " plus or minus "), TuplesKt.to(new Regex("√"), " the square root of "), TuplesKt.to(new Regex("≈"), " is about "), TuplesKt.to(new Regex("≠"), " is not equal to "), TuplesKt.to(new Regex("≤"), " is less than or equal to "), TuplesKt.to(new Regex("≥"), " is greater than or equal to "), TuplesKt.to(new Regex("π"), " pi "), TuplesKt.to(new Regex("∞"), " infinity "), TuplesKt.to(new Regex("²"), " squared "), TuplesKt.to(new Regex("³"), " cubed "), TuplesKt.to(new Regex("½"), " one half "), TuplesKt.to(new Regex("¼"), " one quarter "), TuplesKt.to(new Regex("¾"), " three quarters ")});
 
     private SpeechText() {
     }
@@ -82,7 +82,7 @@ public final class SpeechText {
             String word = pair.component2();
             s2 = re.replace(s2, word);
         }
-        String s3 = StringsKt.trim((CharSequence) SPACE_BEFORE_PUNCT.replace(ANY_WS.replace(StringsKt.replace$default(EMPTY_PAIRS.replace(EMOJI.replace(s2, ""), ""), '\n', ' ', false, 4, (Object) null), " "), "$1")).toString();
+        String s3 = StringsKt.trim((CharSequence) SPACE_BEFORE_PUNCT.replace(ANY_WS.replace(KtCompat.replace$default(EMPTY_PAIRS.replace(EMOJI.replace(s2, ""), ""), '\n', ' ', false, 4, (Object) null), " "), "$1")).toString();
         String $this$none$iv = s3;
         for (int i = 0; i < $this$none$iv.length(); i++) {
             char element$iv = $this$none$iv.charAt(i);
@@ -99,7 +99,7 @@ public final class SpeechText {
         }
         String cut = s3.substring(0, maxChars);
         Intrinsics.checkNotNullExpressionValue(cut, "substring(...)");
-        int end = Math.max(StringsKt.lastIndexOf$default((CharSequence) cut, ". ", 0, false, 6, (Object) null), Math.max(StringsKt.lastIndexOf$default((CharSequence) cut, "! ", 0, false, 6, (Object) null), StringsKt.lastIndexOf$default((CharSequence) cut, "? ", 0, false, 6, (Object) null)));
+        int end = Math.max(KtCompat.lastIndexOf$default((CharSequence) cut, ". ", 0, false, 6, (Object) null), Math.max(KtCompat.lastIndexOf$default((CharSequence) cut, "! ", 0, false, 6, (Object) null), KtCompat.lastIndexOf$default((CharSequence) cut, "? ", 0, false, 6, (Object) null)));
         if (end <= maxChars / 2) {
             return StringsKt.trimEnd(StringsKt.substringBeforeLast(cut, ' ', cut), ',', ';', ':') + ".";
         }

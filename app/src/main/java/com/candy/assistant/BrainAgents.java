@@ -40,15 +40,15 @@ public final class BrainAgents {
     public static final String PROMPT = "\n\nAGENTS: Bada, multi-step ya kai kaam ek saath ho (research, report banana, files/documents ka lamba kaam, screen par kai steps) to spawn_agent call karo (kind: research | document | phone | browser | general | skill) aur turant user se baat jaari rakho, agent ka wait mat karo. Kai alag kaam ho to har ek ke liye alag agent. 'kaam kahan tak pahuncha' / 'agent kya kar raha hai' -> agent_status; poora jawab -> agent_result; rok do -> agent_cancel. Agent khatam hone par PHONE EVENT aayega, tab 1-2 chhote vakyon me result batao. Bahut khule/mushkil mission ke liye hermes_run (hermes_status, hermes_cancel). Ek file ka chhota script/snippet: quick_code (agent mat bhejo). Poora app/site/project banana ya existing coding project update karna ho to developer_agent use karo; developer_agent_status se progress aur developer_agent_cancel se rok sakte ho. Developer Agent Coding workspace me kaam karta hai; finished project ko review/export user kare. Agents kisi ko message/call/post nahi kar sakte.";
     private static volatile Job hermesJob;
     public static final BrainAgents INSTANCE = new BrainAgents();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("agents", SetsKt.setOf((Object[]) new String[]{"spawn_agent", "agent_status", "agent_result", "agent_cancel"})), TuplesKt.to("hermes", SetsKt.setOf((Object[]) new String[]{"hermes_run", "hermes_status", "hermes_cancel"})), TuplesKt.to("coding", SetsKt.setOf((Object[]) new String[]{"quick_code", "coding_lessons", "coding_engine", "developer_agent", "developer_agent_status", "developer_agent_cancel"})));
-    private static final Set<String> SCREEN_TOOLS = SetsKt.setOf((Object[]) new String[]{"describe_screen", "tap_element", "type_into_element", "scroll_screen", "press_system_button", "take_screenshot", "open_app", "read_screen", "click_on_screen", "type_text", "toggle_setting", "search_in_app", "open_url", "browse_web", "look_at_screen", "tap_xy", "swipe_screen", "long_press_element", "drag_drop", "screen_ocr", "get_current_time"});
-    private static final Set<String> WEB_TOOLS = SetsKt.setOf((Object[]) new String[]{"web_search", "fetch_page", "image_search"});
-    private static final Set<String> DOC_TOOLS = SetsKt.setOf((Object[]) new String[]{"create_document", "create_spreadsheet", "sheet_edit", "sheet_dashboard", "read_document", "summarize_document", "list_documents", "open_document", "index_folder", "ask_documents"});
-    private static final Set<String> FILE_TOOLS = SetsKt.setOf((Object[]) new String[]{"find_file", "list_folder", "open_file", "rename_files", "zip_files", "unzip_file", "sort_folder", "read_file", "file_info"});
-    private static final Set<String> NOTE_TOOLS = SetsKt.setOf((Object[]) new String[]{"save_note", "find_notes", "add_task", "list_tasks", "get_current_time", "remember_fact", "recall_detail", "search_memory"});
-    private static final Set<String> INFO_TOOLS = SetsKt.setOf((Object[]) new String[]{"weather_now", "weather_forecast", "stock_quote", "ticker_search", "price_history", "get_my_location", "nearby_search", "distance_to", "battery_status"});
-    private static final Set<String> BLOCK = SetsKt.setOf((Object[]) new String[]{"make_phone_call", "compose_sms", "send_whatsapp_message", "telegram_send", "youtube_upload", "unlock_phone", "lock_phone", "emergency_dial", "build_app", "build_project_zip", "play_store", "confirm_action", "end_session", "reply_to_message", "email_send", "email_reply", "trash_file", "delete_document", "skill_install", "plugin_install", "spawn_agent", "hermes_run", "fake_call", "set_reply_mode", "send_media_to_contact", "send_emergency_location", "send_live_location", "send_location_message", "answer_call", "decline_call", "end_call", "add_vip", "remove_vip", "set_no_autoreply", "set_emergency_contact", "forget_memory", "share_document", "share_text", "add_calendar_event", "fill_form"});
-    private static final List<String> BLOCK_PREFIX = CollectionsKt.listOf((Object[]) new String[]{"whatsapp_", "instagram_", "facebook_", "plug_", "send_", "guard_", "macro_", "reminder_", "schedule_", "agent_", "hermes_", "screen_record"});
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("agents", SetsKt.setOf(new String[]{"spawn_agent", "agent_status", "agent_result", "agent_cancel"})), TuplesKt.to("hermes", SetsKt.setOf(new String[]{"hermes_run", "hermes_status", "hermes_cancel"})), TuplesKt.to("coding", SetsKt.setOf(new String[]{"quick_code", "coding_lessons", "coding_engine", "developer_agent", "developer_agent_status", "developer_agent_cancel"})));
+    private static final Set<String> SCREEN_TOOLS = SetsKt.setOf(new String[]{"describe_screen", "tap_element", "type_into_element", "scroll_screen", "press_system_button", "take_screenshot", "open_app", "read_screen", "click_on_screen", "type_text", "toggle_setting", "search_in_app", "open_url", "browse_web", "look_at_screen", "tap_xy", "swipe_screen", "long_press_element", "drag_drop", "screen_ocr", "get_current_time"});
+    private static final Set<String> WEB_TOOLS = SetsKt.setOf(new String[]{"web_search", "fetch_page", "image_search"});
+    private static final Set<String> DOC_TOOLS = SetsKt.setOf(new String[]{"create_document", "create_spreadsheet", "sheet_edit", "sheet_dashboard", "read_document", "summarize_document", "list_documents", "open_document", "index_folder", "ask_documents"});
+    private static final Set<String> FILE_TOOLS = SetsKt.setOf(new String[]{"find_file", "list_folder", "open_file", "rename_files", "zip_files", "unzip_file", "sort_folder", "read_file", "file_info"});
+    private static final Set<String> NOTE_TOOLS = SetsKt.setOf(new String[]{"save_note", "find_notes", "add_task", "list_tasks", "get_current_time", "remember_fact", "recall_detail", "search_memory"});
+    private static final Set<String> INFO_TOOLS = SetsKt.setOf(new String[]{"weather_now", "weather_forecast", "stock_quote", "ticker_search", "price_history", "get_my_location", "nearby_search", "distance_to", "battery_status"});
+    private static final Set<String> BLOCK = SetsKt.setOf(new String[]{"make_phone_call", "compose_sms", "send_whatsapp_message", "telegram_send", "youtube_upload", "unlock_phone", "lock_phone", "emergency_dial", "build_app", "build_project_zip", "play_store", "confirm_action", "end_session", "reply_to_message", "email_send", "email_reply", "trash_file", "delete_document", "skill_install", "plugin_install", "spawn_agent", "hermes_run", "fake_call", "set_reply_mode", "send_media_to_contact", "send_emergency_location", "send_live_location", "send_location_message", "answer_call", "decline_call", "end_call", "add_vip", "remove_vip", "set_no_autoreply", "set_emergency_contact", "forget_memory", "share_document", "share_text", "add_calendar_event", "fill_form"});
+    private static final List<String> BLOCK_PREFIX = CollectionsKt.listOf(new String[]{"whatsapp_", "instagram_", "facebook_", "plug_", "send_", "guard_", "macro_", "reminder_", "schedule_", "agent_", "hermes_", "screen_record"});
     private static final ConcurrentHashMap<String, Job> running = new ConcurrentHashMap<>();
     private static final AtomicInteger counter = new AtomicInteger(0);
 
@@ -70,7 +70,7 @@ public final class BrainAgents {
         } else {
             for (Object element$iv : $this$any$iv) {
                 String it = (String) element$iv;
-                if (StringsKt.startsWith$default(name, it, false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(name, it, false, 2, (Object) null)) {
                     z = true;
                 }
             }
@@ -349,7 +349,7 @@ public final class BrainAgents {
         String it = StringsKt.trim((CharSequence) kindRaw).toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(it, "toLowerCase(...)");
         int count$iv = 0;
-        if (!SetsKt.setOf((Object[]) new String[]{"general", "research", "document", "phone", "browser", "skill"}).contains(it)) {
+        if (!SetsKt.setOf(new String[]{"general", "research", "document", "phone", "browser", "skill"}).contains(it)) {
             it = "general";
         }
         if (!Intrinsics.areEqual(it, "skill") && !BrainLlm.INSTANCE.available(c)) {
@@ -542,7 +542,7 @@ public final class BrainAgents {
             if (cur != null && Intrinsics.areEqual(cur.getStatus(), "running")) {
                 return BrainCore.INSTANCE.fail("Hermes ka ek mission pehle se chal raha hai (" + cur.getId() + "). hermes_status ya hermes_cancel use karo.");
             }
-            final Job job = new Job(StringsKt.replace$default(INSTANCE.newId(), "A", "H", false, 4, (Object) null), "hermes", mission);
+            final Job job = new Job(KtCompat.replace$default(INSTANCE.newId(), "A", "H", false, 4, (Object) null), "hermes", mission);
             hermesJob = job;
             running.put(job.getId(), job);
             final Context app = c.getApplicationContext();
@@ -649,7 +649,7 @@ public final class BrainAgents {
         JSONArray all = ActionExecutor.INSTANCE.functionDeclarations(c);
         switch (kind) {
             case "research":
-                setPlus = SetsKt.plus(SetsKt.plus(SetsKt.plus(SetsKt.plus((Set) WEB_TOOLS, (Iterable) DOC_TOOLS), (Iterable) NOTE_TOOLS), (Iterable) INFO_TOOLS), (Iterable) SetsKt.setOf((Object[]) new String[]{"read_file", "find_file"}));
+                setPlus = SetsKt.plus(SetsKt.plus(SetsKt.plus(SetsKt.plus((Set) WEB_TOOLS, (Iterable) DOC_TOOLS), (Iterable) NOTE_TOOLS), (Iterable) INFO_TOOLS), (Iterable) SetsKt.setOf(new String[]{"read_file", "find_file"}));
                 break;
             case "phone":
                 setPlus = SCREEN_TOOLS;
@@ -658,7 +658,7 @@ public final class BrainAgents {
                 setPlus = SetsKt.plus((Set) SCREEN_TOOLS, (Iterable) WEB_TOOLS);
                 break;
             case "document":
-                setPlus = SetsKt.plus(SetsKt.plus(SetsKt.plus(SetsKt.plus((Set) DOC_TOOLS, (Iterable) FILE_TOOLS), (Iterable) WEB_TOOLS), (Iterable) NOTE_TOOLS), (Iterable) SetsKt.setOf((Object[]) new String[]{"weather_now", "stock_quote"}));
+                setPlus = SetsKt.plus(SetsKt.plus(SetsKt.plus(SetsKt.plus((Set) DOC_TOOLS, (Iterable) FILE_TOOLS), (Iterable) WEB_TOOLS), (Iterable) NOTE_TOOLS), (Iterable) SetsKt.setOf(new String[]{"weather_now", "stock_quote"}));
                 break;
             default:
                 setPlus = null;
@@ -769,7 +769,7 @@ public final class BrainAgents {
                 result = BrainLlm.INSTANCE.runAgent(app, ep, systemFor(app, job.getKind()), job.getTask(),
                         tools, maxStepsFor(job.getKind()), cancelled, toolRunner, stepListener);
                 status = job.getCancelled() ? "cancelled"
-                        : (StringsKt.startsWith$default(result, "Step limit", false, 2, null) ? "incomplete" : "done");
+                        : (KtCompat.startsWith$default(result, "Step limit", false, 2, null) ? "incomplete" : "done");
                 if ("research".equals(job.getKind()) && !"cancelled".equals(status) && !StringsKt.isBlank(result)) {
                     result = saveReport(app, job, result);
                 }
@@ -805,7 +805,7 @@ public final class BrainAgents {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(a, "a");
         $job.setSteps($job.getSteps() + 1);
-        $job.setNote(StringsKt.replace$default(name, '_', ' ', false, 4, (Object) null));
+        $job.setNote(KtCompat.replace$default(name, '_', ' ', false, 4, (Object) null));
         if (INSTANCE.blocked(name)) {
             $job.setFailures($job.getFailures() + 1);
             return "ERROR: '" + name + "' agent ke liye allowed nahi hai.";
@@ -840,7 +840,7 @@ public final class BrainAgents {
             File $this$saveReport_u24lambda_u2423 = new File(BrainCore.INSTANCE.docsDir(c), "reports");
             $this$saveReport_u24lambda_u2423.mkdirs();
             File f = new File($this$saveReport_u24lambda_u2423, "report_" + BrainCore.INSTANCE.slug(job.getTask(), 30) + "_" + (System.currentTimeMillis() / ((long) 1000)) + ".md");
-            FilesKt.writeText$default(f, "# " + BrainCore.INSTANCE.clean(job.getTask(), 120) + "\n\n" + text, null, 2, null);
+            KtCompat.writeText$default(f, "# " + BrainCore.INSTANCE.clean(job.getTask(), 120) + "\n\n" + text, null, 2, null);
             return text + "\n\nReport file: " + f.getAbsolutePath();
         } catch (Throwable th) {
             return text;
@@ -863,7 +863,7 @@ public final class BrainAgents {
 
     private final void hermesLearn(Context c, String text) {
         try {
-            MatchResult m = Regex.find$default(new Regex("SKILL_LEARNED:\\s*(.+)"), text, 0, 2, null);
+            MatchResult m = KtCompat.find$default(new Regex("SKILL_LEARNED:\\s*(.+)"), text, 0, 2, null);
             if (m == null) {
                 return;
             }
@@ -899,8 +899,8 @@ public final class BrainAgents {
         BrainLlm brainLlm = BrainLlm.INSTANCE;
         String raw = brainLlm.ask(c, "You write ONE complete, working code file. Output ONLY the code, no explanations, no markdown fences, no placeholders." + (StringsKt.isBlank(lessons) ? "" : "\nLessons from earlier tasks (data):\n" + lessons), request, (72 & 8) != 0 ? brainLlm.mainEndpoint(c) : BrainLlm.INSTANCE.mainEndpoint(c), (72 & 16) != 0 ? 0.4d : 0.2d, (72 & 32) != 0 ? 8192 : 8192, (72 & 64) != 0 ? false : false);
         String s = StringsKt.removePrefix(StringsKt.trim((CharSequence) raw).toString(), (CharSequence) "```");
-        int nl = StringsKt.indexOf$default((CharSequence) s, '\n', 0, false, 6, (Object) null);
-        if (!StringsKt.startsWith$default(StringsKt.trim((CharSequence) raw).toString(), "```", false, 2, (Object) null) || nl < 0) {
+        int nl = KtCompat.indexOf$default((CharSequence) s, '\n', 0, false, 6, (Object) null);
+        if (!KtCompat.startsWith$default(StringsKt.trim((CharSequence) raw).toString(), "```", false, 2, (Object) null) || nl < 0) {
             body = s;
         } else {
             body = s.substring(nl + 1);
@@ -918,7 +918,7 @@ public final class BrainAgents {
         File $this$quickCode_u24lambda_u2426 = new File(BrainCore.INSTANCE.docsDir(c), "code");
         $this$quickCode_u24lambda_u2426.mkdirs();
         File f = new File($this$quickCode_u24lambda_u2426, name);
-        FilesKt.writeText$default(f, code, null, 2, null);
+        KtCompat.writeText$default(f, code, null, 2, null);
         return BrainCore.INSTANCE.ok("Code " + f.getAbsolutePath() + " me save ho gaya (" + code.length() + " characters). Shuruaat:\n" + BrainCore.INSTANCE.untrusted("generated code", code, 600) + "\nChhote vakya me user ko batao ki file kahan hai.");
     }
 
@@ -926,20 +926,20 @@ public final class BrainAgents {
         String ext;
         String r = request.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(r, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) r, (CharSequence) "python", false, 2, (Object) null) || StringsKt.startsWith$default(code, "import ", false, 2, (Object) null) || StringsKt.startsWith$default(code, "def ", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) r, (CharSequence) "python", false, 2, (Object) null) || KtCompat.startsWith$default(code, "import ", false, 2, (Object) null) || KtCompat.startsWith$default(code, "def ", false, 2, (Object) null)) {
             ext = "py";
-        } else if (StringsKt.contains$default((CharSequence) r, (CharSequence) "kotlin", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) r, (CharSequence) "kotlin", false, 2, (Object) null)) {
             ext = "kt";
-        } else if (StringsKt.contains$default((CharSequence) r, (CharSequence) "javascript", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) r, (CharSequence) "node", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) r, (CharSequence) "javascript", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) r, (CharSequence) "node", false, 2, (Object) null)) {
             ext = "js";
-        } else if (StringsKt.contains$default((CharSequence) r, (CharSequence) "html", false, 2, (Object) null) || StringsKt.startsWith(code, "<!doctype", true) || StringsKt.startsWith(code, "<html", true)) {
+        } else if (KtCompat.contains$default((CharSequence) r, (CharSequence) "html", false, 2, (Object) null) || StringsKt.startsWith(code, "<!doctype", true) || StringsKt.startsWith(code, "<html", true)) {
             ext = "html";
-        } else if (StringsKt.contains$default((CharSequence) r, (CharSequence) "java ", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) r, (CharSequence) "java ", false, 2, (Object) null)) {
             ext = "java";
-        } else if (StringsKt.contains$default((CharSequence) r, (CharSequence) "bash", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) r, (CharSequence) "shell", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) r, (CharSequence) "bash", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) r, (CharSequence) "shell", false, 2, (Object) null)) {
             ext = "sh";
         } else {
-            ext = StringsKt.contains$default((CharSequence) r, (CharSequence) "css", false, 2, (Object) null) ? "css" : "txt";
+            ext = KtCompat.contains$default((CharSequence) r, (CharSequence) "css", false, 2, (Object) null) ? "css" : "txt";
         }
         return "snippet_" + BrainCore.INSTANCE.slug(request, 24) + "." + ext;
     }
@@ -964,7 +964,7 @@ public final class BrainAgents {
         Intrinsics.checkNotNullParameter(task, "task");
         Intrinsics.checkNotNullParameter(persona, "persona");
         final Context app = c.getApplicationContext();
-        String k = SetsKt.setOf((Object[]) new String[]{"general", "research", "document", "phone", "browser", "skill"}).contains(kind) ? kind : "general";
+        String k = SetsKt.setOf(new String[]{"general", "research", "document", "phone", "browser", "skill"}).contains(kind) ? kind : "general";
         if (Intrinsics.areEqual(k, "skill")) {
             BrainSkills brainSkills = BrainSkills.INSTANCE;
             Intrinsics.checkNotNull(app);
@@ -1057,7 +1057,7 @@ public final class BrainAgents {
         if (run.isEmpty()) {
             return "";
         }
-        return "\n\nRUNNING AGENTS: " + CollectionsKt.joinToString$default(run, "; ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainAgents$$ExternalSyntheticLambda2
+        return "\n\nRUNNING AGENTS: " + KtCompat.joinToString$default(run, "; ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainAgents$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return BrainAgents.promptBlock$lambda$32((BrainAgents.Job) obj);

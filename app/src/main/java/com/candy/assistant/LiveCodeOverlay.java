@@ -59,7 +59,7 @@ public final class LiveCodeOverlay {
                 }
                 int c = LiveCodeColors.INSTANCE.color(app);
                 v.setTextColor((16777215 & c) | (-939524096));
-                v.setText(CollectionsKt.joinToString$default(CollectionsKt.takeLast(StringsKt.lines(code), 45), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.LiveCodeOverlay$$ExternalSyntheticLambda0
+                v.setText(KtCompat.joinToString$default(CollectionsKt.takeLast(StringsKt.lines(code), 45), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.LiveCodeOverlay$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return LiveCodeOverlay.update$lambda$1((String) obj);

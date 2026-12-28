@@ -41,7 +41,7 @@ public final class VoiceDiag {
         SESSION,
         SERVICE;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Ev> getEntries() {
             return $ENTRIES;

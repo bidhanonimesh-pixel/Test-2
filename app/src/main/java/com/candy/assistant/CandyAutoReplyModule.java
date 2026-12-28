@@ -63,12 +63,12 @@ public final class CandyAutoReplyModule {
     private static final ConcurrentHashMap<String, Long> senderLastReply = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<String, String> senderLastReplyText = new ConcurrentHashMap<>();
     private static final OkHttpClient http = new OkHttpClient.Builder().callTimeout(40, TimeUnit.SECONDS).connectTimeout(15, TimeUnit.SECONDS).build();
-    private static final MediaType jsonType = MediaType.INSTANCE.get("application/json; charset=utf-8");
+    private static final MediaType jsonType = MediaType.Companion.get("application/json; charset=utf-8");
     private static final Regex sensitivePattern = new Regex("(?i)\\b(otp|one[- ]time password|verification code|security code|authentication code|password|passcode|bank(?:ing)? alert|upi pin|pin number|cvv|card number|account number|transaction alert|payment approval|approve payment|send money|transfer money|crypto|wire transfer|login code|recovery code|suspicious login|security warning)\\b");
-    private static final List<String> MODELS = CollectionsKt.listOf((Object[]) new String[]{"gemini-2.5-flash", ApiConfig.TEXT_LITE_MODEL, "gemini-2.5-flash-lite", ApiConfig.CODING_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.0-flash"});
+    private static final List<String> MODELS = CollectionsKt.listOf(new String[]{"gemini-2.5-flash", ApiConfig.TEXT_LITE_MODEL, "gemini-2.5-flash-lite", ApiConfig.CODING_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.0-flash"});
     private static final Object historyLock = new Object();
     private static final Regex IG_ACTIVITY = new Regex("(?i)\\b(liked your|likes your|started following|commented on|commented:|mentioned you|tagged you|requested to follow|accepted your follow|is live|new post|new reel|posted a)\\b");
-    private static final Set<String> SUPPORTED_PACKAGES = SetsKt.setOf((Object[]) new String[]{"com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", ImageTools.INSTAGRAM_PKG, "com.instagram.lite", "com.google.android.apps.messaging", "com.android.mms", "com.samsung.android.messaging", ImageTools.MESSENGER_PKG, "org.thoughtcrime.securesms"});
+    private static final Set<String> SUPPORTED_PACKAGES = SetsKt.setOf(new String[]{"com.whatsapp", "com.whatsapp.w4b", "org.telegram.messenger", ImageTools.INSTAGRAM_PKG, "com.instagram.lite", "com.google.android.apps.messaging", "com.android.mms", "com.samsung.android.messaging", ImageTools.MESSENGER_PKG, "org.thoughtcrime.securesms"});
 
     /* JADX INFO: compiled from: CandyAutoReplyModule.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u000f\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000f¨\u0006\u0010"}, d2 = {"Lcom/candy/assistant/CandyAutoReplyModule$Result;", "", "<init>", "(Ljava/lang/String;I)V", "DISABLED", "NOT_ALLOWED", "BLOCKED_SENSITIVE", "DUPLICATE", "COOLDOWN", "NO_REPLY_ACTION", "SENT", "FAILED", "NO_API_KEY", "AI_ERROR", "OWNER_HANDLED", "NO_REPLY_NEEDED", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
@@ -86,7 +86,7 @@ public final class CandyAutoReplyModule {
         OWNER_HANDLED,
         NO_REPLY_NEEDED;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Result> getEntries() {
             return $ENTRIES;
@@ -825,21 +825,21 @@ public final class CandyAutoReplyModule {
     private final String senderKeyOf(String pkg, String sender) {
         String lowerCase = sender.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        return pkg + "|" + StringsKt.trim((CharSequence) StringsKt.substringBefore$default(StringsKt.substringBefore$default(StringsKt.substringBefore$default(lowerCase, " (", (String) null, 2, (Object) null), " @ ", (String) null, 2, (Object) null), ": ", (String) null, 2, (Object) null)).toString();
+        return pkg + "|" + StringsKt.trim((CharSequence) KtCompat.substringBefore$default(KtCompat.substringBefore$default(KtCompat.substringBefore$default(lowerCase, " (", (String) null, 2, (Object) null), " @ ", (String) null, 2, (Object) null), ": ", (String) null, 2, (Object) null)).toString();
     }
 
     private final boolean senderAllowed(String sender, Set<String> allowed) {
         String lowerCase = sender.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
         String s = StringsKt.trim((CharSequence) lowerCase).toString();
-        String base = StringsKt.trim((CharSequence) StringsKt.substringBefore$default(StringsKt.substringBefore$default(StringsKt.substringBefore$default(s, " (", (String) null, 2, (Object) null), " @ ", (String) null, 2, (Object) null), ": ", (String) null, 2, (Object) null)).toString();
+        String base = StringsKt.trim((CharSequence) KtCompat.substringBefore$default(KtCompat.substringBefore$default(KtCompat.substringBefore$default(s, " (", (String) null, 2, (Object) null), " @ ", (String) null, 2, (Object) null), ": ", (String) null, 2, (Object) null)).toString();
         Set<String> $this$any$iv = allowed;
         if (($this$any$iv instanceof Collection) && $this$any$iv.isEmpty()) {
             return false;
         }
         for (Object element$iv : $this$any$iv) {
             String a = (String) element$iv;
-            if (Intrinsics.areEqual(s, a) || Intrinsics.areEqual(base, a) || StringsKt.startsWith$default(base, new StringBuilder().append(a).append(" ").toString(), false, 2, (Object) null) || (StringsKt.contains$default((CharSequence) s, (CharSequence) a, false, 2, (Object) null) && a.length() >= 3)) {
+            if (Intrinsics.areEqual(s, a) || Intrinsics.areEqual(base, a) || KtCompat.startsWith$default(base, new StringBuilder().append(a).append(" ").toString(), false, 2, (Object) null) || (KtCompat.contains$default((CharSequence) s, (CharSequence) a, false, 2, (Object) null) && a.length() >= 3)) {
                 return true;
             }
         }
@@ -1003,12 +1003,12 @@ public final class CandyAutoReplyModule {
             string = "";
         }
         String stylePreference2 = StringsKt.take(string, 40);
-        String history = CollectionsKt.joinToString$default(!notifChat.isEmpty() ? notifChat : CollectionsKt.takeLast(loadHistory(context, pkg, sender), 8), "\n", null, null, 0, null, null, 62, null);
-        if (StringsKt.startsWith$default(pkg, "com.instagram", false, 2, (Object) null)) {
+        String history = KtCompat.joinToString$default(!notifChat.isEmpty() ? notifChat : CollectionsKt.takeLast(loadHistory(context, pkg, sender), 8), "\n", null, null, 0, null, null, 62, null);
+        if (KtCompat.startsWith$default(pkg, "com.instagram", false, 2, (Object) null)) {
             str = "Instagram DM";
-        } else if (StringsKt.startsWith$default(pkg, "com.whatsapp", false, 2, (Object) null)) {
+        } else if (KtCompat.startsWith$default(pkg, "com.whatsapp", false, 2, (Object) null)) {
             str = "WhatsApp";
-        } else if (StringsKt.startsWith$default(pkg, "org.telegram", false, 2, (Object) null)) {
+        } else if (KtCompat.startsWith$default(pkg, "org.telegram", false, 2, (Object) null)) {
             str = "Telegram";
         } else if (Intrinsics.areEqual(pkg, ImageTools.MESSENGER_PKG)) {
             str = "Messenger";
@@ -1046,7 +1046,7 @@ public final class CandyAutoReplyModule {
                             try {
                                 bodyJson = bodyJson2;
                                 try {
-                                    Request req = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + model2 + ":generateContent").header("x-goog-api-key", key2).post(RequestBody.INSTANCE.create(generateReply$bodyFor(bodyJson2, model2), jsonType)).build();
+                                    Request req = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + model2 + ":generateContent").header("x-goog-api-key", key2).post(RequestBody.Companion.create(generateReply$bodyFor(bodyJson2, model2), jsonType)).build();
                                     Response responseExecute = http.newCall(req).execute();
                                     try {
                                         Response response = responseExecute;
@@ -1246,12 +1246,12 @@ public final class CandyAutoReplyModule {
             str2 = "Quota (429) khatam. Nayi API key add karo (comma se alag) ya kal try karo.";
         }
         String why = str2;
-        setLastError(context, StringsKt.trim((CharSequence) ("keys=" + listAll.size() + " | " + CollectionsKt.joinToString$default(tried, ", ", null, null, 0, null, null, 62, null) + " | " + why)).toString());
+        setLastError(context, StringsKt.trim((CharSequence) ("keys=" + listAll.size() + " | " + KtCompat.joinToString$default(tried, ", ", null, null, 0, null, null, 62, null) + " | " + why)).toString());
         return Gen.Error.INSTANCE;
     }
 
     private static final String generateReply$bodyFor(String bodyJson, String model) throws JSONException {
-        if (!StringsKt.startsWith$default(model, "gemini-2.5-flash", false, 2, (Object) null)) {
+        if (!KtCompat.startsWith$default(model, "gemini-2.5-flash", false, 2, (Object) null)) {
             return bodyJson;
         }
         JSONObject o = new JSONObject(bodyJson);

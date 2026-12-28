@@ -34,13 +34,13 @@ public final class CandyStyle {
     private static volatile String font = "system";
     private static volatile String cornerKey = "pillow";
     private static volatile String sizeKey = "default";
-    private static final List<Pair<String, String>> FONTS = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("nunito", "Nunito"), TuplesKt.to("inter", "Inter"), TuplesKt.to("system", "System"), TuplesKt.to("serif", "Serif"), TuplesKt.to("mono", "Monospace"), TuplesKt.to("hand", "Handwritten")});
-    private static final List<Pair<String, String>> SIZES = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("small", "Chhota"), TuplesKt.to("default", "Default"), TuplesKt.to("large", "Bada"), TuplesKt.to("xlarge", "Aur bada")});
+    private static final List<Pair<String, String>> FONTS = CollectionsKt.listOf(new Pair[]{TuplesKt.to("nunito", "Nunito"), TuplesKt.to("inter", "Inter"), TuplesKt.to("system", "System"), TuplesKt.to("serif", "Serif"), TuplesKt.to("mono", "Monospace"), TuplesKt.to("hand", "Handwritten")});
+    private static final List<Pair<String, String>> SIZES = CollectionsKt.listOf(new Pair[]{TuplesKt.to("small", "Chhota"), TuplesKt.to("default", "Default"), TuplesKt.to("large", "Bada"), TuplesKt.to("xlarge", "Aur bada")});
     public static final String FLAT = "flat";
     public static final String SOFT = "soft";
     public static final String CLAY = "clay";
-    private static final List<Pair<String, String>> SURFACES = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to(FLAT, "Holo Flat"), TuplesKt.to(GLASS, "Holo Glass"), TuplesKt.to(SOFT, "Holo Soft"), TuplesKt.to(CLAY, "Holo Clay")});
-    private static final List<Pair<String, String>> CORNERS = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("sharp", "Nukeele"), TuplesKt.to(SOFT, "Halke gol"), TuplesKt.to("round", "Gol"), TuplesKt.to("pillow", "Takiye jaise")});
+    private static final List<Pair<String, String>> SURFACES = CollectionsKt.listOf(new Pair[]{TuplesKt.to(FLAT, "Holo Flat"), TuplesKt.to(GLASS, "Holo Glass"), TuplesKt.to(SOFT, "Holo Soft"), TuplesKt.to(CLAY, "Holo Clay")});
+    private static final List<Pair<String, String>> CORNERS = CollectionsKt.listOf(new Pair[]{TuplesKt.to("sharp", "Nukeele"), TuplesKt.to(SOFT, "Halke gol"), TuplesKt.to("round", "Gol"), TuplesKt.to("pillow", "Takiye jaise")});
     private static final WeakHashMap<TextView, Base> bases = new WeakHashMap<>();
 
     private CandyStyle() {

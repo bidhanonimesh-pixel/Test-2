@@ -252,7 +252,7 @@ public final class GlassAlertBuilder extends AlertDialog.Builder {
         d.setOnShowListener(new DialogInterface.OnShowListener() { // from class: com.candy.assistant.GlassAlertBuilder$$ExternalSyntheticLambda1
             @Override // android.content.DialogInterface.OnShowListener
             public final void onShow(DialogInterface dialogInterface) {
-                GlassAlertBuilder.create$lambda$9(this.f$0, d, dialogInterface);
+                GlassAlertBuilder.create$lambda$9(GlassAlertBuilder.this, d, dialogInterface);
             }
         });
         Intrinsics.checkNotNull(d);

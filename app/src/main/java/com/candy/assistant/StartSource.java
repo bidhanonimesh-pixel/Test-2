@@ -15,7 +15,7 @@ public enum StartSource {
     HEURISTIC(false);
 
     private final boolean userIntent;
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     StartSource(boolean userIntent) {
         this.userIntent = userIntent;

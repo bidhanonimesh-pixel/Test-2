@@ -18,7 +18,7 @@ public enum StopReason {
     OWNER_GONE(false);
 
     private final boolean byUser;
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     StopReason(boolean byUser) {
         this.byUser = byUser;

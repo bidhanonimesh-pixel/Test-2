@@ -161,32 +161,32 @@ public final class TextureVideoView extends TextureView implements TextureView.S
             p.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { // from class: com.candy.assistant.TextureVideoView$$ExternalSyntheticLambda0
                 @Override // android.media.MediaPlayer.OnCompletionListener
                 public final void onCompletion(MediaPlayer mediaPlayer) {
-                    TextureVideoView.startPlayer$lambda$1(this.f$0, mediaPlayer);
+                    TextureVideoView.startPlayer$lambda$1(TextureVideoView.this, mediaPlayer);
                 }
             });
             p.setVolume(0.0f, 0.0f);
             p.setOnVideoSizeChangedListener(new MediaPlayer.OnVideoSizeChangedListener() { // from class: com.candy.assistant.TextureVideoView$$ExternalSyntheticLambda1
                 @Override // android.media.MediaPlayer.OnVideoSizeChangedListener
                 public final void onVideoSizeChanged(MediaPlayer mediaPlayer, int i, int i2) {
-                    TextureVideoView.startPlayer$lambda$2(this.f$0, mediaPlayer, i, i2);
+                    TextureVideoView.startPlayer$lambda$2(TextureVideoView.this, mediaPlayer, i, i2);
                 }
             });
             p.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { // from class: com.candy.assistant.TextureVideoView$$ExternalSyntheticLambda2
                 @Override // android.media.MediaPlayer.OnPreparedListener
                 public final void onPrepared(MediaPlayer mediaPlayer) {
-                    TextureVideoView.startPlayer$lambda$3(this.f$0, mediaPlayer);
+                    TextureVideoView.startPlayer$lambda$3(TextureVideoView.this, mediaPlayer);
                 }
             });
             p.setOnInfoListener(new MediaPlayer.OnInfoListener() { // from class: com.candy.assistant.TextureVideoView$$ExternalSyntheticLambda3
                 @Override // android.media.MediaPlayer.OnInfoListener
                 public final boolean onInfo(MediaPlayer mediaPlayer, int i, int i2) {
-                    return TextureVideoView.startPlayer$lambda$4(this.f$0, mediaPlayer, i, i2);
+                    return TextureVideoView.startPlayer$lambda$4(TextureVideoView.this, mediaPlayer, i, i2);
                 }
             });
             p.setOnErrorListener(new MediaPlayer.OnErrorListener() { // from class: com.candy.assistant.TextureVideoView$$ExternalSyntheticLambda4
                 @Override // android.media.MediaPlayer.OnErrorListener
                 public final boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-                    return TextureVideoView.startPlayer$lambda$5(this.f$0, mediaPlayer, i, i2);
+                    return TextureVideoView.startPlayer$lambda$5(TextureVideoView.this, mediaPlayer, i, i2);
                 }
             });
             p.prepareAsync();

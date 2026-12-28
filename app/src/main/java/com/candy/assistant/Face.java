@@ -27,7 +27,7 @@ public enum Face {
     REASSURING,
     SLEEPY;
 
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     public static EnumEntries<Face> getEntries() {
         return $ENTRIES;

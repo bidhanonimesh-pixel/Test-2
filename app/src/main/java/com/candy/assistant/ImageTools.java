@@ -76,17 +76,17 @@ public final class ImageTools {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final List<String> IMAGE_MODELS = CollectionsKt.listOf((Object[]) new String[]{"gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"});
-    private static final List<String> SEND_LABELS = CollectionsKt.listOf((Object[]) new String[]{"send", "send message", "send prompt", "submit", "भेजें"});
-    private static final List<String> STOP_LABELS = CollectionsKt.listOf((Object[]) new String[]{"stop", "stop generating", "stop response", "stop streaming", "stop creating", "stop image"});
-    private static final List<String> DOWNLOAD_LABELS = CollectionsKt.listOf((Object[]) new String[]{"download", "download image", "save", "save image", "save to gallery", "save to device", "save to photos", "download photo", "डाउनलोड", "सेव करें", "सहेजें"});
-    private static final List<String> SAVE_WORDS = CollectionsKt.listOf((Object[]) new String[]{"download", "save", "डाउनलोड", "सेव", "सहेज"});
-    private static final List<String> SAVE_EXCLUDE = CollectionsKt.listOf((Object[]) new String[]{"saved", "memory", "memories", "chat", "history", "draft", "later", "share", "bookmark", "favorite", "favourite"});
-    private static final List<String> MORE_LABELS = CollectionsKt.listOf((Object[]) new String[]{"more options", "more", "options", "menu", "actions", "image options", "more actions", "अधिक विकल्प"});
-    private static final List<String> SEARCH_LABELS = CollectionsKt.listOf((Object[]) new String[]{"search", "खोजें"});
-    private static final List<String> DIRECT_LABELS = CollectionsKt.listOf((Object[]) new String[]{"send in direct", "send as message", "direct", "message", "messages", "send message"});
-    private static final List<String> SENT_LABELS = CollectionsKt.listOf((Object[]) new String[]{"sent", "undo", "sent!"});
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"generate_image", "save_screen_image_to_gallery", "send_media_to_contact"});
+    private static final List<String> IMAGE_MODELS = CollectionsKt.listOf(new String[]{"gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"});
+    private static final List<String> SEND_LABELS = CollectionsKt.listOf(new String[]{"send", "send message", "send prompt", "submit", "भेजें"});
+    private static final List<String> STOP_LABELS = CollectionsKt.listOf(new String[]{"stop", "stop generating", "stop response", "stop streaming", "stop creating", "stop image"});
+    private static final List<String> DOWNLOAD_LABELS = CollectionsKt.listOf(new String[]{"download", "download image", "save", "save image", "save to gallery", "save to device", "save to photos", "download photo", "डाउनलोड", "सेव करें", "सहेजें"});
+    private static final List<String> SAVE_WORDS = CollectionsKt.listOf(new String[]{"download", "save", "डाउनलोड", "सेव", "सहेज"});
+    private static final List<String> SAVE_EXCLUDE = CollectionsKt.listOf(new String[]{"saved", "memory", "memories", "chat", "history", "draft", "later", "share", "bookmark", "favorite", "favourite"});
+    private static final List<String> MORE_LABELS = CollectionsKt.listOf(new String[]{"more options", "more", "options", "menu", "actions", "image options", "more actions", "अधिक विकल्प"});
+    private static final List<String> SEARCH_LABELS = CollectionsKt.listOf(new String[]{"search", "खोजें"});
+    private static final List<String> DIRECT_LABELS = CollectionsKt.listOf(new String[]{"send in direct", "send as message", "direct", "message", "messages", "send message"});
+    private static final List<String> SENT_LABELS = CollectionsKt.listOf(new String[]{"sent", "undo", "sent!"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"generate_image", "save_screen_image_to_gallery", "send_media_to_contact"});
 
     public ImageTools(Context context) {
         Intrinsics.checkNotNullParameter(context, "context");
@@ -246,7 +246,7 @@ public final class ImageTools {
         List<AccessibilityNodeInfo> listFindNodes = svc.findNodes(pkg, new Function1() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda5
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return Boolean.valueOf(ImageTools.findAny$lambda$7(this.f$0, wanted, (AccessibilityNodeInfo) obj));
+                return Boolean.valueOf(ImageTools.findAny$lambda$7(ImageTools.this, wanted, (AccessibilityNodeInfo) obj));
             }
         });
         List<AccessibilityNodeInfo> $this$firstOrNull$iv = listFindNodes;
@@ -381,7 +381,7 @@ public final class ImageTools {
         }
         try {
             ContentResolver contentResolver = this.app.getContentResolver();
-            String strJoinToString$default = sel.isEmpty() ? null : CollectionsKt.joinToString$default(sel, " AND ", null, null, 0, null, null, 62, null);
+            String strJoinToString$default = sel.isEmpty() ? null : KtCompat.joinToString$default(sel, " AND ", null, null, 0, null, null, 62, null);
             if (sa.isEmpty()) {
                 strArr = null;
             } else {
@@ -558,9 +558,9 @@ public final class ImageTools {
     private final Img saveToGallery(byte[] bytes, String mime) {
         Uri uriInsert;
         String str = "png";
-        if (!StringsKt.contains$default((CharSequence) mime, (CharSequence) "png", false, 2, (Object) null)) {
+        if (!KtCompat.contains$default((CharSequence) mime, (CharSequence) "png", false, 2, (Object) null)) {
             str = "webp";
-            if (!StringsKt.contains$default((CharSequence) mime, (CharSequence) "webp", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) mime, (CharSequence) "webp", false, 2, (Object) null)) {
                 str = "jpg";
             }
         }
@@ -646,12 +646,12 @@ public final class ImageTools {
         }
         String lowerCase = sourceRaw.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "chat", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) "chat", false, 2, (Object) null)) {
             str = "chatgpt";
         } else {
             String lowerCase2 = sourceRaw.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-            if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) "gpt", false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) "gpt", false, 2, (Object) null)) {
                 str = "chatgpt";
             } else {
                 str = "gemini";
@@ -748,7 +748,7 @@ public final class ImageTools {
         String key = geminiKey();
         if (!StringsKt.isBlank(key)) {
             String str2 = null;
-            if (!StringsKt.startsWith$default(key, "PASTE_", false, 2, (Object) null)) {
+            if (!KtCompat.startsWith$default(key, "PASTE_", false, 2, (Object) null)) {
                 String str3 = "unknown";
                 for (String model : IMAGE_MODELS) {
                     try {
@@ -756,10 +756,10 @@ public final class ImageTools {
                             try {
                                 JSONObject body = new JSONObject().put("contents", new JSONArray().put(new JSONObject().put(str, new JSONArray().put(new JSONObject().put("text", "Generate an image: " + prompt))))).put("generationConfig", new JSONObject().put("responseModalities", new JSONArray().put("TEXT").put("IMAGE")));
                                 Request.Builder builderHeader = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent").header("x-goog-api-key", key);
-                                RequestBody.Companion companion = RequestBody.INSTANCE;
+                                RequestBody.Companion companion = RequestBody.Companion;
                                 String string = body.toString();
                                 Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
-                                Request req = builderHeader.post(companion.create(string, MediaType.INSTANCE.get("application/json"))).build();
+                                Request req = builderHeader.post(companion.create(string, MediaType.Companion.get("application/json"))).build();
                                 Response responseExecute = getHttp().newCall(req).execute();
                                 try {
                                     Response resp = responseExecute;
@@ -1021,7 +1021,7 @@ public final class ImageTools {
         AccessibilityNodeInfo send = svc.waitFor(6000L, new Function0() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda9
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ImageTools.generateViaApp$lambda$28(this.f$0, svc, pkg);
+                return ImageTools.generateViaApp$lambda$28(ImageTools.this, svc, pkg);
             }
         });
         if (send == null) {
@@ -1099,7 +1099,7 @@ public final class ImageTools {
         Iterable iterableFindNodes = svc.findNodes(pkg, new Function1() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj2) {
-                return Boolean.valueOf(ImageTools.findSaveButton$lambda$33(this.f$0, (AccessibilityNodeInfo) obj2));
+                return Boolean.valueOf(ImageTools.findSaveButton$lambda$33(ImageTools.this, (AccessibilityNodeInfo) obj2));
             }
         });
         Iterable $this$firstOrNull$iv = iterableFindNodes;
@@ -1158,7 +1158,7 @@ public final class ImageTools {
                         Object element$iv2 = it.next();
                         String it2 = (String) element$iv2;
                         $this$any$iv = $this$any$iv2;
-                        if (StringsKt.contains$default((CharSequence) l, (CharSequence) it2, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) l, (CharSequence) it2, false, 2, (Object) null)) {
                             z2 = true;
                             break;
                         }
@@ -1179,7 +1179,7 @@ public final class ImageTools {
                             Object element$iv3 = it3.next();
                             String it4 = (String) element$iv3;
                             Iterable $this$none$iv2 = $this$none$iv;
-                            if (StringsKt.contains$default((CharSequence) l, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) l, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = false;
                                 break;
                             }
@@ -1448,7 +1448,7 @@ public final class ImageTools {
                         return Boolean.valueOf(ImageTools.bigImageNode$lambda$43(i2, dm, minW, minH, best, (AccessibilityNodeInfo) obj));
                     }
                 });
-                if (best.element != 0 || pass == i) {
+                if (best.element != null || pass == i) {
                     break;
                 }
                 pass++;
@@ -1475,12 +1475,12 @@ public final class ImageTools {
             String string = contentDescription != null ? contentDescription.toString() : null;
             String d = (string != null ? string : "").toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(d, "toLowerCase(...)");
-            boolean ok1 = StringsKt.contains$default((CharSequence) cls, (CharSequence) "ImageView", false, 2, (Object) null) || StringsKt.endsWith$default(cls, "Image", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "image", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "photo", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "picture", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "generated", false, 2, (Object) null);
+            boolean ok1 = KtCompat.contains$default((CharSequence) cls, (CharSequence) "ImageView", false, 2, (Object) null) || KtCompat.endsWith$default(cls, "Image", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "image", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "photo", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "picture", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "generated", false, 2, (Object) null);
             if (n.getChildCount() != 0) {
                 ok2 = false;
             } else {
                 CharSequence text = n.getText();
-                if (!(text == null || StringsKt.isBlank(text)) || StringsKt.contains$default((CharSequence) cls, (CharSequence) "Button", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) cls, (CharSequence) "EditText", false, 2, (Object) null)) {
+                if (!(text == null || StringsKt.isBlank(text)) || KtCompat.contains$default((CharSequence) cls, (CharSequence) "Button", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) cls, (CharSequence) "EditText", false, 2, (Object) null)) {
                     ok2 = false;
                 } else {
                     ok2 = true;
@@ -1639,13 +1639,13 @@ public final class ImageTools {
         if (contact.length() == 0) {
             return fail("contact_name khali hai");
         }
-        if (StringsKt.contains$default((CharSequence) a, (CharSequence) "whatsapp", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) a, (CharSequence) "whatsapp", false, 2, (Object) null)) {
             return fail("WhatsApp ke liye whatsapp_send_media tool use karo (contact_name, media_type='photo', which='latest').");
         }
-        if (StringsKt.contains$default((CharSequence) a, (CharSequence) "insta", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) a, (CharSequence) "insta", false, 2, (Object) null)) {
             pair = TuplesKt.to(INSTAGRAM_PKG, "Instagram");
         } else {
-            if (!StringsKt.contains$default((CharSequence) a, (CharSequence) "messenger", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) a, (CharSequence) "facebook", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) a, (CharSequence) "fb", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) a, (CharSequence) "messenger", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) a, (CharSequence) "facebook", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) a, (CharSequence) "fb", false, 2, (Object) null)) {
                 return fail("app 'instagram' ya 'facebook' hona chahiye");
             }
             pair = TuplesKt.to(MESSENGER_PKG, "Facebook Messenger");
@@ -1664,16 +1664,16 @@ public final class ImageTools {
         }
         String w = whichRaw.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(w, "toLowerCase(...)");
-        if ((StringsKt.contains$default((CharSequence) w, (CharSequence) "generated", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) w, (CharSequence) "ai", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) w, (CharSequence) "last", false, 2, (Object) null)) && lastImageUri != null) {
+        if ((KtCompat.contains$default((CharSequence) w, (CharSequence) "generated", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) w, (CharSequence) "ai", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) w, (CharSequence) "last", false, 2, (Object) null)) && lastImageUri != null) {
             Uri uri = lastImageUri;
             Intrinsics.checkNotNull(uri);
             media = imageFor(uri);
-        } else if (StringsKt.contains$default((CharSequence) w, (CharSequence) "screenshot", false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) w, (CharSequence) "screenshot", false, 2, (Object) null)) {
             media = queryImage$default(this, "%screenshot%", nth, 0L, 4, null);
-        } else if (StringsKt.contains$default((CharSequence) w, (CharSequence) AssistantState.OWNER_CAMERA, false, 2, (Object) null)) {
+        } else if (KtCompat.contains$default((CharSequence) w, (CharSequence) AssistantState.OWNER_CAMERA, false, 2, (Object) null)) {
             media = queryImage$default(this, "%camera%", nth, 0L, 4, null);
         } else {
-            media = StringsKt.contains$default((CharSequence) w, (CharSequence) "download", false, 2, (Object) null) ? queryImage$default(this, "%download%", nth, 0L, 4, null) : queryImage$default(this, null, nth, 0L, 4, null);
+            media = KtCompat.contains$default((CharSequence) w, (CharSequence) "download", false, 2, (Object) null) ? queryImage$default(this, "%download%", nth, 0L, 4, null) : queryImage$default(this, null, nth, 0L, 4, null);
         }
         if (media == null) {
             return fail("Gallery me aisi photo nahi mili (which='" + whichRaw + "', nth=" + nth + ")");
@@ -1682,7 +1682,7 @@ public final class ImageTools {
         return ConfirmationGate.guard$default(ConfirmationGate.INSTANCE, this.app, label + " par '" + contact + "' ko ye photo bhejun?\n" + media.getName(), thumbnail(media), false, new Function0() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda11
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.shareToDirect(svc, pkg, label, img, contact);
+                return ImageTools.this.shareToDirect(svc, pkg, label, img, contact);
             }
         }, 8, null);
     }
@@ -1776,7 +1776,7 @@ public final class ImageTools {
                 Iterator it3 = it;
                 Object element$iv$iv3 = element$iv$iv;
                 AccessibilityNodeInfo r2 = r;
-                if (StringsKt.contains$default((CharSequence) norm(it2), (CharSequence) want, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) norm(it2), (CharSequence) want, false, 2, (Object) null)) {
                     destination$iv$iv2.add(element$iv$iv2);
                 }
                 r = r2;
@@ -1838,7 +1838,7 @@ public final class ImageTools {
         }
         AccessibilityNodeInfo exact = (AccessibilityNodeInfo) obj;
         if (exact == null && names.size() > 1) {
-            return fail("Kai log match hue: " + CollectionsKt.joinToString$default(CollectionsKt.take(names, 5), ", ", null, null, 0, null, null, 62, null) + ". User se poochho kaun sa, phir poora naam bolkar dobara try karo.");
+            return fail("Kai log match hue: " + KtCompat.joinToString$default(CollectionsKt.take(names, 5), ", ", null, null, 0, null, null, 62, null) + ". User se poochho kaun sa, phir poora naam bolkar dobara try karo.");
         }
         AccessibilityNodeInfo target = exact == null ? (AccessibilityNodeInfo) CollectionsKt.first((List) rows.element) : exact;
         final Rect tr = new Rect();
@@ -1846,7 +1846,7 @@ public final class ImageTools {
         var r5 = (AccessibilityNodeInfo) CollectionsKt.firstOrNull((List) svc.findNodes(pkg, new Function1() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj2) {
-                return Boolean.valueOf(ImageTools.shareToDirect$lambda$63(this.f$0, tr, (AccessibilityNodeInfo) obj2));
+                return Boolean.valueOf(ImageTools.shareToDirect$lambda$63(ImageTools.this, tr, (AccessibilityNodeInfo) obj2));
             }
         }));
         final Ref.ObjectRef clicked = new Ref.ObjectRef();
@@ -1863,7 +1863,7 @@ public final class ImageTools {
             var WaitFor = svc.waitFor(5000L, new Function0() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda3
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return ImageTools.shareToDirect$lambda$64(this.f$0, svc, pkg);
+                    return ImageTools.shareToDirect$lambda$64(ImageTools.this, svc, pkg);
                 }
             });
             if (WaitFor == 0) {
@@ -1877,7 +1877,7 @@ public final class ImageTools {
         boolean verified = waitUntil(8000L, new Function0() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda4
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Boolean.valueOf(ImageTools.shareToDirect$lambda$65(this.f$0, svc, pkg, clicked));
+                return Boolean.valueOf(ImageTools.shareToDirect$lambda$65(ImageTools.this, svc, pkg, clicked));
             }
         });
         return verified ? ok(label + " par '" + contact + "' ko photo bhej di (Send dabane ke baad screen ne badlav dikhaya).") : ok("Send dabaya par " + label + " ne bhejne ka saaf nishaan nahi dikhaya. User se kehlo ek baar chat me check kar le.");
@@ -1889,7 +1889,7 @@ public final class ImageTools {
         $rows.element = $svc.findNodes($pkg, new Function1() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda6
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return Boolean.valueOf(ImageTools.shareToDirect$lambda$55$lambda$54(this.f$0, $want, (AccessibilityNodeInfo) obj));
+                return Boolean.valueOf(ImageTools.shareToDirect$lambda$55$lambda$54(this$0, $want, (AccessibilityNodeInfo) obj));
             }
         });
         return (AccessibilityNodeInfo) CollectionsKt.firstOrNull((List) $rows.element);
@@ -1909,7 +1909,7 @@ public final class ImageTools {
             for (Object element$iv : $this$any$iv) {
                 String l = (String) element$iv;
                 String x = this$0.norm(l);
-                if ((x.length() > 0) && StringsKt.contains$default((CharSequence) x, (CharSequence) $want, false, 2, (Object) null)) {
+                if ((x.length() > 0) && KtCompat.contains$default((CharSequence) x, (CharSequence) $want, false, 2, (Object) null)) {
                     z = true;
                 }
             }
@@ -1959,7 +1959,7 @@ public final class ImageTools {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final boolean shareToDirect$lambda$65(ImageTools this$0, CandyAccessibilityService $svc, String $pkg, Ref.ObjectRef $clicked) {
-        return (this$0.findAny($svc, $pkg, SENT_LABELS) == null && Intrinsics.areEqual($svc.currentPackage(), $pkg) && ($clicked.element == 0 || this$0.findAny($svc, $pkg, SEND_LABELS) != null)) ? false : true;
+        return (this$0.findAny($svc, $pkg, SENT_LABELS) == null && Intrinsics.areEqual($svc.currentPackage(), $pkg) && ($clicked.element == null || this$0.findAny($svc, $pkg, SEND_LABELS) != null)) ? false : true;
     }
 
     private final boolean waitUntil(long timeoutMs, Function0<Boolean> cond) throws InterruptedException {
@@ -2014,7 +2014,7 @@ public final class ImageTools {
         }
 
         public final JSONArray declarations() {
-            JSONArray jSONArrayPut = new JSONArray().put(fn("generate_image", "Make a picture with Gemini or ChatGPT and save it to the phone gallery (Pictures/Candy). Takes up to ~2 minutes. Call it whenever the user wants a picture/photo/image created.", new JSONObject().put("source", str("'gemini' or 'chatgpt' (default gemini)")).put("prompt", str("Clear, detailed English description of the picture")), CollectionsKt.listOf("prompt"))).put(fn$default(this, "save_screen_image_to_gallery", "Save ONLY the big picture/photo shown on screen (for example inside ChatGPT or Gemini) to the gallery. NEVER use it when the user asks to take a screenshot: for that call take_screenshot.", null, null, 12, null)).put(fn("send_media_to_contact", "Send a gallery photo to a person on Instagram (Direct message) or Facebook (Messenger). For WhatsApp use whatsapp_send_media instead.", new JSONObject().put(AssistantState.OWNER_APP, str("'instagram' or 'facebook'")).put("contact_name", str("Name of the person as saved / shown in that app")).put("which", str("latest (default), generated (the picture just made), screenshot, camera or download")), CollectionsKt.listOf((Object[]) new String[]{AssistantState.OWNER_APP, "contact_name"})));
+            JSONArray jSONArrayPut = new JSONArray().put(fn("generate_image", "Make a picture with Gemini or ChatGPT and save it to the phone gallery (Pictures/Candy). Takes up to ~2 minutes. Call it whenever the user wants a picture/photo/image created.", new JSONObject().put("source", str("'gemini' or 'chatgpt' (default gemini)")).put("prompt", str("Clear, detailed English description of the picture")), CollectionsKt.listOf("prompt"))).put(fn$default(this, "save_screen_image_to_gallery", "Save ONLY the big picture/photo shown on screen (for example inside ChatGPT or Gemini) to the gallery. NEVER use it when the user asks to take a screenshot: for that call take_screenshot.", null, null, 12, null)).put(fn("send_media_to_contact", "Send a gallery photo to a person on Instagram (Direct message) or Facebook (Messenger). For WhatsApp use whatsapp_send_media instead.", new JSONObject().put(AssistantState.OWNER_APP, str("'instagram' or 'facebook'")).put("contact_name", str("Name of the person as saved / shown in that app")).put("which", str("latest (default), generated (the picture just made), screenshot, camera or download")), CollectionsKt.listOf(new String[]{AssistantState.OWNER_APP, "contact_name"})));
             Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
             return jSONArrayPut;
         }

@@ -105,7 +105,7 @@ public final class WbRenderer {
                         String str = strOptString;
                         String[] strArr = new String[i];
                         strArr[0] = "\n";
-                        lines = StringsKt.split$default((CharSequence) str, strArr, false, 0, 6, (Object) null);
+                        lines = KtCompat.split$default((CharSequence) str, strArr, false, 0, 6, (Object) null);
                         y = (((float) o.optDouble("y", 0.0d)) / 100.0f) * h;
                         for (String ln : lines) {
                             canvas.drawText(ln, (((float) o.optDouble("x", 0.0d)) / 100.0f) * w, y, text2);
@@ -197,7 +197,7 @@ public final class WbRenderer {
                         String str2 = strOptString2;
                         String[] strArr2 = new String[i];
                         strArr2[0] = "\n";
-                        lines = StringsKt.split$default((CharSequence) str2, strArr2, false, 0, 6, (Object) null);
+                        lines = KtCompat.split$default((CharSequence) str2, strArr2, false, 0, 6, (Object) null);
                         y = (((float) o.optDouble("y", 0.0d)) / 100.0f) * h;
                         while (r3.hasNext()) {
                             canvas.drawText(ln, (((float) o.optDouble("x", 0.0d)) / 100.0f) * w, y, text2);
@@ -222,7 +222,7 @@ public final class WbRenderer {
                         canvas.drawLine(x1, y1, x2, y3, stroke4);
                         double ang = Math.atan2(y3 - y1, x2 - x1);
                         float head = density * 14.0f;
-                        Iterator it = CollectionsKt.listOf((Object[]) new Double[]{Double.valueOf(-0.45d), Double.valueOf(0.45d)}).iterator();
+                        Iterator it = CollectionsKt.listOf(new Double[]{Double.valueOf(-0.45d), Double.valueOf(0.45d)}).iterator();
                         while (it.hasNext()) {
                             double d = ((Number) it.next()).doubleValue();
                             canvas.drawLine(x2, y3, x2 - ((float) (((double) head) * Math.cos(ang + d))), y3 - ((float) (((double) head) * Math.sin(ang + d))), stroke4);

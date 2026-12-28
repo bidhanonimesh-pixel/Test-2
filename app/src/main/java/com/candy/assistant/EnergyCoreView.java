@@ -221,7 +221,7 @@ public final class EnergyCoreView extends View {
         SPEAKING,
         ERROR;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Mode> getEntries() {
             return $ENTRIES;

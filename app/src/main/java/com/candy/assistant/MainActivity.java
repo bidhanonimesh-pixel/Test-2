@@ -298,13 +298,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     private final Runnable codingHl = new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda59
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.highlightCodingEditor();
+            MainActivity.this.highlightCodingEditor();
         }
     };
     private final Runnable codingTick = new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda60
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.refreshCodingUi();
+            MainActivity.this.refreshCodingUi();
         }
     };
     private final int zipRequestCode = 873;
@@ -332,49 +332,49 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     private final Runnable thinkRunnable = new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda61
         @Override // java.lang.Runnable
         public final void run() {
-            MainActivity.thinkRunnable$lambda$2(this.f$0);
+            MainActivity.thinkRunnable$lambda$2(MainActivity.this);
         }
     };
     private final Runnable thinkTimeout = new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda62
         @Override // java.lang.Runnable
         public final void run() {
-            MainActivity.thinkTimeout$lambda$3(this.f$0);
+            MainActivity.thinkTimeout$lambda$3(MainActivity.this);
         }
     };
     private final Function1<AccessibilityState, Unit> a11yListener = new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda63
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Object obj) {
-            return MainActivity.a11yListener$lambda$24(this.f$0, (AccessibilityState) obj);
+            return MainActivity.a11yListener$lambda$24(MainActivity.this, (AccessibilityState) obj);
         }
     };
     private final Runnable wakeTick = new Runnable() { // from class: com.candy.assistant.MainActivity$wakeTick$1
         @Override // java.lang.Runnable
         public void run() {
-            if (this.this$0.page == MainActivity.Page.WAKE && !this.this$0.isFinishing() && !this.this$0.isDestroyed()) {
-                this.this$0.refreshWake();
-                this.this$0.handler.postDelayed(this, 1000L);
+            if (MainActivity.this.page == MainActivity.Page.WAKE && !MainActivity.this.isFinishing() && !MainActivity.this.isDestroyed()) {
+                MainActivity.this.refreshWake();
+                MainActivity.this.handler.postDelayed(this, 1000L);
             }
         }
     };
     private final Map<String, String> VOICE_HINTS = MapsKt.mapOf(TuplesKt.to(ApiConfig.VOICE, "Youthful"), TuplesKt.to(ZephyrTune.VOICE, "Bright"), TuplesKt.to("Laomedeia", "Upbeat"), TuplesKt.to("Achernar", "Soft"), TuplesKt.to("Aoede", "Breezy"), TuplesKt.to("Autonoe", "Bright"), TuplesKt.to("Callirrhoe", "Easy-going"), TuplesKt.to("Sulafat", "Warm"), TuplesKt.to("Despina", "Smooth"), TuplesKt.to("Kore", "Firm"), TuplesKt.to("Nika", "AI Studio voice"), TuplesKt.to("Tavi", "AI Studio voice"));
-    private final List<String> ENGINE_IDS = CollectionsKt.listOf((Object[]) new String[]{"40", "38", "31", "25"});
-    private final List<String> ENGINE_NAMES = CollectionsKt.listOf((Object[]) new String[]{"Gemini 4 Live", "Gemini 3.8 Live", "Gemini 3.1 Flash Live", "Gemini 2.5 Native Audio"});
-    private final List<String> ENGINE_HINTS = CollectionsKt.listOf((Object[]) new String[]{"Sabse tez, naya", "Tez, kam emotion (default)", "Tez, kam emotion", "Zyada emotion"});
-    private final List<Integer> orbThemeMap = CollectionsKt.listOf((Object[]) new Integer[]{3, 7, 4, 2, 0, 10, 11, 4, 12, 13, 5, 6, 8, 9, 1});
-    private final List<String> hubSocialKeys = CollectionsKt.listOf((Object[]) new String[]{"social_youtube", "social_instagram", "social_facebook", "social_telegram"});
+    private final List<String> ENGINE_IDS = CollectionsKt.listOf(new String[]{"40", "38", "31", "25"});
+    private final List<String> ENGINE_NAMES = CollectionsKt.listOf(new String[]{"Gemini 4 Live", "Gemini 3.8 Live", "Gemini 3.1 Flash Live", "Gemini 2.5 Native Audio"});
+    private final List<String> ENGINE_HINTS = CollectionsKt.listOf(new String[]{"Sabse tez, naya", "Tez, kam emotion (default)", "Tez, kam emotion", "Zyada emotion"});
+    private final List<Integer> orbThemeMap = CollectionsKt.listOf(new Integer[]{3, 7, 4, 2, 0, 10, 11, 4, 12, 13, 5, 6, 8, 9, 1});
+    private final List<String> hubSocialKeys = CollectionsKt.listOf(new String[]{"social_youtube", "social_instagram", "social_facebook", "social_telegram"});
     private final Runnable persistRunnable = new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda64
         @Override // java.lang.Runnable
         public final void run() {
-            this.f$0.persistChatHistory();
+            MainActivity.this.persistChatHistory();
         }
     };
     private final Function1<AssistantMode, Unit> appStateListener = new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda65
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Object obj) {
-            return MainActivity.appStateListener$lambda$999(this.f$0, (AssistantMode) obj);
+            return MainActivity.appStateListener$lambda$999(MainActivity.this, (AssistantMode) obj);
         }
     };
-    private final Set<String> TEXT_EXT = SetsKt.setOf((Object[]) new String[]{"txt", "md", "csv", "json", "xml", "html", "htm", "css", "js", "ts", "kt", "java", "py", "c", "cpp", "h", "log", "yml", "yaml", "ini", "sql", "sh", "gradle", "properties", "tsv", "rtf", "srt"});
+    private final Set<String> TEXT_EXT = SetsKt.setOf(new String[]{"txt", "md", "csv", "json", "xml", "html", "htm", "css", "js", "ts", "kt", "java", "py", "c", "cpp", "h", "log", "yml", "yaml", "ini", "sql", "sh", "gradle", "properties", "tsv", "rtf", "srt"});
 
     /* JADX INFO: compiled from: MainActivity.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
@@ -490,7 +490,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         WAKE,
         CAMERA;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Page> getEntries() {
             return $ENTRIES;
@@ -521,7 +521,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         CHAT,
         CODING;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<WorkMode> getEntries() {
             return $ENTRIES;
@@ -775,7 +775,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 boolean z2 = true;
                 int i3 = 8;
                 boolean z3 = true;
-                listEmptyList = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Full name", false, str, 12, defaultConstructorMarker), new DocField("phone", "Phone", z, str2, i, defaultConstructorMarker2), new DocField("email", "Email", z2, str, i2, defaultConstructorMarker), new DocField("city", "City", z, str2, i, defaultConstructorMarker2), new DocField("objective", "Objective", z2, str, i2, defaultConstructorMarker), new DocField("education", "Education", false, str2, 12, defaultConstructorMarker2), new DocField("skills", "Skills", false, str, 12, defaultConstructorMarker), new DocField("experience", "Experience", z3, str2, i3, defaultConstructorMarker2), new DocField("projects", "Projects", true, str, 8, defaultConstructorMarker), new DocField("languages", "Languages", z3, str2, i3, defaultConstructorMarker2)});
+                listEmptyList = CollectionsKt.listOf(new DocField[]{new DocField("name", "Full name", false, str, 12, defaultConstructorMarker), new DocField("phone", "Phone", z, str2, i, defaultConstructorMarker2), new DocField("email", "Email", z2, str, i2, defaultConstructorMarker), new DocField("city", "City", z, str2, i, defaultConstructorMarker2), new DocField("objective", "Objective", z2, str, i2, defaultConstructorMarker), new DocField("education", "Education", false, str2, 12, defaultConstructorMarker2), new DocField("skills", "Skills", false, str, 12, defaultConstructorMarker), new DocField("experience", "Experience", z3, str2, i3, defaultConstructorMarker2), new DocField("projects", "Projects", true, str, 8, defaultConstructorMarker), new DocField("languages", "Languages", z3, str2, i3, defaultConstructorMarker2)});
                 break;
             case "Application":
                 DefaultConstructorMarker defaultConstructorMarker3 = null;
@@ -784,14 +784,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 DefaultConstructorMarker defaultConstructorMarker4 = null;
                 boolean z4 = false;
                 String str4 = null;
-                listEmptyList = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Name", false, str3, 12, defaultConstructorMarker3), new DocField("recipient", "Recipient", z4, str4, i4, defaultConstructorMarker4), new DocField("organization", "Organization", true, str3, 8, defaultConstructorMarker3), new DocField("subject", "Subject", z4, str4, i4, defaultConstructorMarker4), new DocField("reason", "Reason", false, str3, 12, defaultConstructorMarker3), new DocField("dates", "Dates", true, str4, 8, defaultConstructorMarker4), new DocField("language", "Language", true, str3, 8, defaultConstructorMarker3)});
+                listEmptyList = CollectionsKt.listOf(new DocField[]{new DocField("name", "Name", false, str3, 12, defaultConstructorMarker3), new DocField("recipient", "Recipient", z4, str4, i4, defaultConstructorMarker4), new DocField("organization", "Organization", true, str3, 8, defaultConstructorMarker3), new DocField("subject", "Subject", z4, str4, i4, defaultConstructorMarker4), new DocField("reason", "Reason", false, str3, 12, defaultConstructorMarker3), new DocField("dates", "Dates", true, str4, 8, defaultConstructorMarker4), new DocField("language", "Language", true, str3, 8, defaultConstructorMarker3)});
                 break;
             case "Other Document":
                 DefaultConstructorMarker defaultConstructorMarker5 = null;
                 String str5 = null;
                 DefaultConstructorMarker defaultConstructorMarker6 = null;
                 String str6 = null;
-                listEmptyList = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Name", true, str5, 8, defaultConstructorMarker5), new DocField("kind", "Document type", false, str6, 12, defaultConstructorMarker6), new DocField("purpose", "Purpose", false, str5, 12, defaultConstructorMarker5), new DocField("language", "Language", true, str6, 8, defaultConstructorMarker6)});
+                listEmptyList = CollectionsKt.listOf(new DocField[]{new DocField("name", "Name", true, str5, 8, defaultConstructorMarker5), new DocField("kind", "Document type", false, str6, 12, defaultConstructorMarker6), new DocField("purpose", "Purpose", false, str5, 12, defaultConstructorMarker5), new DocField("language", "Language", true, str6, 8, defaultConstructorMarker6)});
                 break;
             case "Biodata":
                 DefaultConstructorMarker defaultConstructorMarker7 = null;
@@ -802,7 +802,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 String str8 = null;
                 int i6 = 8;
                 boolean z6 = true;
-                listEmptyList = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Full name", false, str7, 12, defaultConstructorMarker7), new DocField("dob", "Date of birth", z5, str8, i5, defaultConstructorMarker8), new DocField("gender", "Gender", z6, str7, i6, defaultConstructorMarker7), new DocField("phone", "Phone", z5, str8, i5, defaultConstructorMarker8), new DocField("address", "Address", z6, str7, i6, defaultConstructorMarker7), new DocField("education", "Education", z5, str8, i5, defaultConstructorMarker8), new DocField("occupation", "Occupation", z6, str7, i6, defaultConstructorMarker7), new DocField("family", "Family", z5, str8, i5, defaultConstructorMarker8), new DocField("marital", "Marital status", z6, str7, i6, defaultConstructorMarker7), new DocField("other", "Other", z5, str8, i5, defaultConstructorMarker8)});
+                listEmptyList = CollectionsKt.listOf(new DocField[]{new DocField("name", "Full name", false, str7, 12, defaultConstructorMarker7), new DocField("dob", "Date of birth", z5, str8, i5, defaultConstructorMarker8), new DocField("gender", "Gender", z6, str7, i6, defaultConstructorMarker7), new DocField("phone", "Phone", z5, str8, i5, defaultConstructorMarker8), new DocField("address", "Address", z6, str7, i6, defaultConstructorMarker7), new DocField("education", "Education", z5, str8, i5, defaultConstructorMarker8), new DocField("occupation", "Occupation", z6, str7, i6, defaultConstructorMarker7), new DocField("family", "Family", z5, str8, i5, defaultConstructorMarker8), new DocField("marital", "Marital status", z6, str7, i6, defaultConstructorMarker7), new DocField("other", "Other", z5, str8, i5, defaultConstructorMarker8)});
                 break;
             default:
                 listEmptyList = CollectionsKt.emptyList();
@@ -1087,13 +1087,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         CandyNotificationListener.INSTANCE.setOnIncomingMessage(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda292
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.onCreate$lambda$9(this.f$0, (IncomingMessage) obj);
+                return MainActivity.onCreate$lambda$9(MainActivity.this, (IncomingMessage) obj);
             }
         });
         CallAssist.INSTANCE.setOnCallEvent(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda293
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.onCreate$lambda$11(this.f$0, (String) obj);
+                return MainActivity.onCreate$lambda$11(MainActivity.this, (String) obj);
             }
         });
         try {
@@ -1105,19 +1105,19 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         CodingEngine.INSTANCE.setListener(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda294
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.onCreate$lambda$12(this.f$0);
+                return MainActivity.onCreate$lambda$12(MainActivity.this);
             }
         });
         CodingEngine.INSTANCE.setLiveListener(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda295
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.onCreate$lambda$13(this.f$0);
+                return MainActivity.onCreate$lambda$13(MainActivity.this);
             }
         });
         PreviewHost.INSTANCE.setShowPreview(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda296
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.onCreate$lambda$15(this.f$0);
+                return MainActivity.onCreate$lambda$15(MainActivity.this);
             }
         });
         SharedPreferences sharedPreferences36 = this.prefs;
@@ -1185,7 +1185,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda121
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.handleIncomingMessage(m);
+                this$0.handleIncomingMessage(m);
             }
         });
         return Unit.INSTANCE;
@@ -1197,7 +1197,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda196
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.handleCallEvent(t);
+                this$0.handleCallEvent(t);
             }
         });
         return Unit.INSTANCE;
@@ -1221,7 +1221,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.handler.post(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda248
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onCreate$lambda$15$lambda$14(this.f$0);
+                MainActivity.onCreate$lambda$15$lambda$14(this$0);
             }
         });
         return Unit.INSTANCE;
@@ -1265,7 +1265,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         getWindow().getDecorView().post(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda322
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.scheduleWelcome$lambda$20(this.f$0);
+                MainActivity.scheduleWelcome$lambda$20(MainActivity.this);
             }
         });
     }
@@ -1275,7 +1275,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda352
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.scheduleWelcome$lambda$20$lambda$19(this.f$0);
+                MainActivity.scheduleWelcome$lambda$20$lambda$19(this$0);
             }
         }, 700L);
     }
@@ -1350,7 +1350,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 this.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda183
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MainActivity.handleWakeIntent$lambda$21(this.f$0);
+                        MainActivity.handleWakeIntent$lambda$21(MainActivity.this);
                     }
                 }, 350L);
             }
@@ -1394,7 +1394,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda279
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.refreshWake();
+                    MainActivity.this.refreshWake();
                 }
             }, AssistantStateMachine.QUIET_SLEEP_MS);
             return;
@@ -1431,7 +1431,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda186
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.a11yListener$lambda$24$lambda$23(this.f$0);
+                MainActivity.a11yListener$lambda$24$lambda$23(this$0);
             }
         });
         return Unit.INSTANCE;
@@ -1488,7 +1488,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         LicenseManager.refreshAsync$default(LicenseManager.INSTANCE, this, false, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda281
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.onResume$lambda$26(this.f$0, ((Boolean) obj).booleanValue());
+                return MainActivity.onResume$lambda$26(MainActivity.this, ((Boolean) obj).booleanValue());
             }
         }, 2, null);
         PreviewHost.INSTANCE.setForeground(true);
@@ -1497,7 +1497,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda282
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.onResume$lambda$27(this.f$0);
+                    MainActivity.onResume$lambda$27(MainActivity.this);
                 }
             }, 500L);
         }
@@ -1509,7 +1509,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda115
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onResume$lambda$26$lambda$25(this.f$0);
+                MainActivity.onResume$lambda$26$lambda$25(this$0);
             }
         });
         return Unit.INSTANCE;
@@ -1868,13 +1868,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         t.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda344
             @Override // android.view.View.OnLayoutChangeListener
             public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-                MainActivity.gradientText$lambda$36(this.f$0, view, i, i2, i3, i4, i5, i6, i7, i8);
+                MainActivity.gradientText$lambda$36(MainActivity.this, view, i, i2, i3, i4, i5, i6, i7, i8);
             }
         });
         return (TextView) themed(t, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda345
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.gradientText$lambda$37(this.f$0, (TextView) obj, (CandyTheme) obj2);
+                return MainActivity.gradientText$lambda$37(MainActivity.this, (TextView) obj, (CandyTheme) obj2);
             }
         });
     }
@@ -2041,7 +2041,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda68
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildUi$lambda$47(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildUi$lambda$47(MainActivity.this, (CandyTheme) obj);
             }
         });
         AuroraBackgroundView auroraBackgroundView3 = this.aurora;
@@ -2052,7 +2052,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         auroraBackgroundView3.setLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda69
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildUi$lambda$48(this.f$0));
+                return Float.valueOf(MainActivity.buildUi$lambda$48(MainActivity.this));
             }
         });
         FrameLayout frameLayout2 = this.root;
@@ -2074,13 +2074,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildUi_u24lambda_u2452.setMicLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda70
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildUi$lambda$52$lambda$49(this.f$0));
+                return Float.valueOf(MainActivity.buildUi$lambda$52$lambda$49(MainActivity.this));
             }
         });
         $this$buildUi_u24lambda_u2452.setSpeechLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda71
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildUi$lambda$52$lambda$50(this.f$0));
+                return Float.valueOf(MainActivity.buildUi$lambda$52$lambda$50(MainActivity.this));
             }
         });
         $this$buildUi_u24lambda_u2452.setActive(this.active);
@@ -2088,7 +2088,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildUi_u24lambda_u2452.setCenterProvider(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda72
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.homeOrbCenter();
+                return MainActivity.this.homeOrbCenter();
             }
         });
         $this$buildUi_u24lambda_u2452.setVisibility(8);
@@ -2125,7 +2125,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda73
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildUi$lambda$54(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildUi$lambda$54(MainActivity.this, (CandyTheme) obj);
             }
         });
         this.pagesHost = new FrameLayout(this);
@@ -2174,7 +2174,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda74
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildUi$lambda$56(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildUi$lambda$56(MainActivity.this, (CandyTheme) obj);
             }
         });
         FrameLayout frameLayout8 = this.root;
@@ -2197,7 +2197,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         frameLayout9.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda75
             @Override // android.view.View.OnApplyWindowInsetsListener
             public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-                return MainActivity.buildUi$lambda$57(this.f$0, view, windowInsets);
+                return MainActivity.buildUi$lambda$57(MainActivity.this, view, windowInsets);
             }
         });
         FrameLayout frameLayout10 = this.root;
@@ -2225,7 +2225,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         frameLayout.post(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda76
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.buildUi$lambda$58(this.f$0);
+                MainActivity.buildUi$lambda$58(MainActivity.this);
             }
         });
     }
@@ -2405,7 +2405,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$switchTheme_u24lambda_u2460.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda365
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                MainActivity.switchTheme$lambda$60$lambda$59(this.f$0, from, to, valueAnimator2);
+                MainActivity.switchTheme$lambda$60$lambda$59(MainActivity.this, from, to, valueAnimator2);
             }
         });
         $this$switchTheme_u24lambda_u2460.start();
@@ -2448,7 +2448,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         out.animate().setStartDelay(0L).alpha(0.0f).translationX((-shift) * 0.6f).setDuration(170L).withEndAction(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda201
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.show$lambda$61(this.f$0, outPage, out);
+                MainActivity.show$lambda$61(MainActivity.this, outPage, out);
             }
         }).start();
         inn.animate().cancel();
@@ -2505,7 +2505,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final AlertDialog dialog = new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda362
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle("Meri awaaz record karo").setView($this$startVoiceEnrol_u24lambda_u2463).setCancelable(false).setNegativeButton("Cancel", (DialogInterface.OnClickListener) null).create();
         final Ref.BooleanRef cancelled = new Ref.BooleanRef();
@@ -2519,7 +2519,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda364
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.startVoiceEnrol$lambda$71(this.f$0, cancelled, dialog, msg);
+                MainActivity.startVoiceEnrol$lambda$71(MainActivity.this, cancelled, dialog, msg);
             }
         }).start();
     }
@@ -2559,20 +2559,20 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 Thread t = new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda375
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MainActivity.startVoiceEnrol$lambda$71$lambda$67(this.f$0, $cancelled, $dialog, $msg);
+                        MainActivity.startVoiceEnrol$lambda$71$lambda$67(this$0, $cancelled, $dialog, $msg);
                     }
                 });
                 t.start();
                 err.element = VoskShared.INSTANCE.downloadSpeaker(this$0);
                 t.interrupt();
             }
-            if (err.element == 0 && !$cancelled.element) {
+            if (err.element == null && !$cancelled.element) {
                 CandyWakeWordService.INSTANCE.holdMic(true);
                 Thread.sleep(1200L);
                 err.element = VoiceLock.INSTANCE.enrol(this$0, 6, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda376
                     @Override // kotlin.jvm.functions.Function2
                     public final Object invoke(Object obj, Object obj2) {
-                        return MainActivity.startVoiceEnrol$lambda$71$lambda$68(this.f$0, $dialog, $msg, ((Integer) obj).intValue(), (String) obj2);
+                        return MainActivity.startVoiceEnrol$lambda$71$lambda$68(this$0, $dialog, $msg, ((Integer) obj).intValue(), (String) obj2);
                     }
                 });
             }
@@ -2623,14 +2623,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         if ($dialog.isShowing()) {
             $dialog.dismiss();
         }
-        if ($err.element == 0) {
+        if ($err.element == null) {
             CandyWakeWordService.INSTANCE.reload();
             Toast.makeText(this$0, "Awaaz save ho gayi ✓ — ab sirf meri awaaz se Candy on hogi", 1).show();
         } else {
             new GlassAlertBuilder(this$0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda200
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return this.f$0.cur;
+                    return this$0.cur;
                 }
             }).setTitle("Awaaz save nahi hui").setMessage((CharSequence) $err.element).setPositiveButton("OK", (DialogInterface.OnClickListener) null).show();
         }
@@ -2723,7 +2723,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         buildNav$item(this, $this$buildNav_u24lambda_u2473, Page.CAMERA, 20, "Camera", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda131
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildNav$lambda$82(this.f$0);
+                return MainActivity.buildNav$lambda$82(MainActivity.this);
             }
         });
         buildNav$item$default(this, $this$buildNav_u24lambda_u2473, Page.SETTINGS, 5, "Settings", null, 32, null);
@@ -2742,7 +2742,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         energyCoreView.setMicLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda136
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildNav$lambda$83(this.f$0));
+                return Float.valueOf(MainActivity.buildNav$lambda$83(MainActivity.this));
             }
         });
         EnergyCoreView energyCoreView2 = this.micButton;
@@ -2753,7 +2753,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         energyCoreView2.setSpeechLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda137
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildNav$lambda$84(this.f$0));
+                return Float.valueOf(MainActivity.buildNav$lambda$84(MainActivity.this));
             }
         });
         EnergyCoreView energyCoreView3 = this.micButton;
@@ -2777,7 +2777,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda138
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildNav$lambda$85(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildNav$lambda$85(MainActivity.this, (CandyTheme) obj);
             }
         });
         EnergyCoreView energyCoreView6 = this.micButton;
@@ -2788,7 +2788,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(energyCoreView6, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda139
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildNav$lambda$86(this.f$0);
+                return MainActivity.buildNav$lambda$86(MainActivity.this);
             }
         });
         FrameLayout frameLayout2 = this.navBar;
@@ -2807,13 +2807,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildNav_u24lambda_u2489.setMicLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda140
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildNav$lambda$89$lambda$87(this.f$0));
+                return Float.valueOf(MainActivity.buildNav$lambda$89$lambda$87(MainActivity.this));
             }
         });
         $this$buildNav_u24lambda_u2489.setSpeechLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda141
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildNav$lambda$89$lambda$88(this.f$0));
+                return Float.valueOf(MainActivity.buildNav$lambda$89$lambda$88(MainActivity.this));
             }
         });
         $this$buildNav_u24lambda_u2489.setContentDescription("Voice");
@@ -2826,7 +2826,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(premiumAvatarOrbView, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda142
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildNav$lambda$90(this.f$0);
+                return MainActivity.buildNav$lambda$90(MainActivity.this);
             }
         });
         FrameLayout frameLayout3 = this.navBar;
@@ -2848,13 +2848,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildNav_u24lambda_u2494.setMicLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda143
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildNav$lambda$94$lambda$92(this.f$0));
+                return Float.valueOf(MainActivity.buildNav$lambda$94$lambda$92(MainActivity.this));
             }
         });
         $this$buildNav_u24lambda_u2494.setSpeechLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda145
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildNav$lambda$94$lambda$93(this.f$0));
+                return Float.valueOf(MainActivity.buildNav$lambda$94$lambda$93(MainActivity.this));
             }
         });
         $this$buildNav_u24lambda_u2494.setContentDescription("Voice");
@@ -2867,7 +2867,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(logoMicView, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda132
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildNav$lambda$95(this.f$0);
+                return MainActivity.buildNav$lambda$95(MainActivity.this);
             }
         });
         FrameLayout frameLayout4 = this.navBar;
@@ -2887,7 +2887,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda134
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildNav$lambda$97(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildNav$lambda$97(MainActivity.this, (CandyTheme) obj);
             }
         });
         applyMicChoice();
@@ -2910,7 +2910,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda135
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildNav$lambda$99(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildNav$lambda$99(MainActivity.this, (CandyTheme) obj);
             }
         });
         updateNav(false);
@@ -2921,7 +2921,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             function0 = new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda351
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildNav$item$lambda$74(this.f$0, page);
+                    return MainActivity.buildNav$item$lambda$74(MainActivity.this, page);
                 }
             };
         }
@@ -3114,7 +3114,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         badge.addView(themed(new IconView(this, icon, -1), new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda255
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.actionTile$lambda$102(this.f$0, (IconView) obj, (CandyTheme) obj2);
+                return MainActivity.actionTile$lambda$102(MainActivity.this, (IconView) obj, (CandyTheme) obj2);
             }
         }), new FrameLayout.LayoutParams(dp(23), dp(23), 17));
         $this$actionTile_u24lambda_u24101.addView(badge, lp$default(this, dp(48), dp(48), 0.0f, 4, null));
@@ -3171,7 +3171,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$linkPill_u24lambda_u24107, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda25
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.linkPill$lambda$110(this.f$0, title, key, hintText, isSong);
+                return MainActivity.linkPill$lambda$110(MainActivity.this, title, key, hintText, isSong);
             }
         });
         return $this$linkPill_u24lambda_u24107;
@@ -3225,7 +3225,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         FrameLayout $this$buildHome_u24lambda_u24118 = iconButton(4, 44, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda35
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$117(this.f$0);
+                return MainActivity.buildHome$lambda$117(MainActivity.this);
             }
         });
         ViewGroup.LayoutParams layoutParams = $this$buildHome_u24lambda_u24118.getLayoutParams();
@@ -3235,7 +3235,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         FrameLayout corner = iconButton(22, 44, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda47
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$119(this.f$0);
+                return MainActivity.buildHome$lambda$119(MainActivity.this);
             }
         });
         ImageView it = profileAvatar(44);
@@ -3281,7 +3281,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda50
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildHome$lambda$126(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildHome$lambda$126(MainActivity.this, (CandyTheme) obj);
             }
         });
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24127 = lp$default(this, dp(8), dp(8), 0.0f, 4, null);
@@ -3311,7 +3311,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             public void getOutline(View view2, Outline outline) {
                 Intrinsics.checkNotNullParameter(view2, "view");
                 Intrinsics.checkNotNullParameter(outline, "outline");
-                outline.setRoundRect(0, 0, view2.getWidth(), view2.getHeight(), this.this$0.dp(28));
+                outline.setRoundRect(0, 0, view2.getWidth(), view2.getHeight(), MainActivity.this.dp(28));
             }
         });
         $this$buildHome_u24lambda_u24130.setClipToOutline(true);
@@ -3319,7 +3319,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda51
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildHome$lambda$131(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildHome$lambda$131(MainActivity.this, (CandyTheme) obj);
             }
         });
         FrameLayout $this$buildHome_u24lambda_u24132 = new FrameLayout(this);
@@ -3331,13 +3331,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildHome_u24lambda_u24135.setMicLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda52
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildHome$lambda$135$lambda$133(this.f$0));
+                return Float.valueOf(MainActivity.buildHome$lambda$135$lambda$133(MainActivity.this));
             }
         });
         $this$buildHome_u24lambda_u24135.setSpeechLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda53
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildHome$lambda$135$lambda$134(this.f$0));
+                return Float.valueOf(MainActivity.buildHome$lambda$135$lambda$134(MainActivity.this));
             }
         });
         $this$buildHome_u24lambda_u24135.setActive(this.active);
@@ -3361,13 +3361,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildHome_u24lambda_u24138.setMicLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda54
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildHome$lambda$138$lambda$136(this.f$0));
+                return Float.valueOf(MainActivity.buildHome$lambda$138$lambda$136(MainActivity.this));
             }
         });
         $this$buildHome_u24lambda_u24138.setSpeechLevelSource(new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda56
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return Float.valueOf(MainActivity.buildHome$lambda$138$lambda$137(this.f$0));
+                return Float.valueOf(MainActivity.buildHome$lambda$138$lambda$137(MainActivity.this));
             }
         });
         $this$buildHome_u24lambda_u24138.setActive(this.active);
@@ -3388,7 +3388,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.binders.add(new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda57
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildHome$lambda$139(this.f$0, (CandyTheme) obj);
+                return MainActivity.buildHome$lambda$139(MainActivity.this, (CandyTheme) obj);
             }
         });
         FrameLayout frameLayout3 = this.stage;
@@ -3467,7 +3467,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewChip = chip(14, "Music", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda58
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$148(this.f$0);
+                return MainActivity.buildHome$lambda$148(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24149 = lp(0, dp(44), 1.0f);
@@ -3477,7 +3477,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewChip2 = chip(15, "Study", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda36
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$150(this.f$0);
+                return MainActivity.buildHome$lambda$150(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24151 = lp(0, dp(44), 1.0f);
@@ -3488,7 +3488,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewChip3 = chip(16, "Journal", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda37
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$152(this.f$0);
+                return MainActivity.buildHome$lambda$152(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24153 = lp(0, dp(44), 1.0f);
@@ -3500,23 +3500,23 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildHome_u24lambda_u24146.addView(tileRow(actionTile(22, "Documents", "Resume, Biodata, Letters", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda38
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$154(this.f$0);
+                return MainActivity.buildHome$lambda$154(MainActivity.this);
             }
         }), actionTile(16, "Coding", "Build websites & apps", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda39
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$155(this.f$0);
+                return MainActivity.buildHome$lambda$155(MainActivity.this);
             }
         })));
         View viewTileRow = tileRow(actionTile(20, "Live Vision", "Show Candy the world", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda40
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$156(this.f$0);
+                return MainActivity.buildHome$lambda$156(MainActivity.this);
             }
         }), actionTile(10, "Phone Control", "Voice-run your phone", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda41
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$157(this.f$0);
+                return MainActivity.buildHome$lambda$157(MainActivity.this);
             }
         }));
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24158 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -3526,12 +3526,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewTileRow2 = tileRow(actionTile(4, "Themes", this.themes.size() + " premium looks", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda42
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$159(this.f$0);
+                return MainActivity.buildHome$lambda$159(MainActivity.this);
             }
         }), actionTile(12, "Creator Hub", "Profile, links, memory", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda43
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$160(this.f$0);
+                return MainActivity.buildHome$lambda$160(MainActivity.this);
             }
         }));
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24161 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -3562,19 +3562,19 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildHome_u24lambda_u24146.addView(tileRow(actionTile(24, "Live Location", "Send live location, navigate, save places", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda45
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$166(this.f$0);
+                return MainActivity.buildHome$lambda$166(MainActivity.this);
             }
         }), actionTile(24, "Where am I?", "Address + share my spot", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda46
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHome$lambda$167(this.f$0);
+                return MainActivity.buildHome$lambda$167(MainActivity.this);
             }
         })));
         this.extras = $this$buildHome_u24lambda_u24146;
         View viewInputBar = inputBar("Ask Candy anything…", new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda48
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildHome$lambda$168(this.f$0, (String) obj);
+                return MainActivity.buildHome$lambda$168(MainActivity.this, (String) obj);
             }
         });
         LinearLayout.LayoutParams $this$buildHome_u24lambda_u24169 = lp$default(this, -1, dp(58), 0.0f, 4, null);
@@ -3835,13 +3835,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         attach.addView(themed(new IconView(this, 25, -1), new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda355
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.inputBar$lambda$181(this.f$0, (IconView) obj, (CandyTheme) obj2);
+                return MainActivity.inputBar$lambda$181(MainActivity.this, (IconView) obj, (CandyTheme) obj2);
             }
         }), new FrameLayout.LayoutParams(dp(18), dp(18), 17));
         pressable(attach, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda356
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.inputBar$lambda$182(this.f$0);
+                return MainActivity.inputBar$lambda$182(MainActivity.this);
             }
         });
         $this$inputBar_u24lambda_u24180.addView(attach, lp$default(this, dp(38), dp(38), 0.0f, 4, null));
@@ -3993,7 +3993,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildChat_u24modeTab_u24lambda_u24191.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda310
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.setWorkMode(mode);
+                MainActivity.this.setWorkMode(mode);
             }
         });
         this$0.workTabViews.put(mode, $this$buildChat_u24modeTab_u24lambda_u24191);
@@ -4065,7 +4065,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewInputBar = inputBar("Message Candy…", new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda381
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildChatPanel$lambda$201(this.f$0, (String) obj);
+                return MainActivity.buildChatPanel$lambda$201(MainActivity.this, (String) obj);
             }
         });
         LinearLayout.LayoutParams $this$buildChatPanel_u24lambda_u24202 = lp$default(this, -1, dp(58), 0.0f, 4, null);
@@ -4147,15 +4147,15 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         Intrinsics.checkNotNullExpressionValue(q, "toLowerCase(...)");
         boolean z4 = false;
         String str3 = null;
-        if (StringsKt.contains$default((CharSequence) q, (CharSequence) "biodata", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) q, (CharSequence) "bio data", false, 2, (Object) null)) {
-            Iterable $this$any$iv6 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "tayyar", "likh", "chahiye", "banado", "banao"});
+        if (KtCompat.contains$default((CharSequence) q, (CharSequence) "biodata", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) q, (CharSequence) "bio data", false, 2, (Object) null)) {
+            Iterable $this$any$iv6 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "tayyar", "likh", "chahiye", "banado", "banao"});
             if (!($this$any$iv6 instanceof Collection) || !((Collection) $this$any$iv6).isEmpty()) {
                 Iterator it6 = $this$any$iv6.iterator();
                 while (true) {
                     if (it6.hasNext()) {
                         Object element$iv = it6.next();
                         String it7 = (String) element$iv;
-                        if (StringsKt.contains$default((CharSequence) q, (CharSequence) it7, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) q, (CharSequence) it7, false, 2, (Object) null)) {
                             z = true;
                             break;
                         }
@@ -4169,8 +4169,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             }
             if (z) {
                 str3 = "Biodata";
-            } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "resume", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) q, (CharSequence) "cv", false, 2, (Object) null)) {
-                $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "tayyar", "chahiye", "banao"});
+            } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "resume", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) q, (CharSequence) "cv", false, 2, (Object) null)) {
+                $this$any$iv = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "tayyar", "chahiye", "banao"});
                 $i$f$any = 0;
                 if (($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
                     it = $this$any$iv.iterator();
@@ -4183,7 +4183,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         it2 = (String) element$iv2;
                         $this$any$iv2 = $this$any$iv;
                         $i$f$any2 = $i$f$any;
-                        if (StringsKt.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
                             z2 = true;
                             break;
                         } else {
@@ -4198,8 +4198,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     str3 = "Resume";
                 } else {
                     str = "Application";
-                    if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) q, (CharSequence) "leave letter", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) q, (CharSequence) "request letter", false, 2, (Object) null)) {
-                        $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) q, (CharSequence) "leave letter", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) q, (CharSequence) "request letter", false, 2, (Object) null)) {
+                        $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if (($this$any$iv3 instanceof Collection) || !((Collection) $this$any$iv3).isEmpty()) {
                             it3 = $this$any$iv3.iterator();
                             while (true) {
@@ -4212,7 +4212,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                                 it4 = (String) element$iv3;
                                 $this$any$iv4 = $this$any$iv3;
                                 str2 = str;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                     z3 = true;
                                     break;
                                 } else {
@@ -4230,12 +4230,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     } else {
                         str2 = "Application";
                     }
-                    if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) q, (CharSequence) "patra", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) q, (CharSequence) "patra", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if (($this$any$iv5 instanceof Collection) || !((Collection) $this$any$iv5).isEmpty()) {
                             for (Object element$iv4 : $this$any$iv5) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4248,8 +4248,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 }
             } else {
                 str = "Application";
-                if (StringsKt.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null)) {
-                    $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                if (KtCompat.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null)) {
+                    $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                     if ($this$any$iv3 instanceof Collection) {
                         it3 = $this$any$iv3.iterator();
                         while (true) {
@@ -4262,7 +4262,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv5;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4282,7 +4282,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv6;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4293,12 +4293,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                     if (z3) {
                         str3 = str2;
-                    } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4306,7 +4306,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4316,11 +4316,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             str3 = str2;
                         }
                     } else {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4328,7 +4328,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4339,7 +4339,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     }
                 } else {
-                    $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                     if ($this$any$iv3 instanceof Collection) {
                         it3 = $this$any$iv3.iterator();
                         while (true) {
@@ -4352,7 +4352,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv7;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4372,7 +4372,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv8;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4383,12 +4383,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                     if (z3) {
                         str3 = str2;
-                    } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4396,7 +4396,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4406,11 +4406,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             str3 = str2;
                         }
                     } else {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4418,7 +4418,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4430,8 +4430,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                 }
             }
-        } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "resume", false, 2, (Object) null)) {
-            $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "tayyar", "chahiye", "banao"});
+        } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "resume", false, 2, (Object) null)) {
+            $this$any$iv = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "tayyar", "chahiye", "banao"});
             $i$f$any = 0;
             if ($this$any$iv instanceof Collection) {
                 it = $this$any$iv.iterator();
@@ -4444,7 +4444,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     it2 = (String) element$iv9;
                     $this$any$iv2 = $this$any$iv;
                     $i$f$any2 = $i$f$any;
-                    if (StringsKt.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
                         z2 = true;
                         break;
                     } else {
@@ -4463,7 +4463,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     it2 = (String) element$iv10;
                     $this$any$iv2 = $this$any$iv;
                     $i$f$any2 = $i$f$any;
-                    if (StringsKt.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
                         z2 = true;
                         break;
                     } else {
@@ -4476,8 +4476,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 str3 = "Resume";
             } else {
                 str = "Application";
-                if (StringsKt.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null)) {
-                    $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                if (KtCompat.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null)) {
+                    $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                     if ($this$any$iv3 instanceof Collection) {
                         it3 = $this$any$iv3.iterator();
                         while (true) {
@@ -4490,7 +4490,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv11;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4510,7 +4510,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv12;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4521,12 +4521,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                     if (z3) {
                         str3 = str2;
-                    } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4534,7 +4534,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4544,11 +4544,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             str3 = str2;
                         }
                     } else {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4556,7 +4556,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4567,7 +4567,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     }
                 } else {
-                    $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                     if ($this$any$iv3 instanceof Collection) {
                         it3 = $this$any$iv3.iterator();
                         while (true) {
@@ -4580,7 +4580,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv13;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4600,7 +4600,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv14;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4611,12 +4611,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                     if (z3) {
                         str3 = str2;
-                    } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4624,7 +4624,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4634,11 +4634,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             str3 = str2;
                         }
                     } else {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4646,7 +4646,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4659,7 +4659,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 }
             }
         } else {
-            $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "tayyar", "chahiye", "banao"});
+            $this$any$iv = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "tayyar", "chahiye", "banao"});
             $i$f$any = 0;
             if ($this$any$iv instanceof Collection) {
                 it = $this$any$iv.iterator();
@@ -4672,7 +4672,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     it2 = (String) element$iv15;
                     $this$any$iv2 = $this$any$iv;
                     $i$f$any2 = $i$f$any;
-                    if (StringsKt.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
                         z2 = true;
                         break;
                     } else {
@@ -4691,7 +4691,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     it2 = (String) element$iv16;
                     $this$any$iv2 = $this$any$iv;
                     $i$f$any2 = $i$f$any;
-                    if (StringsKt.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
                         z2 = true;
                         break;
                     } else {
@@ -4704,8 +4704,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 str3 = "Resume";
             } else {
                 str = "Application";
-                if (StringsKt.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null)) {
-                    $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                if (KtCompat.contains$default((CharSequence) q, (CharSequence) "application", false, 2, (Object) null)) {
+                    $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                     if ($this$any$iv3 instanceof Collection) {
                         it3 = $this$any$iv3.iterator();
                         while (true) {
@@ -4718,7 +4718,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv17;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4738,7 +4738,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv18;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4749,12 +4749,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                     if (z3) {
                         str3 = str2;
-                    } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4762,7 +4762,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4772,11 +4772,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             str3 = str2;
                         }
                     } else {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4784,7 +4784,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4795,7 +4795,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                     }
                 } else {
-                    $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    $this$any$iv3 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                     if ($this$any$iv3 instanceof Collection) {
                         it3 = $this$any$iv3.iterator();
                         while (true) {
@@ -4808,7 +4808,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv19;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4828,7 +4828,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             it4 = (String) element$iv110;
                             $this$any$iv4 = $this$any$iv3;
                             str2 = str;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             } else {
@@ -4839,12 +4839,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                     if (z3) {
                         str3 = str2;
-                    } else if (!StringsKt.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                    } else if (!KtCompat.contains$default((CharSequence) q, (CharSequence) "letter", false, 2, (Object) null)) {
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4852,7 +4852,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4862,11 +4862,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             str3 = str2;
                         }
                     } else {
-                        $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
+                        $this$any$iv5 = CollectionsKt.listOf(new String[]{"bana", "create", "make", "generate", "likh", "chahiye", "banao"});
                         if ($this$any$iv5 instanceof Collection) {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4874,7 +4874,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         } else {
                             while (r8.hasNext()) {
                                 it5 = (String) element$iv4;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it5, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -4978,7 +4978,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildCodingPanel_u24lambda_u24211.addView(buildCodingPanel$barButton(this, new IconView(this, 6, -1), "Back to chat", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda211
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCodingPanel$lambda$212(this.f$0);
+                return MainActivity.buildCodingPanel$lambda$212(MainActivity.this);
             }
         }), lp$default(this, dp(44), dp(44), 0.0f, 4, null));
         this.codingJelly = new JellyfishView(this);
@@ -5010,13 +5010,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildCodingPanel_u24lambda_u24211.addView(buildCodingPanel$barButton(this, micGlyph, "Candy voice", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda214
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCodingPanel$lambda$217(this.f$0);
+                return MainActivity.buildCodingPanel$lambda$217(MainActivity.this);
             }
         }), lp$default(this, dp(44), dp(44), 0.0f, 4, null));
         $this$buildCodingPanel_u24lambda_u24211.addView(buildCodingPanel$barButton(this, new BarGlyphView(this, 0, CodeTheme.INSTANCE.getGREEN()), "Run preview", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda215
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCodingPanel$lambda$218(this.f$0);
+                return MainActivity.buildCodingPanel$lambda$218(MainActivity.this);
             }
         }), lp$default(this, dp(44), dp(44), 0.0f, 4, null));
         final FrameLayout dotsBox = buildCodingPanel$barButton(this, new BarGlyphView(this, 1, -1), "More", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda216
@@ -5028,7 +5028,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         dotsBox.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda217
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MainActivity.buildCodingPanel$lambda$220(this.f$0, dotsBox, view);
+                MainActivity.buildCodingPanel$lambda$220(MainActivity.this, dotsBox, view);
             }
         });
         $this$buildCodingPanel_u24lambda_u24211.addView(dotsBox, lp$default(this, dp(44), dp(44), 0.0f, 4, null));
@@ -5070,7 +5070,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildCodingPanel_u24lambda_u24225.setOnCursor(new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda218
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.buildCodingPanel$lambda$225$lambda$224(this.f$0, ((Integer) obj).intValue(), ((Integer) obj2).intValue());
+                return MainActivity.buildCodingPanel$lambda$225$lambda$224(MainActivity.this, ((Integer) obj).intValue(), ((Integer) obj2).intValue());
             }
         });
         $this$buildCodingPanel_u24lambda_u24225.addTextChangedListener(new TextWatcher() { // from class: com.candy.assistant.MainActivity$buildCodingPanel$8$2
@@ -5103,7 +5103,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildCodingPanel_u24lambda_u24227.setOrientation(0);
         $this$buildCodingPanel_u24lambda_u24227.setGravity(16);
         LinearLayout symbolRow = $this$buildCodingPanel_u24lambda_u24227;
-        List symbols = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("TAB", "  "), TuplesKt.to("<", "<"), TuplesKt.to(">", ">"), TuplesKt.to("/", "/"), TuplesKt.to("{ }", "{}"), TuplesKt.to("( )", "()"), TuplesKt.to("[ ]", HttpUrl.PATH_SEGMENT_ENCODE_SET_URI), TuplesKt.to("\" \"", "\"\""), TuplesKt.to("' '", "''"), TuplesKt.to(";", ";"), TuplesKt.to(":", ":"), TuplesKt.to("=", "="), TuplesKt.to("#", "#"), TuplesKt.to(".", "."), TuplesKt.to(",", ","), TuplesKt.to("$", "$")});
+        List symbols = CollectionsKt.listOf(new Pair[]{TuplesKt.to("TAB", "  "), TuplesKt.to("<", "<"), TuplesKt.to(">", ">"), TuplesKt.to("/", "/"), TuplesKt.to("{ }", "{}"), TuplesKt.to("( )", "()"), TuplesKt.to("[ ]", HttpUrl.PATH_SEGMENT_ENCODE_SET_URI), TuplesKt.to("\" \"", "\"\""), TuplesKt.to("' '", "''"), TuplesKt.to(";", ";"), TuplesKt.to(":", ":"), TuplesKt.to("=", "="), TuplesKt.to("#", "#"), TuplesKt.to(".", "."), TuplesKt.to(",", ","), TuplesKt.to("$", "$")});
         Iterator it = symbols.iterator();
         while (it.hasNext()) {
             Pair pair = (Pair) it.next();
@@ -5176,13 +5176,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.codingGenBtn = jellyBtn("Generate", 0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda223
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCodingPanel$lambda$233(this.f$0);
+                return MainActivity.buildCodingPanel$lambda$233(MainActivity.this);
             }
         });
         this.codingUpdateBtn = jellyBtn("Update", 1, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda224
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCodingPanel$lambda$234(this.f$0);
+                return MainActivity.buildCodingPanel$lambda$234(MainActivity.this);
             }
         });
         TextView textView = this.codingGenBtn;
@@ -5209,7 +5209,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.codingDownloadBtn = jellyBtn("Download ZIP", 1, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda212
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCodingPanel$lambda$237(this.f$0);
+                return MainActivity.buildCodingPanel$lambda$237(MainActivity.this);
             }
         });
         LinearLayout $this$buildCodingPanel_u24lambda_u24238 = new LinearLayout(this);
@@ -5231,7 +5231,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         textView5.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda213
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MainActivity.buildCodingPanel$lambda$240(this.f$0, view);
+                MainActivity.buildCodingPanel$lambda$240(MainActivity.this, view);
             }
         });
         TextView textView6 = this.codingStatus;
@@ -5355,7 +5355,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage("Code colour", "Website banate waqt live code ka rang", 16, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda9
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showCodeColorDialog$lambda$253(this.f$0, selected, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showCodeColorDialog$lambda$253(MainActivity.this, selected, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -5404,7 +5404,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this$0.pressable($this$showCodeColorDialog_u24lambda_u24253_u24lambda_u24251_u24lambda_u24244, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda307
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.showCodeColorDialog$lambda$253$lambda$251$lambda$249(this.f$0, which, d);
+                    return MainActivity.showCodeColorDialog$lambda$253$lambda$251$lambda$249(this$0, which, d);
                 }
             });
             LinearLayout linearLayout = $this$showCodeColorDialog_u24lambda_u24253_u24lambda_u24251_u24lambda_u24244;
@@ -5471,7 +5471,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage(title, subtitle, icon, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda321
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showChoicePage$lambda$264(this.f$0, intro, labels, selected, hints, onPick, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showChoicePage$lambda$264(MainActivity.this, intro, labels, selected, hints, onPick, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -5597,7 +5597,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         showChoicePage("Voice", "Candy ki awaaz chuno", 11, "Jo voice chuno ge, Candy agli baat se wahi bolegi.", voices, (List) destination$iv$iv, idx, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda148
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.showVoicePicker$lambda$267(this.f$0, ((Integer) obj).intValue());
+                return MainActivity.showVoicePicker$lambda$267(MainActivity.this, ((Integer) obj).intValue());
             }
         });
     }
@@ -5650,7 +5650,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         showChoicePage("Voice engine", "Gemini model chuno", 11, "Jo model chuno ge, Candy agli baat se usi par chalegi.", this.ENGINE_NAMES, this.ENGINE_HINTS, idx, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda146
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.showEnginePicker$lambda$269(this.f$0, ((Integer) obj).intValue());
+                return MainActivity.showEnginePicker$lambda$269(MainActivity.this, ((Integer) obj).intValue());
             }
         });
     }
@@ -5731,7 +5731,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 String str2 = n == 1 ? "" : "s";
                 Set<String> setKeySet = CodingEngine.INSTANCE.getProject().getFiles().keySet();
                 Intrinsics.checkNotNullExpressionValue(setKeySet, "<get-keys>(...)");
-                str = n + " file" + str2 + " • " + CollectionsKt.joinToString$default(setKeySet, ", ", null, null, 0, null, null, 62, null);
+                str = n + " file" + str2 + " • " + KtCompat.joinToString$default(setKeySet, ", ", null, null, 0, null, null, 62, null);
             }
             textView.setText(str);
         }
@@ -5753,7 +5753,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pm.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda67
             @Override // android.widget.PopupMenu.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return MainActivity.showCodingMenu$lambda$270(this.f$0, menuItem);
+                return MainActivity.showCodingMenu$lambda$270(MainActivity.this, menuItem);
             }
         });
         pm.show();
@@ -5877,7 +5877,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this.handler.postDelayed(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda8
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.maybeAutoPreview$lambda$271(this.f$0);
+                    MainActivity.maybeAutoPreview$lambda$271(MainActivity.this);
                 }
             }, 700L);
         }
@@ -5983,7 +5983,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             $this$rebuildCodingTabs_u24lambda_u24273.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda244
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f$0.switchCodingFile(path);
+                    MainActivity.this.switchCodingFile(path);
                 }
             });
             View $this$rebuildCodingTabs_u24lambda_u24274 = new View(this);
@@ -6129,7 +6129,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         } else {
             textView = textView7;
         }
-        textView.setText(StringsKt.replace$default(text, "\n", " · ", false, 4, (Object) null));
+        textView.setText(KtCompat.replace$default(text, "\n", " · ", false, 4, (Object) null));
         TextView textView8 = this.codingStatus;
         if (textView8 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("codingStatus");
@@ -6216,7 +6216,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(card, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda252
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildHomeCodingCard$lambda$287(this.f$0);
+                return MainActivity.buildHomeCodingCard$lambda$287(MainActivity.this);
             }
         });
         this.homeCodingCard = card;
@@ -6263,7 +6263,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             Intrinsics.throwUninitializedPropertyAccessException("liveCodeView");
             textView4 = null;
         }
-        textView4.setText(CollectionsKt.joinToString$default(CollectionsKt.takeLast(StringsKt.lines(code), 40), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda182
+        textView4.setText(KtCompat.joinToString$default(CollectionsKt.takeLast(StringsKt.lines(code), 40), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda182
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return MainActivity.updateLiveCode$lambda$288((String) obj);
@@ -6372,7 +6372,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda360
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.runLocationAction$lambda$290(this.f$0, name, args);
+                MainActivity.runLocationAction$lambda$290(MainActivity.this, name, args);
             }
         }).start();
     }
@@ -6392,7 +6392,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda87
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.runLocationAction$lambda$290$lambda$289(this.f$0, r);
+                MainActivity.runLocationAction$lambda$290$lambda$289(this$0, r);
             }
         });
     }
@@ -6420,7 +6420,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda280
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.whereAmI$lambda$295(this.f$0);
+                    MainActivity.whereAmI$lambda$295(MainActivity.this);
                 }
             }).start();
         }
@@ -6441,7 +6441,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda378
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.whereAmI$lambda$295$lambda$294(this.f$0, r);
+                MainActivity.whereAmI$lambda$295$lambda$294(this$0, r);
             }
         });
     }
@@ -6454,22 +6454,22 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         AlertDialog.Builder b = new GlassAlertBuilder(this$0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda249
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return this$0.cur;
             }
         }).setTitle("Where am I?").setMessage($r.getMessage()).setNegativeButton("Close", (DialogInterface.OnClickListener) null);
-        MatchResult matchResultFind$default = Regex.find$default(new Regex("https://maps\\.google\\.com/\\?q=\\S+"), $r.getMessage(), 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(new Regex("https://maps\\.google\\.com/\\?q=\\S+"), $r.getMessage(), 0, 2, null);
         final String link = matchResultFind$default != null ? matchResultFind$default.getValue() : null;
         if ($r.getOk() && link != null) {
             b.setPositiveButton("Open in Maps", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda250
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    MainActivity.whereAmI$lambda$295$lambda$294$lambda$292(this.f$0, link, dialogInterface, i);
+                    MainActivity.whereAmI$lambda$295$lambda$294$lambda$292(this$0, link, dialogInterface, i);
                 }
             });
             b.setNeutralButton("Share", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda251
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    MainActivity.whereAmI$lambda$295$lambda$294$lambda$293(this.f$0, link, dialogInterface, i);
+                    MainActivity.whereAmI$lambda$295$lambda$294$lambda$293(this$0, link, dialogInterface, i);
                 }
             });
         }
@@ -6607,8 +6607,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final EditText contact = showLocationSheet$field(this, "Contact name (jaise Ajit, Prabhat)");
         $this$showLocationSheet_u24lambda_u24303.addView(contact, lp$default(this, -1, dp(48), 0.0f, 4, null));
         final Ref.IntRef appIdx = new Ref.IntRef();
-        final List appKeys = CollectionsKt.listOf((Object[]) new String[]{"whatsapp", "whatsapp business", "messenger"});
-        LinearLayout linearLayoutChoiceRow = choiceRow(CollectionsKt.listOf((Object[]) new String[]{"WhatsApp", "WA Business", "Messenger"}), 0, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda256
+        final List appKeys = CollectionsKt.listOf(new String[]{"whatsapp", "whatsapp business", "messenger"});
+        LinearLayout linearLayoutChoiceRow = choiceRow(CollectionsKt.listOf(new String[]{"WhatsApp", "WA Business", "Messenger"}), 0, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda256
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return MainActivity.showLocationSheet$lambda$315(appIdx, ((Integer) obj).intValue());
@@ -6620,8 +6620,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$showLocationSheet_u24lambda_u24303.addView(linearLayoutChoiceRow, $this$showLocationSheet_u24lambda_u24316);
         final Ref.IntRef durIdx = new Ref.IntRef();
         durIdx.element = 1;
-        final List durMins = CollectionsKt.listOf((Object[]) new Integer[]{15, 60, 480});
-        LinearLayout linearLayoutChoiceRow2 = choiceRow(CollectionsKt.listOf((Object[]) new String[]{"15 min", "1 hour", "8 hours"}), 1, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda258
+        final List durMins = CollectionsKt.listOf(new Integer[]{15, 60, 480});
+        LinearLayout linearLayoutChoiceRow2 = choiceRow(CollectionsKt.listOf(new String[]{"15 min", "1 hour", "8 hours"}), 1, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda258
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return MainActivity.showLocationSheet$lambda$317(durIdx, ((Integer) obj).intValue());
@@ -6634,7 +6634,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewShowLocationSheet$button = showLocationSheet$button(this, "Send live location", true, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda259
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showLocationSheet$lambda$320(this.f$0, dialog, appKeys, appIdx, durMins, durIdx, contact);
+                return MainActivity.showLocationSheet$lambda$320(MainActivity.this, dialog, appKeys, appIdx, durMins, durIdx, contact);
             }
         });
         LinearLayout.LayoutParams $this$showLocationSheet_u24lambda_u24321 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -6645,7 +6645,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewShowLocationSheet$button2 = showLocationSheet$button(this, "Current spot link", false, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda260
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showLocationSheet$lambda$322(this.f$0, dialog, appKeys, appIdx, contact);
+                return MainActivity.showLocationSheet$lambda$322(MainActivity.this, dialog, appKeys, appIdx, contact);
             }
         });
         LinearLayout.LayoutParams $this$showLocationSheet_u24lambda_u24323 = lp(0, -2, 1.0f);
@@ -6675,7 +6675,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         HorizontalScrollView $this$showLocationSheet_u24lambda_u24328 = new HorizontalScrollView(this);
         $this$showLocationSheet_u24lambda_u24328.setHorizontalScrollBarEnabled(false);
         LinearLayout quickRow = new LinearLayout(this);
-        Iterable $this$forEach$iv = CollectionsKt.listOf((Object[]) new String[]{"Delhi", "Kerala", "Gujarat", "Mumbai", "Home", "Office"});
+        Iterable $this$forEach$iv = CollectionsKt.listOf(new String[]{"Delhi", "Kerala", "Gujarat", "Mumbai", "Home", "Office"});
         for (Object element$iv : $this$forEach$iv) {
             final String place = (String) element$iv;
             LinearLayout quickRow2 = quickRow;
@@ -6707,8 +6707,8 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         Unit unit9 = Unit.INSTANCE;
         $this$showLocationSheet_u24lambda_u24303.addView(horizontalScrollView, $this$showLocationSheet_u24lambda_u24333);
         final Ref.IntRef modeIdx = new Ref.IntRef();
-        final List modeKeys = CollectionsKt.listOf((Object[]) new String[]{"driving", "two_wheeler", "walking", "transit"});
-        LinearLayout linearLayoutChoiceRow3 = choiceRow(CollectionsKt.listOf((Object[]) new String[]{"Car", "Bike", "Walk", "Transit"}), 0, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda263
+        final List modeKeys = CollectionsKt.listOf(new String[]{"driving", "two_wheeler", "walking", "transit"});
+        LinearLayout linearLayoutChoiceRow3 = choiceRow(CollectionsKt.listOf(new String[]{"Car", "Bike", "Walk", "Transit"}), 0, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda263
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return MainActivity.showLocationSheet$lambda$334(modeIdx, ((Integer) obj).intValue());
@@ -6762,7 +6762,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewShowLocationSheet$button7 = showLocationSheet$button(this, "Send SOS location", false, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda257
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showLocationSheet$lambda$344(this.f$0, dialog);
+                return MainActivity.showLocationSheet$lambda$344(MainActivity.this, dialog);
             }
         });
         LinearLayout.LayoutParams $this$showLocationSheet_u24lambda_u24345 = lp(0, -2, 1.0f);
@@ -7044,7 +7044,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         ib.addView(this$0.themed(new IconView(this$0, icon, -1), new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda301
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showDocumentsSheet$docCard$lambda$359(this.f$0, (IconView) obj, (CandyTheme) obj2);
+                return MainActivity.showDocumentsSheet$docCard$lambda$359(MainActivity.this, (IconView) obj, (CandyTheme) obj2);
             }
         }), new FrameLayout.LayoutParams(this$0.dp(22), this$0.dp(22), 17));
         FrameLayout frameLayout = ib;
@@ -7113,17 +7113,17 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda346
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return this.f$0.cur;
+                    return MainActivity.this.cur;
                 }
             }).setTitle(type + " draft found").setMessage("Aap saved draft continue karna chahte hain ya naya document banana?").setPositiveButton("Continue", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda347
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) throws JSONException {
-                    this.f$0.resumeDocumentWorkflow();
+                    MainActivity.this.resumeDocumentWorkflow();
                 }
             }).setNegativeButton("New", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda348
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) throws JSONException {
-                    this.f$0.beginDocument(type);
+                    MainActivity.this.beginDocument(type);
                 }
             }).setNeutralButton("Cancel", (DialogInterface.OnClickListener) null).show();
         } else {
@@ -7151,7 +7151,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 String str2 = null;
                 int i2 = 8;
                 boolean z2 = true;
-                listListOf = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Full name", false, str, 12, defaultConstructorMarker), new DocField("phone", "Phone number", z, str2, i, defaultConstructorMarker2), new DocField("email", "Email address", z2, str, i2, defaultConstructorMarker), new DocField("city", "City / location", z, str2, i, defaultConstructorMarker2), new DocField("objective", "Career objective (or type Skip)", z2, str, i2, defaultConstructorMarker), new DocField("education", "Education / qualifications", false, str2, 12, defaultConstructorMarker2), new DocField("skills", "Skills", false, null, 12, null), new DocField("experience", "Work experience / fresher", true, null, 8, null), new DocField("projects", "Projects / achievements", true, null, 8, 0 == true ? 1 : 0), new DocField("languages", "Languages known", true, null, 8, 0 == true ? 1 : 0)});
+                listListOf = CollectionsKt.listOf(new DocField[]{new DocField("name", "Full name", false, str, 12, defaultConstructorMarker), new DocField("phone", "Phone number", z, str2, i, defaultConstructorMarker2), new DocField("email", "Email address", z2, str, i2, defaultConstructorMarker), new DocField("city", "City / location", z, str2, i, defaultConstructorMarker2), new DocField("objective", "Career objective (or type Skip)", z2, str, i2, defaultConstructorMarker), new DocField("education", "Education / qualifications", false, str2, 12, defaultConstructorMarker2), new DocField("skills", "Skills", false, null, 12, null), new DocField("experience", "Work experience / fresher", true, null, 8, null), new DocField("projects", "Projects / achievements", true, null, 8, 0 == true ? 1 : 0), new DocField("languages", "Languages known", true, null, 8, 0 == true ? 1 : 0)});
                 break;
             case "Application":
                 DefaultConstructorMarker defaultConstructorMarker3 = null;
@@ -7160,7 +7160,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 DefaultConstructorMarker defaultConstructorMarker4 = null;
                 boolean z3 = false;
                 String str4 = null;
-                listListOf = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Applicant full name", false, str3, 12, defaultConstructorMarker3), new DocField("recipient", "Application kisko deni hai (e.g. Principal/Manager)", z3, str4, i3, defaultConstructorMarker4), new DocField("organization", "School / company / organization name", true, str3, 8, defaultConstructorMarker3), new DocField("subject", "Application subject", z3, str4, i3, defaultConstructorMarker4), new DocField("reason", "Reason and required details", false, str3, 12, defaultConstructorMarker3), new DocField("dates", "Relevant dates / duration (if any)", true, str4, 8, defaultConstructorMarker4), new DocField("language", "Language: Hindi or English", true, null, 8, null)});
+                listListOf = CollectionsKt.listOf(new DocField[]{new DocField("name", "Applicant full name", false, str3, 12, defaultConstructorMarker3), new DocField("recipient", "Application kisko deni hai (e.g. Principal/Manager)", z3, str4, i3, defaultConstructorMarker4), new DocField("organization", "School / company / organization name", true, str3, 8, defaultConstructorMarker3), new DocField("subject", "Application subject", z3, str4, i3, defaultConstructorMarker4), new DocField("reason", "Reason and required details", false, str3, 12, defaultConstructorMarker3), new DocField("dates", "Relevant dates / duration (if any)", true, str4, 8, defaultConstructorMarker4), new DocField("language", "Language: Hindi or English", true, null, 8, null)});
                 break;
             case "Biodata":
                 DefaultConstructorMarker defaultConstructorMarker5 = null;
@@ -7171,14 +7171,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 String str6 = null;
                 int i5 = 8;
                 boolean z5 = true;
-                listListOf = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Full name", false, str5, 12, defaultConstructorMarker5), new DocField("dob", "Date of birth", z4, str6, i4, defaultConstructorMarker6), new DocField("gender", "Gender", z5, str5, i5, defaultConstructorMarker5), new DocField("phone", "Phone number", z4, str6, i4, defaultConstructorMarker6), new DocField("address", "Address / city", z5, str5, i5, defaultConstructorMarker5), new DocField("education", "Education", z4, str6, i4, defaultConstructorMarker6), new DocField("occupation", "Occupation", true, null, 8, null), new DocField("family", "Family details", true, null, 8, null), new DocField("marital", "Marital status", true, null, 8, 0 == true ? 1 : 0), new DocField("other", "Other details (optional)", true, null, 8, 0 == true ? 1 : 0)});
+                listListOf = CollectionsKt.listOf(new DocField[]{new DocField("name", "Full name", false, str5, 12, defaultConstructorMarker5), new DocField("dob", "Date of birth", z4, str6, i4, defaultConstructorMarker6), new DocField("gender", "Gender", z5, str5, i5, defaultConstructorMarker5), new DocField("phone", "Phone number", z4, str6, i4, defaultConstructorMarker6), new DocField("address", "Address / city", z5, str5, i5, defaultConstructorMarker5), new DocField("education", "Education", z4, str6, i4, defaultConstructorMarker6), new DocField("occupation", "Occupation", true, null, 8, null), new DocField("family", "Family details", true, null, 8, null), new DocField("marital", "Marital status", true, null, 8, 0 == true ? 1 : 0), new DocField("other", "Other details (optional)", true, null, 8, 0 == true ? 1 : 0)});
                 break;
             default:
                 DefaultConstructorMarker defaultConstructorMarker7 = null;
                 String str7 = null;
                 DefaultConstructorMarker defaultConstructorMarker8 = null;
                 String str8 = null;
-                listListOf = CollectionsKt.listOf((Object[]) new DocField[]{new DocField("name", "Your name / document owner", true, str7, 8, defaultConstructorMarker7), new DocField("kind", "Kis tarah ka document banana hai?", false, str8, 12, defaultConstructorMarker8), new DocField("purpose", "Document ka purpose aur required details", false, str7, 12, defaultConstructorMarker7), new DocField("language", "Language: Hindi or English", true, str8, 8, defaultConstructorMarker8)});
+                listListOf = CollectionsKt.listOf(new DocField[]{new DocField("name", "Your name / document owner", true, str7, 8, defaultConstructorMarker7), new DocField("kind", "Kis tarah ka document banana hai?", false, str8, 12, defaultConstructorMarker8), new DocField("purpose", "Document ka purpose aur required details", false, str7, 12, defaultConstructorMarker7), new DocField("language", "Language: Hindi or English", true, str8, 8, defaultConstructorMarker8)});
                 break;
         }
         this.docFields = listListOf;
@@ -7217,7 +7217,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$askDocumentField_u24lambda_u24374.setText(str);
         $this$askDocumentField_u24lambda_u24374.setTextColor(this.cur.getText());
         $this$askDocumentField_u24lambda_u24374.setHintTextColor(this.cur.getMuted());
-        $this$askDocumentField_u24lambda_u24374.setInputType(CollectionsKt.listOf((Object[]) new String[]{"reason", "education", "skills", "experience", "projects", "family", "purpose", "other", "objective", "address"}).contains(field.getKey()) ? 131073 : 1);
+        $this$askDocumentField_u24lambda_u24374.setInputType(CollectionsKt.listOf(new String[]{"reason", "education", "skills", "experience", "projects", "family", "purpose", "other", "objective", "address"}).contains(field.getKey()) ? 131073 : 1);
         $this$askDocumentField_u24lambda_u24374.setMinLines(($this$askDocumentField_u24lambda_u24374.getInputType() & 131072) == 0 ? 1 : 3);
         $this$askDocumentField_u24lambda_u24374.setPadding(dp(12), dp(10), dp(12), dp(10));
         LinearLayout $this$askDocumentField_u24lambda_u24375 = new LinearLayout(this);
@@ -7227,7 +7227,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final AlertDialog dialog = new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda269
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle(this.docType + " • " + (this.docFieldIndex + 1) + "/" + this.docFields.size()).setMessage(field.getLabel()).setView($this$askDocumentField_u24lambda_u24375).setPositiveButton(this.docFieldIndex == CollectionsKt.getLastIndex(this.docFields) ? "Finish" : "Next", (DialogInterface.OnClickListener) null).setNegativeButton("Back", (DialogInterface.OnClickListener) null).setNeutralButton(field.getOptional() ? "Skip" : "Cancel", (DialogInterface.OnClickListener) null).create();
         dialog.setOnShowListener(new DialogInterface.OnShowListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda270
@@ -7367,7 +7367,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 String upperCase = name.toUpperCase(locale);
                 Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
                 $this$buildDocumentText_u24lambda_u24387.append(upperCase).append("\n");
-                Iterable $this$filter$iv = CollectionsKt.listOf((Object[]) new String[]{buildDocumentText$v(this, "phone"), buildDocumentText$v(this, "email"), buildDocumentText$v(this, "city")});
+                Iterable $this$filter$iv = CollectionsKt.listOf(new String[]{buildDocumentText$v(this, "phone"), buildDocumentText$v(this, "email"), buildDocumentText$v(this, "city")});
                 Collection destination$iv$iv = new ArrayList();
                 for (Object element$iv$iv : $this$filter$iv) {
                     String it = (String) element$iv$iv;
@@ -7417,7 +7417,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 StringBuilder sb = new StringBuilder();
                 StringBuilder $this$buildDocumentText_u24lambda_u24389 = sb;
                 $this$buildDocumentText_u24lambda_u24389.append("BIODATA\n\n").append("Name: ").append(name).append("\n");
-                Iterable $this$forEach$iv = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("Date of birth", "dob"), TuplesKt.to("Gender", "gender"), TuplesKt.to("Phone", "phone"), TuplesKt.to("Address", "address"), TuplesKt.to("Education", "education"), TuplesKt.to("Occupation", "occupation"), TuplesKt.to("Family details", "family"), TuplesKt.to("Marital status", "marital"), TuplesKt.to("Other details", "other")});
+                Iterable $this$forEach$iv = CollectionsKt.listOf(new Pair[]{TuplesKt.to("Date of birth", "dob"), TuplesKt.to("Gender", "gender"), TuplesKt.to("Phone", "phone"), TuplesKt.to("Address", "address"), TuplesKt.to("Education", "education"), TuplesKt.to("Occupation", "occupation"), TuplesKt.to("Family details", "family"), TuplesKt.to("Marital status", "marital"), TuplesKt.to("Other details", "other")});
                 for (Object element$iv : $this$forEach$iv) {
                     Pair pair = (Pair) element$iv;
                     String label = (String) pair.component1();
@@ -7481,7 +7481,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             $this$showGeneratedDocument_u24lambda_u24401_u24lambda_u24396.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda0
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    MainActivity.showGeneratedDocument$lambda$401$lambda$396$lambda$395(this.f$0, view);
+                    MainActivity.showGeneratedDocument$lambda$401$lambda$396$lambda$395(MainActivity.this, view);
                 }
             });
             glass($this$showGeneratedDocument_u24lambda_u24401_u24lambda_u24396, 14, 0.8f, 0.0f);
@@ -7513,7 +7513,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final AlertDialog dialog = new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda222
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle(this.docType + " Preview / Edit").setView($this$showGeneratedDocument_u24lambda_u24401).setPositiveButton("Save edits", (DialogInterface.OnClickListener) null).setNegativeButton("Export PDF", (DialogInterface.OnClickListener) null).setNeutralButton("Regenerate", (DialogInterface.OnClickListener) null).create();
         dialog.setOnShowListener(new DialogInterface.OnShowListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda328
@@ -7651,7 +7651,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda317
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.showFullPreview$lambda$420(this.f$0, type, content, photo);
+                MainActivity.showFullPreview$lambda$420(MainActivity.this, type, content, photo);
             }
         }).start();
     }
@@ -7713,7 +7713,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     /* JADX WARN: Multi-variable type inference failed */
     public static final void showFullPreview$lambda$420$lambda$419(Ref.ObjectRef $error, final ArrayList $pages, MainActivity this$0) {
         boolean z = true;
-        if ($error.element != 0 || $pages.isEmpty()) {
+        if ($error.element != null || $pages.isEmpty()) {
             MainActivity mainActivity = this$0;
             String str = (String) $error.element;
             if (str == null) {
@@ -7797,7 +7797,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             writeDocumentPdf(content, "PDF successfully saved", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda11
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.saveDocumentPdf$lambda$422(this.f$0, uri);
+                    return MainActivity.saveDocumentPdf$lambda$422(MainActivity.this, uri);
                 }
             });
         }
@@ -7813,7 +7813,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         writeDocumentPdf(content, "PDF save ho gaya: " + name + " (Downloads / Files app)", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda275
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.saveDocumentPdfToDownloads$lambda$423(this.f$0, name);
+                return MainActivity.saveDocumentPdfToDownloads$lambda$423(MainActivity.this, name);
             }
         });
     }
@@ -7854,7 +7854,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda323
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.writeDocumentPdf$lambda$443(this.f$0, openOut, content, successMsg);
+                MainActivity.writeDocumentPdf$lambda$443(MainActivity.this, openOut, content, successMsg);
             }
         }).start();
     }
@@ -8344,7 +8344,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         mainActivity.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda79
                             @Override // java.lang.Runnable
                             public final void run() {
-                                MainActivity.writeDocumentPdf$lambda$443$lambda$427(this.f$0, str2);
+                                MainActivity.writeDocumentPdf$lambda$443$lambda$427(mainActivity, str2);
                             }
                         });
                     } catch (Throwable th6) {
@@ -8377,7 +8377,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void writeDocumentPdf$lambda$443$lambda$442(Ref.ObjectRef $error, MainActivity this$0, String $successMsg) {
-        if ($error.element != 0) {
+        if ($error.element != null) {
             Toast.makeText(this$0, "PDF save nahi hua: " + $error.element, 1).show();
         } else {
             Toast.makeText(this$0, $successMsg, 1).show();
@@ -8518,7 +8518,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda19
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.saveCodingZip$lambda$449(this.f$0, uri, linkedHashMap);
+                    MainActivity.saveCodingZip$lambda$449(MainActivity.this, uri, linkedHashMap);
                 }
             }).start();
         }
@@ -8564,7 +8564,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void saveCodingZip$lambda$449$lambda$448(Ref.ObjectRef $err, MainActivity this$0, LinkedHashMap $files) {
-        if ($err.element != 0) {
+        if ($err.element != null) {
             Toast.makeText(this$0, "ZIP save nahi hua: " + $err.element, 1).show();
         } else {
             Toast.makeText(this$0, "ZIP saved (" + $files.size() + " files)", 1).show();
@@ -8695,15 +8695,15 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             if (str == null) {
                 throw new IOException("empty file");
             }
-            int iIndexOf$default = StringsKt.indexOf$default((CharSequence) str, ',', 0, false, 6, (Object) null);
-            if (!StringsKt.startsWith$default(str, "data:", false, 2, (Object) null) || iIndexOf$default < 0) {
+            int iIndexOf$default = KtCompat.indexOf$default((CharSequence) str, ',', 0, false, 6, (Object) null);
+            if (!KtCompat.startsWith$default(str, "data:", false, 2, (Object) null) || iIndexOf$default < 0) {
                 throw new IOException("bad file data");
             }
             String strSubstring = str.substring(5, iIndexOf$default);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             String strSubstring2 = str.substring(iIndexOf$default + 1);
             Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
-            if (StringsKt.contains$default((CharSequence) strSubstring, (CharSequence) ";base64", false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) strSubstring, (CharSequence) ";base64", false, 2, (Object) null)) {
                 bytes = Base64.decode(strSubstring2, 0);
             } else {
                 String strDecode = URLDecoder.decode(strSubstring2, "UTF-8");
@@ -8713,7 +8713,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             }
             byte[] bArr = bytes;
             if (str2 == null) {
-                strSubstringBefore$default = StringsKt.substringBefore$default(strSubstring, ';', (String) null, 2, (Object) null);
+                strSubstringBefore$default = KtCompat.substringBefore$default(strSubstring, ';', (String) null, 2, (Object) null);
                 if (StringsKt.isBlank(strSubstringBefore$default)) {
                     strSubstringBefore$default = "application/pdf";
                 }
@@ -8721,7 +8721,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             } else {
                 str4 = !StringsKt.isBlank(str2) ? str2 : null;
                 if (str4 == null) {
-                    strSubstringBefore$default = StringsKt.substringBefore$default(strSubstring, ';', (String) null, 2, (Object) null);
+                    strSubstringBefore$default = KtCompat.substringBefore$default(strSubstring, ';', (String) null, 2, (Object) null);
                     if (StringsKt.isBlank(strSubstringBefore$default)) {
                         strSubstringBefore$default = "application/pdf";
                     }
@@ -8738,10 +8738,10 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 }
             }
             String strReplace = new Regex("[\\\\/:*?\"<>|]").replace(str5, "_");
-            if (StringsKt.contains$default((CharSequence) strReplace, '.', false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) strReplace, '.', false, 2, (Object) null)) {
                 r4 = strReplace;
             } else {
-                r4 = strReplace + (StringsKt.contains$default((CharSequence) str6, (CharSequence) "pdf", false, 2, (Object) null) ? ".pdf" : "");
+                r4 = strReplace + (KtCompat.contains$default((CharSequence) str6, (CharSequence) "pdf", false, 2, (Object) null) ? ".pdf" : "");
             }
             OutputStream outputStreamOpenDownloadsStream = mainActivity.openDownloadsStream(r4, str6);
             if (outputStreamOpenDownloadsStream == null) {
@@ -8780,7 +8780,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void saveDataUrlToDownloads$lambda$457$lambda$456(Ref.ObjectRef $err, MainActivity this$0, Ref.ObjectRef $saved) {
-        if ($err.element != 0) {
+        if ($err.element != null) {
             Toast.makeText(this$0, "Download save nahi hua: " + $err.element, 1).show();
         } else {
             Toast.makeText(this$0, "Save ho gaya: " + $saved.element + " (Downloads / Files app)", 1).show();
@@ -8897,7 +8897,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     if (strSourceId == null) {
                         strSourceId = "";
                     }
-                    textView.setText("JS error: " + strMessage + " (" + StringsKt.substringAfterLast$default(strSourceId, '/', (String) null, 2, (Object) null) + ":" + cm.lineNumber() + ")");
+                    textView.setText("JS error: " + strMessage + " (" + KtCompat.substringAfterLast$default(strSourceId, '/', (String) null, 2, (Object) null) + ":" + cm.lineNumber() + ")");
                     $this$showCodingPreview_u24lambda_u24461.setVisibility(0);
                     return true;
                 }
@@ -8932,7 +8932,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView textViewJellyBtn2 = jellyBtn("Export PDF", 0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda83
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showCodingPreview$lambda$467(this.f$0, snapshot);
+                return MainActivity.showCodingPreview$lambda$467(MainActivity.this, snapshot);
             }
         });
         LinearLayout.LayoutParams $this$showCodingPreview_u24lambda_u24468 = lp(0, dp(42), 1.0f);
@@ -9013,9 +9013,9 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     public static final void showCodingPreview$lambda$462(WebView $wv, MainActivity this$0, String url, String str, String contentDisposition, String mimeType, long j) {
         String fname = URLUtil.guessFileName(url, contentDisposition, mimeType);
         Intrinsics.checkNotNull(url);
-        if (StringsKt.startsWith$default(url, "blob:", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(url, "blob:", false, 2, (Object) null)) {
             $wv.evaluateJavascript("window.__candySave&&window.__candySave(" + JSONObject.quote(url) + "," + JSONObject.quote(fname) + ")", null);
-        } else if (!StringsKt.startsWith$default(url, "data:", false, 2, (Object) null)) {
+        } else if (!KtCompat.startsWith$default(url, "data:", false, 2, (Object) null)) {
             Toast.makeText(this$0, "Is download ka support nahi hai", 0).show();
         } else {
             this$0.saveDataUrlToDownloads(url, fname, mimeType);
@@ -9051,7 +9051,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
         String it = files.get(strEntryFile);
         String string = null;
-        if (it != null && (matchResultFind$default = Regex.find$default(new Regex("<title>(.*?)</title>", (Set<? extends RegexOption>) SetsKt.setOf((Object[]) new RegexOption[]{RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL})), it, 0, 2, null)) != null && (groupValues = matchResultFind$default.getGroupValues()) != null && (str = groupValues.get(1)) != null) {
+        if (it != null && (matchResultFind$default = KtCompat.find$default(new Regex("<title>(.*?)</title>", (Set<? extends RegexOption>) SetsKt.setOf(new RegexOption[]{RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL})), it, 0, 2, null)) != null && (groupValues = matchResultFind$default.getGroupValues()) != null && (str = groupValues.get(1)) != null) {
             string = StringsKt.trim((CharSequence) str).toString();
         }
         this$0.printCodingPreview(string);
@@ -9124,7 +9124,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$addBubble_u24lambda_u24479.setOnLongClickListener(new View.OnLongClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda124
             @Override // android.view.View.OnLongClickListener
             public final boolean onLongClick(View view) {
-                return MainActivity.addBubble$lambda$482(this.f$0, $this$addBubble_u24lambda_u24479, view);
+                return MainActivity.addBubble$lambda$482(MainActivity.this, $this$addBubble_u24lambda_u24479, view);
             }
         });
         LinearLayout linearLayout3 = this.chatList;
@@ -9169,7 +9169,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         scrollView.post(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda125
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.addBubble$lambda$484(this.f$0);
+                MainActivity.addBubble$lambda$484(MainActivity.this);
             }
         });
         CandyStyle.INSTANCE.styleText($this$addBubble_u24lambda_u24479);
@@ -9191,7 +9191,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda24
             @Override // android.widget.PopupMenu.OnMenuItemClickListener
             public final boolean onMenuItemClick(MenuItem menuItem) {
-                return MainActivity.addBubble$lambda$482$lambda$481(this.f$0, $b, menuItem);
+                return MainActivity.addBubble$lambda$482$lambda$481(this$0, $b, menuItem);
             }
         });
         menu.show();
@@ -9225,7 +9225,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 return;
             }
             ScrollView scrollView = null;
-            if ((old.length() == 0) || StringsKt.startsWith$default(s, StringsKt.take(old, 6), false, 2, (Object) null)) {
+            if ((old.length() == 0) || KtCompat.startsWith$default(s, StringsKt.take(old, 6), false, 2, (Object) null)) {
                 lb.setText(s);
                 schedulePersist();
                 ScrollView scrollView2 = this.chatScroll;
@@ -9237,7 +9237,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 scrollView.post(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda191
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MainActivity.noteChat$lambda$485(this.f$0);
+                        MainActivity.noteChat$lambda$485(MainActivity.this);
                     }
                 });
                 return;
@@ -9276,7 +9276,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
         final LinearLayout tabs = linearLayout;
         glass(tabs, 22, 1.1f, 0.18f);
-        Iterable labels = CollectionsKt.listOf((Object[]) new String[]{"Themes", "Avatar", "Mic", "Look"});
+        Iterable labels = CollectionsKt.listOf(new String[]{"Themes", "Avatar", "Mic", "Look"});
         Iterable $this$forEachIndexed$iv = labels;
         int $i$f$forEachIndexed = 0;
         int index$iv = 0;
@@ -9305,7 +9305,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             $this$buildThemes_u24lambda_u24490_u24lambda_u24487.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda325
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    MainActivity.buildThemes$lambda$490$lambda$489(this.f$0, index$iv, tabs, view);
+                    MainActivity.buildThemes$lambda$490$lambda$489(MainActivity.this, index$iv, tabs, view);
                 }
             });
             index$iv = index$iv2;
@@ -9579,7 +9579,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$lookThemeRow_u24lambda_u24514, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda277
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.lookThemeRow$lambda$517(this.f$0, i);
+                return MainActivity.lookThemeRow$lambda$517(MainActivity.this, i);
             }
         });
         return $this$lookThemeRow_u24lambda_u24514;
@@ -9607,7 +9607,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewLookCard = lookCard("Text", "Font aur size", new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda241
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildLookStyles$lambda$523(this.f$0, (LinearLayout) obj);
+                return MainActivity.buildLookStyles$lambda$523(MainActivity.this, (LinearLayout) obj);
             }
         });
         LinearLayout.LayoutParams $this$buildLookStyles_u24lambda_u24524 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -9618,7 +9618,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         View viewLookCard2 = lookCard("Surfaces", "Cards aur menus kaise dikhte hain", new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda242
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildLookStyles$lambda$527(this.f$0, (LinearLayout) obj);
+                return MainActivity.buildLookStyles$lambda$527(MainActivity.this, (LinearLayout) obj);
             }
         });
         LinearLayout.LayoutParams $this$buildLookStyles_u24lambda_u24528 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -9632,7 +9632,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$buildLookStyles_u24lambda_u24529, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda243
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildLookStyles$lambda$530(this.f$0);
+                return MainActivity.buildLookStyles$lambda$530(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildLookStyles_u24lambda_u24531 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -9648,7 +9648,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         lookCard.addView(this$0.lookChips(CandyStyle.INSTANCE.getFONTS(), CandyStyle.INSTANCE.getFont(), 3, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda32
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildLookStyles$lambda$523$lambda$520(this.f$0, (String) obj);
+                return MainActivity.buildLookStyles$lambda$523$lambda$520(this$0, (String) obj);
             }
         }));
         if ((Intrinsics.areEqual(CandyStyle.INSTANCE.getFont(), "nunito") || Intrinsics.areEqual(CandyStyle.INSTANCE.getFont(), "inter")) && lookCard.getResources().getIdentifier(CandyStyle.INSTANCE.getFont(), "font", this$0.getPackageName()) == 0) {
@@ -9660,7 +9660,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         lookCard.addView(this$0.lookChips(CandyStyle.INSTANCE.getSIZES(), CandyStyle.INSTANCE.getSizeKey(), 4, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda34
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildLookStyles$lambda$523$lambda$522(this.f$0, (String) obj);
+                return MainActivity.buildLookStyles$lambda$523$lambda$522(this$0, (String) obj);
             }
         }));
         return Unit.INSTANCE;
@@ -9687,14 +9687,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         lookCard.addView(this$0.lookChips(CandyStyle.INSTANCE.getSURFACES(), CandyStyle.INSTANCE.getSurface(), 3, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda4
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildLookStyles$lambda$527$lambda$525(this.f$0, (String) obj);
+                return MainActivity.buildLookStyles$lambda$527$lambda$525(this$0, (String) obj);
             }
         }));
         lookCard.addView(this$0.lookLabel("Corners"));
         lookCard.addView(this$0.lookChips(CandyStyle.INSTANCE.getCORNERS(), CandyStyle.INSTANCE.getCornerKey(), 2, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda5
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.buildLookStyles$lambda$527$lambda$526(this.f$0, (String) obj);
+                return MainActivity.buildLookStyles$lambda$527$lambda$526(this$0, (String) obj);
             }
         }));
         return Unit.INSTANCE;
@@ -9770,7 +9770,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$buildAvatarStyles_u24lambda_u24542.pressable($this$buildAvatarStyles_u24lambda_u24542_u24lambda_u24534, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda102
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildAvatarStyles$lambda$542$lambda$540(this.f$0);
+                return MainActivity.buildAvatarStyles$lambda$542$lambda$540(MainActivity.this);
             }
         });
         LinearLayout linearLayout = $this$buildAvatarStyles_u24lambda_u24542_u24lambda_u24534;
@@ -9820,14 +9820,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(row, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda103
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildAvatarStyles$lambda$549(this.f$0);
+                return MainActivity.buildAvatarStyles$lambda$549(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildAvatarStyles_u24lambda_u24550 = lp$default(this, -1, -2, 0.0f, 4, null);
         $this$buildAvatarStyles_u24lambda_u24550.bottomMargin = dp(14);
         Unit unit3 = Unit.INSTANCE;
         content.addView(row, $this$buildAvatarStyles_u24lambda_u24550);
-        final List circleNames = CollectionsKt.listOf((Object[]) new String[]{"Neon Particle Sphere", "Deep Blue Star Sphere"});
+        final List circleNames = CollectionsKt.listOf(new String[]{"Neon Particle Sphere", "Deep Blue Star Sphere"});
         TextView $this$buildAvatarStyles_u24lambda_u24551 = tv("PARTICLE SPHERES", 10.5f, true, true);
         $this$buildAvatarStyles_u24lambda_u24551.setPadding(dp(4), dp(4), 0, dp(6));
         content.addView($this$buildAvatarStyles_u24lambda_u24551);
@@ -9874,7 +9874,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             pressable($this$buildAvatarStyles_u24lambda_u24553, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda105
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildAvatarStyles$lambda$559(this.f$0, idx2, circleNames);
+                    return MainActivity.buildAvatarStyles$lambda$559(MainActivity.this, idx2, circleNames);
                 }
             });
             LinearLayout linearLayout2 = $this$buildAvatarStyles_u24lambda_u24553;
@@ -9933,7 +9933,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             pressable($this$buildAvatarStyles_u24lambda_u24563, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda107
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildAvatarStyles$lambda$569(this.f$0, idx3, i6);
+                    return MainActivity.buildAvatarStyles$lambda$569(MainActivity.this, idx3, i6);
                 }
             });
             LinearLayout linearLayout3 = $this$buildAvatarStyles_u24lambda_u24563;
@@ -10026,7 +10026,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$addVideoAvatarRow_u24lambda_u24571, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda329
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.addVideoAvatarRow$lambda$576(this.f$0, idx, title);
+                return MainActivity.addVideoAvatarRow$lambda$576(MainActivity.this, idx, title);
             }
         });
         LinearLayout linearLayout = $this$addVideoAvatarRow_u24lambda_u24571;
@@ -10299,12 +10299,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             return new Live2dCharacterProvider(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda30
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return Float.valueOf(MainActivity.pickCharacter$lambda$579(this.f$0));
+                    return Float.valueOf(MainActivity.pickCharacter$lambda$579(MainActivity.this));
                 }
             }, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda31
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    return MainActivity.pickCharacter$lambda$581(this.f$0, (String) obj);
+                    return MainActivity.pickCharacter$lambda$581(MainActivity.this, (String) obj);
                 }
             });
         }
@@ -10327,7 +10327,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda324
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.onLive2dFailed(msg);
+                this$0.onLive2dFailed(msg);
             }
         });
         return Unit.INSTANCE;
@@ -10455,7 +10455,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage("2D Avatar (Live2D)", "Home par animated 2D character", 22, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda386
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showLive2dDialog$lambda$585(this.f$0, on, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showLive2dDialog$lambda$585(MainActivity.this, on, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -10470,7 +10470,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormButton(card, $on ? "Live2D band karo (pehle wala avatar wapas)" : "2D avatar chalu karo (Mao)", true, 14, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda304
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showLive2dDialog$lambda$585$lambda$583(this.f$0, $on, d);
+                return MainActivity.showLive2dDialog$lambda$585$lambda$583(this$0, $on, d);
             }
         });
         this$0.addFormButton(card, "Cancel", false, 12, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda305
@@ -10708,7 +10708,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             pressable($this$buildMicStyles_u24lambda_u24590, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda311
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildMicStyles$lambda$596(this.f$0, idx3);
+                    return MainActivity.buildMicStyles$lambda$596(MainActivity.this, idx3);
                 }
             });
             LinearLayout.LayoutParams $this$buildMicStyles_u24lambda_u24597 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -10783,7 +10783,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             pressable($this$buildMicStyles_u24lambda_u24609_u24lambda_u24599, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda314
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildMicStyles$lambda$609$lambda$607(this.f$0, o);
+                    return MainActivity.buildMicStyles$lambda$609$lambda$607(MainActivity.this, o);
                 }
             });
             LinearLayout.LayoutParams $this$buildMicStyles_u24lambda_u24609_u24lambda_u24608 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -10952,7 +10952,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$customThemeCard_u24lambda_u24613.addView(themed(new IconView(this, 16, 0, 4, null), new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda203
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.customThemeCard$lambda$613$lambda$612(this.f$0, (IconView) obj, (CandyTheme) obj2);
+                return MainActivity.customThemeCard$lambda$613$lambda$612(MainActivity.this, (IconView) obj, (CandyTheme) obj2);
             }
         }), new FrameLayout.LayoutParams(dp(24), dp(24), 17));
         bubble$default(this, $this$customThemeCard_u24lambda_u24613, true, 0, 1.0f, 4, null);
@@ -10972,7 +10972,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         card.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda205
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.openCustomThemePicker();
+                MainActivity.this.openCustomThemePicker();
             }
         });
         return card;
@@ -11149,7 +11149,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(card, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda379
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.themeCard$lambda$624(this.f$0, i);
+                return MainActivity.themeCard$lambda$624(MainActivity.this, i);
             }
         });
         return card;
@@ -11186,7 +11186,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         ic.addView(themed(new IconView(this, icon, -1), new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda179
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.settingRow$lambda$626(this.f$0, (IconView) obj, (CandyTheme) obj2);
+                return MainActivity.settingRow$lambda$626(MainActivity.this, (IconView) obj, (CandyTheme) obj2);
             }
         }), new FrameLayout.LayoutParams(dp(24), dp(24), 17));
         FrameLayout frameLayout = ic;
@@ -11351,7 +11351,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$buildSettings_u24lambda_u24633, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda161
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$639(this.f$0);
+                return MainActivity.buildSettings$lambda$639(MainActivity.this);
             }
         });
         col.addView($this$buildSettings_u24lambda_u24633, lp$default(this, -1, -2, 0.0f, 4, null));
@@ -11359,74 +11359,74 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.rowTheme = settingRow(4, "Themes", this.cur.getName(), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda165
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$640(this.f$0);
+                return MainActivity.buildSettings$lambda$640(MainActivity.this);
             }
         });
         this.rowVoice = settingRow(11, "Voice", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda167
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$641(this.f$0);
+                return MainActivity.buildSettings$lambda$641(MainActivity.this);
             }
         });
         this.rowEngine = settingRow(11, "Voice engine", engineLabelNow(), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda168
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$642(this.f$0);
+                return MainActivity.buildSettings$lambda$642(MainActivity.this);
             }
         });
         this.rowGfMode = settingRow(12, "Girlfriend mode", GirlfriendMode.INSTANCE.label(GirlfriendMode.INSTANCE.level(this)), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda169
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$643(this.f$0);
+                return MainActivity.buildSettings$lambda$643(MainActivity.this);
             }
         });
         this.rowEmotion = settingRow(12, "Emotion style", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda170
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$645(this.f$0);
+                return MainActivity.buildSettings$lambda$645(MainActivity.this);
             }
         });
         this.rowA11y = settingRow(10, "Phone control", "Accessibility service", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda171
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$646(this.f$0);
+                return MainActivity.buildSettings$lambda$646(MainActivity.this);
             }
         });
         this.rowMsg = settingRow(1, "Message reading", "WhatsApp / SMS notifications", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda172
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$647(this.f$0);
+                return MainActivity.buildSettings$lambda$647(MainActivity.this);
             }
         });
         Row rowAutoReply = settingRow(1, "AI Auto-Reply", "Direct replies · OFF by default", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda173
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$648(this.f$0);
+                return MainActivity.buildSettings$lambda$648(MainActivity.this);
             }
         });
         this.rowWakeEntry = settingRow(11, CandyWakeWordService.WAKE_NAME, "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda150
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$649(this.f$0);
+                return MainActivity.buildSettings$lambda$649(MainActivity.this);
             }
         });
         this.rowBtMic = settingRow(11, "Bluetooth mic", BluetoothMic.INSTANCE.subText(this), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda151
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$650(this.f$0);
+                return MainActivity.buildSettings$lambda$650(MainActivity.this);
             }
         });
         this.rowOffline = settingRow(11, "Offline mode", OfflineCandy.INSTANCE.subText(this), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda152
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$651(this.f$0);
+                return MainActivity.buildSettings$lambda$651(MainActivity.this);
             }
         });
         col.addView(sectionLabel("PUBLISHING"));
         col.addView(settingsGroup(settingRow(1, "Publishing accounts", "Telegram • Facebook • Instagram • YouTube", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda153
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$652(this.f$0);
+                return MainActivity.buildSettings$lambda$652(MainActivity.this);
             }
         })));
         col.addView(sectionLabel("AI & VOICE"));
@@ -11440,7 +11440,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         rowArr[1] = settingRow(7, "AI Brain API Keys", "Gemini key paste, test aur save karo", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda154
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$653(this.f$0);
+                return MainActivity.buildSettings$lambda$653(MainActivity.this);
             }
         });
         Row row2 = this.rowVoice;
@@ -11476,7 +11476,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         rowArr[7] = settingRow(2, "Default assistant (TEST)", "Phone ki setting kholo > Candy chuno. Restart ho to Gemini wapas chuno", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda156
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$654(this.f$0);
+                return MainActivity.buildSettings$lambda$654(MainActivity.this);
             }
         });
         col.addView(settingsGroup(rowArr));
@@ -11484,13 +11484,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.codeColorRow = settingRow(16, "Code colour", LiveCodeColors.INSTANCE.getNames().get(LiveCodeColors.INSTANCE.index(this)), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda157
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$655(this.f$0);
+                return MainActivity.buildSettings$lambda$655(MainActivity.this);
             }
         });
         this.rowLive2d = settingRow(22, "2D Avatar (Live2D)", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda158
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$656(this.f$0);
+                return MainActivity.buildSettings$lambda$656(MainActivity.this);
             }
         });
         Row[] rowArr2 = new Row[3];
@@ -11521,31 +11521,31 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         rowArr3[1] = settingRow(10, "Screen Lock Automation", "Lock phone by voice • secure unlock stays protected", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda159
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$657(this.f$0);
+                return MainActivity.buildSettings$lambda$657(MainActivity.this);
             }
         });
         rowArr3[2] = settingRow(10, "Candy Lock", "Candy ka apna lock • ajnabi ko chetavani, phir lock", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda160
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$658(this.f$0);
+                return MainActivity.buildSettings$lambda$658(MainActivity.this);
             }
         });
         rowArr3[3] = settingRow(17, "Candy ki Memory", "Kya yaad hai: dekho, dhundo, badlo ya mitao", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda162
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$659(this.f$0);
+                return MainActivity.buildSettings$lambda$659(MainActivity.this);
             }
         });
         rowArr3[4] = settingRow(17, "Backup aur Restore", "Memories, chats, contacts ek file me • dusre phone par bhi", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda163
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$660(this.f$0);
+                return MainActivity.buildSettings$lambda$660(MainActivity.this);
             }
         });
         rowArr3[5] = settingRow(10, "Ajnabi ki photos", "Jab ajnabi Candy se baat kare, uski photo yahan dikhegi", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda164
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildSettings$lambda$661(this.f$0);
+                return MainActivity.buildSettings$lambda$661(MainActivity.this);
             }
         });
         Row row11 = this.rowMsg;
@@ -11909,49 +11909,49 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         col.addView(header(CandyWakeWordService.WAKE_NAME, "Hey / Hello / Sun / Suno / Hlo Candy, voice lock", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda228
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$663(this.f$0);
+                return MainActivity.buildWake$lambda$663(MainActivity.this);
             }
         }));
         this.rowWake = settingRow(11, "Candy on karna (ON/OFF)", "Wake word bolne par Candy apne aap on ho", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda229
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$664(this.f$0);
+                return MainActivity.buildWake$lambda$664(MainActivity.this);
             }
         });
         this.rowInPlace = settingRow(11, "Usi screen par chalao", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda230
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$665(this.f$0);
+                return MainActivity.buildWake$lambda$665(MainActivity.this);
             }
         });
         this.rowModel = settingRow(11, "Offline speech model", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda231
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$666(this.f$0);
+                return MainActivity.buildWake$lambda$666(MainActivity.this);
             }
         });
         this.rowLock = settingRow(11, "Voice lock (meri awaaz)", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda232
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$667(this.f$0);
+                return MainActivity.buildWake$lambda$667(MainActivity.this);
             }
         });
         this.rowEnrol = settingRow(11, "Meri awaaz record karo", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda234
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$668(this.f$0);
+                return MainActivity.buildWake$lambda$668(MainActivity.this);
             }
         });
         this.rowLevel = settingRow(11, "Voice lock strictness", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda235
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$669(this.f$0);
+                return MainActivity.buildWake$lambda$669(MainActivity.this);
             }
         });
         this.rowReach = settingRow(11, "Mic kitni door se sune", "", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda236
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildWake$lambda$670(this.f$0);
+                return MainActivity.buildWake$lambda$670(MainActivity.this);
             }
         });
         Row[] rowArr = new Row[7];
@@ -12100,12 +12100,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle("Girlfriend mode").setItems(items, new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda3
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                MainActivity.showGirlfriendModeDialog$lambda$672(this.f$0, dialogInterface, i);
+                MainActivity.showGirlfriendModeDialog$lambda$672(MainActivity.this, dialogInterface, i);
             }
         }).show();
     }
@@ -12238,7 +12238,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         col.addView(header("AI Brain API Keys", "Keys sirf is device par save hoti hain", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda10
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildApi$lambda$674(this.f$0);
+                return MainActivity.buildApi$lambda$674(MainActivity.this);
             }
         }));
         LinearLayout $this$buildApi_u24lambda_u24675 = new LinearLayout(this);
@@ -12320,7 +12320,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$buildApi_u24lambda_u24686, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda15
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildApi$lambda$689(this.f$0);
+                return MainActivity.buildApi$lambda$689(MainActivity.this);
             }
         });
         TextView textView3 = $this$buildApi_u24lambda_u24686;
@@ -12346,7 +12346,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$buildApi_u24lambda_u24692, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda16
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildApi$lambda$693(this.f$0);
+                return MainActivity.buildApi$lambda$693(MainActivity.this);
             }
         });
         TextView $this$buildApi_u24lambda_u24694 = new TextView(this);
@@ -12359,7 +12359,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable($this$buildApi_u24lambda_u24694, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda17
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildApi$lambda$695(this.f$0);
+                return MainActivity.buildApi$lambda$695(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildApi_u24lambda_u24696 = lp(0, dp(52), 1.0f);
@@ -12456,7 +12456,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             KeyTester.INSTANCE.test(k, ApiConfig.MODEL, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda319
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    return MainActivity.buildApi$lambda$689$lambda$688(this.f$0, (String) obj);
+                    return MainActivity.buildApi$lambda$689$lambda$688(this$0, (String) obj);
                 }
             });
         }
@@ -12469,7 +12469,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda320
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.buildApi$lambda$689$lambda$688$lambda$687(this.f$0, msg);
+                MainActivity.buildApi$lambda$689$lambda$688$lambda$687(this$0, msg);
             }
         });
         return Unit.INSTANCE;
@@ -12510,7 +12510,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             } else {
                 sharedPreferences = sharedPreferences2;
             }
-            sharedPreferences.edit().putString("gemini_api_key", CollectionsKt.joinToString$default(list, ",", null, null, 0, null, null, 62, null)).apply();
+            sharedPreferences.edit().putString("gemini_api_key", KtCompat.joinToString$default(list, ",", null, null, 0, null, null, 62, null)).apply();
             GeminiKeys.INSTANCE.clearBlocks();
             Toast.makeText(this$0, list.size() + " Gemini key saved ✓ " + BrainLlm.INSTANCE.brainLabel(this$0) + " active", 1).show();
             this$0.show(Page.SETTINGS);
@@ -12523,7 +12523,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage("Publishing accounts", "Telegram • Facebook • Instagram • YouTube", 8, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda330
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showPublishDialog$lambda$706(this.f$0, fields, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showPublishDialog$lambda$706(MainActivity.this, fields, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -12554,7 +12554,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda354
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showPublishDialog$lambda$706$lambda$705(this.f$0, d, $fields);
+                return MainActivity.showPublishDialog$lambda$706$lambda$705(this$0, d, $fields);
             }
         });
         return Unit.INSTANCE;
@@ -12581,7 +12581,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda199
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.showPublishDialog$lambda$706$lambda$704$lambda$703(this.f$0);
+                MainActivity.showPublishDialog$lambda$706$lambda$704$lambda$703(this$0);
             }
         }).start();
         return Unit.INSTANCE;
@@ -12593,7 +12593,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda97
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.showPublishDialog$lambda$706$lambda$704$lambda$703$lambda$702(this.f$0, r);
+                MainActivity.showPublishDialog$lambda$706$lambda$704$lambda$703$lambda$702(this$0, r);
             }
         });
     }
@@ -12607,7 +12607,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         AlertDialog.Builder title = new GlassAlertBuilder(this$0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda89
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return this$0.cur;
             }
         }).setTitle("YouTube");
         if ($r == null || (message = $r.getMessage()) == null) {
@@ -12646,7 +12646,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         AlertDialog.Builder b = new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda20
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle("Access key  (build v6.33)").setView(wrap).setPositiveButton("Unlock", (DialogInterface.OnClickListener) null).setNegativeButton("Cancel", (DialogInterface.OnClickListener) null);
         if (LicenseManager.INSTANCE.savedKey(this).length() > 0) {
@@ -12665,7 +12665,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             button.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda23
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    MainActivity.showLicenseDialog$lambda$717(this.f$0, dialog, view);
+                    MainActivity.showLicenseDialog$lambda$717(MainActivity.this, dialog, view);
                 }
             });
         }
@@ -12679,7 +12679,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         LicenseManager.INSTANCE.activate(this$0, $input.getText().toString(), new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda341
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                return MainActivity.showLicenseDialog$lambda$716$lambda$715(this.f$0, btn, $dialog, (LicenseManager.Result) obj);
+                return MainActivity.showLicenseDialog$lambda$716$lambda$715(this$0, btn, $dialog, (LicenseManager.Result) obj);
             }
         });
     }
@@ -12690,7 +12690,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda268
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.showLicenseDialog$lambda$716$lambda$715$lambda$714(this.f$0, $btn, r, $dialog);
+                MainActivity.showLicenseDialog$lambda$716$lambda$715$lambda$714(this$0, $btn, r, $dialog);
             }
         });
         return Unit.INSTANCE;
@@ -12710,7 +12710,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             AlertDialog.Builder title = new GlassAlertBuilder(this$0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda18
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return this.f$0.cur;
+                    return this$0.cur;
                 }
             }).setTitle("Key unlock nahi hui");
             String message = $r.getMessage();
@@ -13012,7 +13012,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda174
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.saveProfilePhoto$lambda$732(this.f$0, uri, toastOnDone);
+                MainActivity.saveProfilePhoto$lambda$732(MainActivity.this, uri, toastOnDone);
             }
         }).start();
     }
@@ -13050,7 +13050,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda144
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.saveProfilePhoto$lambda$732$lambda$731(this.f$0, saved, $toastOnDone);
+                MainActivity.saveProfilePhoto$lambda$732$lambda$731(this$0, saved, $toastOnDone);
             }
         });
     }
@@ -13069,7 +13069,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             sharedPreferences.edit().remove("profile_photo_uri").apply();
             this$0.refreshProfilePhotos();
             if ($toastOnDone) {
-                Toast.makeText(this$0, "Profile photo saved on this device", 0).show();
+                Toast.makeText(this$0, "Profile photo saved on this$0 device", 0).show();
                 return;
             }
             return;
@@ -13207,7 +13207,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         pressable(f, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda278
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.quickLinkChip$lambda$738(this.f$0, title, key, hintText, isSong);
+                return MainActivity.quickLinkChip$lambda$738(MainActivity.this, title, key, hintText, isSong);
             }
         });
         LinearLayout.LayoutParams $this$quickLinkChip_u24lambda_u24739 = lp$default(this, dp(34), dp(34), 0.0f, 4, null);
@@ -13275,7 +13275,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         AlertDialog.Builder b = new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda187
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle(title).setView($this$linkDialog_u24lambda_u24742).setPositiveButton("Save", (DialogInterface.OnClickListener) null).setNeutralButton("Open", (DialogInterface.OnClickListener) null).setNegativeButton("Cancel", (DialogInterface.OnClickListener) null);
         if (isSong) {
@@ -13553,7 +13553,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         col.addView(header("Creator Hub", "Profile, social links aur local memory", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda331
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$lambda$768(this.f$0);
+                return MainActivity.buildCreator$lambda$768(MainActivity.this);
             }
         }));
         LinearLayout $this$buildCreator_u24lambda_u24769 = new LinearLayout(this);
@@ -13630,7 +13630,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView textViewHubButton = hubButton("Change Photo", true, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda334
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$lambda$784(this.f$0);
+                return MainActivity.buildCreator$lambda$784(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildCreator_u24lambda_u24785 = lp(0, dp(44), 1.0f);
@@ -13640,7 +13640,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView textViewHubButton2 = hubButton("Remove", false, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda335
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$lambda$786(this.f$0);
+                return MainActivity.buildCreator$lambda$786(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildCreator_u24lambda_u24787 = lp(0, dp(44), 1.0f);
@@ -13672,7 +13672,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         about.addView(settingRow(22, "Personal Details", "Encrypted private details · edit, export or delete", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda336
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$lambda$792(this.f$0);
+                return MainActivity.buildCreator$lambda$792(MainActivity.this);
             }
         }).getView(), lp$default(this, -1, dp(62), 0.0f, 4, null));
         LinearLayout.LayoutParams $this$buildCreator_u24lambda_u24793 = lp$default(this, -1, -2, 0.0f, 4, null);
@@ -13762,7 +13762,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView clear = hubButton("Clear Saved Conversation", false, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda340
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$lambda$821(this.f$0);
+                return MainActivity.buildCreator$lambda$821(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$buildCreator_u24lambda_u24822 = lp$default(this, -1, dp(46), 0.0f, 4, null);
@@ -13819,7 +13819,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     private static final void buildCreator$renderGender(final LinearLayout genderRow, final MainActivity this$0) {
         genderRow.removeAllViews();
         String sel = LocalMemory.INSTANCE.gender(this$0);
-        Iterable $this$forEachIndexed$iv = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("male", "Ladka"), TuplesKt.to("female", "Ladki")});
+        Iterable $this$forEachIndexed$iv = CollectionsKt.listOf(new Pair[]{TuplesKt.to("male", "Ladka"), TuplesKt.to("female", "Ladki")});
         int index$iv = 0;
         for (Object item$iv : $this$forEachIndexed$iv) {
             int index$iv2 = index$iv + 1;
@@ -13833,7 +13833,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             TextView textViewHubButton = this$0.hubButton(label, Intrinsics.areEqual(sel, key), new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda22
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.buildCreator$renderGender$lambda$796$lambda$794(this.f$0, key, genderRow);
+                    return MainActivity.buildCreator$renderGender$lambda$796$lambda$794(MainActivity.this, key, genderRow);
                 }
             });
             LinearLayout.LayoutParams $this$buildCreator_u24renderGender_u24lambda_u24796_u24lambda_u24795 = lp$default(this$0, this$0.dp(112), this$0.dp(44), 0.0f, 4, null);
@@ -13885,7 +13885,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView textViewHubButton = this$0.hubButton("Main 18+ hu", adult, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda184
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$renderAge$lambda$798(this.f$0, ageRow);
+                return MainActivity.buildCreator$renderAge$lambda$798(MainActivity.this, ageRow);
             }
         });
         LinearLayout.LayoutParams $this$buildCreator_u24renderAge_u24lambda_u24799 = lp$default(this$0, this$0.dp(150), this$0.dp(44), 0.0f, 4, null);
@@ -13895,7 +13895,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         ageRow.addView(this$0.hubButton("Abhi nahi", !adult, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda185
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$renderAge$lambda$800(this.f$0, ageRow);
+                return MainActivity.buildCreator$renderAge$lambda$800(MainActivity.this, ageRow);
             }
         }), lp$default(this$0, this$0.dp(130), this$0.dp(44), 0.0f, 4, null));
     }
@@ -14023,7 +14023,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda373
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.buildCreator$lambda$810$lambda$809(this.f$0, $analyzing, $analysisOut);
+                MainActivity.buildCreator$lambda$810$lambda$809(this$0, $analyzing, $analysisOut);
             }
         }).start();
         return Unit.INSTANCE;
@@ -14063,7 +14063,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.glassDialog("Clear conversation?", "Saved chat history is device se delete ho jayegi. Profile aur social links delete nahi honge.", "Clear", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda342
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.buildCreator$lambda$821$lambda$820(this.f$0);
+                return MainActivity.buildCreator$lambda$821$lambda$820(this$0);
             }
         });
         return Unit.INSTANCE;
@@ -14342,7 +14342,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             return;
         }
         boolean z = true;
-        Iterable fields = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("name", "Full name"), TuplesKt.to("preferred_name", "Preferred name"), TuplesKt.to("age", "Age"), TuplesKt.to("date_of_birth", "Date of birth"), TuplesKt.to("class_or_education", "Class / education"), TuplesKt.to("course", "Course"), TuplesKt.to("school_or_college", "School / college"), TuplesKt.to("workplace", "Workplace"), TuplesKt.to("occupation", "Occupation"), TuplesKt.to("address", "Address"), TuplesKt.to("city", "City"), TuplesKt.to("state", "State"), TuplesKt.to("country", "Country"), TuplesKt.to("phone", "Phone number"), TuplesKt.to("email", "Email"), TuplesKt.to("languages", "Languages"), TuplesKt.to("interests", "Interests"), TuplesKt.to("emergency_contact", "Emergency contact"), TuplesKt.to("birthday", "Birthday"), TuplesKt.to("custom_notes", "Custom notes"), TuplesKt.to("about_me", "Other details")});
+        Iterable fields = CollectionsKt.listOf(new Pair[]{TuplesKt.to("name", "Full name"), TuplesKt.to("preferred_name", "Preferred name"), TuplesKt.to("age", "Age"), TuplesKt.to("date_of_birth", "Date of birth"), TuplesKt.to("class_or_education", "Class / education"), TuplesKt.to("course", "Course"), TuplesKt.to("school_or_college", "School / college"), TuplesKt.to("workplace", "Workplace"), TuplesKt.to("occupation", "Occupation"), TuplesKt.to("address", "Address"), TuplesKt.to("city", "City"), TuplesKt.to("state", "State"), TuplesKt.to("country", "Country"), TuplesKt.to("phone", "Phone number"), TuplesKt.to("email", "Email"), TuplesKt.to("languages", "Languages"), TuplesKt.to("interests", "Interests"), TuplesKt.to("emergency_contact", "Emergency contact"), TuplesKt.to("birthday", "Birthday"), TuplesKt.to("custom_notes", "Custom notes"), TuplesKt.to("about_me", "Other details")});
         LinearLayout $this$showPersonalDetailsDialog_u24lambda_u24838 = new LinearLayout(this);
         $this$showPersonalDetailsDialog_u24lambda_u24838.setOrientation(1);
         $this$showPersonalDetailsDialog_u24lambda_u24838.setPadding(dp(18), dp(8), dp(18), dp(8));
@@ -14369,7 +14369,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$showPersonalDetailsDialog_u24lambda_u24843.setHint("Custom fields (one per line: key=value)");
         $this$showPersonalDetailsDialog_u24lambda_u24843.setMinLines(2);
         $this$showPersonalDetailsDialog_u24lambda_u24843.setMaxLines(4);
-        $this$showPersonalDetailsDialog_u24lambda_u24843.setText(CollectionsKt.joinToString$default(PersonalProfileStore.INSTANCE.customFields(this).entrySet(), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda88
+        $this$showPersonalDetailsDialog_u24lambda_u24843.setText(KtCompat.joinToString$default(PersonalProfileStore.INSTANCE.customFields(this).entrySet(), "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda88
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return MainActivity.showPersonalDetailsDialog$lambda$843$lambda$842((Map.Entry) obj);
@@ -14383,7 +14383,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView deleteProfile = smallAction("Delete saved personal details", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda99
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showPersonalDetailsDialog$lambda$846(this.f$0);
+                return MainActivity.showPersonalDetailsDialog$lambda$846(MainActivity.this);
             }
         });
         LinearLayout.LayoutParams $this$showPersonalDetailsDialog_u24lambda_u24847 = lp$default(this, -1, dp(42), 0.0f, 4, null);
@@ -14395,7 +14395,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final AlertDialog dialog = new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda110
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle("Personal Details").setView($this$showPersonalDetailsDialog_u24lambda_u24848).setPositiveButton("Save", (DialogInterface.OnClickListener) null).setNeutralButton("Export", (DialogInterface.OnClickListener) null).setNegativeButton("Close", (DialogInterface.OnClickListener) null).create();
         dialog.show();
@@ -14406,13 +14406,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         dialog.getButton(-1).setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda122
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MainActivity.showPersonalDetailsDialog$lambda$853(this.f$0, inputs, $this$showPersonalDetailsDialog_u24lambda_u24843, dialog, view);
+                MainActivity.showPersonalDetailsDialog$lambda$853(MainActivity.this, inputs, $this$showPersonalDetailsDialog_u24lambda_u24843, dialog, view);
             }
         });
         dialog.getButton(-3).setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda133
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MainActivity.showPersonalDetailsDialog$lambda$855(this.f$0, view);
+                MainActivity.showPersonalDetailsDialog$lambda$855(MainActivity.this, view);
             }
         });
     }
@@ -14428,7 +14428,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.glassDialog("Delete personal details?", "This permanently clears the encrypted personal-details profile. Your existing Candy app profile, photo and chat history are not deleted.", "Delete", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda385
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showPersonalDetailsDialog$lambda$846$lambda$845(this.f$0);
+                return MainActivity.showPersonalDetailsDialog$lambda$846$lambda$845(this$0);
             }
         });
         return Unit.INSTANCE;
@@ -14465,7 +14465,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             Iterable $this$forEach$iv2 = StringsKt.lines($custom.getText().toString());
             for (Object element$iv2 : $this$forEach$iv2) {
                 String line = (String) element$iv2;
-                int ix = StringsKt.indexOf$default((CharSequence) line, '=', 0, false, 6, (Object) null);
+                int ix = KtCompat.indexOf$default((CharSequence) line, '=', 0, false, 6, (Object) null);
                 if (ix > 0) {
                     String strSubstring = line.substring(0, ix);
                     Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
@@ -14478,7 +14478,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     }
                 }
             }
-            Toast.makeText(this$0, "Personal details securely saved on this device", 0).show();
+            Toast.makeText(this$0, "Personal details securely saved on this$0 device", 0).show();
             $dialog.dismiss();
         } catch (Exception e) {
             Toast.makeText(this$0, "Save nahi ho paya. Custom field names check karein.", 1).show();
@@ -14522,7 +14522,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage("AI Auto-Reply", "Direct replies · OFF by default", 1, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda227
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showAutoReplySettings$lambda$882(this.f$0, current, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showAutoReplySettings$lambda$882(MainActivity.this, current, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -14614,7 +14614,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$showAutoReplySettings_u24lambda_u24882_u24lambda_u24866.setPadding(this$0.dp(2), this$0.dp(10), 0, 0);
         card.addView($this$showAutoReplySettings_u24lambda_u24882_u24lambda_u24866);
         card.addView(this$0.formLabel("Sirf in contacts ko"));
-        final EditText senders = this$0.formField("Naam comma se alag (khali = upar ki setting)", CollectionsKt.joinToString$default($current.getAllowedSenders(), ", ", null, null, 0, null, null, 62, null));
+        final EditText senders = this$0.formField("Naam comma se alag (khali = upar ki setting)", KtCompat.joinToString$default($current.getAllowedSenders(), ", ", null, null, 0, null, null, 62, null));
         this$0.addFormField(card, senders);
         TextView $this$showAutoReplySettings_u24lambda_u24882_u24lambda_u24867 = tv$default(this$0, "Contact name notification mein jaisa dikhta hai waisa likho (capital/small farq nahi padta). Replies are blocked for OTP/security/banking/payment messages. Unsupported reply actions are never simulated.\n\nZaroori: WhatsApp me Settings > Notifications ON ho aur phone ko lock/silent chhodne se pehle us chat ko 'mute' na karein (muted chat ki notification nahi aati).", 12.0f, false, true, 4, null);
         $this$showAutoReplySettings_u24lambda_u24882_u24lambda_u24867.setPadding(this$0.dp(2), this$0.dp(8), 0, 0);
@@ -14639,7 +14639,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormButton(card, "Auto-start / Battery allow karo", false, 12, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda109
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showAutoReplySettings$lambda$882$lambda$871(this.f$0);
+                return MainActivity.showAutoReplySettings$lambda$882$lambda$871(this$0);
             }
         });
         String lastErr = CandyAutoReplyModule.INSTANCE.latestError(this$0);
@@ -14656,7 +14656,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormFooter(card, d, "Save", "Notification access", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda113
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showAutoReplySettings$lambda$882$lambda$880(this.f$0);
+                return MainActivity.showAutoReplySettings$lambda$882$lambda$880(this$0);
             }
         }, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda114
             @Override // kotlin.jvm.functions.Function0
@@ -14686,14 +14686,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     public static final Unit showAutoReplySettings$lambda$882$lambda$876(final Ref.ObjectRef $testBtn, final MainActivity this$0) {
         TextView textView;
         TextView textView2 = null;
-        if ($testBtn.element == 0) {
+        if ($testBtn.element == null) {
             Intrinsics.throwUninitializedPropertyAccessException("testBtn");
             textView = null;
         } else {
             textView = (TextView) $testBtn.element;
         }
         textView.setEnabled(false);
-        if ($testBtn.element == 0) {
+        if ($testBtn.element == null) {
             Intrinsics.throwUninitializedPropertyAccessException("testBtn");
         } else {
             textView2 = (TextView) $testBtn.element;
@@ -14702,7 +14702,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda29
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.showAutoReplySettings$lambda$882$lambda$876$lambda$875(this.f$0, $testBtn);
+                MainActivity.showAutoReplySettings$lambda$882$lambda$876$lambda$875(this$0, $testBtn);
             }
         }).start();
         return Unit.INSTANCE;
@@ -14729,14 +14729,14 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
     public static final void showAutoReplySettings$lambda$882$lambda$876$lambda$875$lambda$874(Ref.ObjectRef $testBtn, final MainActivity this$0, String $res) {
         TextView textView;
         TextView textView2;
-        if ($testBtn.element == 0) {
+        if ($testBtn.element == null) {
             Intrinsics.throwUninitializedPropertyAccessException("testBtn");
             textView = null;
         } else {
             textView = (TextView) $testBtn.element;
         }
         textView.setEnabled(true);
-        if ($testBtn.element == 0) {
+        if ($testBtn.element == null) {
             Intrinsics.throwUninitializedPropertyAccessException("testBtn");
             textView2 = null;
         } else {
@@ -14746,7 +14746,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new GlassAlertBuilder(this$0, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda384
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return this$0.cur;
             }
         }).setTitle("AI Test").setMessage($res).setPositiveButton("OK", (DialogInterface.OnClickListener) null).show();
     }
@@ -14762,7 +14762,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
         LinkedHashMap $this$filterValues$iv2 = result$iv;
         Set<String> setKeySet = $this$filterValues$iv2.keySet();
-        Iterable $this$map$iv = StringsKt.split$default((CharSequence) senders.getText().toString(), new char[]{','}, false, 0, 6, (Object) null);
+        Iterable $this$map$iv = KtCompat.split$default((CharSequence) senders.getText().toString(), new char[]{','}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
         for (Object item$iv$iv : $this$map$iv) {
             String it2 = (String) item$iv$iv;
@@ -14835,7 +14835,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         glassDialog("Message Reading", msg, "Open Settings", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda339
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showMessageReadingDialog$lambda$883(this.f$0);
+                return MainActivity.showMessageReadingDialog$lambda$883(MainActivity.this);
             }
         });
     }
@@ -14857,7 +14857,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         glassDialog("Screen Lock Automation", message, "Lock type chuno", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda95
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showScreenLockInfo$lambda$884(this.f$0);
+                return MainActivity.showScreenLockInfo$lambda$884(MainActivity.this);
             }
         });
     }
@@ -14874,7 +14874,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda391
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle("Screen lock type").setItems(labels, new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda392
             @Override // android.content.DialogInterface.OnClickListener
@@ -14912,7 +14912,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda98
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle(isPin ? "PIN lock" : "Password lock").setMessage("Ye phone par encrypted save hoga. Kisi ko mat dikhana.").setView($this$showCodeLockDialog_u24lambda_u24887).setPositiveButton("Save", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda100
             @Override // android.content.DialogInterface.OnClickListener
@@ -15045,7 +15045,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         d.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda273
             @Override // android.content.DialogInterface.OnDismissListener
             public final void onDismiss(DialogInterface dialogInterface) {
-                MainActivity.openFormPage$lambda$896(this.f$0, mine, dialogInterface);
+                MainActivity.openFormPage$lambda$896(MainActivity.this, mine, dialogInterface);
             }
         });
         d.show();
@@ -15100,7 +15100,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         return openFormPage(title, subtitle, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda225
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.openFormCardPage$lambda$899(this.f$0, icon, build, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.openFormCardPage$lambda$899(MainActivity.this, icon, build, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -15333,7 +15333,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormPage("Candy ki Memory", "Jo Candy tumhare baare me yaad rakhti hai", new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda94
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showMemoryPage$lambda$940(this.f$0, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showMemoryPage$lambda$940(MainActivity.this, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -15361,7 +15361,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         learnBtn.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda361
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                MainActivity.showMemoryPage$lambda$940$lambda$921(this.f$0, learnBtn, view);
+                MainActivity.showMemoryPage$lambda$940$lambda$921(this$0, learnBtn, view);
             }
         });
         final EditText search = formField$default(this$0, "Dhundo (naam, jagah, kaam...)", null, 2, null);
@@ -15389,7 +15389,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 this$0.pressable($this$showMemoryPage_u24lambda_u24940_u24lambda_u24926, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda372
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return MainActivity.showMemoryPage$lambda$940$lambda$926$lambda$925(this.f$0, ptxt, d);
+                        return MainActivity.showMemoryPage$lambda$940$lambda$926$lambda$925(this$0, ptxt, d);
                     }
                 });
                 pc3.addView($this$showMemoryPage_u24lambda_u24940_u24lambda_u24926);
@@ -15426,7 +15426,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormButton(tools, "Nayi baat yaad karao", true, 4, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda383
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showMemoryPage$lambda$940$lambda$938(this.f$0, listCard, search);
+                return MainActivity.showMemoryPage$lambda$940$lambda$938(this$0, listCard, search);
             }
         });
         this$0.addFormButton(tools, "Backup / Restore (file me save karo)", false, 10, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda394
@@ -15455,7 +15455,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.glassDialog("Plan hatao?", $ptxt, "Delete", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda245
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showMemoryPage$lambda$940$lambda$926$lambda$925$lambda$924(this.f$0, $ptxt, $d);
+                return MainActivity.showMemoryPage$lambda$940$lambda$926$lambda$925$lambda$924(this$0, $ptxt, $d);
             }
         });
         return Unit.INSTANCE;
@@ -15536,7 +15536,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         $this$filterTo$iv$iv = $this$filterTo$iv$iv2;
                         $i$f$filterTo = $i$f$filterTo2;
                         c = 2;
-                        if (!StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) it3, false, 2, (Object) null)) {
+                        if (!KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) it3, false, 2, (Object) null)) {
                             z = false;
                             break;
                         }
@@ -15592,7 +15592,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this$0.pressable($this$showMemoryPage_u24lambda_u24940_u24render_u24lambda_u24933, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda27
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return MainActivity.showMemoryPage$lambda$940$render$lambda$935(this.f$0, f2, listCard, search);
+                    return MainActivity.showMemoryPage$lambda$940$render$lambda$935(this$0, f2, listCard, search);
                 }
             });
             listCard.addView($this$showMemoryPage_u24lambda_u24940_u24render_u24lambda_u24933);
@@ -15650,7 +15650,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage(fact == null ? "Nayi baat" : "Yaad badlo", "Chhoti, ek line me", 17, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda55
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.editMemoryFact$lambda$943(this.f$0, fact, onDone, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.editMemoryFact$lambda$943(MainActivity.this, fact, onDone, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -15671,7 +15671,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormFooter(card, d, "Save", $fact != null ? "Ye baat mita do" : null, $fact != null ? new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda6
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.editMemoryFact$lambda$943$lambda$941(this.f$0, $fact, d, $onDone);
+                return MainActivity.editMemoryFact$lambda$943$lambda$941(this$0, $fact, d, $onDone);
             }
         } : null, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda7
             @Override // kotlin.jvm.functions.Function0
@@ -15743,7 +15743,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this.backupDialog = openFormPage("Backup aur Restore", "Memories, chats, contacts ek file me", new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda298
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showBackupPage$lambda$957(this.f$0, mem, convo, fav, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showBackupPage$lambda$957(MainActivity.this, mem, convo, fav, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -15777,13 +15777,13 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormButton(c2, "Backup file save karo", true, 12, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda192
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showBackupPage$lambda$957$lambda$952(this.f$0);
+                return MainActivity.showBackupPage$lambda$957$lambda$952(this$0);
             }
         });
         this$0.addFormButton(c2, "Backup share karo", false, 12, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda193
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showBackupPage$lambda$957$lambda$953(this.f$0);
+                return MainActivity.showBackupPage$lambda$957$lambda$953(this$0);
             }
         });
         LinearLayout.LayoutParams $this$showBackupPage_u24lambda_u24957_u24lambda_u24954 = lp$default(this$0, -1, -2, 0.0f, 4, null);
@@ -15798,7 +15798,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormButton(c3, "Backup file chuno", true, 12, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda194
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showBackupPage$lambda$957$lambda$956(this.f$0);
+                return MainActivity.showBackupPage$lambda$957$lambda$956(this$0);
             }
         });
         col.addView(c3, lp$default(this$0, -1, -2, 0.0f, 4, null));
@@ -15912,7 +15912,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             openFormCardPage("Ajnabi ki photos", "Sirf is phone me save hoti hain", 10, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda315
                 @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Object obj, Object obj2) {
-                    return MainActivity.showIntruderDialog$lambda$962(this.f$0, (Dialog) obj, (LinearLayout) obj2);
+                    return MainActivity.showIntruderDialog$lambda$962(MainActivity.this, (Dialog) obj, (LinearLayout) obj2);
                 }
             });
             return;
@@ -15922,7 +15922,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage("Ajnabi ki photos (" + listFiles.size() + ")", "Sirf is phone me save hoti hain", 10, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda316
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showIntruderDialog$lambda$970(this.f$0, whenTxt, bmp, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showIntruderDialog$lambda$970(MainActivity.this, whenTxt, bmp, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -15964,7 +15964,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         TextView textViewFormButton = this$0.formButton("Sab delete", false, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda176
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showIntruderDialog$lambda$970$lambda$965(this.f$0, d);
+                return MainActivity.showIntruderDialog$lambda$970$lambda$965(this$0, d);
             }
         });
         LinearLayout.LayoutParams $this$showIntruderDialog_u24lambda_u24970_u24lambda_u24966 = this$0.lp(0, this$0.dp(52), 1.0f);
@@ -16007,7 +16007,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         openFormCardPage("Candy Lock", "Ajnabi ko chetavani, phir lock", 10, new Function2() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda237
             @Override // kotlin.jvm.functions.Function2
             public final Object invoke(Object obj, Object obj2) {
-                return MainActivity.showCandyLockDialog$lambda$975(this.f$0, (Dialog) obj, (LinearLayout) obj2);
+                return MainActivity.showCandyLockDialog$lambda$975(MainActivity.this, (Dialog) obj, (LinearLayout) obj2);
             }
         });
     }
@@ -16025,7 +16025,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         this$0.addFormFooter(card, d, "Save PIN", "Test lock", new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda387
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showCandyLockDialog$lambda$975$lambda$972(this.f$0);
+                return MainActivity.showCandyLockDialog$lambda$975$lambda$972(this$0);
             }
         }, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda388
             @Override // kotlin.jvm.functions.Function0
@@ -16295,7 +16295,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
 
         public final String patternSequence() {
-            return CollectionsKt.joinToString$default(this.selected, "", null, null, 0, null, new Function1() { // from class: com.candy.assistant.MainActivity$PatternDrawView$$ExternalSyntheticLambda0
+            return KtCompat.joinToString$default(this.selected, "", null, null, 0, null, new Function1() { // from class: com.candy.assistant.MainActivity$PatternDrawView$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return MainActivity.PatternDrawView.patternSequence$lambda$4(((Integer) obj).intValue());
@@ -16455,7 +16455,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final Function0 openSettings = new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda366
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return MainActivity.showAccessibilityDialog$lambda$991(this.f$0);
+                return MainActivity.showAccessibilityDialog$lambda$991(MainActivity.this);
             }
         };
         if (st == AccessibilityState.ACCESSIBILITY_RECOVERING) {
@@ -16474,7 +16474,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda368
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
-                    return this.f$0.cur;
+                    return MainActivity.this.cur;
                 }
             }).setTitle("Accessibility").setMessage(msg).setPositiveButton("Open Settings", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda369
                 @Override // android.content.DialogInterface.OnClickListener
@@ -16484,7 +16484,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             }).setNeutralButton("Autostart", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda370
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    MainActivity.showAccessibilityDialog$lambda$995(this.f$0, dialogInterface, i);
+                    MainActivity.showAccessibilityDialog$lambda$995(MainActivity.this, dialogInterface, i);
                 }
             }).setNegativeButton("Close", (DialogInterface.OnClickListener) null).show();
         }
@@ -16651,7 +16651,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         $this$setVoiceMode_u24lambda_u24997.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda246
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                MainActivity.setVoiceMode$lambda$997$lambda$996(this.f$0, valueAnimator);
+                MainActivity.setVoiceMode$lambda$997$lambda$996(MainActivity.this, valueAnimator);
             }
         });
         $this$setVoiceMode_u24lambda_u24997.start();
@@ -16671,7 +16671,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             view.animate().alpha(0.0f).setDuration(200L).withEndAction(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda247
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.setVoiceMode$lambda$998(this.f$0);
+                    MainActivity.setVoiceMode$lambda$998(MainActivity.this);
                 }
             }).start();
             return;
@@ -16943,12 +16943,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         new GlassAlertBuilder(this, new Function0() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda118
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f$0.cur;
+                return MainActivity.this.cur;
             }
         }).setTitle("Candy ko bhejo").setItems(new String[]{"Gallery", "Files"}, new DialogInterface.OnClickListener() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda119
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                MainActivity.showAttachChooser$lambda$1004(this.f$0, dialogInterface, i);
+                MainActivity.showAttachChooser$lambda$1004(MainActivity.this, dialogInterface, i);
             }
         }).setNegativeButton("Cancel", (DialogInterface.OnClickListener) null).show();
     }
@@ -16959,7 +16959,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         if (which == 0) {
             Intent $this$showAttachChooser_u24lambda_u241004_u24lambda_u241001 = new Intent("android.intent.action.PICK", MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
             $this$showAttachChooser_u24lambda_u241004_u24lambda_u241001.setType("image/*");
-            List<String> listListOf = CollectionsKt.listOf((Object[]) new String[]{"miui.gallery", "gallery", "photos"});
+            List<String> listListOf = CollectionsKt.listOf(new String[]{"miui.gallery", "gallery", "photos"});
             Intent $this$showAttachChooser_u24lambda_u241004_u24lambda_u241002 = new Intent("android.intent.action.OPEN_DOCUMENT");
             $this$showAttachChooser_u24lambda_u241004_u24lambda_u241002.addCategory("android.intent.category.OPENABLE");
             $this$showAttachChooser_u24lambda_u241004_u24lambda_u241002.setType("image/*");
@@ -16969,7 +16969,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             Intent $this$showAttachChooser_u24lambda_u241004_u24lambda_u241003 = new Intent("android.intent.action.OPEN_DOCUMENT");
             $this$showAttachChooser_u24lambda_u241004_u24lambda_u241003.addCategory("android.intent.category.OPENABLE");
             $this$showAttachChooser_u24lambda_u241004_u24lambda_u241003.setType("*/*");
-            i = this$0.directPicker($this$showAttachChooser_u24lambda_u241004_u24lambda_u241003, CollectionsKt.listOf((Object[]) new String[]{"documentsui", "fileexplorer", "files"}), null);
+            i = this$0.directPicker($this$showAttachChooser_u24lambda_u241004_u24lambda_u241003, CollectionsKt.listOf(new String[]{"documentsui", "fileexplorer", "files"}), null);
         }
         try {
             this$0.startActivityForResult(i, this$0.attachRequestCode);
@@ -17272,9 +17272,9 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
         String ext = StringsKt.substringAfterLast(name, '.', "").toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(ext, "toLowerCase(...)");
-        final boolean isImage = StringsKt.startsWith$default(mime, "image/", false, 2, (Object) null);
+        final boolean isImage = KtCompat.startsWith$default(mime, "image/", false, 2, (Object) null);
         final boolean isPdf = Intrinsics.areEqual(mime, "application/pdf") || Intrinsics.areEqual(ext, "pdf");
-        boolean isText = StringsKt.startsWith$default(mime, "text/", false, 2, (Object) null) || this.TEXT_EXT.contains(ext) || Intrinsics.areEqual(mime, "application/json") || Intrinsics.areEqual(mime, "application/xml");
+        boolean isText = KtCompat.startsWith$default(mime, "text/", false, 2, (Object) null) || this.TEXT_EXT.contains(ext) || Intrinsics.areEqual(mime, "application/json") || Intrinsics.areEqual(mime, "application/xml");
         if (!isImage && !isPdf && !isText) {
             Toast.makeText(this, "Ye file type abhi padh nahi sakti. Photo, PDF, text ya code file bhejo.", 1).show();
             return;
@@ -17287,7 +17287,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             new Thread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda389
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.handleAttachment$lambda$1022(this.f$0, isImage, isPdf, uri, name);
+                    MainActivity.handleAttachment$lambda$1022(MainActivity.this, isImage, isPdf, uri, name);
                 }
             }).start();
             return;
@@ -17316,7 +17316,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda289
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MainActivity.handleAttachment$lambda$1022$lambda$1021(this.f$0, e);
+                        MainActivity.handleAttachment$lambda$1022$lambda$1021(this$0, e);
                     }
                 });
                 return;
@@ -17331,7 +17331,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda286
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.handleAttachment$lambda$1022$lambda$1018(this.f$0);
+                    MainActivity.handleAttachment$lambda$1022$lambda$1018(this$0);
                 }
             });
             return;
@@ -17374,7 +17374,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             this$0.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda287
                 @Override // java.lang.Runnable
                 public final void run() {
-                    MainActivity.handleAttachment$lambda$1022$lambda$1019(this.f$0);
+                    MainActivity.handleAttachment$lambda$1022$lambda$1019(this$0);
                 }
             });
             return;
@@ -17501,7 +17501,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         String str;
         String q = text.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(q, "toLowerCase(...)");
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"mere baare", "about me", "my details", "personal details", "meri class", "mera email", "mera naam", "meri age", "meri umar", "mera address", "mera phone", "mera number", "my class", "my email", "my name", "my age", "my address", "my phone", "my profile", "school ka naam", "college ka naam", "mera course", "meri job", "main kahan"});
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"mere baare", "about me", "my details", "personal details", "meri class", "mera email", "mera naam", "meri age", "meri umar", "mera address", "mera phone", "mera number", "my class", "my email", "my name", "my age", "my address", "my phone", "my profile", "school ka naam", "college ka naam", "mera course", "meri job", "main kahan"});
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it = $this$any$iv.iterator();
             while (true) {
@@ -17511,7 +17511,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 }
                 Object element$iv = it.next();
                 String it2 = (String) element$iv;
-                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it2, false, 2, (Object) null)) {
                     personal = true;
                     break;
                 }
@@ -17523,7 +17523,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             return text;
         }
         String relevant = PersonalProfileStore.INSTANCE.answerContextForQuestion(this, text);
-        Iterable $this$any$iv2 = CollectionsKt.listOf((Object[]) new String[]{"class", "course", "school", "college", "study", "padh"});
+        Iterable $this$any$iv2 = CollectionsKt.listOf(new String[]{"class", "course", "school", "college", "study", "padh"});
         if (!($this$any$iv2 instanceof Collection) || !((Collection) $this$any$iv2).isEmpty()) {
             Iterator it3 = $this$any$iv2.iterator();
             while (true) {
@@ -17533,7 +17533,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 }
                 Object element$iv2 = it3.next();
                 String it4 = (String) element$iv2;
-                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it4, false, 2, (Object) null)) {
                     z = true;
                     break;
                 }
@@ -17545,7 +17545,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         if (z) {
             str = "class_or_education";
         } else {
-            Iterable $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"email", "mail id"});
+            Iterable $this$any$iv3 = CollectionsKt.listOf(new String[]{"email", "mail id"});
             if (!($this$any$iv3 instanceof Collection) || !((Collection) $this$any$iv3).isEmpty()) {
                 Iterator it5 = $this$any$iv3.iterator();
                 while (true) {
@@ -17556,7 +17556,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     Object element$iv3 = it5.next();
                     String it6 = (String) element$iv3;
                     boolean personal3 = personal;
-                    if (StringsKt.contains$default((CharSequence) q, (CharSequence) it6, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) q, (CharSequence) it6, false, 2, (Object) null)) {
                         personal2 = true;
                         break;
                     }
@@ -17568,7 +17568,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             if (personal2) {
                 str = "email";
             } else {
-                Iterable $this$any$iv4 = CollectionsKt.listOf((Object[]) new String[]{"phone", "mobile", "number"});
+                Iterable $this$any$iv4 = CollectionsKt.listOf(new String[]{"phone", "mobile", "number"});
                 if (!($this$any$iv4 instanceof Collection) || !((Collection) $this$any$iv4).isEmpty()) {
                     Iterator it7 = $this$any$iv4.iterator();
                     while (true) {
@@ -17578,7 +17578,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         }
                         Object element$iv4 = it7.next();
                         String it8 = (String) element$iv4;
-                        if (StringsKt.contains$default((CharSequence) q, (CharSequence) it8, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) q, (CharSequence) it8, false, 2, (Object) null)) {
                             z2 = true;
                             break;
                         }
@@ -17589,7 +17589,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 if (z2) {
                     str = "phone";
                 } else {
-                    Iterable $this$any$iv5 = CollectionsKt.listOf((Object[]) new String[]{"address", "kahan", "city", "state"});
+                    Iterable $this$any$iv5 = CollectionsKt.listOf(new String[]{"address", "kahan", "city", "state"});
                     if (!($this$any$iv5 instanceof Collection) || !((Collection) $this$any$iv5).isEmpty()) {
                         Iterator it9 = $this$any$iv5.iterator();
                         while (true) {
@@ -17599,7 +17599,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             }
                             Object element$iv5 = it9.next();
                             String it10 = (String) element$iv5;
-                            if (StringsKt.contains$default((CharSequence) q, (CharSequence) it10, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) q, (CharSequence) it10, false, 2, (Object) null)) {
                                 z3 = true;
                                 break;
                             }
@@ -17610,7 +17610,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     if (z3) {
                         str = "address/city/state";
                     } else {
-                        Iterable $this$any$iv6 = CollectionsKt.listOf((Object[]) new String[]{"age", "umar", "birthday", "janamdin"});
+                        Iterable $this$any$iv6 = CollectionsKt.listOf(new String[]{"age", "umar", "birthday", "janamdin"});
                         if (!($this$any$iv6 instanceof Collection) || !((Collection) $this$any$iv6).isEmpty()) {
                             Iterator it11 = $this$any$iv6.iterator();
                             while (true) {
@@ -17620,7 +17620,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                                 }
                                 Object element$iv6 = it11.next();
                                 String it12 = (String) element$iv6;
-                                if (StringsKt.contains$default((CharSequence) q, (CharSequence) it12, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) q, (CharSequence) it12, false, 2, (Object) null)) {
                                     z4 = true;
                                     break;
                                 }
@@ -17631,7 +17631,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         if (z4) {
                             str = "age/date_of_birth";
                         } else {
-                            Iterable $this$any$iv7 = CollectionsKt.listOf((Object[]) new String[]{"naam", "name"});
+                            Iterable $this$any$iv7 = CollectionsKt.listOf(new String[]{"naam", "name"});
                             if (!($this$any$iv7 instanceof Collection) || !((Collection) $this$any$iv7).isEmpty()) {
                                 Iterator it13 = $this$any$iv7.iterator();
                                 while (true) {
@@ -17641,7 +17641,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                                     }
                                     Object element$iv7 = it13.next();
                                     String it14 = (String) element$iv7;
-                                    if (StringsKt.contains$default((CharSequence) q, (CharSequence) it14, false, 2, (Object) null)) {
+                                    if (KtCompat.contains$default((CharSequence) q, (CharSequence) it14, false, 2, (Object) null)) {
                                         $i$f$any = 1;
                                         break;
                                     }
@@ -17657,7 +17657,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
         String missing = str;
         String scoped = StringsKt.isBlank(relevant) ? "No matching saved profile fields were found." : relevant;
-        if (!StringsKt.isBlank(missing) && !StringsKt.contains$default((CharSequence) relevant, (CharSequence) StringsKt.substringBefore$default(missing, '/', (String) null, 2, (Object) null), false, 2, (Object) null)) {
+        if (!StringsKt.isBlank(missing) && !KtCompat.contains$default((CharSequence) relevant, (CharSequence) KtCompat.substringBefore$default(missing, '/', (String) null, 2, (Object) null), false, 2, (Object) null)) {
             str2 = "\nRequested field (" + missing + "): NOT SAVED.";
         }
         return text + "\n\n[PRIVATE PROFILE CONTEXT FOR THIS USER'S EXPLICIT QUESTION ONLY; never reveal it to another sender. Use only these facts, never guess. If missing, say it is not saved and ask if they want to add it.\n" + scoped + str2 + "]";
@@ -17705,7 +17705,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda78
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onStatus$lambda$1032(this.f$0, text, connected);
+                MainActivity.onStatus$lambda$1032(MainActivity.this, text, connected);
             }
         });
     }
@@ -17726,11 +17726,11 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
         textView2.setTextColor(this$0.cur.getMuted());
         if (!$connected) {
-            st = (StringsKt.startsWith$default($text, "Connecting", false, 2, (Object) null) || StringsKt.startsWith$default($text, "Setting", false, 2, (Object) null) || StringsKt.startsWith$default($text, "Reconnect", false, 2, (Object) null)) ? VoiceState.THINKING : VoiceState.IDLE;
-        } else if (StringsKt.startsWith$default($text, "Speaking", false, 2, (Object) null)) {
+            st = (KtCompat.startsWith$default($text, "Connecting", false, 2, (Object) null) || KtCompat.startsWith$default($text, "Setting", false, 2, (Object) null) || KtCompat.startsWith$default($text, "Reconnect", false, 2, (Object) null)) ? VoiceState.THINKING : VoiceState.IDLE;
+        } else if (KtCompat.startsWith$default($text, "Speaking", false, 2, (Object) null)) {
             st = VoiceState.SPEAKING;
         } else {
-            st = StringsKt.startsWith$default($text, "Doing", false, 2, (Object) null) ? VoiceState.THINKING : VoiceState.LISTENING;
+            st = KtCompat.startsWith$default($text, "Doing", false, 2, (Object) null) ? VoiceState.THINKING : VoiceState.LISTENING;
         }
         if ($connected) {
             CandyLiveClient candyLiveClient = this$0.client;
@@ -17742,12 +17742,12 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 this$0.active = true;
             }
         }
-        if (StringsKt.startsWith$default($text, "Speaking", false, 2, (Object) null) || StringsKt.startsWith$default($text, "Listening", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default($text, "Speaking", false, 2, (Object) null) || KtCompat.startsWith$default($text, "Listening", false, 2, (Object) null)) {
             this$0.handler.removeCallbacks(this$0.thinkRunnable);
             this$0.handler.removeCallbacks(this$0.thinkTimeout);
             this$0.softThinking = false;
         }
-        if ($connected && StringsKt.startsWith$default($text, "Listening", false, 2, (Object) null)) {
+        if ($connected && KtCompat.startsWith$default($text, "Listening", false, 2, (Object) null)) {
             this$0.flushPendingMessages();
         }
         if (st != VoiceState.LISTENING || !this$0.softThinking) {
@@ -17762,7 +17762,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda300
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onUserTranscript$lambda$1033(this.f$0, text);
+                MainActivity.onUserTranscript$lambda$1033(MainActivity.this, text);
             }
         });
     }
@@ -17789,7 +17789,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda66
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onCandyTranscript$lambda$1034(this.f$0, text);
+                MainActivity.onCandyTranscript$lambda$1034(MainActivity.this, text);
             }
         });
     }
@@ -17836,7 +17836,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda238
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onCandyCue$lambda$1035(this.f$0, cue);
+                MainActivity.onCandyCue$lambda$1035(MainActivity.this, cue);
             }
         });
     }
@@ -17847,7 +17847,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda226
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onError$lambda$1036(this.f$0, text);
+                MainActivity.onError$lambda$1036(MainActivity.this, text);
             }
         });
     }
@@ -17893,7 +17893,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda291
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onSleepCommand$lambda$1037(this.f$0);
+                MainActivity.onSleepCommand$lambda$1037(MainActivity.this);
             }
         });
     }
@@ -17903,7 +17903,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda290
             @Override // java.lang.Runnable
             public final void run() {
-                MainActivity.onStopped$lambda$1038(this.f$0);
+                MainActivity.onStopped$lambda$1038(MainActivity.this);
             }
         });
     }

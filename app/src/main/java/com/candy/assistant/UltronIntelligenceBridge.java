@@ -31,9 +31,9 @@ public final class UltronIntelligenceBridge {
     private static final int MAX_STEPS = 12;
     public static final String PROMPT = "\n\nULTRON INTELLIGENCE BRIDGE: ultron_task_plan (ultron_task_plan) me goal aur steps_json do; steps mein existing Candy read-only tool name + args object ho. Allowed tools: web_search, fetch_page, browse_web, read_document, summarize_document, ask_documents, list_documents, find_notes, recall_detail, search_memory, describe_screen, read_screen, screen_ocr. Plan ko ulron_task_run_next se ek step per run execute karo; status ulron_task_status, cancel ulron_task_cancel. Failed step par queue pause hoti hai; ulron_recovery_advice safe options deta hai, automatic risky retry nahi. ulron_memory_rank stored memory snippets ko relevance score deta hai, secrets ko ignore karta hai.";
     public static final UltronIntelligenceBridge INSTANCE = new UltronIntelligenceBridge();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("ultron_bridge", SetsKt.setOf((Object[]) new String[]{"ultron_task_plan", "ultron_task_run_next", "ultron_task_status", "ultron_task_cancel", "ultron_recovery_advice", "ultron_memory_rank"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("ultron_bridge", SetsKt.setOf(new String[]{"ultron_task_plan", "ultron_task_run_next", "ultron_task_status", "ultron_task_cancel", "ultron_recovery_advice", "ultron_memory_rank"})));
     private static final Regex SECRET_WORDS = new Regex("(?i)password|passcode|otp|cvv|api key|secret token");
-    private static final Set<String> allowed = SetsKt.setOf((Object[]) new String[]{"web_search", "fetch_page", "browse_web", "read_document", "summarize_document", "ask_documents", "list_documents", "find_notes", "recall_detail", "search_memory", "describe_screen", "read_screen", "screen_ocr"});
+    private static final Set<String> allowed = SetsKt.setOf(new String[]{"web_search", "fetch_page", "browse_web", "read_document", "summarize_document", "ask_documents", "list_documents", "find_notes", "recall_detail", "search_memory", "describe_screen", "read_screen", "screen_ocr"});
 
     private UltronIntelligenceBridge() {
     }
@@ -71,7 +71,7 @@ public final class UltronIntelligenceBridge {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("ultron_task_plan", "Create a persistent bounded plan from existing safe read-only Candy tools. Does not execute it.", new JSONObject().put("goal", BrainCore.INSTANCE.str("Task goal")).put("steps_json", BrainCore.INSTANCE.str("JSON array; each item has tool and args object")), CollectionsKt.listOf((Object[]) new String[]{"goal", "steps_json"})), BrainCore.decl$default(BrainCore.INSTANCE, "ultron_task_run_next", "Execute exactly the next step of the saved read-only task plan; pauses on failure.", new JSONObject(), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "ultron_task_status", "Show persistent task queue goal and progress.", new JSONObject(), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "ultron_task_cancel", "Cancel and clear the saved task plan.", new JSONObject(), null, 8, null), BrainCore.INSTANCE.decl("ultron_recovery_advice", "Suggest safe recovery choices for a failed automation; never retries automatically.", new JSONObject().put("failed", BrainCore.INSTANCE.str("Failed tool/action")).put("error", BrainCore.INSTANCE.str("Error or outcome")), CollectionsKt.listOf((Object[]) new String[]{"failed", "error"})), BrainCore.INSTANCE.decl("ultron_memory_rank", "Rank supplied non-sensitive memory snippets by simple keyword relevance; does not store them.", new JSONObject().put("query", BrainCore.INSTANCE.str("Recall query")).put("snippets_json", BrainCore.INSTANCE.str("JSON array of text snippets")), CollectionsKt.listOf((Object[]) new String[]{"query", "snippets_json"})));
+        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("ultron_task_plan", "Create a persistent bounded plan from existing safe read-only Candy tools. Does not execute it.", new JSONObject().put("goal", BrainCore.INSTANCE.str("Task goal")).put("steps_json", BrainCore.INSTANCE.str("JSON array; each item has tool and args object")), CollectionsKt.listOf(new String[]{"goal", "steps_json"})), BrainCore.decl$default(BrainCore.INSTANCE, "ultron_task_run_next", "Execute exactly the next step of the saved read-only task plan; pauses on failure.", new JSONObject(), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "ultron_task_status", "Show persistent task queue goal and progress.", new JSONObject(), null, 8, null), BrainCore.decl$default(BrainCore.INSTANCE, "ultron_task_cancel", "Cancel and clear the saved task plan.", new JSONObject(), null, 8, null), BrainCore.INSTANCE.decl("ultron_recovery_advice", "Suggest safe recovery choices for a failed automation; never retries automatically.", new JSONObject().put("failed", BrainCore.INSTANCE.str("Failed tool/action")).put("error", BrainCore.INSTANCE.str("Error or outcome")), CollectionsKt.listOf(new String[]{"failed", "error"})), BrainCore.INSTANCE.decl("ultron_memory_rank", "Rank supplied non-sensitive memory snippets by simple keyword relevance; does not store them.", new JSONObject().put("query", BrainCore.INSTANCE.str("Recall query")).put("snippets_json", BrainCore.INSTANCE.str("JSON array of text snippets")), CollectionsKt.listOf(new String[]{"query", "snippets_json"})));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -176,7 +176,7 @@ public final class UltronIntelligenceBridge {
                                                 arr2 = arr2;
                                                 terms2 = terms2;
                                                 length3 = length3;
-                                                if (StringsKt.contains$default((CharSequence) lower, (CharSequence) t, false, 2, (Object) null)) {
+                                                if (KtCompat.contains$default((CharSequence) lower, (CharSequence) t, false, 2, (Object) null)) {
                                                     score += 2;
                                                 }
                                             }
@@ -184,7 +184,7 @@ public final class UltronIntelligenceBridge {
                                             terms = terms2;
                                             i = length3;
                                             c2 = 2;
-                                            if (StringsKt.contains$default((CharSequence) lower, (CharSequence) q, false, 2, (Object) null)) {
+                                            if (KtCompat.contains$default((CharSequence) lower, (CharSequence) q, false, 2, (Object) null)) {
                                                 score += 5;
                                             }
                                             if (score > 0) {
@@ -200,7 +200,7 @@ public final class UltronIntelligenceBridge {
                                     final Comparator comparator = new Comparator() { // from class: com.candy.assistant.UltronIntelligenceBridge$execute$$inlined$compareByDescending$1
                                         /* JADX WARN: Multi-variable type inference failed */
                                         @Override // java.util.Comparator
-                                        public final int compare(T t2, T t3) {
+                                        public final int compare(Object t2, Object t3) {
                                             UltronIntelligenceBridge.RankedSnippet it3 = (UltronIntelligenceBridge.RankedSnippet) t3;
                                             Integer numValueOf = Integer.valueOf(it3.getScore());
                                             UltronIntelligenceBridge.RankedSnippet it4 = (UltronIntelligenceBridge.RankedSnippet) t2;
@@ -210,7 +210,7 @@ public final class UltronIntelligenceBridge {
                                     List ranked = CollectionsKt.take(CollectionsKt.sortedWith(scored, new Comparator() { // from class: com.candy.assistant.UltronIntelligenceBridge$execute$$inlined$thenBy$1
                                         /* JADX WARN: Multi-variable type inference failed */
                                         @Override // java.util.Comparator
-                                        public final int compare(T t2, T t3) {
+                                        public final int compare(Object t2, Object t3) {
                                             int previousCompare = comparator.compare(t2, t3);
                                             if (previousCompare != 0) {
                                                 return previousCompare;
@@ -222,7 +222,7 @@ public final class UltronIntelligenceBridge {
                                         }
                                     }), 8);
                                     BrainCore brainCore2 = BrainCore.INSTANCE;
-                                    String strJoinToString$default = CollectionsKt.joinToString$default(ranked, "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.UltronIntelligenceBridge$$ExternalSyntheticLambda0
+                                    String strJoinToString$default = KtCompat.joinToString$default(ranked, "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.UltronIntelligenceBridge$$ExternalSyntheticLambda0
                                         @Override // kotlin.jvm.functions.Function1
                                         public final Object invoke(Object obj) {
                                             return UltronIntelligenceBridge.execute$lambda$3((UltronIntelligenceBridge.RankedSnippet) obj);

@@ -42,7 +42,7 @@ public final class SplashActivity extends Activity {
         splashView.setOnFinished(new Function0() { // from class: com.candy.assistant.SplashActivity$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return SplashActivity.onCreate$lambda$0(this.f$0);
+                return SplashActivity.onCreate$lambda$0(SplashActivity.this);
             }
         });
         FrameLayout root = new FrameLayout(this);
@@ -81,12 +81,12 @@ public final class SplashActivity extends Activity {
             new AlertDialog.Builder(this).setTitle("Pichhli baar app crash hui").setView($this$showCrashIfAny_u24lambda_u242).setPositiveButton("Copy", new DialogInterface.OnClickListener() { // from class: com.candy.assistant.SplashActivity$$ExternalSyntheticLambda1
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    SplashActivity.showCrashIfAny$lambda$3(this.f$0, txt, dialogInterface, i);
+                    SplashActivity.showCrashIfAny$lambda$3(SplashActivity.this, txt, dialogInterface, i);
                 }
             }).setNegativeButton("Aage badho", (DialogInterface.OnClickListener) null).setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.candy.assistant.SplashActivity$$ExternalSyntheticLambda2
                 @Override // android.content.DialogInterface.OnDismissListener
                 public final void onDismiss(DialogInterface dialogInterface) {
-                    SplashActivity.showCrashIfAny$lambda$4(this.f$0, dialogInterface);
+                    SplashActivity.showCrashIfAny$lambda$4(SplashActivity.this, dialogInterface);
                 }
             }).show();
         } catch (Throwable th) {

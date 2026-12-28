@@ -47,7 +47,7 @@ public final class BrainMemory {
     public static final String PROMPT = "\n\nBRAIN MEMORY: Keyed cheez (passport number, mummy ka birthday, wifi naam) -> remember_detail(key, value); puchhe to recall_detail. 'Kya yaad hai mere baare me' -> list_memory / search_memory. 'Bhool jao ...' -> forget_memory. 'Pichli baat kya thi' -> session_transcript. Koi tool baar baar fail ho ya user kuch sikhaye ('aise mat karna') -> lesson_save. 'Meri aadat / maine kitna use kiya' -> behaviour_analytics. Secret details (password, PIN, card) sirf fingerprint ke baad bolo.";
     private static final int USAGE_DAYS = 35;
     public static final BrainMemory INSTANCE = new BrainMemory();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("memory", SetsKt.setOf((Object[]) new String[]{"remember_detail", "recall_detail", "list_memory", "forget_memory", "search_memory", "session_transcript", "lesson_save", "behaviour_analytics"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("memory", SetsKt.setOf(new String[]{"remember_detail", "recall_detail", "list_memory", "forget_memory", "search_memory", "session_transcript", "lesson_save", "behaviour_analytics"})));
     private static final Object lock = new Object();
     private static final Regex SECRET = new Regex("(?i)password|passwd|pass_?word|pin|otp|cvv|card|aadhaar|aadhar|passport|secret|puk|upi_?pin");
     private static final Regex TRIVIAL_FAIL = new Regex("(?i)VOICE_LOCK|GUARD:|LOCKED|Fingerprint|PIN verify|CONFIRMATION_REQUIRED|Unknown |IGNORED|Cancel");
@@ -162,7 +162,7 @@ public final class BrainMemory {
                     lines.add("- " + o.optString("text"));
                 } else {
                     Intrinsics.checkNotNull(oa);
-                    if (StringsKt.contains$default((CharSequence) oa, (CharSequence) a, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) a, (CharSequence) oa, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) oa, (CharSequence) a, false, 2, (Object) null) || KtCompat.contains$default((CharSequence) a, (CharSequence) oa, false, 2, (Object) null)) {
                         lines.add("- " + o.optString("text"));
                     }
                 }
@@ -171,7 +171,7 @@ public final class BrainMemory {
         if (lines.isEmpty()) {
             return "";
         }
-        return "LESSONS LEARNED (" + area + "):\n" + CollectionsKt.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null);
+        return "LESSONS LEARNED (" + area + "):\n" + KtCompat.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null);
     }
 
     private final String bucketKey(long ts) {
@@ -230,7 +230,7 @@ public final class BrainMemory {
         Intrinsics.checkNotNullParameter(result, "result");
         try {
             logUsage(c, name, result.getOk());
-            if (result.getOk() || Intrinsics.areEqual(name, "confirm_action") || Intrinsics.areEqual(name, "end_session") || StringsKt.startsWith$default(name, "lesson_", false, 2, (Object) null) || StringsKt.startsWith$default(name, "guard_", false, 2, (Object) null) || TRIVIAL_FAIL.containsMatchIn(result.getMessage())) {
+            if (result.getOk() || Intrinsics.areEqual(name, "confirm_action") || Intrinsics.areEqual(name, "end_session") || KtCompat.startsWith$default(name, "lesson_", false, 2, (Object) null) || KtCompat.startsWith$default(name, "guard_", false, 2, (Object) null) || TRIVIAL_FAIL.containsMatchIn(result.getMessage())) {
                 return;
             }
             String today = new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date());
@@ -273,7 +273,7 @@ public final class BrainMemory {
             keys.add(itKeys.next());
         }
         if (!keys.isEmpty()) {
-            sb.append("\n\nKEYED DETAILS (values yaad hain, recall_detail se lo): ").append(CollectionsKt.joinToString$default(CollectionsKt.take(keys, 40), ", ", null, null, 0, null, null, 62, null));
+            sb.append("\n\nKEYED DETAILS (values yaad hain, recall_detail se lo): ").append(KtCompat.joinToString$default(CollectionsKt.take(keys, 40), ", ", null, null, 0, null, null, 62, null));
         }
         JSONArray arr = BrainCore.INSTANCE.readArr(c, K_LESSONS);
         ArrayList lines = new ArrayList();
@@ -286,7 +286,7 @@ public final class BrainMemory {
             }
         }
         if (!lines.isEmpty()) {
-            sb.append("\nLESSONS LEARNED (pichhli galtiyon se, dobara mat karna):\n").append(CollectionsKt.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null));
+            sb.append("\nLESSONS LEARNED (pichhli galtiyon se, dobara mat karna):\n").append(KtCompat.joinToString$default(lines, "\n", null, null, 0, null, null, 62, null));
         }
         String s = sb.toString();
         Intrinsics.checkNotNullExpressionValue(s, "toString(...)");
@@ -294,7 +294,7 @@ public final class BrainMemory {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("remember_detail", "Save one keyed personal detail (e.g. key 'mom_birthday', value '12 March').", new JSONObject().put("key", BrainCore.INSTANCE.str("Short name of the detail")).put("value", BrainCore.INSTANCE.str("The value")), CollectionsKt.listOf((Object[]) new String[]{"key", "value"})), BrainCore.INSTANCE.decl("recall_detail", "Get a saved keyed detail by (approximate) key.", new JSONObject().put("key", BrainCore.INSTANCE.str("Name of the detail")), CollectionsKt.listOf("key")), BrainCore.decl$default(BrainCore.INSTANCE, "list_memory", "Summarise what Candy remembers: facts, detail keys, project and lesson counts.", null, null, 8, null), BrainCore.INSTANCE.decl("forget_memory", "Delete remembered things containing the query; query 'all' + confirm=true wipes everything.", new JSONObject().put("query", BrainCore.INSTANCE.str("Word/phrase to forget, or 'all'")).put("confirm", BrainCore.INSTANCE.bool("true only if user clearly confirmed wiping all")), CollectionsKt.listOf("query")), BrainCore.INSTANCE.decl("search_memory", "Search facts, details, projects, past talks and lessons.", new JSONObject().put("query", BrainCore.INSTANCE.str("What to look for")), CollectionsKt.listOf("query")), BrainCore.decl$default(BrainCore.INSTANCE, "session_transcript", "Read the last N turns of the saved conversation.", new JSONObject().put("count", BrainCore.INSTANCE.m46int("How many turns, default 20")), null, 8, null), BrainCore.INSTANCE.decl("lesson_save", "Save a lesson learned so the same mistake is not repeated.", new JSONObject().put("area", BrainCore.INSTANCE.str("Topic or tool name")).put("lesson", BrainCore.INSTANCE.str("One short sentence")), CollectionsKt.listOf((Object[]) new String[]{"area", "lesson"})), BrainCore.decl$default(BrainCore.INSTANCE, "behaviour_analytics", "Usage stats: top tools, success rate, busiest hours. period: today, week or month.", new JSONObject().put("period", BrainCore.INSTANCE.strEnum("Period", "today", "week", "month")), null, 8, null));
+        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("remember_detail", "Save one keyed personal detail (e.g. key 'mom_birthday', value '12 March').", new JSONObject().put("key", BrainCore.INSTANCE.str("Short name of the detail")).put("value", BrainCore.INSTANCE.str("The value")), CollectionsKt.listOf(new String[]{"key", "value"})), BrainCore.INSTANCE.decl("recall_detail", "Get a saved keyed detail by (approximate) key.", new JSONObject().put("key", BrainCore.INSTANCE.str("Name of the detail")), CollectionsKt.listOf("key")), BrainCore.decl$default(BrainCore.INSTANCE, "list_memory", "Summarise what Candy remembers: facts, detail keys, project and lesson counts.", null, null, 8, null), BrainCore.INSTANCE.decl("forget_memory", "Delete remembered things containing the query; query 'all' + confirm=true wipes everything.", new JSONObject().put("query", BrainCore.INSTANCE.str("Word/phrase to forget, or 'all'")).put("confirm", BrainCore.INSTANCE.bool("true only if user clearly confirmed wiping all")), CollectionsKt.listOf("query")), BrainCore.INSTANCE.decl("search_memory", "Search facts, details, projects, past talks and lessons.", new JSONObject().put("query", BrainCore.INSTANCE.str("What to look for")), CollectionsKt.listOf("query")), BrainCore.decl$default(BrainCore.INSTANCE, "session_transcript", "Read the last N turns of the saved conversation.", new JSONObject().put("count", BrainCore.INSTANCE.m46int("How many turns, default 20")), null, 8, null), BrainCore.INSTANCE.decl("lesson_save", "Save a lesson learned so the same mistake is not repeated.", new JSONObject().put("area", BrainCore.INSTANCE.str("Topic or tool name")).put("lesson", BrainCore.INSTANCE.str("One short sentence")), CollectionsKt.listOf(new String[]{"area", "lesson"})), BrainCore.decl$default(BrainCore.INSTANCE, "behaviour_analytics", "Usage stats: top tools, success rate, busiest hours. period: today, week or month.", new JSONObject().put("period", BrainCore.INSTANCE.strEnum("Period", "today", "week", "month")), null, 8, null));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -431,12 +431,12 @@ public final class BrainMemory {
             }
             element$iv = it2.next();
             it = (String) element$iv;
-        } while (!(StringsKt.contains$default((CharSequence) it, (CharSequence) w, false, 2, (Object) null) || StringsKt.contains$default((CharSequence) w, (CharSequence) it, false, 2, (Object) null)));
+        } while (!(KtCompat.contains$default((CharSequence) it, (CharSequence) w, false, 2, (Object) null) || KtCompat.contains$default((CharSequence) w, (CharSequence) it, false, 2, (Object) null)));
         String it3 = (String) element$iv;
         if (it3 != null) {
             return it3;
         }
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) w, new char[]{'_'}, false, 0, 6, (Object) null);
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) w, new char[]{'_'}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             if (((String) element$iv$iv).length() >= 3) {
@@ -463,7 +463,7 @@ public final class BrainMemory {
                 count$iv = 0;
                 for (Object element$iv2 : $this$count$iv) {
                     w = w;
-                    if (StringsKt.contains$default((CharSequence) k, (CharSequence) element$iv2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) k, (CharSequence) element$iv2, false, 2, (Object) null)) {
                         count$iv++;
                         if (count$iv < 0) {
                             CollectionsKt.throwCountOverflow();
@@ -512,7 +512,7 @@ public final class BrainMemory {
         while (itKeys.hasNext()) {
             ks.add(itKeys.next());
         }
-        return CollectionsKt.joinToString$default(CollectionsKt.sorted(ks), ", ", null, null, 0, null, null, 62, null);
+        return KtCompat.joinToString$default(CollectionsKt.sorted(ks), ", ", null, null, 0, null, null, 62, null);
     }
 
     private final ActionResult listMemory(Context c) {
@@ -655,7 +655,7 @@ public final class BrainMemory {
                                 Pair s2 = s;
                                 SharedPreferences.Editor e2 = e;
                                 Iterator<String> it = itKeys;
-                                if (StringsKt.contains$default((CharSequence) k, (CharSequence) BrainCore.INSTANCE.slug(q, 40), false, 2, (Object) null) || StringsKt.contains$default((CharSequence) v, (CharSequence) q, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) k, (CharSequence) BrainCore.INSTANCE.slug(q, 40), false, 2, (Object) null) || KtCompat.contains$default((CharSequence) v, (CharSequence) q, false, 2, (Object) null)) {
                                     dead2.add(k);
                                 }
                                 i = i;
@@ -690,7 +690,7 @@ public final class BrainMemory {
                                     Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
                                     d = d2;
                                     dead = dead2;
-                                    if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
+                                    if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                                         int nLes2 = nLes + 1;
                                         try {
                                             Integer.valueOf(nLes);
@@ -742,7 +742,7 @@ public final class BrainMemory {
             if (o != null) {
                 String txt = (o.optString(field) + " " + (nameField != null ? o.optString(nameField) : "")).toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(txt, "toLowerCase(...)");
-                if (StringsKt.contains$default((CharSequence) txt, (CharSequence) q, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) txt, (CharSequence) q, false, 2, (Object) null)) {
                     Integer.valueOf(removed);
                     removed++;
                 } else {
@@ -777,7 +777,7 @@ public final class BrainMemory {
             String t = strOptString != null ? strOptString : "";
             String lowerCase = t.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-            if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                 hits.add("fact: " + t);
             }
             i++;
@@ -793,11 +793,11 @@ public final class BrainMemory {
             }
             Intrinsics.checkNotNull(k);
             facts = facts;
-            if (!StringsKt.contains$default((CharSequence) k, (CharSequence) BrainCore.INSTANCE.slug(q, 40), false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) k, (CharSequence) BrainCore.INSTANCE.slug(q, 40), false, 2, (Object) null)) {
                 if (!isSecretKey(k)) {
                     String lowerCase2 = v.toLowerCase(Locale.ROOT);
                     Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-                    if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null)) {
                     }
                 }
                 str = null;
@@ -821,7 +821,7 @@ public final class BrainMemory {
                 Intrinsics.checkNotNullExpressionValue(lowerCase3, "toLowerCase(...)");
                 d = d2;
                 it = itKeys;
-                if (StringsKt.contains$default((CharSequence) lowerCase3, (CharSequence) q, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) lowerCase3, (CharSequence) q, false, 2, (Object) null)) {
                     hits.add("project: " + line);
                 }
             }
@@ -840,7 +840,7 @@ public final class BrainMemory {
             }
             String lowerCase4 = t2.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase4, "toLowerCase(...)");
-            if (StringsKt.contains$default((CharSequence) lowerCase4, (CharSequence) q, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) lowerCase4, (CharSequence) q, false, 2, (Object) null)) {
                 hits.add("past talk: " + t2);
             }
         }
@@ -854,14 +854,14 @@ public final class BrainMemory {
             }
             String lowerCase5 = t3.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase5, "toLowerCase(...)");
-            if (StringsKt.contains$default((CharSequence) lowerCase5, (CharSequence) q, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) lowerCase5, (CharSequence) q, false, 2, (Object) null)) {
                 hits.add("lesson: " + t3);
             }
         }
         if (hits.isEmpty()) {
             return BrainCore.INSTANCE.ok("'" + q + "' ke baare me kuch yaad nahi hai.");
         }
-        return BrainCore.INSTANCE.ok(BrainCore.INSTANCE.untrusted("memory search", CollectionsKt.joinToString$default(CollectionsKt.take(hits, 20), "\n", null, null, 0, null, null, 62, null), 3000) + "\nChhote vakya me batao.");
+        return BrainCore.INSTANCE.ok(BrainCore.INSTANCE.untrusted("memory search", KtCompat.joinToString$default(CollectionsKt.take(hits, 20), "\n", null, null, 0, null, null, 62, null), 3000) + "\nChhote vakya me batao.");
     }
 
     private final ActionResult transcript(Context c, int countRaw) {
@@ -895,10 +895,10 @@ public final class BrainMemory {
         Intrinsics.checkNotNullExpressionValue(period, "toLowerCase(...)");
         int i = 0;
         int i2 = 2;
-        if (StringsKt.startsWith$default(period, "w", false, 2, (Object) null)) {
+        if (KtCompat.startsWith$default(period, "w", false, 2, (Object) null)) {
             cal.add(6, -7);
             label = "pichhle 7 din";
-        } else if (StringsKt.startsWith$default(period, "m", false, 2, (Object) null)) {
+        } else if (KtCompat.startsWith$default(period, "m", false, 2, (Object) null)) {
             cal.add(6, -30);
             label = "pichhle 30 din";
         } else {
@@ -1002,7 +1002,7 @@ public final class BrainMemory {
         Iterable $this$sortedByDescending$iv = iterableEntrySet;
         List top = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainMemory$analytics$$inlined$sortedByDescending$1
             @Override // java.util.Comparator
-            public final int compare(T t2, T t3) {
+            public final int compare(Object t2, Object t3) {
                 Map.Entry it3 = (Map.Entry) t3;
                 Integer num3 = (Integer) it3.getValue();
                 Map.Entry it4 = (Map.Entry) t2;
@@ -1010,7 +1010,7 @@ public final class BrainMemory {
             }
         }), 5);
         if (!top.isEmpty()) {
-            sb.append("Top tools: ").append(CollectionsKt.joinToString$default(top, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainMemory$$ExternalSyntheticLambda0
+            sb.append("Top tools: ").append(KtCompat.joinToString$default(top, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainMemory$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj2) {
                     return BrainMemory.analytics$lambda$18((Map.Entry) obj2);
@@ -1032,7 +1032,7 @@ public final class BrainMemory {
         Iterable $this$sortedByDescending$iv2 = (List) destination$iv$iv2;
         List failing = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv2, new Comparator() { // from class: com.candy.assistant.BrainMemory$analytics$$inlined$sortedByDescending$2
             @Override // java.util.Comparator
-            public final int compare(T t2, T t3) {
+            public final int compare(Object t2, Object t3) {
                 Map.Entry it4 = (Map.Entry) t3;
                 Integer num3 = (Integer) it4.getValue();
                 Map.Entry it5 = (Map.Entry) t2;
@@ -1040,7 +1040,7 @@ public final class BrainMemory {
             }
         }), 4);
         if (!failing.isEmpty()) {
-            sb.append("Jo tools fail hue: ").append(CollectionsKt.joinToString$default(failing, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainMemory$$ExternalSyntheticLambda1
+            sb.append("Jo tools fail hue: ").append(KtCompat.joinToString$default(failing, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.BrainMemory$$ExternalSyntheticLambda1
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj2) {
                     return BrainMemory.analytics$lambda$21((Map.Entry) obj2);

@@ -54,12 +54,12 @@ public final class BrainYouTube {
     private static final int SNAP_MAX = 60;
     private static final String YT_PKG = "com.google.android.youtube";
     public static final BrainYouTube INSTANCE = new BrainYouTube();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("youtube", SetsKt.setOf((Object[]) new String[]{"youtube_search", "youtube_play", "youtube_control", "youtube_video_info", "youtube_open_channel"})), TuplesKt.to("channel", SetsKt.setOf((Object[]) new String[]{"channel_stats", "channel_recent_uploads", "channel_top_videos", "channel_growth", "channel_snapshot_save", "video_stats", "comments_sentiment", "channel_report"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("youtube", SetsKt.setOf(new String[]{"youtube_search", "youtube_play", "youtube_control", "youtube_video_info", "youtube_open_channel"})), TuplesKt.to("channel", SetsKt.setOf(new String[]{"channel_stats", "channel_recent_uploads", "channel_top_videos", "channel_growth", "channel_snapshot_save", "video_stats", "comments_sentiment", "channel_report"})));
     private static final Regex ID_RE = new Regex("[A-Za-z0-9_-]{11}");
     private static final Regex CHANNEL_ID_RE = new Regex("UC[A-Za-z0-9_-]{22}");
     private static final Regex HANDLE_RE = new Regex("[A-Za-z0-9._-]{2,60}");
     private static final Regex INITIAL_RE = new Regex("ytInitialData\"?\\]?\\s*=\\s*(\\{.*?\\});\\s*</script>", RegexOption.DOT_MATCHES_ALL);
-    private static final Set<String> CONTROL_ACTIONS = SetsKt.setOf((Object[]) new String[]{"pause", "play", "toggle", "next", "previous", "forward", "rewind"});
+    private static final Set<String> CONTROL_ACTIONS = SetsKt.setOf(new String[]{"pause", "play", "toggle", "next", "previous", "forward", "rewind"});
 
     /* JADX INFO: renamed from: client$delegate, reason: from kotlin metadata */
     private static final Lazy client = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.BrainYouTube$$ExternalSyntheticLambda0
@@ -334,7 +334,7 @@ public final class BrainYouTube {
     private final String mask(Context c, String s) {
         String out = new Regex("key=[^&\\s]+").replace(s, "key=***");
         String k = apiKey(c);
-        return k.length() >= 8 ? StringsKt.replace$default(out, k, "***", false, 4, (Object) null) : out;
+        return k.length() >= 8 ? KtCompat.replace$default(out, k, "***", false, 4, (Object) null) : out;
     }
 
     private final String enc(String s) throws UnsupportedEncodingException {
@@ -409,7 +409,7 @@ public final class BrainYouTube {
         if (ID_RE.matches(s)) {
             return s;
         }
-        MatchResult matchResultFind$default = Regex.find$default(new Regex("(?:v=|youtu\\.be/|/shorts/|/embed/|/live/)([A-Za-z0-9_-]{11})"), s, 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(new Regex("(?:v=|youtu\\.be/|/shorts/|/embed/|/live/)([A-Za-z0-9_-]{11})"), s, 0, 2, null);
         if (matchResultFind$default == null || (groupValues = matchResultFind$default.getGroupValues()) == null) {
             return null;
         }
@@ -485,7 +485,7 @@ public final class BrainYouTube {
     }
 
     private final JSONObject extractInitialData(String html) {
-        MatchResult m = Regex.find$default(INITIAL_RE, html, 0, 2, null);
+        MatchResult m = KtCompat.find$default(INITIAL_RE, html, 0, 2, null);
         if (m == null) {
             return null;
         }
@@ -549,7 +549,7 @@ public final class BrainYouTube {
     }
 
     private final String unescapeHtml(String s) {
-        return StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(s, "&amp;", "&", false, 4, (Object) null), "&quot;", "\"", false, 4, (Object) null), "&#39;", "'", false, 4, (Object) null), "&lt;", "<", false, 4, (Object) null), "&gt;", ">", false, 4, (Object) null);
+        return KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(s, "&amp;", "&", false, 4, (Object) null), "&quot;", "\"", false, 4, (Object) null), "&#39;", "'", false, 4, (Object) null), "&lt;", "<", false, 4, (Object) null), "&gt;", ">", false, 4, (Object) null);
     }
 
     private final ActionResult ytSearch(String q, int countRaw) throws YtApiException {
@@ -685,15 +685,15 @@ public final class BrainYouTube {
         JSONObject oe = new JSONObject(httpGetText("https://www.youtube.com/oembed?format=json&url=" + enc(watch)));
         String page = httpGetText(watch + "&hl=en");
         Long longOrNull = null;
-        MatchResult matchResultFind$default = Regex.find$default(new Regex("<meta property=\"og:description\" content=\"([^\"]*)\""), page, 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(new Regex("<meta property=\"og:description\" content=\"([^\"]*)\""), page, 0, 2, null);
         String str3 = (matchResultFind$default == null || (groupValues3 = matchResultFind$default.getGroupValues()) == null) ? null : groupValues3.get(1);
         if (str3 == null) {
             str3 = "";
         }
         String desc = unescapeHtml(str3);
-        MatchResult matchResultFind$default2 = Regex.find$default(new Regex("\"lengthSeconds\":\"(\\d+)\""), page, 0, 2, null);
+        MatchResult matchResultFind$default2 = KtCompat.find$default(new Regex("\"lengthSeconds\":\"(\\d+)\""), page, 0, 2, null);
         Long secs = (matchResultFind$default2 == null || (groupValues2 = matchResultFind$default2.getGroupValues()) == null || (str2 = groupValues2.get(1)) == null) ? null : StringsKt.toLongOrNull(str2);
-        MatchResult matchResultFind$default3 = Regex.find$default(new Regex("\"viewCount\":\"(\\d+)\""), page, 0, 2, null);
+        MatchResult matchResultFind$default3 = KtCompat.find$default(new Regex("\"viewCount\":\"(\\d+)\""), page, 0, 2, null);
         if (matchResultFind$default3 != null && (groupValues = matchResultFind$default3.getGroupValues()) != null && (str = groupValues.get(1)) != null) {
             longOrNull = StringsKt.toLongOrNull(str);
         }
@@ -718,11 +718,11 @@ public final class BrainYouTube {
             str = "https://www.youtube.com/@" + h;
         }
         String url = str;
-        HttpUrl httpUrl = HttpUrl.INSTANCE.parse(url);
+        HttpUrl httpUrl = HttpUrl.Companion.parse(url);
         if (httpUrl == null || (host = httpUrl.host()) == null) {
             host = "";
         }
-        if (StringsKt.endsWith$default(host, "youtube.com", false, 2, (Object) null) || Intrinsics.areEqual(host, "youtu.be")) {
+        if (KtCompat.endsWith$default(host, "youtube.com", false, 2, (Object) null) || Intrinsics.areEqual(host, "youtu.be")) {
             return url;
         }
         return null;
@@ -750,7 +750,7 @@ public final class BrainYouTube {
     }
 
     private final JSONObject apiGet(Context c, String path, Map<String, String> params) throws YtApiException {
-        HttpUrl.Builder b = HttpUrl.INSTANCE.get("https://www.googleapis.com/youtube/v3/" + path).newBuilder().addQueryParameter("key", requireKey(c));
+        HttpUrl.Builder b = HttpUrl.Companion.get("https://www.googleapis.com/youtube/v3/" + path).newBuilder().addQueryParameter("key", requireKey(c));
         for (Map.Entry<String, String> entry : params.entrySet()) {
             String k = entry.getKey();
             String v = entry.getValue();
@@ -899,7 +899,7 @@ public final class BrainYouTube {
         List<String> groupValues3;
         String s = StringsKt.trim((CharSequence) raw).toString();
         String cName = null;
-        MatchResult it = Regex.find$default(new Regex("youtube\\.com/channel/(UC[A-Za-z0-9_-]{22})"), s, 0, 2, null);
+        MatchResult it = KtCompat.find$default(new Regex("youtube\\.com/channel/(UC[A-Za-z0-9_-]{22})"), s, 0, 2, null);
         if (it != null) {
             return it.getGroupValues().get(1);
         }
@@ -912,18 +912,18 @@ public final class BrainYouTube {
             Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
             return strOptString;
         }
-        MatchResult matchResultFind$default = Regex.find$default(new Regex("youtube\\.com/user/([A-Za-z0-9._-]+)"), s, 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(new Regex("youtube\\.com/user/([A-Za-z0-9._-]+)"), s, 0, 2, null);
         String username = (matchResultFind$default == null || (groupValues3 = matchResultFind$default.getGroupValues()) == null) ? null : groupValues3.get(1);
-        MatchResult matchResultFind$default2 = Regex.find$default(new Regex("youtube\\.com/@([A-Za-z0-9._-]+)"), s, 0, 2, null);
+        MatchResult matchResultFind$default2 = KtCompat.find$default(new Regex("youtube\\.com/@([A-Za-z0-9._-]+)"), s, 0, 2, null);
         if (matchResultFind$default2 == null || (groupValues2 = matchResultFind$default2.getGroupValues()) == null || (handle = groupValues2.get(1)) == null) {
-            if (StringsKt.startsWith$default(s, "@", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(s, "@", false, 2, (Object) null)) {
                 handle = s.substring(1);
                 Intrinsics.checkNotNullExpressionValue(handle, "substring(...)");
             } else {
                 handle = null;
             }
         }
-        MatchResult matchResultFind$default3 = Regex.find$default(new Regex("youtube\\.com/c/([A-Za-z0-9._-]+)"), s, 0, 2, null);
+        MatchResult matchResultFind$default3 = KtCompat.find$default(new Regex("youtube\\.com/c/([A-Za-z0-9._-]+)"), s, 0, 2, null);
         if (matchResultFind$default3 != null && (groupValues = matchResultFind$default3.getGroupValues()) != null && (str = groupValues.get(1)) != null) {
             cName = str;
         } else if (HANDLE_RE.matches(s)) {
@@ -1016,7 +1016,7 @@ public final class BrainYouTube {
             return CollectionsKt.emptyList();
         }
         String str = "id";
-        JSONObject j = apiGet(c, "videos", MapsKt.mapOf(TuplesKt.to("part", "snippet,statistics,contentDetails"), TuplesKt.to("id", CollectionsKt.joinToString$default(CollectionsKt.take(ids, 50), ",", null, null, 0, null, null, 62, null))));
+        JSONObject j = apiGet(c, "videos", MapsKt.mapOf(TuplesKt.to("part", "snippet,statistics,contentDetails"), TuplesKt.to("id", KtCompat.joinToString$default(CollectionsKt.take(ids, 50), ",", null, null, 0, null, null, 62, null))));
         JSONArray items = j.optJSONArray("items");
         if (items == null) {
             return CollectionsKt.emptyList();
@@ -1101,7 +1101,7 @@ public final class BrainYouTube {
         List<VideoInfo> vids = CollectionsKt.sortedWith($this$sortedBy$iv, new Comparator() { // from class: com.candy.assistant.BrainYouTube$channelRecent$$inlined$sortedBy$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 BrainYouTube.VideoInfo it = (BrainYouTube.VideoInfo) t;
                 BrainYouTube.VideoInfo it2 = (BrainYouTube.VideoInfo) t2;
                 return ComparisonsKt.compareValues(Integer.valueOf(listUploadVideoIds.indexOf(it.getId())), Integer.valueOf(listUploadVideoIds.indexOf(it2.getId())));
@@ -1133,7 +1133,7 @@ public final class BrainYouTube {
         List<VideoInfo> vids = CollectionsKt.take(CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.BrainYouTube$channelTop$$inlined$sortedByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 BrainYouTube.VideoInfo it = (BrainYouTube.VideoInfo) t2;
                 Long views = it.getViews();
                 Long lValueOf = Long.valueOf(views != null ? views.longValue() : 0L);

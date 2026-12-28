@@ -41,17 +41,17 @@ public final class FakeCallActivity extends Activity {
     private final Runnable tick = new Runnable() { // from class: com.candy.assistant.FakeCallActivity$tick$1
         @Override // java.lang.Runnable
         public void run() {
-            this.this$0.seconds++;
-            TextView textView = this.this$0.status;
+            FakeCallActivity.this.seconds++;
+            TextView textView = FakeCallActivity.this.status;
             if (textView == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("status");
                 textView = null;
             }
             StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
-            String str = String.format(Locale.ENGLISH, "%02d:%02d", Arrays.copyOf(new Object[]{Integer.valueOf(this.this$0.seconds / 60), Integer.valueOf(this.this$0.seconds % 60)}, 2));
+            String str = String.format(Locale.ENGLISH, "%02d:%02d", Arrays.copyOf(new Object[]{Integer.valueOf(FakeCallActivity.this.seconds / 60), Integer.valueOf(FakeCallActivity.this.seconds % 60)}, 2));
             Intrinsics.checkNotNullExpressionValue(str, "format(...)");
             textView.setText(str);
-            this.this$0.h.postDelayed(this, 1000L);
+            FakeCallActivity.this.h.postDelayed(this, 1000L);
         }
     };
 
@@ -135,13 +135,13 @@ public final class FakeCallActivity extends Activity {
         final TextView decline = onCreate$circle(this, "Decline", Color.rgb(220, 60, 60), new Function0() { // from class: com.candy.assistant.FakeCallActivity$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return FakeCallActivity.onCreate$lambda$13(this.f$0);
+                return FakeCallActivity.onCreate$lambda$13(FakeCallActivity.this);
             }
         });
         TextView answer = onCreate$circle(this, "Answer", Color.rgb(50, 190, 100), new Function0() { // from class: com.candy.assistant.FakeCallActivity$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return FakeCallActivity.onCreate$lambda$14(this.f$0, bar, decline, who);
+                return FakeCallActivity.onCreate$lambda$14(FakeCallActivity.this, bar, decline, who);
             }
         });
         LinearLayout.LayoutParams $this$onCreate_u24lambda_u2415 = new LinearLayout.LayoutParams(onCreate$dp(this, 84), onCreate$dp(this, 84));
@@ -219,7 +219,7 @@ public final class FakeCallActivity extends Activity {
         this.h.postDelayed(new Runnable() { // from class: com.candy.assistant.FakeCallActivity$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                FakeCallActivity.startRinging$lambda$18(this.f$0);
+                FakeCallActivity.startRinging$lambda$18(FakeCallActivity.this);
             }
         }, 35000L);
     }

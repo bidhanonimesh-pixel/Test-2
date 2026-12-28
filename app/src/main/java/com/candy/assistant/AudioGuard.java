@@ -62,7 +62,7 @@ public final class AudioGuard {
                 } catch (Throwable th4) {
                 }
             }
-            Log.d(TAG, "ringer=" + am.getRingerMode() + " musicVol=" + am.getStreamVolume(3) + "/" + max + " muted=" + muted + " -> " + CollectionsKt.joinToString$default(notes, null, null, null, 0, null, null, 63, null));
+            Log.d(TAG, "ringer=" + am.getRingerMode() + " musicVol=" + am.getStreamVolume(3) + "/" + max + " muted=" + muted + " -> " + KtCompat.joinToString$default(notes, null, null, null, 0, null, null, 63, null));
         } catch (Throwable t) {
             Log.w(TAG, "ensureAudible failed: " + t.getMessage());
         }
@@ -79,7 +79,7 @@ public final class AudioGuard {
     /* JADX INFO: Access modifiers changed from: private */
     public static final void ensureAudible$lambda$0(Context $ctx, ArrayList $notes) {
         try {
-            Toast.makeText($ctx.getApplicationContext(), "Candy: phone silent tha, " + CollectionsKt.joinToString$default($notes, ", ", null, null, 0, null, null, 62, null) + " kar diya", 1).show();
+            Toast.makeText($ctx.getApplicationContext(), "Candy: phone silent tha, " + KtCompat.joinToString$default($notes, ", ", null, null, 0, null, null, 62, null) + " kar diya", 1).show();
         } catch (Throwable th) {
         }
     }

@@ -15,7 +15,7 @@ import org.json.JSONObject;
 public final class CandyNudges {
     public static final String PREFIX = "Nudge: ";
     public static final CandyNudges INSTANCE = new CandyNudges();
-    private static final List<Pair<String, String>> SLOTS = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to("08:30", "Good morning! Naashta kar liya? Pehle thoda paani pi lo, phir din shuru karo."), TuplesKt.to("23:30", "Der ho gayi hai, ab phone rakh do aur so jao. Kal phir baat karenge.")});
+    private static final List<Pair<String, String>> SLOTS = CollectionsKt.listOf(new Pair[]{TuplesKt.to("08:30", "Good morning! Naashta kar liya? Pehle thoda paani pi lo, phir din shuru karo."), TuplesKt.to("23:30", "Der ho gayi hai, ab phone rakh do aur so jao. Kal phir baat karenge.")});
 
     private CandyNudges() {
     }

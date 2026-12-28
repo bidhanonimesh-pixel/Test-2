@@ -50,7 +50,7 @@ public final class AudioCaps {
         MID,
         HIGH;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Tier> getEntries() {
             return $ENTRIES;

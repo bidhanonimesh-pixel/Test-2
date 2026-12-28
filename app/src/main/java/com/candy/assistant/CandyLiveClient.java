@@ -236,7 +236,7 @@ public final class CandyLiveClient {
     public static final Companion INSTANCE = new Companion(null);
     private static final int[] MIC_SOURCES = {7, 6, 1, 0};
     private static final Regex PERFORM_REQUEST = new Regex("(joke|chutkul|shayari|shayri|shaayari|shair|\\bsher\\b|kahani|kahaani|\\bstory|paheli|riddle|\\bpoem|kavita|kuch sunao|dusri sunao|dusra sunao|aur sunao|koi aur sunao)");
-    private static final Set<String> SILENT_TOOLS = SetsKt.setOf((Object[]) new String[]{"look_at_screen", "read_screen", "describe_screen", "screen_ocr", "read_form"});
+    private static final Set<String> SILENT_TOOLS = SetsKt.setOf(new String[]{"look_at_screen", "read_screen", "describe_screen", "screen_ocr", "read_form"});
 
     /* JADX INFO: compiled from: CandyLiveClient.kt */
     @Metadata(k = 3, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
@@ -288,7 +288,7 @@ public final class CandyLiveClient {
         this.newsRetry = new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.flushNews();
+                CandyLiveClient.this.flushNews();
             }
         };
         this.pendingVerified = true;
@@ -489,13 +489,13 @@ public final class CandyLiveClient {
             Intrinsics.checkNotNullParameter(detail, "detail");
             String d = detail.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(d, "toLowerCase(...)");
-            if (StringsKt.contains$default((CharSequence) d, (CharSequence) "api key", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "api_key", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "credential", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "unauthenticated", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "permission", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "suspended", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "denied", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "http 401", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "http 403", false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) d, (CharSequence) "api key", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "api_key", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "credential", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "unauthenticated", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "permission", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "suspended", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "denied", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "http 401", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "http 403", false, 2, (Object) null)) {
                 return "API key reject ho gayi:\n" + detail + "\n\nAI Studio (aistudio.google.com/apikey) se nayi key banao, ☰ > Gemini API Key me save karo aur \"Test Key\" dabao.";
             }
-            if (StringsKt.contains$default((CharSequence) d, (CharSequence) "quota", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "exhausted", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "http 429", false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) d, (CharSequence) "quota", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "exhausted", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "http 429", false, 2, (Object) null)) {
                 return "Quota / limit khatam ho gaya:\n" + detail + "\n\nThodi der baad try karo ya billing/limits check karo.";
             }
-            if (StringsKt.contains$default((CharSequence) d, (CharSequence) "not found", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "not supported", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) d, (CharSequence) "http 404", false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) d, (CharSequence) "not found", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "not supported", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) d, (CharSequence) "http 404", false, 2, (Object) null)) {
                 return "Ye model is key/project pe available nahi hai:\n" + detail + "\n\n☰ > Gemini API Key > Test Key dabao, wahan available Live models dikhenge.";
             }
             return detail;
@@ -604,7 +604,7 @@ public final class CandyLiveClient {
         if (x.length() <= max) {
             return x;
         }
-        Integer numValueOf = Integer.valueOf(StringsKt.lastIndexOf$default((CharSequence) x, '.', max, false, 4, (Object) null));
+        Integer numValueOf = Integer.valueOf(KtCompat.lastIndexOf$default((CharSequence) x, '.', max, false, 4, (Object) null));
         int it = numValueOf.intValue();
         int it2 = it > max / 2 ? 1 : 0;
         if (it2 == 0) {
@@ -613,7 +613,7 @@ public final class CandyLiveClient {
         if (numValueOf != null) {
             end = numValueOf.intValue();
         } else {
-            Integer numValueOf2 = Integer.valueOf(StringsKt.lastIndexOf$default((CharSequence) x, ' ', max, false, 4, (Object) null));
+            Integer numValueOf2 = Integer.valueOf(KtCompat.lastIndexOf$default((CharSequence) x, ' ', max, false, 4, (Object) null));
             int it3 = numValueOf2.intValue();
             Integer num = it3 > max / 2 ? numValueOf2 : null;
             end = num != null ? num.intValue() : max;
@@ -688,7 +688,7 @@ public final class CandyLiveClient {
             this.reconnectExecutor.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda18
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyLiveClient.check25Deaf$lambda$12(this.f$0);
+                    CandyLiveClient.check25Deaf$lambda$12(CandyLiveClient.this);
                 }
             });
         } catch (Exception e) {
@@ -844,7 +844,7 @@ public final class CandyLiveClient {
             StrangerGuard.INSTANCE.setSender(new Function1() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda8
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    return CandyLiveClient.connectAndStart$lambda$16(this.f$0, (String) obj);
+                    return CandyLiveClient.connectAndStart$lambda$16(CandyLiveClient.this, (String) obj);
                 }
             });
             Context c0 = this.listener.context();
@@ -900,7 +900,7 @@ public final class CandyLiveClient {
             return;
         }
         String key = apiKey();
-        if (StringsKt.isBlank(key) || StringsKt.startsWith$default(key, "PASTE_", false, 2, (Object) null)) {
+        if (StringsKt.isBlank(key) || KtCompat.startsWith$default(key, "PASTE_", false, 2, (Object) null)) {
             fatalStop("Gemini API key set nahi hai. ☰ Menu > AI Brain API Keys me apni key save karo.");
             return;
         }
@@ -919,7 +919,7 @@ public final class CandyLiveClient {
                 this.reconnectTask = this.reconnectExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda14
                     @Override // java.lang.Runnable
                     public final void run() {
-                        CandyLiveClient.connectNow$lambda$17(this.f$0);
+                        CandyLiveClient.connectNow$lambda$17(CandyLiveClient.this);
                     }
                 }, wait, TimeUnit.MILLISECONDS);
                 return;
@@ -1065,9 +1065,9 @@ public final class CandyLiveClient {
                     }
                     if (this.userWantsRunning) {
                         boolean fatal2 = fatal;
-                        boolean keyProblem = StringsKt.contains$default((CharSequence) detail, (CharSequence) "HTTP 401", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) detail, (CharSequence) "HTTP 403", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "API key", true);
+                        boolean keyProblem = KtCompat.contains$default((CharSequence) detail, (CharSequence) "HTTP 401", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) detail, (CharSequence) "HTTP 403", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "API key", true);
                         boolean engineFellBack = false;
-                        boolean modelGone = StringsKt.contains$default((CharSequence) detail, (CharSequence) "HTTP 404", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "not found", true) || StringsKt.contains((CharSequence) detail, (CharSequence) "deprecat", true) || StringsKt.contains((CharSequence) detail, (CharSequence) "no longer", true) || StringsKt.contains((CharSequence) detail, (CharSequence) "retired", true);
+                        boolean modelGone = KtCompat.contains$default((CharSequence) detail, (CharSequence) "HTTP 404", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "not found", true) || StringsKt.contains((CharSequence) detail, (CharSequence) "deprecat", true) || StringsKt.contains((CharSequence) detail, (CharSequence) "no longer", true) || StringsKt.contains((CharSequence) detail, (CharSequence) "retired", true);
                         boolean modelDenied = engine25() && StringsKt.contains((CharSequence) detail, (CharSequence) "Permission denied on the service", true);
                         if (modelDenied && this.thinkingOffOn && !wasReady) {
                             this.thinkingOffOn = false;
@@ -1095,7 +1095,7 @@ public final class CandyLiveClient {
                             this.reconnectAttempt = 0;
                             this.listener.onStatus((engine4() ? "4 Live" : "3.1 Live") + " model nahi mila / deny hua (" + StringsKt.take(detail, 70) + "), isliye 3.8 Live par chal rahi hu", false);
                         }
-                        boolean optionRejected = StringsKt.contains$default((CharSequence) detail, (CharSequence) "1007", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "invalid argument", true) || StringsKt.contains$default((CharSequence) detail, (CharSequence) "HTTP 404", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "affective", true) || (StringsKt.contains$default((CharSequence) detail, (CharSequence) "1008", false, 2, (Object) null) && new Regex("(?i)not implemented|not supported|not enabled|unsupported|invalid").containsMatchIn(detail));
+                        boolean optionRejected = KtCompat.contains$default((CharSequence) detail, (CharSequence) "1007", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "invalid argument", true) || KtCompat.contains$default((CharSequence) detail, (CharSequence) "HTTP 404", false, 2, (Object) null) || StringsKt.contains((CharSequence) detail, (CharSequence) "affective", true) || (KtCompat.contains$default((CharSequence) detail, (CharSequence) "1008", false, 2, (Object) null) && new Regex("(?i)not implemented|not supported|not enabled|unsupported|invalid").containsMatchIn(detail));
                         if (!keyProblem && !engineFellBack && optionRejected) {
                             SharedPreferences prefs = this.listener.context().getSharedPreferences("mira_settings", 0);
                             if (engine25() && this.thinkingOffOn && !wasReady) {
@@ -1205,7 +1205,7 @@ public final class CandyLiveClient {
             this.reconnectTask = this.reconnectExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda12
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyLiveClient.scheduleReconnect$lambda$20(this.f$0);
+                    CandyLiveClient.scheduleReconnect$lambda$20(CandyLiveClient.this);
                 }
             }, delay, TimeUnit.MILLISECONDS);
         } catch (Exception e) {
@@ -1381,9 +1381,13 @@ public final class CandyLiveClient {
             Log.d(TAG, "mic started (gen=" + myGen + ")");
             this.audioExecutor.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda15
                 @Override // java.lang.Runnable
-                public final void run() throws JSONException {
-                    CandyLiveClient.startRecording$lambda$42(this.f$0, myGen, rec);
+                public final void run() {
+                try {
+                    CandyLiveClient.startRecording$lambda$42(CandyLiveClient.this, myGen, rec);
+                                } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
                 }
+            }
             });
         } catch (Exception e) {
             this.micActive = false;
@@ -1393,7 +1397,7 @@ public final class CandyLiveClient {
                     this.reconnectExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda16
                         @Override // java.lang.Runnable
                         public final void run() {
-                            CandyLiveClient.startRecording$lambda$43(this.f$0);
+                            CandyLiveClient.startRecording$lambda$43(CandyLiveClient.this);
                         }
                     }, 1000L, TimeUnit.MILLISECONDS);
                     return;
@@ -1722,7 +1726,7 @@ public final class CandyLiveClient {
                             gate3 = new OwnerAudioGate(ctx, new Function1() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda24
                                 @Override // kotlin.jvm.functions.Function1
                                 public final Object invoke(Object obj) {
-                                    return CandyLiveClient.startRecording$lambda$42$lambda$40(this.f$0, (String) obj);
+                                    return CandyLiveClient.startRecording$lambda$42$lambda$40(this$0, (String) obj);
                                 }
                             });
                         } else if (want || gate2 == null) {
@@ -2045,7 +2049,7 @@ public final class CandyLiveClient {
             this.reconnectExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda11
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyLiveClient.switchMicSource$lambda$44(this.f$0);
+                    CandyLiveClient.switchMicSource$lambda$44(CandyLiveClient.this);
                 }
             }, 400L, TimeUnit.MILLISECONDS);
         } catch (Exception e) {
@@ -2076,7 +2080,7 @@ public final class CandyLiveClient {
             this.reconnectExecutor.schedule(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda17
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyLiveClient.onMicFailure$lambda$45(this.f$0);
+                    CandyLiveClient.onMicFailure$lambda$45(CandyLiveClient.this);
                 }
             }, 1000L, TimeUnit.MILLISECONDS);
         } catch (Exception e) {
@@ -2334,7 +2338,7 @@ public final class CandyLiveClient {
                         this.toolExecutor.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda21
                             @Override // java.lang.Runnable
                             public final void run() {
-                                CandyLiveClient.handleServerMessage$lambda$60(this.f$0);
+                                CandyLiveClient.handleServerMessage$lambda$60(CandyLiveClient.this);
                             }
                         });
                     } catch (Exception e) {
@@ -2355,7 +2359,7 @@ public final class CandyLiveClient {
                 markReplyStart();
                 this.candyBuf.append(output);
                 if (!this.ghostTurn) {
-                    Sequence $this$firstOrNull$iv = SequencesKt.map(Regex.findAll$default(new Regex("<\\s*([A-Za-z_]{3,20})\\s*>"), this.candyBuf, 0, 2, null), new Function1() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda22
+                    Sequence $this$firstOrNull$iv = SequencesKt.map(KtCompat.findAll$default(new Regex("<\\s*([A-Za-z_]{3,20})\\s*>"), this.candyBuf, 0, 2, null), new Function1() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda22
                         @Override // kotlin.jvm.functions.Function1
                         public final Object invoke(Object obj) {
                             return CandyLiveClient.handleServerMessage$lambda$61((MatchResult) obj);
@@ -2420,7 +2424,7 @@ public final class CandyLiveClient {
                                 i = length2;
                             } else {
                                 Intrinsics.checkNotNull(mime);
-                                if (!StringsKt.contains$default(mime, "audio/pcm", z, 2, (Object) null) || this.ghostTurn) {
+                                if (!KtCompat.contains$default(mime, "audio/pcm", z, 2, (Object) null) || this.ghostTurn) {
                                     root = root2;
                                     output = output;
                                     parts = parts;
@@ -2584,7 +2588,7 @@ public final class CandyLiveClient {
         new Thread(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda23
             @Override // java.lang.Runnable
             public final void run() {
-                CandyLiveClient.handleServerMessage$lambda$60$lambda$59(this.f$0, spoken);
+                CandyLiveClient.handleServerMessage$lambda$60$lambda$59(this$0, spoken);
             }
         }).start();
     }
@@ -2596,7 +2600,7 @@ public final class CandyLiveClient {
         } catch (InterruptedException e) {
         }
         if (!this$0.unlockAnsweredByTool) {
-            sendText$default(this$0, "PHONE EVENT (automatic): the unlock attempt has finished and Android verified the result. Say exactly this one short sentence to the user, nothing else: \"" + $spoken + "\"", false, 2, null);
+            sendText$default(this$0, "PHONE EVENT (automatic): the unlock attempt has finished and Android verified the result. Say exactly this$0 one short sentence to the user, nothing else: \"" + $spoken + "\"", false, 2, null);
         }
     }
 
@@ -2620,14 +2624,14 @@ public final class CandyLiveClient {
         if (StringsKt.isBlank(t)) {
             return false;
         }
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"unlock", "अनलॉक"});
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"unlock", "अनलॉक"});
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it = $this$any$iv.iterator();
             while (true) {
                 if (it.hasNext()) {
                     Object element$iv = it.next();
                     String it2 = (String) element$iv;
-                    if (StringsKt.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
                         unlockWord = true;
                         break;
                     }
@@ -2639,14 +2643,14 @@ public final class CandyLiveClient {
         } else {
             unlockWord = false;
         }
-        Iterable $this$any$iv2 = CollectionsKt.listOf((Object[]) new String[]{"try", "dobara", "dubara", "phir se", "fir se", "again", "retry", "koshish", "कोशिश", "दोबारा", "फिर से", "ट्राई", "tum karo", "तुम करो", "dekho", "देखो", "kar do", "करो"});
+        Iterable $this$any$iv2 = CollectionsKt.listOf(new String[]{"try", "dobara", "dubara", "phir se", "fir se", "again", "retry", "koshish", "कोशिश", "दोबारा", "फिर से", "ट्राई", "tum karo", "तुम करो", "dekho", "देखो", "kar do", "करो"});
         if (!($this$any$iv2 instanceof Collection) || !((Collection) $this$any$iv2).isEmpty()) {
             Iterator it3 = $this$any$iv2.iterator();
             while (true) {
                 if (it3.hasNext()) {
                     Object element$iv2 = it3.next();
                     String it4 = (String) element$iv2;
-                    if (StringsKt.contains$default((CharSequence) t, (CharSequence) it4, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) t, (CharSequence) it4, false, 2, (Object) null)) {
                         retryWord = true;
                         break;
                     }
@@ -2674,15 +2678,15 @@ public final class CandyLiveClient {
         if (StringsKt.isBlank(normalized)) {
             return false;
         }
-        boolean mentionsCandy = StringsKt.contains$default((CharSequence) normalized, (CharSequence) "candy", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) normalized, (CharSequence) "kandi", false, 2, (Object) null);
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"unlock", "un lock", "unlock kar", "unlock karo", "unlock kar do", "kholo", "khol do", "अनलॉक", "खोलो", "खोल दो"});
+        boolean mentionsCandy = KtCompat.contains$default((CharSequence) normalized, (CharSequence) "candy", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) normalized, (CharSequence) "kandi", false, 2, (Object) null);
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"unlock", "un lock", "unlock kar", "unlock karo", "unlock kar do", "kholo", "khol do", "अनलॉक", "खोलो", "खोल दो"});
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it = $this$any$iv.iterator();
             while (true) {
                 if (it.hasNext()) {
                     Object element$iv = it.next();
                     String it2 = (String) element$iv;
-                    if (StringsKt.contains$default((CharSequence) normalized, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) normalized, (CharSequence) it2, false, 2, (Object) null)) {
                         unlockVerb = true;
                         break;
                     }
@@ -2694,14 +2698,14 @@ public final class CandyLiveClient {
         } else {
             unlockVerb = false;
         }
-        Iterable $this$any$iv2 = CollectionsKt.listOf((Object[]) new String[]{"phone", "mobile", "screen", "फोन", "मोबाइल", "स्क्रीन"});
+        Iterable $this$any$iv2 = CollectionsKt.listOf(new String[]{"phone", "mobile", "screen", "फोन", "मोबाइल", "स्क्रीन"});
         if (!($this$any$iv2 instanceof Collection) || !((Collection) $this$any$iv2).isEmpty()) {
             Iterator it3 = $this$any$iv2.iterator();
             while (true) {
                 if (it3.hasNext()) {
                     Object element$iv2 = it3.next();
                     String it4 = (String) element$iv2;
-                    if (StringsKt.contains$default((CharSequence) normalized, (CharSequence) it4, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) normalized, (CharSequence) it4, false, 2, (Object) null)) {
                         phoneMention = true;
                         break;
                     }
@@ -2714,7 +2718,7 @@ public final class CandyLiveClient {
             phoneMention = false;
         }
         if (unlockVerb) {
-            return mentionsCandy || phoneMention || StringsKt.contains$default((CharSequence) normalized, (CharSequence) "unlock karo", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) normalized, (CharSequence) "unlock kar do", false, 2, (Object) null);
+            return mentionsCandy || phoneMention || KtCompat.contains$default((CharSequence) normalized, (CharSequence) "unlock karo", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) normalized, (CharSequence) "unlock kar do", false, 2, (Object) null);
         }
         return false;
     }
@@ -2728,14 +2732,14 @@ public final class CandyLiveClient {
         Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
         String t = raw.toLowerCase(ROOT);
         Intrinsics.checkNotNullExpressionValue(t, "toLowerCase(...)");
-        Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"post", "feed post", "पोस्ट", "feed mein", "feed par", "photo upload", "video upload", "upload photo", "upload video"});
+        Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"post", "feed post", "पोस्ट", "feed mein", "feed par", "photo upload", "video upload", "upload photo", "upload video"});
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             Iterator it = $this$any$iv.iterator();
             while (true) {
                 if (it.hasNext()) {
                     Object element$iv = it.next();
                     String it2 = (String) element$iv;
-                    if (StringsKt.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
                         asksPost = true;
                         break;
                     }
@@ -2747,14 +2751,14 @@ public final class CandyLiveClient {
         } else {
             asksPost = false;
         }
-        Iterable $this$any$iv2 = CollectionsKt.listOf((Object[]) new String[]{"reel", "रील", "reels", "short video"});
+        Iterable $this$any$iv2 = CollectionsKt.listOf(new String[]{"reel", "रील", "reels", "short video"});
         if (!($this$any$iv2 instanceof Collection) || !((Collection) $this$any$iv2).isEmpty()) {
             Iterator it3 = $this$any$iv2.iterator();
             while (true) {
                 if (it3.hasNext()) {
                     Object element$iv2 = it3.next();
                     String it4 = (String) element$iv2;
-                    if (StringsKt.contains$default((CharSequence) t, (CharSequence) it4, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) t, (CharSequence) it4, false, 2, (Object) null)) {
                         asksReel = true;
                         break;
                     }
@@ -2766,14 +2770,14 @@ public final class CandyLiveClient {
         } else {
             asksReel = false;
         }
-        Iterable $this$any$iv3 = CollectionsKt.listOf((Object[]) new String[]{"not story", "no story", "story mat", "story nahi", "story nahin", "स्टोरी मत", "स्टोरी नहीं", "story ke bajay", "instead of story"});
+        Iterable $this$any$iv3 = CollectionsKt.listOf(new String[]{"not story", "no story", "story mat", "story nahi", "story nahin", "स्टोरी मत", "स्टोरी नहीं", "story ke bajay", "instead of story"});
         if (!($this$any$iv3 instanceof Collection) || !((Collection) $this$any$iv3).isEmpty()) {
             Iterator it5 = $this$any$iv3.iterator();
             while (true) {
                 if (it5.hasNext()) {
                     Object element$iv3 = it5.next();
                     String it6 = (String) element$iv3;
-                    if (StringsKt.contains$default((CharSequence) t, (CharSequence) it6, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) t, (CharSequence) it6, false, 2, (Object) null)) {
                         explicitlyRejectsStory = true;
                         break;
                     }
@@ -2785,14 +2789,14 @@ public final class CandyLiveClient {
         } else {
             explicitlyRejectsStory = false;
         }
-        Iterable $this$any$iv4 = CollectionsKt.listOf((Object[]) new String[]{"story", "stories", "स्टोरी", "कहानी"});
+        Iterable $this$any$iv4 = CollectionsKt.listOf(new String[]{"story", "stories", "स्टोरी", "कहानी"});
         if (!($this$any$iv4 instanceof Collection) || !((Collection) $this$any$iv4).isEmpty()) {
             Iterator it7 = $this$any$iv4.iterator();
             while (true) {
                 if (it7.hasNext()) {
                     Object element$iv4 = it7.next();
                     String it8 = (String) element$iv4;
-                    if (StringsKt.contains$default((CharSequence) t, (CharSequence) it8, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) t, (CharSequence) it8, false, 2, (Object) null)) {
                         z = true;
                         break;
                     }
@@ -2834,11 +2838,11 @@ public final class CandyLiveClient {
         String lowerCase = spoken.toLowerCase(ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
         String t = StringsKt.trim((CharSequence) new Regex("\\s+").replace(new Regex("[^\\p{L}\\p{N}\\p{M} ]").replace(lowerCase, " "), " ")).toString();
-        int nWords = StringsKt.split$default((CharSequence) t, new String[]{" "}, false, 0, 6, (Object) null).size();
+        int nWords = KtCompat.split$default((CharSequence) t, new String[]{" "}, false, 0, 6, (Object) null).size();
         if (!(t.length() == 0) && nWords <= 9) {
             boolean z3 = nWords <= 7;
-            if (StringsKt.contains$default((CharSequence) t, (CharSequence) "screen", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) t, (CharSequence) "स्क्रीन", false, 2, (Object) null)) {
-                Iterable $this$any$iv = CollectionsKt.listOf((Object[]) new String[]{"dekh", "dikh", "kya", "padh", "read", "bata", "batao", "look", "check", "describe", "देख", "दिख", "क्या", "पढ", "बता"});
+            if (KtCompat.contains$default((CharSequence) t, (CharSequence) "screen", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) t, (CharSequence) "स्क्रीन", false, 2, (Object) null)) {
+                Iterable $this$any$iv = CollectionsKt.listOf(new String[]{"dekh", "dikh", "kya", "padh", "read", "bata", "batao", "look", "check", "describe", "देख", "दिख", "क्या", "पढ", "बता"});
                 if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
                     Iterator it = $this$any$iv.iterator();
                     while (true) {
@@ -2848,7 +2852,7 @@ public final class CandyLiveClient {
                         }
                         Object element$iv = it.next();
                         String it2 = (String) element$iv;
-                        if (StringsKt.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) t, (CharSequence) it2, false, 2, (Object) null)) {
                             z = true;
                             break;
                         }
@@ -2864,12 +2868,12 @@ public final class CandyLiveClient {
             } else {
                 asksScreen = false;
             }
-            Set filler = SetsKt.setOf((Object[]) new String[]{"candy", "kandi", "please", "plz", "zara", "jara", "ek", "baar", "ab", "bhai", "yaar", "mujhe", AssistantState.OWNER_APP, "ko", "ka", "ki", "ke", "me", "mein", "par", "pe", "पर", "को", "ज़रा", "जरा", "अब", "भाई", "प्लीज"});
+            Set filler = SetsKt.setOf(new String[]{"candy", "kandi", "please", "plz", "zara", "jara", "ek", "baar", "ab", "bhai", "yaar", "mujhe", AssistantState.OWNER_APP, "ko", "ka", "ki", "ke", "me", "mein", "par", "pe", "पर", "को", "ज़रा", "जरा", "अब", "भाई", "प्लीज"});
             Map appMap = MapsKt.mapOf(TuplesKt.to("यूट्यूब", "YouTube"), TuplesKt.to("व्हाट्सएप", "WhatsApp"), TuplesKt.to("व्हाट्सऐप", "WhatsApp"), TuplesKt.to("इंस्टाग्राम", "Instagram"), TuplesKt.to("क्रोम", "Chrome"), TuplesKt.to("सेटिंग्स", "Settings"), TuplesKt.to("सेटिंग", "Settings"), TuplesKt.to("गैलरी", "Gallery"), TuplesKt.to("फेसबुक", "Facebook"));
             String name = null;
             JSONObject args = new JSONObject();
-            List openVerbs = CollectionsKt.listOf((Object[]) new String[]{"khol do", "khol de", "kholo", "khol", "kholna", "kholiye", "chalu karo", "chalu kar do", "chalao", "open karo", "open kar do", "open kar", "खोल दो", "खोल दे", "खोलो", "खोल"});
-            if (!StringsKt.startsWith$default(t, "open ", false, 2, (Object) null)) {
+            List openVerbs = CollectionsKt.listOf(new String[]{"khol do", "khol de", "kholo", "khol", "kholna", "kholiye", "chalu karo", "chalu kar do", "chalao", "open karo", "open kar do", "open kar", "खोल दो", "खोल दे", "खोलो", "खोल"});
+            if (!KtCompat.startsWith$default(t, "open ", false, 2, (Object) null)) {
                 Iterator it3 = openVerbs.iterator();
                 while (true) {
                     if (!it3.hasNext()) {
@@ -2879,7 +2883,7 @@ public final class CandyLiveClient {
                     String v = (String) it3.next();
                     Iterator it4 = it3;
                     int nWords2 = nWords;
-                    if (StringsKt.endsWith$default(t, " " + v, false, 2, (Object) null)) {
+                    if (KtCompat.endsWith$default(t, " " + v, false, 2, (Object) null)) {
                         String appName2 = localCommandFallback$clean(filler, StringsKt.removeSuffix(t, (CharSequence) (" " + v)));
                         appName = appName2;
                         break;
@@ -2897,7 +2901,7 @@ public final class CandyLiveClient {
                     if (screenOnly) {
                         str2 = "look_at_screen";
                     } else {
-                        Iterable $this$any$iv2 = CollectionsKt.listOf((Object[]) new String[]{"image", "photo", "pic", "video", "icon", "avatar", "tasveer", "reel", "dp", "फोटो", "इमेज", "वीडियो", "आइकन", "तस्वीर"});
+                        Iterable $this$any$iv2 = CollectionsKt.listOf(new String[]{"image", "photo", "pic", "video", "icon", "avatar", "tasveer", "reel", "dp", "फोटो", "इमेज", "वीडियो", "आइकन", "तस्वीर"});
                         int $i$f$any = 0;
                         if (!($this$any$iv2 instanceof Collection) || !((Collection) $this$any$iv2).isEmpty()) {
                             Iterator it5 = $this$any$iv2.iterator();
@@ -2912,7 +2916,7 @@ public final class CandyLiveClient {
                                 int $i$f$any2 = $i$f$any;
                                 Iterator it7 = it5;
                                 boolean asksScreen2 = asksScreen;
-                                if (StringsKt.contains$default((CharSequence) t, (CharSequence) it6, false, 2, (Object) null)) {
+                                if (KtCompat.contains$default((CharSequence) t, (CharSequence) it6, false, 2, (Object) null)) {
                                     z2 = true;
                                     break;
                                 }
@@ -2932,7 +2936,7 @@ public final class CandyLiveClient {
                         return;
                     }
                     String str3 = appName;
-                    if (!(str3 == null || StringsKt.isBlank(str3)) && StringsKt.split$default((CharSequence) appName, new String[]{" "}, false, 0, 6, (Object) null).size() <= 3) {
+                    if (!(str3 == null || StringsKt.isBlank(str3)) && KtCompat.split$default((CharSequence) appName, new String[]{" "}, false, 0, 6, (Object) null).size() <= 3) {
                         name = "open_app";
                         JSONObject jSONObject = new JSONObject();
                         String str4 = (String) appMap.get(appName);
@@ -2940,18 +2944,18 @@ public final class CandyLiveClient {
                             str4 = appName;
                         }
                         args = jSONObject.put("app_name", str4);
-                    } else if (StringsKt.contains$default((CharSequence) t, (CharSequence) "scroll", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) t, (CharSequence) "स्क्रॉल", false, 2, (Object) null)) {
+                    } else if (KtCompat.contains$default((CharSequence) t, (CharSequence) "scroll", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) t, (CharSequence) "स्क्रॉल", false, 2, (Object) null)) {
                         name = "scroll_screen";
                         boolean up = new Regex("(^| )(up|upar|oopar|ऊपर)( |$)").containsMatchIn(t);
                         args = new JSONObject().put("direction", up ? "up" : "down");
                     } else {
-                        MatchResult m1 = Regex.find$default(new Regex("^(.+?) (par|pe|पर) (click|tap|touch|dabao|क्लिक|टैप|दबाओ)"), t, 0, 2, null);
-                        MatchResult m2 = Regex.find$default(new Regex("^(click|tap|क्लिक|टैप) (.+)$"), t, 0, 2, null);
+                        MatchResult m1 = KtCompat.find$default(new Regex("^(.+?) (par|pe|पर) (click|tap|touch|dabao|क्लिक|टैप|दबाओ)"), t, 0, 2, null);
+                        MatchResult m2 = KtCompat.find$default(new Regex("^(click|tap|क्लिक|टैप) (.+)$"), t, 0, 2, null);
                         if (m1 == null || (groupValues2 = m1.getGroupValues()) == null || (str = groupValues2.get(1)) == null) {
                             str = (m2 == null || (groupValues = m2.getGroupValues()) == null) ? "" : groupValues.get(2);
                         }
                         String target = localCommandFallback$clean(filler, str);
-                        if (!StringsKt.isBlank(target) && StringsKt.split$default((CharSequence) target, new String[]{" "}, false, 0, 6, (Object) null).size() <= 4) {
+                        if (!StringsKt.isBlank(target) && KtCompat.split$default((CharSequence) target, new String[]{" "}, false, 0, 6, (Object) null).size() <= 4) {
                             name = "click_on_screen";
                             args = new JSONObject().put("text", target);
                         }
@@ -2977,7 +2981,7 @@ public final class CandyLiveClient {
     }
 
     private static final String localCommandFallback$clean(Set<String> set, String x) {
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) StringsKt.trim((CharSequence) x).toString(), new String[]{" "}, false, 0, 6, (Object) null);
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) StringsKt.trim((CharSequence) x).toString(), new String[]{" "}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             String it = (String) element$iv$iv;
@@ -2992,7 +2996,7 @@ public final class CandyLiveClient {
         while (!w.isEmpty() && set.contains(CollectionsKt.last(w))) {
             w.remove(w.size() - 1);
         }
-        return CollectionsKt.joinToString$default(w, " ", null, null, 0, null, null, 62, null);
+        return KtCompat.joinToString$default(w, " ", null, null, 0, null, null, 62, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -3000,7 +3004,7 @@ public final class CandyLiveClient {
         ActionResult result;
         ActionResult actionResult;
         if (!SILENT_TOOLS.contains($call)) {
-            this$0.listener.onStatus("Doing: " + StringsKt.replace$default($call, '_', ' ', false, 4, (Object) null) + "…", true);
+            this$0.listener.onStatus("Doing: " + KtCompat.replace$default($call, '_', ' ', false, 4, (Object) null) + "…", true);
         }
         try {
             result = new ActionExecutor($ctx).execute($call, $callArgs);
@@ -3019,7 +3023,7 @@ public final class CandyLiveClient {
         }
         Log.d(TAG, "local " + ran + " -> " + result.getOk() + ": " + result.getMessage());
         if (!result.getOk()) {
-            this$0.listener.onStatus(StringsKt.replace$default(ran, '_', ' ', false, 4, (Object) null) + " nahi hua: " + StringsKt.take(result.getMessage(), 90), true);
+            this$0.listener.onStatus(KtCompat.replace$default(ran, '_', ' ', false, 4, (Object) null) + " nahi hua: " + StringsKt.take(result.getMessage(), 90), true);
         }
         try {
             if (Intrinsics.areEqual(ran, "read_screen") && result.getOk()) {
@@ -3027,7 +3031,7 @@ public final class CandyLiveClient {
             } else if (Intrinsics.areEqual(ran, "look_at_screen") && result.getOk()) {
                 sendText$default(this$0, "PHONE EVENT (automatic): user ne screen dekhne ko kaha tha, tumne tool call nahi kiya tha, isliye maine abhi screen dekh li. " + result.getMessage() + " Ab user ko bas screen ke baare me chhota jawab do.", false, 2, null);
             } else if (!result.getOk()) {
-                sendText$default(this$0, "PHONE EVENT (automatic): '" + StringsKt.replace$default(ran, '_', ' ', false, 4, (Object) null) + "' NAHI hua: " + StringsKt.take(result.getMessage(), OUT_ENHANCER_MB) + " User ko ek chhote vakya me sach batao ki ye nahi hua aur kya karna hai. Jhooth mat bolo ki ho gaya.", false, 2, null);
+                sendText$default(this$0, "PHONE EVENT (automatic): '" + KtCompat.replace$default(ran, '_', ' ', false, 4, (Object) null) + "' NAHI hua: " + StringsKt.take(result.getMessage(), OUT_ENHANCER_MB) + " User ko ek chhote vakya me sach batao ki ye nahi hua aur kya karna hai. Jhooth mat bolo ki ho gaya.", false, 2, null);
             }
         } catch (Throwable th) {
         }
@@ -3057,7 +3061,7 @@ public final class CandyLiveClient {
                 batch.add(new ToolScheduler.Call(callId, callName, toolKey(callName, callArgs), new Function0() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda4
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return CandyLiveClient.handleToolCall$lambda$77(this.f$0, callName, callArgs, ghostCall);
+                        return CandyLiveClient.handleToolCall$lambda$77(CandyLiveClient.this, callName, callArgs, ghostCall);
                     }
                 }));
             }
@@ -3069,9 +3073,13 @@ public final class CandyLiveClient {
         try {
             this.toolCoordinator.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda5
                 @Override // java.lang.Runnable
-                public final void run() throws JSONException {
-                    CandyLiveClient.handleToolCall$lambda$83(this.f$0, batch, ghostCall, generation);
+                public final void run() {
+                try {
+                    CandyLiveClient.handleToolCall$lambda$83(CandyLiveClient.this, batch, ghostCall, generation);
+                                } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
                 }
+            }
             });
         } catch (Exception e) {
         }
@@ -3137,7 +3145,7 @@ public final class CandyLiveClient {
     private final ToolScheduler.Result runOneTool(String callName, JSONObject callArgs, boolean ghostCall) {
         ActionResult actionResult;
         if (!SILENT_TOOLS.contains(callName)) {
-            this.listener.onStatus("Doing: " + StringsKt.replace$default(callName, '_', ' ', false, 4, (Object) null) + "…", true);
+            this.listener.onStatus("Doing: " + KtCompat.replace$default(callName, '_', ' ', false, 4, (Object) null) + "…", true);
         }
         try {
             if (ghostCall) {
@@ -3159,7 +3167,7 @@ public final class CandyLiveClient {
         ActionResult result = actionResult;
         Log.d(TAG, "tool " + callName + " -> " + result.getOk() + ": " + result.getMessage());
         if (!result.getOk()) {
-            this.listener.onStatus(StringsKt.replace$default(callName, '_', ' ', false, 4, (Object) null) + " nahi hua: " + StringsKt.take(result.getMessage(), 90), true);
+            this.listener.onStatus(KtCompat.replace$default(callName, '_', ' ', false, 4, (Object) null) + " nahi hua: " + StringsKt.take(result.getMessage(), 90), true);
         }
         return new ToolScheduler.Result(result.getOk(), result.getMessage());
     }
@@ -3167,7 +3175,7 @@ public final class CandyLiveClient {
     private final String toolKey(String name, final JSONObject a) {
         Iterator<String> itKeys = a.keys();
         Intrinsics.checkNotNullExpressionValue(itKeys, "keys(...)");
-        return name + "|" + CollectionsKt.joinToString$default(CollectionsKt.sorted(SequencesKt.toList(SequencesKt.asSequence(itKeys))), ";", null, null, 0, null, new Function1() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda13
+        return name + "|" + KtCompat.joinToString$default(CollectionsKt.sorted(SequencesKt.toList(SequencesKt.asSequence(itKeys))), ";", null, null, 0, null, new Function1() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda13
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return CandyLiveClient.toolKey$lambda$84(a, (String) obj);
@@ -3300,7 +3308,7 @@ public final class CandyLiveClient {
             this.kickHandler.post(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda6
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f$0.flushNews();
+                    CandyLiveClient.this.flushNews();
                 }
             });
             return true;
@@ -3474,7 +3482,7 @@ public final class CandyLiveClient {
             this.playbackExecutor.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda19
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyLiveClient.playPcm$lambda$94(this.f$0, generationAtQueue, pcm);
+                    CandyLiveClient.playPcm$lambda$94(CandyLiveClient.this, generationAtQueue, pcm);
                 }
             });
         } catch (Exception e) {
@@ -3577,7 +3585,7 @@ public final class CandyLiveClient {
         this.kickHandler.postDelayed(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda10
             @Override // java.lang.Runnable
             public final void run() {
-                CandyLiveClient.kickPlaybackLater$lambda$96(this.f$0, gen);
+                CandyLiveClient.kickPlaybackLater$lambda$96(CandyLiveClient.this, gen);
             }
         }, delayMs);
     }
@@ -3588,7 +3596,7 @@ public final class CandyLiveClient {
             this$0.playbackExecutor.execute(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CandyLiveClient.kickPlaybackLater$lambda$96$lambda$95(this.f$0, $gen);
+                    CandyLiveClient.kickPlaybackLater$lambda$96$lambda$95(this$0, $gen);
                 }
             });
         } catch (Exception e) {
@@ -3691,14 +3699,14 @@ public final class CandyLiveClient {
         }
         OfflineCandy o = this.offline;
         if (o != null) {
-            if (StringsKt.startsWith$default(text, "PHONE EVENT", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(text, "PHONE EVENT", false, 2, (Object) null)) {
                 o.handleEvent(text);
                 return true;
             }
             o.handleTyped(text);
             return true;
         }
-        if (!StringsKt.startsWith$default(text, "PHONE EVENT", false, 2, (Object) null) && ownerVerified) {
+        if (!KtCompat.startsWith$default(text, "PHONE EVENT", false, 2, (Object) null) && ownerVerified) {
             VoiceLock.INSTANCE.markTyped();
         }
         WebSocket ws = this.socket;
@@ -3827,7 +3835,7 @@ public final class CandyLiveClient {
         this.idleTask = this.reconnectExecutor.scheduleWithFixedDelay(new Runnable() { // from class: com.candy.assistant.CandyLiveClient$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.idleTick();
+                CandyLiveClient.this.idleTick();
             }
         }, 15L, 15L, TimeUnit.SECONDS);
     }

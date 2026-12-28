@@ -44,7 +44,7 @@ public final class BrainScheduler {
     private static final long MISSED_WINDOW_MS = 21600000;
     public static final String PROMPT = "\n\nREMINDERS: 'yaad dilana / reminder laga do' -> reminder_add(text, at 'HH:mm' ya 'YYYY-MM-DD HH:mm', ya in_minutes; repeat none/daily/weekdays/weekly/monthly). Time ka andaaza get_current_time se lagao. 'mere reminders' -> reminder_list, 'reminder hata do' -> reminder_cancel. 'kal 7 baje ye kaam kar dena' (sach me action, sirf yaad nahi) -> schedule_action(tool + args_json ya macro). Message bhejna/delete schedule nahi hota.";
     public static final BrainScheduler INSTANCE = new BrainScheduler();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("scheduler", SetsKt.setOf((Object[]) new String[]{"reminder_add", "reminder_list", "reminder_cancel", "schedule_action"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("scheduler", SetsKt.setOf(new String[]{"reminder_add", "reminder_list", "reminder_cancel", "schedule_action"})));
     private static final Object lock = new Object();
 
     private BrainScheduler() {
@@ -57,7 +57,7 @@ public final class BrainScheduler {
     public final String normRepeat(String s) {
         String r = StringsKt.trim((CharSequence) (s == null ? "" : s)).toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(r, "toLowerCase(...)");
-        return SetsKt.setOf((Object[]) new String[]{"daily", "weekdays", "weekly", "monthly"}).contains(r) ? r : "none";
+        return SetsKt.setOf(new String[]{"daily", "weekdays", "weekly", "monthly"}).contains(r) ? r : "none";
     }
 
     private final String fmt(long at) {
@@ -75,7 +75,7 @@ public final class BrainScheduler {
         if (t.length() == 0) {
             return null;
         }
-        MatchResult hm = Regex.find$default(new Regex("^(\\d{1,2}):(\\d{2})$"), t, 0, 2, null);
+        MatchResult hm = KtCompat.find$default(new Regex("^(\\d{1,2}):(\\d{2})$"), t, 0, 2, null);
         if (hm != null) {
             int h = Integer.parseInt(hm.getGroupValues().get(1));
             int m = Integer.parseInt(hm.getGroupValues().get(2));
@@ -92,7 +92,7 @@ public final class BrainScheduler {
             }
             return Long.valueOf(cal.getTimeInMillis());
         }
-        MatchResult full = Regex.find$default(new Regex("^(\\d{4})-(\\d{1,2})-(\\d{1,2})[ T](\\d{1,2}):(\\d{2})$"), t, 0, 2, null);
+        MatchResult full = KtCompat.find$default(new Regex("^(\\d{4})-(\\d{1,2})-(\\d{1,2})[ T](\\d{1,2}):(\\d{2})$"), t, 0, 2, null);
         if (full == null) {
             return null;
         }
@@ -307,7 +307,7 @@ public final class BrainScheduler {
                 if (o != null) {
                     String strOptString = o.optString("text");
                     Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
-                    if (StringsKt.startsWith$default(strOptString, prefix, false, 2, (Object) null)) {
+                    if (KtCompat.startsWith$default(strOptString, prefix, false, 2, (Object) null)) {
                         ids.add(Integer.valueOf(o.optInt("id")));
                     }
                 }
@@ -430,7 +430,7 @@ public final class BrainScheduler {
                             return;
                         }
                         Intrinsics.checkNotNull(text);
-                        if (StringsKt.startsWith$default(text, CandyNudges.PREFIX, false, 2, (Object) null)) {
+                        if (KtCompat.startsWith$default(text, CandyNudges.PREFIX, false, 2, (Object) null)) {
                             BrainCore.announce$default(BrainCore.INSTANCE, app, StringsKt.removePrefix(text, (CharSequence) CandyNudges.PREFIX), "Candy", null, 8, null);
                             return;
                         } else {
@@ -580,11 +580,11 @@ public final class BrainScheduler {
     public final JSONArray declarations() throws JSONException {
         JSONObject when1 = new JSONObject().put("at", BrainCore.INSTANCE.str("'HH:mm' or 'YYYY-MM-DD HH:mm', local time")).put("in_minutes", BrainCore.INSTANCE.m46int("Minutes from now (instead of at)")).put("repeat", BrainCore.INSTANCE.strEnum("Repeat", "none", "daily", "weekdays", "weekly", "monthly"));
         JSONObject remProps = new JSONObject().put("text", BrainCore.INSTANCE.str("What to remind, short"));
-        for (String k : CollectionsKt.listOf((Object[]) new String[]{"at", "in_minutes", "repeat"})) {
+        for (String k : CollectionsKt.listOf(new String[]{"at", "in_minutes", "repeat"})) {
             remProps.put(k, when1.get(k));
         }
         JSONObject actProps = new JSONObject().put("tool", BrainCore.INSTANCE.str("Candy tool name to run (or use macro)")).put("args_json", BrainCore.INSTANCE.str("Tool arguments as JSON text")).put("macro", BrainCore.INSTANCE.str("Saved macro name (instead of tool)"));
-        for (String k2 : CollectionsKt.listOf((Object[]) new String[]{"at", "in_minutes", "repeat"})) {
+        for (String k2 : CollectionsKt.listOf(new String[]{"at", "in_minutes", "repeat"})) {
             actProps.put(k2, when1.get(k2));
         }
         return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("reminder_add", "Set a reminder that Candy speaks out loud at a time; one-off or repeating.", remProps, CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "reminder_list", "List pending reminders and scheduled actions.", null, null, 12, null), BrainCore.INSTANCE.decl("reminder_cancel", "Cancel a reminder/scheduled action by id or by part of its text.", new JSONObject().put("id_or_text", BrainCore.INSTANCE.str("Id number or words from the text")), CollectionsKt.listOf("id_or_text")), BrainCore.decl$default(BrainCore.INSTANCE, "schedule_action", "Schedule a real Candy tool or macro to run later (not just a nudge). No messaging/delete tools.", actProps, null, 8, null));
@@ -693,7 +693,7 @@ public final class BrainScheduler {
                 if (o != null) {
                     String hay = (o.optString("text") + " " + o.optString("tool") + " " + o.optString("macro")).toLowerCase(Locale.ROOT);
                     Intrinsics.checkNotNullExpressionValue(hay, "toLowerCase(...)");
-                    if ((asId != null && o.optInt("id") == asId.intValue()) || (asId == null && StringsKt.contains$default((CharSequence) hay, (CharSequence) k, false, 2, (Object) null))) {
+                    if ((asId != null && o.optInt("id") == asId.intValue()) || (asId == null && KtCompat.contains$default((CharSequence) hay, (CharSequence) k, false, 2, (Object) null))) {
                         ids.add(Integer.valueOf(o.optInt("id")));
                     }
                 }
@@ -741,7 +741,7 @@ public final class BrainScheduler {
             if (!StringsKt.isBlank(macro)) {
                 return addItem(c, "macro", "macro " + macro, "", new JSONObject(), macro, at, repeat);
             }
-            if (StringsKt.startsWith$default(tool, "schedule_", false, 2, (Object) null) || StringsKt.startsWith$default(tool, "reminder_", false, 2, (Object) null) || StringsKt.startsWith$default(tool, "macro_", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(tool, "schedule_", false, 2, (Object) null) || KtCompat.startsWith$default(tool, "reminder_", false, 2, (Object) null) || KtCompat.startsWith$default(tool, "macro_", false, 2, (Object) null)) {
                 return BrainCore.INSTANCE.fail("Ye tool schedule nahi ho sakta.");
             }
             if (BrainMacros.INSTANCE.isSensitiveTool(tool)) {

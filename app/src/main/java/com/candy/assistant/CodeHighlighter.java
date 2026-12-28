@@ -61,13 +61,13 @@ public final class CodeHighlighter {
             case 3401:
                 if (!ext.equals("js")) {
                 }
-                for (MatchResult m : Regex.findAll$default(js, text, 0, 2, null)) {
+                for (MatchResult m : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(js, text, 0, 2, null))) {
                     paint(e, m, new int[]{0, cComment, cString, cKeyword, cNumber});
                 }
                 break;
             case 98819:
                 if (ext.equals("css")) {
-                    for (MatchResult m2 : Regex.findAll$default(css, text, 0, 2, null)) {
+                    for (MatchResult m2 : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(css, text, 0, 2, null))) {
                         paint(e, m2, new int[]{0, cComment, cString, cNumber, cKeyword, cProp});
                     }
                     break;
@@ -76,7 +76,7 @@ public final class CodeHighlighter {
             case 103649:
                 if (!ext.equals("htm")) {
                 }
-                for (MatchResult m3 : Regex.findAll$default(html, text, 0, 2, null)) {
+                for (MatchResult m3 : kotlin.sequences.SequencesKt.asIterable(KtCompat.findAll$default(html, text, 0, 2, null))) {
                     paint(e, m3, new int[]{0, cComment, cString, cTag, cProp});
                 }
                 break;

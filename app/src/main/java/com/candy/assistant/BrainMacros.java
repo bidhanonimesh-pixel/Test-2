@@ -36,12 +36,12 @@ public final class BrainMacros {
     private static volatile String recName;
     private static volatile String runningName;
     public static final BrainMacros INSTANCE = new BrainMacros();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("macros", SetsKt.setOf((Object[]) new String[]{"macro_record_start", "macro_record_stop", "macro_record_status", "macro_list", "macro_show", "macro_run", "macro_delete", "macro_rename", "macro_duplicate", "macro_edit_step", "macro_schedule", "macro_export", "macro_import"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("macros", SetsKt.setOf(new String[]{"macro_record_start", "macro_record_stop", "macro_record_status", "macro_list", "macro_show", "macro_run", "macro_delete", "macro_rename", "macro_duplicate", "macro_edit_step", "macro_schedule", "macro_export", "macro_import"})));
     private static final Object lock = new Object();
     private static JSONArray recSteps = new JSONArray();
-    private static final List<String> IGNORE_PREFIXES = CollectionsKt.listOf((Object[]) new String[]{"macro_", "reminder_", "schedule_", "agent_", "hermes_", "skill_", "plugin_", "confirm_action", "end_session", "get_current_time", "look_at_screen", "describe_screen", "read_screen"});
-    private static final List<String> UI_PREFIXES = CollectionsKt.listOf((Object[]) new String[]{"open_", "tap_", "click_", "type_", "scroll", "press_", "whatsapp_", "play_", "search_", "browse_", "toggle_", "swipe", "long_press", "drag", "instagram_", "facebook_", "maps", "navigate", "send_", "fill_", "create_", "unlock", "lock", "wake", "chrome_"});
-    private static final Set<String> SENSITIVE_EXACT = SetsKt.setOf((Object[]) new String[]{"make_phone_call", "compose_sms", "send_whatsapp_message", "whatsapp_send_media", "whatsapp_status_text", "whatsapp_status_media", "instagram_story", "facebook_story", "telegram_send", "facebook_post", "instagram_post", "youtube_upload", "reply_to_message", "send_media_to_contact", "send_emergency_location", "send_live_location", "send_location_message", "email_send", "email_reply", "trash_file", "delete_document", "unlock_phone", "emergency_dial", "build_app", "build_project_zip", "play_store", "fill_form"});
+    private static final List<String> IGNORE_PREFIXES = CollectionsKt.listOf(new String[]{"macro_", "reminder_", "schedule_", "agent_", "hermes_", "skill_", "plugin_", "confirm_action", "end_session", "get_current_time", "look_at_screen", "describe_screen", "read_screen"});
+    private static final List<String> UI_PREFIXES = CollectionsKt.listOf(new String[]{"open_", "tap_", "click_", "type_", "scroll", "press_", "whatsapp_", "play_", "search_", "browse_", "toggle_", "swipe", "long_press", "drag", "instagram_", "facebook_", "maps", "navigate", "send_", "fill_", "create_", "unlock", "lock", "wake", "chrome_"});
+    private static final Set<String> SENSITIVE_EXACT = SetsKt.setOf(new String[]{"make_phone_call", "compose_sms", "send_whatsapp_message", "whatsapp_send_media", "whatsapp_status_text", "whatsapp_status_media", "instagram_story", "facebook_story", "telegram_send", "facebook_post", "instagram_post", "youtube_upload", "reply_to_message", "send_media_to_contact", "send_emergency_location", "send_live_location", "send_location_message", "email_send", "email_reply", "trash_file", "delete_document", "unlock_phone", "emergency_dial", "build_app", "build_project_zip", "play_store", "fill_form"});
 
     private BrainMacros() {
     }
@@ -54,7 +54,7 @@ public final class BrainMacros {
         Intrinsics.checkNotNullParameter(tool, "tool");
         String t = tool.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(t, "toLowerCase(...)");
-        return SENSITIVE_EXACT.contains(t) || StringsKt.contains$default((CharSequence) t, (CharSequence) "send", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) t, (CharSequence) "delete", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) t, (CharSequence) "trash", false, 2, (Object) null) || StringsKt.endsWith$default(t, "_post", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) t, (CharSequence) "upload", false, 2, (Object) null);
+        return SENSITIVE_EXACT.contains(t) || KtCompat.contains$default((CharSequence) t, (CharSequence) "send", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) t, (CharSequence) "delete", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) t, (CharSequence) "trash", false, 2, (Object) null) || KtCompat.endsWith$default(t, "_post", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) t, (CharSequence) "upload", false, 2, (Object) null);
     }
 
     private final String norm(String s) {
@@ -107,7 +107,7 @@ public final class BrainMacros {
         if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
             for (Object element$iv : $this$any$iv) {
                 String it = (String) element$iv;
-                if (StringsKt.startsWith$default(tool, it, false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(tool, it, false, 2, (Object) null)) {
                     z = true;
                     break;
                 }
@@ -128,7 +128,7 @@ public final class BrainMacros {
                 if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
                     for (Object element$iv : $this$any$iv) {
                         String it = (String) element$iv;
-                        if (StringsKt.startsWith$default(name, it, false, 2, (Object) null)) {
+                        if (KtCompat.startsWith$default(name, it, false, 2, (Object) null)) {
                             z = true;
                             break;
                         }
@@ -289,7 +289,7 @@ public final class BrainMacros {
                         if (skipped.isEmpty()) {
                             str = "";
                         } else {
-                            str = " Ye sensitive step(s) background me skip kiye (messaging/delete): " + CollectionsKt.joinToString$default(skipped, null, null, null, 0, null, null, 63, null) + ".";
+                            str = " Ye sensitive step(s) background me skip kiye (messaging/delete): " + KtCompat.joinToString$default(skipped, null, null, null, 0, null, null, 63, null) + ".";
                         }
                         String extra = str;
                         synchronized (lock) {
@@ -341,7 +341,7 @@ public final class BrainMacros {
 
     public final JSONArray declarations() throws JSONException {
         JSONObject nameP = new JSONObject().put("name", BrainCore.INSTANCE.str("Macro name"));
-        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("macro_record_start", "Start recording a macro: every tool Candy then runs successfully becomes a step.", nameP, CollectionsKt.listOf("name")), BrainCore.decl$default(BrainCore.INSTANCE, "macro_record_stop", "Stop recording and save the macro.", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "macro_record_status", "Tell whether a macro is being recorded and how many steps so far.", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "macro_list", "List saved macros.", null, null, 12, null), BrainCore.INSTANCE.decl("macro_show", "Show the numbered steps of a macro.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_run", "Run a saved macro by name.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_delete", "Delete a macro.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_rename", "Rename a macro.", new JSONObject().put("name", BrainCore.INSTANCE.str("Current name")).put("new_name", BrainCore.INSTANCE.str("New name")), CollectionsKt.listOf((Object[]) new String[]{"name", "new_name"})), BrainCore.INSTANCE.decl("macro_duplicate", "Copy a macro under a new name.", new JSONObject().put("name", BrainCore.INSTANCE.str("Existing macro")).put("new_name", BrainCore.INSTANCE.str("Name of the copy")), CollectionsKt.listOf((Object[]) new String[]{"name", "new_name"})), BrainCore.INSTANCE.decl("macro_edit_step", "Edit one step (1-based) of a macro: remove, replace, insert_before, insert_after or set_wait.", new JSONObject().put("name", BrainCore.INSTANCE.str("Macro name")).put("step", BrainCore.INSTANCE.m46int("Step number, 1-based")).put("action", BrainCore.INSTANCE.strEnum("What to do", "remove", "replace", "insert_before", "insert_after", "set_wait")).put("tool", BrainCore.INSTANCE.str("Tool name for replace/insert")).put("args_json", BrainCore.INSTANCE.str("Tool arguments as JSON text")).put("wait_ms", BrainCore.INSTANCE.m46int("Wait after the step, ms (set_wait)")), CollectionsKt.listOf((Object[]) new String[]{"name", "step", "action"})), BrainCore.INSTANCE.decl("macro_schedule", "Run a macro at a time, once or repeating.", new JSONObject().put("name", BrainCore.INSTANCE.str("Macro name")).put("at", BrainCore.INSTANCE.str("'HH:mm' or 'YYYY-MM-DD HH:mm' (local time)")).put("repeat", BrainCore.INSTANCE.strEnum("Repeat", "none", "daily", "weekdays", "weekly")), CollectionsKt.listOf((Object[]) new String[]{"name", "at"})), BrainCore.INSTANCE.decl("macro_export", "Export a macro as JSON text and open the share sheet.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_import", "Import a macro from JSON text (made by macro_export).", new JSONObject().put("json", BrainCore.INSTANCE.str("Macro JSON")), CollectionsKt.listOf("json")));
+        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("macro_record_start", "Start recording a macro: every tool Candy then runs successfully becomes a step.", nameP, CollectionsKt.listOf("name")), BrainCore.decl$default(BrainCore.INSTANCE, "macro_record_stop", "Stop recording and save the macro.", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "macro_record_status", "Tell whether a macro is being recorded and how many steps so far.", null, null, 12, null), BrainCore.decl$default(BrainCore.INSTANCE, "macro_list", "List saved macros.", null, null, 12, null), BrainCore.INSTANCE.decl("macro_show", "Show the numbered steps of a macro.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_run", "Run a saved macro by name.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_delete", "Delete a macro.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_rename", "Rename a macro.", new JSONObject().put("name", BrainCore.INSTANCE.str("Current name")).put("new_name", BrainCore.INSTANCE.str("New name")), CollectionsKt.listOf(new String[]{"name", "new_name"})), BrainCore.INSTANCE.decl("macro_duplicate", "Copy a macro under a new name.", new JSONObject().put("name", BrainCore.INSTANCE.str("Existing macro")).put("new_name", BrainCore.INSTANCE.str("Name of the copy")), CollectionsKt.listOf(new String[]{"name", "new_name"})), BrainCore.INSTANCE.decl("macro_edit_step", "Edit one step (1-based) of a macro: remove, replace, insert_before, insert_after or set_wait.", new JSONObject().put("name", BrainCore.INSTANCE.str("Macro name")).put("step", BrainCore.INSTANCE.m46int("Step number, 1-based")).put("action", BrainCore.INSTANCE.strEnum("What to do", "remove", "replace", "insert_before", "insert_after", "set_wait")).put("tool", BrainCore.INSTANCE.str("Tool name for replace/insert")).put("args_json", BrainCore.INSTANCE.str("Tool arguments as JSON text")).put("wait_ms", BrainCore.INSTANCE.m46int("Wait after the step, ms (set_wait)")), CollectionsKt.listOf(new String[]{"name", "step", "action"})), BrainCore.INSTANCE.decl("macro_schedule", "Run a macro at a time, once or repeating.", new JSONObject().put("name", BrainCore.INSTANCE.str("Macro name")).put("at", BrainCore.INSTANCE.str("'HH:mm' or 'YYYY-MM-DD HH:mm' (local time)")).put("repeat", BrainCore.INSTANCE.strEnum("Repeat", "none", "daily", "weekdays", "weekly")), CollectionsKt.listOf(new String[]{"name", "at"})), BrainCore.INSTANCE.decl("macro_export", "Export a macro as JSON text and open the share sheet.", nameP, CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("macro_import", "Import a macro from JSON text (made by macro_export).", new JSONObject().put("json", BrainCore.INSTANCE.str("Macro JSON")), CollectionsKt.listOf("json")));
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -674,7 +674,7 @@ public final class BrainMacros {
                             return BrainCore.INSTANCE.fail("Step number 1 se " + list.size() + " ke beech chahiye.");
                         }
                         int idx = step2 - 1;
-                        boolean badTool = StringsKt.startsWith$default(tool, "macro_", false, 2, (Object) null) || StringsKt.startsWith$default(tool, "schedule_", false, 2, (Object) null) || StringsKt.startsWith$default(tool, "reminder_", false, 2, (Object) null);
+                        boolean badTool = KtCompat.startsWith$default(tool, "macro_", false, 2, (Object) null) || KtCompat.startsWith$default(tool, "schedule_", false, 2, (Object) null) || KtCompat.startsWith$default(tool, "reminder_", false, 2, (Object) null);
                         try {
                             switch (action.hashCode()) {
                                 case -934610812:
@@ -886,7 +886,7 @@ public final class BrainMacros {
                     String strOptString = s.optString("tool");
                     Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                     String tool = StringsKt.trim((CharSequence) strOptString).toString();
-                    if (!StringsKt.isBlank(tool) && !StringsKt.startsWith$default(tool, "macro_", false, 2, (Object) null) && !StringsKt.startsWith$default(tool, "schedule_", false, 2, (Object) null) && !StringsKt.startsWith$default(tool, "reminder_", false, 2, (Object) null)) {
+                    if (!StringsKt.isBlank(tool) && !KtCompat.startsWith$default(tool, "macro_", false, 2, (Object) null) && !KtCompat.startsWith$default(tool, "schedule_", false, 2, (Object) null) && !KtCompat.startsWith$default(tool, "reminder_", false, 2, (Object) null)) {
                         JSONObject jSONObjectPut = new JSONObject().put("tool", tool);
                         JSONObject jSONObjectOptJSONObject = s.optJSONObject("args");
                         if (jSONObjectOptJSONObject == null) {

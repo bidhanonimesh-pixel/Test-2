@@ -22,8 +22,12 @@ public final class CandyAssistLauncher {
         final Context app = ctx.getApplicationContext();
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() { // from class: com.candy.assistant.CandyAssistLauncher$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
-            public final void run() throws JSONException {
+            public final void run() {
+                try {
                 CandyAssistLauncher.launch$lambda$0(app);
+                            } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
+                }
             }
         }, 150L);
     }

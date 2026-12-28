@@ -54,9 +54,9 @@ public final class CandyMemory {
     private static final String PREFS = "candy_memory";
     public static final String PROMPT = "\n\nMEMORY: Tum bhoolti nahi ho. Jab user koi zaroori baat bataye (naam, pasand, plan, deadline, aadat), turant remember_fact call karo, bina poochhe. Jab user kisi project/kaam par baat kare ya use beech me chhod de, save_project call karo: name, done (kya ho gaya) aur next_step (agla kadam). Har project ke bade progress par dobara save_project karo. Jab project poora khatam ho jaye to save_project me status=\"finished\" do. Jab user kahe 'wo project continue karo' ya 'pichla kaam', SAVED PROJECTS dekho aur seedha next_step se aage badho; shuru se start mat karo aur jo done hai use dobara mat poochho. Agar kaunsa project hai ye clear nahi to list_projects call karo. Jab user puchhe 'yaad hai?', 'maine kab bataya tha' ya koi purani baat/naam/date jo upar nahi dikh rahi, pehle search_memory call karo, phir jawab do; andaza mat lagao. Jab user kahe 'ye bhool jao' ya koi saved baat galat ho gayi ho, forget_fact call karo. Memory save karne ka baar baar zikr mat karo, bas chupchap karo.";
     public static final CandyMemory INSTANCE = new CandyMemory();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"remember_fact", "save_project", "list_projects", "search_memory", "forget_fact"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"remember_fact", "save_project", "list_projects", "search_memory", "forget_fact"});
     private static final Regex SECRET_FACT = new Regex("(?i)\\b(password|passwd|pwd|otp|cvv|cvc|atm\\s*pin|upi\\s*pin|mpin|card\\s*pin|api[ _-]?key|secret[ _-]?key|access[ _-]?token|auth[ _-]?token|bearer)\\b|\\b(?:\\d[ -]?){13,19}\\b|AIza[0-9A-Za-z_\\-]{20,}|\\bsk-[A-Za-z0-9]{20,}|\\bghp_[A-Za-z0-9]{20,}|पासवर्ड|ओटीपी");
-    private static final Set<String> MEMORY_STOP_WORDS = SetsKt.setOf((Object[]) new String[]{"the", "and", "for", "with", "from", "that", "this", "what", "when", "where", "who", "how", "why", "you", "your", "are", "was", "were", "have", "has", "had", "did", "hai", "hain", "tha", "thi", "the", "ho", "hu", "hun", "main", "mai", "mujhe", "mera", "meri", "mere", "tum", "tumhe", "tumhara", "tumhari", "tera", "teri", "kya", "kaise", "kaisa", "kaisi", "kab", "kahan", "kyun", "kyu", "ka", "ki", "ke", "ko", "se", "me", "mein", "par", "aur", "bhi", "to", "toh", "ek", "ye", "yeh", "wo", "woh", "is", "us", "ab", "abhi", "please", "bata", "batao"});
+    private static final Set<String> MEMORY_STOP_WORDS = SetsKt.setOf(new String[]{"the", "and", "for", "with", "from", "that", "this", "what", "when", "where", "who", "how", "why", "you", "your", "are", "was", "were", "have", "has", "had", "did", "hai", "hain", "tha", "thi", "the", "ho", "hu", "hun", "main", "mai", "mujhe", "mera", "meri", "mere", "tum", "tumhe", "tumhara", "tumhari", "tera", "teri", "kya", "kaise", "kaisa", "kaisi", "kab", "kahan", "kyun", "kyu", "ka", "ki", "ke", "ko", "se", "me", "mein", "par", "aur", "bhi", "to", "toh", "ek", "ye", "yeh", "wo", "woh", "is", "us", "ab", "abhi", "please", "bata", "batao"});
 
     private CandyMemory() {
     }
@@ -415,7 +415,7 @@ public final class CandyMemory {
                             needles = needles2;
                             old = old2;
                             z2 = false;
-                            if (!StringsKt.contains$default((CharSequence) t, (CharSequence) n, false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) n, (CharSequence) t, false, 2, (Object) null)) {
+                            if (!KtCompat.contains$default((CharSequence) t, (CharSequence) n, false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) n, (CharSequence) t, false, 2, (Object) null)) {
                                 z3 = false;
                             }
                             if (z3) {
@@ -641,7 +641,7 @@ public final class CandyMemory {
         Iterable $this$map$iv = CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.CandyMemory$allFacts$$inlined$sortedByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 JSONObject it2 = (JSONObject) t2;
                 JSONObject it3 = (JSONObject) t;
                 return ComparisonsKt.compareValues(Double.valueOf(CandyMemory.INSTANCE.score(it2, now)), Double.valueOf(CandyMemory.INSTANCE.score(it3, now)));
@@ -711,7 +711,7 @@ public final class CandyMemory {
         Intrinsics.checkNotNullParameter(c, "c");
         String string = prefs(c).getString(KEY_LONG, "");
         int count$iv = 0;
-        Iterable $this$count$iv = StringsKt.split$default((CharSequence) (string != null ? string : ""), new String[]{" | "}, false, 0, 6, (Object) null);
+        Iterable $this$count$iv = KtCompat.split$default((CharSequence) (string != null ? string : ""), new String[]{" | "}, false, 0, 6, (Object) null);
         if (!($this$count$iv instanceof Collection) || !((Collection) $this$count$iv).isEmpty()) {
             count$iv = 0;
             for (Object element$iv : $this$count$iv) {
@@ -765,12 +765,12 @@ public final class CandyMemory {
                 break;
             }
             String k = it2.next();
-            if (textTokens.contains(k) || StringsKt.contains$default((CharSequence) normalized, (CharSequence) k, false, 2, (Object) null)) {
+            if (textTokens.contains(k) || KtCompat.contains$default((CharSequence) normalized, (CharSequence) k, false, 2, (Object) null)) {
                 n += k.length() < 5 ? 1 : 2;
             }
         }
-        String phrase = CollectionsKt.joinToString$default(toks, " ", null, null, 0, null, null, 62, null);
-        return (phrase.length() < 7 || !StringsKt.contains$default((CharSequence) normalized, (CharSequence) phrase, false, 2, (Object) null)) ? n : n + 3;
+        String phrase = KtCompat.joinToString$default(toks, " ", null, null, 0, null, null, 62, null);
+        return (phrase.length() < 7 || !KtCompat.contains$default((CharSequence) normalized, (CharSequence) phrase, false, 2, (Object) null)) ? n : n + 3;
     }
 
     public static /* synthetic */ String search$default(CandyMemory candyMemory, Context context, String str, int i, int i2, Object obj) {
@@ -813,7 +813,7 @@ public final class CandyMemory {
         List facts2 = CollectionsKt.take(CollectionsKt.sortedWith((List) destination$iv$iv2, new Comparator() { // from class: com.candy.assistant.CandyMemory$search$$inlined$compareByDescending$1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
-            public final int compare(T t, T t2) {
+            public final int compare(Object t, Object t2) {
                 Pair it2 = (Pair) t2;
                 double ageDays = RangesKt.coerceAtLeast((now2 - ((CandyMemory.MemFact) it2.getFirst()).getTs()) / 8.64E7d, 0.0d);
                 Double dValueOf = Double.valueOf((((Number) it2.getSecond()).doubleValue() * 100.0d) + (((double) ((CandyMemory.MemFact) it2.getFirst()).getImp()) * 12.0d) + (((double) Math.min(((CandyMemory.MemFact) it2.getFirst()).getN(), 5)) * 3.0d) + (Math.exp((-ageDays) / 90.0d) * 12.0d));
@@ -854,7 +854,7 @@ public final class CandyMemory {
         }
         String string = prefs(c).getString(KEY_LONG, "");
         int olderShown2 = 0;
-        for (String seg : CollectionsKt.reversed(StringsKt.split$default((CharSequence) (string != null ? string : ""), new String[]{" | "}, false, 0, 6, (Object) null))) {
+        for (String seg : CollectionsKt.reversed(KtCompat.split$default((CharSequence) (string != null ? string : ""), new String[]{" | "}, false, 0, 6, (Object) null))) {
             if (!StringsKt.isBlank(seg) && hitScore(seg, list) > 0) {
                 if (olderShown2 < 5) {
                     if (olderShown2 == 0) {
@@ -945,7 +945,7 @@ public final class CandyMemory {
             }
             boolean followUp = z;
             if (followUp && recentUserTurns.size() >= 2) {
-                query = StringsKt.take(CollectionsKt.joinToString$default(CollectionsKt.asReversed(CollectionsKt.take(recentUserTurns, 2)), " ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.CandyMemory$$ExternalSyntheticLambda0
+                query = StringsKt.take(KtCompat.joinToString$default(CollectionsKt.asReversed(CollectionsKt.take(recentUserTurns, 2)), " ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.CandyMemory$$ExternalSyntheticLambda0
                     @Override // kotlin.jvm.functions.Function1
                     public final Object invoke(Object obj) {
                         return CandyMemory.contextualRecallBlock$lambda$24((Triple) obj);
@@ -958,7 +958,7 @@ public final class CandyMemory {
                 return "";
             }
             String recalled = search(c, query, 10);
-            if (!StringsKt.startsWith$default(recalled, "Is baare me kuch saved nahi mila", false, 2, (Object) null) && !StringsKt.startsWith$default(recalled, "Kuch dhundhne ko nahi mila", false, 2, (Object) null)) {
+            if (!KtCompat.startsWith$default(recalled, "Is baare me kuch saved nahi mila", false, 2, (Object) null) && !KtCompat.startsWith$default(recalled, "Kuch dhundhne ko nahi mila", false, 2, (Object) null)) {
                 return "\nRELEVANT OLDER MEMORY (v2: newest topic first; earlier turn included only for a short follow-up; use only if it genuinely applies):\n" + StringsKt.take(recalled, 2200) + "\nIf these results do not answer the question, use search_memory or ask; never guess.\n";
             }
             return "";
@@ -1024,7 +1024,7 @@ public final class CandyMemory {
             List ranked = CollectionsKt.sortedWith($this$sortedByDescending$iv, new Comparator() { // from class: com.candy.assistant.CandyMemory$promptBlock$$inlined$sortedByDescending$1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.util.Comparator
-                public final int compare(T t, T t2) {
+                public final int compare(Object t, Object t2) {
                     JSONObject it3 = (JSONObject) t2;
                     JSONObject it4 = (JSONObject) t;
                     return ComparisonsKt.compareValues(Double.valueOf(CandyMemory.INSTANCE.score(it3, now0)), Double.valueOf(CandyMemory.INSTANCE.score(it4, now0)));
@@ -1114,7 +1114,7 @@ public final class CandyMemory {
             }
             str = str4;
             if (!finished.isEmpty()) {
-                sb.append("FINISHED PROJECTS (complete ho chuke; dobara shuru mat karo): ").append(CollectionsKt.joinToString$default(CollectionsKt.takeLast(finished, 15), ", ", null, null, 0, null, null, 62, null)).append('\n');
+                sb.append("FINISHED PROJECTS (complete ho chuke; dobara shuru mat karo): ").append(KtCompat.joinToString$default(CollectionsKt.takeLast(finished, 15), ", ", null, null, 0, null, null, 62, null)).append('\n');
             }
         } else {
             str = "ts";

@@ -52,7 +52,7 @@ public final class PersonalProfileStore {
     private static final String PREFS = "mira_private_profile_v1";
     private static final String TRANSFORMATION = "AES/GCM/NoPadding";
     public static final PersonalProfileStore INSTANCE = new PersonalProfileStore();
-    private static final List<String> supportedFields = CollectionsKt.listOf((Object[]) new String[]{"name", "age", "class_or_education", "occupation", "address", "phone", "email", "city", "state", "country", "languages", "school_or_college", "workplace", "birthday", "emergency_contact", "preferred_name", "about_me", "custom_notes", "date_of_birth", "course", "interests"});
+    private static final List<String> supportedFields = CollectionsKt.listOf(new String[]{"name", "age", "class_or_education", "occupation", "address", "phone", "email", "city", "state", "country", "languages", "school_or_college", "workplace", "birthday", "emergency_contact", "preferred_name", "about_me", "custom_notes", "date_of_birth", "course", "interests"});
 
     private PersonalProfileStore() {
     }
@@ -201,7 +201,7 @@ public final class PersonalProfileStore {
         String q2 = question.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(q2, "toLowerCase(...)");
         LinkedHashMap selected = new LinkedHashMap();
-        List groups = CollectionsKt.listOf((Object[]) new Pair[]{TuplesKt.to(CollectionsKt.listOf((Object[]) new String[]{"name", "preferred_name"}), CollectionsKt.listOf((Object[]) new String[]{"name", "naam", "who am i", "mera naam", "my name"})), TuplesKt.to(CollectionsKt.listOf((Object[]) new String[]{"age", "birthday", "date_of_birth"}), CollectionsKt.listOf((Object[]) new String[]{"age", "umar", "age kitni", "birthday", "janamdin", "date of birth"})), TuplesKt.to(CollectionsKt.listOf((Object[]) new String[]{"class_or_education", "course", "school_or_college", "occupation", "workplace"}), CollectionsKt.listOf((Object[]) new String[]{"class", "study", "padh", "college", "school", "course", "job", "work", "occupation", "profession"})), TuplesKt.to(CollectionsKt.listOf((Object[]) new String[]{"address", "city", "state", "country"}), CollectionsKt.listOf((Object[]) new String[]{"address", "pata", "kahan rehta", "where do i live", "city", "state", "country"})), TuplesKt.to(CollectionsKt.listOf("phone"), CollectionsKt.listOf((Object[]) new String[]{"phone", "mobile number", "number mera", "mera number"})), TuplesKt.to(CollectionsKt.listOf("email"), CollectionsKt.listOf((Object[]) new String[]{"email", "e-mail", "mail id"})), TuplesKt.to(CollectionsKt.listOf("languages"), CollectionsKt.listOf((Object[]) new String[]{"language", "bhasha"})), TuplesKt.to(CollectionsKt.listOf((Object[]) new String[]{"about_me", "custom_notes"}), CollectionsKt.listOf((Object[]) new String[]{"mere baare", "about me", "my details", "personal details", "mere details"}))});
+        List groups = CollectionsKt.listOf(new Pair[]{TuplesKt.to(CollectionsKt.listOf(new String[]{"name", "preferred_name"}), CollectionsKt.listOf(new String[]{"name", "naam", "who am i", "mera naam", "my name"})), TuplesKt.to(CollectionsKt.listOf(new String[]{"age", "birthday", "date_of_birth"}), CollectionsKt.listOf(new String[]{"age", "umar", "age kitni", "birthday", "janamdin", "date of birth"})), TuplesKt.to(CollectionsKt.listOf(new String[]{"class_or_education", "course", "school_or_college", "occupation", "workplace"}), CollectionsKt.listOf(new String[]{"class", "study", "padh", "college", "school", "course", "job", "work", "occupation", "profession"})), TuplesKt.to(CollectionsKt.listOf(new String[]{"address", "city", "state", "country"}), CollectionsKt.listOf(new String[]{"address", "pata", "kahan rehta", "where do i live", "city", "state", "country"})), TuplesKt.to(CollectionsKt.listOf("phone"), CollectionsKt.listOf(new String[]{"phone", "mobile number", "number mera", "mera number"})), TuplesKt.to(CollectionsKt.listOf("email"), CollectionsKt.listOf(new String[]{"email", "e-mail", "mail id"})), TuplesKt.to(CollectionsKt.listOf("languages"), CollectionsKt.listOf(new String[]{"language", "bhasha"})), TuplesKt.to(CollectionsKt.listOf(new String[]{"about_me", "custom_notes"}), CollectionsKt.listOf(new String[]{"mere baare", "about me", "my details", "personal details", "mere details"}))});
         Iterator it = groups.iterator();
         while (it.hasNext()) {
             Pair pair = (Pair) it.next();
@@ -226,7 +226,7 @@ public final class PersonalProfileStore {
                     groups = groups;
                     it = it;
                     List triggers2 = triggers;
-                    if (StringsKt.contains$default((CharSequence) q2, (CharSequence) element$iv, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) q2, (CharSequence) element$iv, false, 2, (Object) null)) {
                         z2 = true;
                         break;
                     }
@@ -254,7 +254,7 @@ public final class PersonalProfileStore {
                 }
             }
         }
-        Iterable $this$any$iv2 = CollectionsKt.listOf((Object[]) new String[]{"mere baare", "about me", "my details", "personal details", "mere details"});
+        Iterable $this$any$iv2 = CollectionsKt.listOf(new String[]{"mere baare", "about me", "my details", "personal details", "mere details"});
         int $i$f$any = 0;
         if (($this$any$iv2 instanceof Collection) && ((Collection) $this$any$iv2).isEmpty()) {
             z = false;
@@ -273,7 +273,7 @@ public final class PersonalProfileStore {
                 String q3 = q2;
                 Iterator it6 = it5;
                 q = null;
-                if (StringsKt.contains$default((CharSequence) q2, (CharSequence) element$iv3, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) q2, (CharSequence) element$iv3, false, 2, (Object) null)) {
                     z = true;
                     break;
                 }
@@ -284,7 +284,7 @@ public final class PersonalProfileStore {
             }
         }
         if (z) {
-            for (Object element$iv4 : CollectionsKt.listOf((Object[]) new String[]{"name", "preferred_name", "age", "birthday", "date_of_birth", "class_or_education", "course", "school_or_college", "occupation", "workplace", "languages", "interests", "about_me", "custom_notes"})) {
+            for (Object element$iv4 : CollectionsKt.listOf(new String[]{"name", "preferred_name", "age", "birthday", "date_of_birth", "class_or_education", "course", "school_or_college", "occupation", "workplace", "languages", "interests", "about_me", "custom_notes"})) {
                 String f2 = (String) element$iv4;
                 String it7 = p.optString(f2, "");
                 Intrinsics.checkNotNull(it7);
@@ -301,7 +301,7 @@ public final class PersonalProfileStore {
         }
         Set setEntrySet = selected.entrySet();
         Intrinsics.checkNotNullExpressionValue(setEntrySet, "<get-entries>(...)");
-        return CollectionsKt.joinToString$default(setEntrySet, "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.PersonalProfileStore$$ExternalSyntheticLambda0
+        return KtCompat.joinToString$default(setEntrySet, "\n", null, null, 0, null, new Function1() { // from class: com.candy.assistant.PersonalProfileStore$$ExternalSyntheticLambda0
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return PersonalProfileStore.answerContextForQuestion$lambda$13((Map.Entry) obj);

@@ -17,7 +17,7 @@ public final class SleepCommand {
     private static final int MAX_WORDS = 6;
     public static final SleepCommand INSTANCE = new SleepCommand();
     private static final Regex PHRASE = new Regex("(^| )(so ?jao|so ?jaao|so ?jaa|so ?ja|so ?jaiye|so ?jayiye|so ?jaaiye|सो ?जाओ|सो ?जा|सो ?जाइए)( |$)");
-    private static final Set<String> BLOCK = SetsKt.setOf((Object[]) new String[]{"main", "mai", "mujhe", "mera", "meri", "hum", "hu", "hun", "hoon", "raha", "rahi", "rahe", "jaunga", "jaungi", "chahta", "chahti", "kab", "kya", "kyu", "kyun", "kaise", "mat", "nahi", "nahin", "dont", "not", "i", "im", "going", "मैं", "मुझे", "मत", "नहीं", "क्या", "हूँ", "हूं"});
+    private static final Set<String> BLOCK = SetsKt.setOf(new String[]{"main", "mai", "mujhe", "mera", "meri", "hum", "hu", "hun", "hoon", "raha", "rahi", "rahe", "jaunga", "jaungi", "chahta", "chahti", "kab", "kya", "kyu", "kyun", "kaise", "mat", "nahi", "nahin", "dont", "not", "i", "im", "going", "मैं", "मुझे", "मत", "नहीं", "क्या", "हूँ", "हूं"});
 
     private SleepCommand() {
     }
@@ -38,7 +38,7 @@ public final class SleepCommand {
         if (t.length() == 0) {
             return false;
         }
-        List words = StringsKt.split$default((CharSequence) t, new String[]{" "}, false, 0, 6, (Object) null);
+        List words = KtCompat.split$default((CharSequence) t, new String[]{" "}, false, 0, 6, (Object) null);
         if (words.size() > 6) {
             return false;
         }

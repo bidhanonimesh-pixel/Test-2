@@ -73,9 +73,9 @@ public final class CodingPreview {
     }
 
     private final String injectBridge(String html) {
-        MatchResult m = Regex.find$default(new Regex("<head(\\s[^>]*)?>", RegexOption.IGNORE_CASE), html, 0, 2, null);
+        MatchResult m = KtCompat.find$default(new Regex("<head(\\s[^>]*)?>", RegexOption.IGNORE_CASE), html, 0, 2, null);
         if (m == null) {
-            m = Regex.find$default(new Regex("<html(\\s[^>]*)?>", RegexOption.IGNORE_CASE), html, 0, 2, null);
+            m = KtCompat.find$default(new Regex("<html(\\s[^>]*)?>", RegexOption.IGNORE_CASE), html, 0, 2, null);
         }
         if (m != null) {
             int at = m.getRange().getLast() + 1;
@@ -85,7 +85,7 @@ public final class CodingPreview {
             Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
             return strSubstring + "<script>(function(){if(window.__miraPatched)return;window.__miraPatched=true;function ok(u){return typeof u==='string'&&(u.indexOf('blob:')===0||u.indexOf('data:')===0);}window.__candySave=function(url,name){fetch(url).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onload=function(){try{CandyAndroid.saveFile(String(fr.result),name||'download',b.type||'');}catch(e){}};fr.readAsDataURL(b);}).catch(function(e){try{CandyAndroid.toast('Download fail: '+e);}catch(x){}});};window.print=function(){try{CandyAndroid.printPage(document.title||'Document');}catch(e){}};var oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&ok(this.href)){window.__candySave(this.href,this.getAttribute('download'));return;}return oc.apply(this,arguments);};var od=HTMLAnchorElement.prototype.dispatchEvent;HTMLAnchorElement.prototype.dispatchEvent=function(ev){if(ev&&ev.type==='click'&&this.hasAttribute('download')&&ok(this.href)){window.__candySave(this.href,this.getAttribute('download'));return true;}return od.apply(this,arguments);};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[download]'):null;if(a&&ok(a.href)){e.preventDefault();window.__candySave(a.href,a.getAttribute('download'));}},true);})();</script>" + strSubstring2;
         }
-        MatchResult doctype = Regex.find$default(new Regex("^\\s*<!doctype[^>]*>", RegexOption.IGNORE_CASE), html, 0, 2, null);
+        MatchResult doctype = KtCompat.find$default(new Regex("^\\s*<!doctype[^>]*>", RegexOption.IGNORE_CASE), html, 0, 2, null);
         if (doctype == null) {
             return "<script>(function(){if(window.__miraPatched)return;window.__miraPatched=true;function ok(u){return typeof u==='string'&&(u.indexOf('blob:')===0||u.indexOf('data:')===0);}window.__candySave=function(url,name){fetch(url).then(function(r){return r.blob();}).then(function(b){var fr=new FileReader();fr.onload=function(){try{CandyAndroid.saveFile(String(fr.result),name||'download',b.type||'');}catch(e){}};fr.readAsDataURL(b);}).catch(function(e){try{CandyAndroid.toast('Download fail: '+e);}catch(x){}});};window.print=function(){try{CandyAndroid.printPage(document.title||'Document');}catch(e){}};var oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&ok(this.href)){window.__candySave(this.href,this.getAttribute('download'));return;}return oc.apply(this,arguments);};var od=HTMLAnchorElement.prototype.dispatchEvent;HTMLAnchorElement.prototype.dispatchEvent=function(ev){if(ev&&ev.type==='click'&&this.hasAttribute('download')&&ok(this.href)){window.__candySave(this.href,this.getAttribute('download'));return true;}return od.apply(this,arguments);};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[download]'):null;if(a&&ok(a.href)){e.preventDefault();window.__candySave(a.href,a.getAttribute('download'));}},true);})();</script>" + html;
         }

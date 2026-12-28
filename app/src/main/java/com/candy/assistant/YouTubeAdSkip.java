@@ -40,7 +40,7 @@ public final class YouTubeAdSkip {
             Intrinsics.checkNotNullExpressionValue(US, "US");
             String lowerCase2 = packageName.toLowerCase(US);
             Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-            if (lowerCase2 == null || !StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) "youtube", false, 2, (Object) null)) {
+            if (lowerCase2 == null || !KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) "youtube", false, 2, (Object) null)) {
                 z = false;
             } else {
                 z = true;
@@ -91,7 +91,7 @@ public final class YouTubeAdSkip {
                     texts = texts2;
                 } else {
                     texts = texts2;
-                    if (!StringsKt.contains$default((CharSequence) it3, (CharSequence) "advertisement", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) it3, (CharSequence) "sponsored", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) it3, (CharSequence) "skip ads", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) it3, (CharSequence) "skip ad", false, 2, (Object) null)) {
+                    if (!KtCompat.contains$default((CharSequence) it3, (CharSequence) "advertisement", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) it3, (CharSequence) "sponsored", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) it3, (CharSequence) "skip ads", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) it3, (CharSequence) "skip ad", false, 2, (Object) null)) {
                         z2 = false;
                     }
                     if (z2) {
@@ -127,7 +127,7 @@ public final class YouTubeAdSkip {
             Intrinsics.checkNotNullExpressionValue(US3, "US");
             String label = string4.toLowerCase(US3);
             Intrinsics.checkNotNullExpressionValue(label, "toLowerCase(...)");
-            if (SetsKt.setOf((Object[]) new String[]{"skip ads", "skip ad", "skip advertisement"}).contains(label)) {
+            if (SetsKt.setOf(new String[]{"skip ads", "skip ad", "skip advertisement"}).contains(label)) {
                 if (n.isClickable() && n.isEnabled()) {
                     try {
                         return n.performAction(16);

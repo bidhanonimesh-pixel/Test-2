@@ -49,7 +49,7 @@ public final class LocationTools {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"get_my_location", "distance_to", "nearby_search", "save_place", "set_emergency_contact", "send_location_message", "send_live_location", "stop_live_location", "send_emergency_location"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"get_my_location", "distance_to", "nearby_search", "save_place", "set_emergency_contact", "send_location_message", "send_live_location", "stop_live_location", "send_emergency_location"});
     public static final String PROMPT = "\n\nLOCATION TOOLS: When the user asks to send their live location to someone (WhatsApp / WhatsApp Business / Messenger), call send_live_location right away (default app whatsapp, default 60 minutes; if the contact name was not clearly heard ask once). 'meri location bhejo' without 'live' = send_location_message. 'Delhi / Kerala / Gujarat jana hai' or 'yahan se X jana hai, live location set karo' = navigate_to (live Maps route from where the user is); you can NOT fake or change the phone's GPS location, say so if asked. Say a short confirmation only after the result is ok; if it fails, explain the reason simply.";
     private final Context app;
     private final Context context;
@@ -95,7 +95,7 @@ public final class LocationTools {
                     return AuthGateRun("Location bhejna", new Function0() { // from class: com.candy.assistant.LocationTools$$ExternalSyntheticLambda7
                         @Override // kotlin.jvm.functions.Function0
                         public final Object invoke() {
-                            return LocationTools.execute$lambda$0(this.f$0, args);
+                            return LocationTools.execute$lambda$0(LocationTools.this, args);
                         }
                     });
                 }
@@ -121,7 +121,7 @@ public final class LocationTools {
                     return AuthGateRun("Live location bhejna", new Function0() { // from class: com.candy.assistant.LocationTools$$ExternalSyntheticLambda8
                         @Override // kotlin.jvm.functions.Function0
                         public final Object invoke() {
-                            return LocationTools.execute$lambda$1(this.f$0, args);
+                            return LocationTools.execute$lambda$1(LocationTools.this, args);
                         }
                     });
                 }
@@ -131,7 +131,7 @@ public final class LocationTools {
                     return AuthGateRun("Emergency location bhejna", new Function0() { // from class: com.candy.assistant.LocationTools$$ExternalSyntheticLambda9
                         @Override // kotlin.jvm.functions.Function0
                         public final Object invoke() {
-                            return this.f$0.sendEmergency();
+                            return LocationTools.this.sendEmergency();
                         }
                     });
                 }
@@ -244,7 +244,7 @@ public final class LocationTools {
             return null;
         }
         LocationManager lm = locationManager;
-        Iterable $this$filter$iv = CollectionsKt.listOf((Object[]) new String[]{"gps", "network"});
+        Iterable $this$filter$iv = CollectionsKt.listOf(new String[]{"gps", "network"});
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             String it2 = (String) element$iv$iv;
@@ -425,7 +425,7 @@ public final class LocationTools {
                         destination$iv$iv.add(addressLine);
                     }
                 }
-                String strJoinToString$default = CollectionsKt.joinToString$default((List) destination$iv$iv, ", ", null, null, 0, null, null, 62, null);
+                String strJoinToString$default = KtCompat.joinToString$default((List) destination$iv$iv, ", ", null, null, 0, null, null, 62, null);
                 if (StringsKt.isBlank(strJoinToString$default)) {
                     strJoinToString$default = null;
                 }
@@ -670,7 +670,7 @@ public final class LocationTools {
                 target = place;
             }
             try {
-                List parts = StringsKt.split$default((CharSequence) target, new char[]{','}, false, 0, 6, (Object) null);
+                List parts = KtCompat.split$default((CharSequence) target, new char[]{','}, false, 0, 6, (Object) null);
                 String str3 = (String) CollectionsKt.getOrNull(parts, 0);
                 if (str3 == null) {
                     lat = null;
@@ -762,10 +762,10 @@ public final class LocationTools {
     private final String appKind(String raw) {
         String a = StringsKt.trim((CharSequence) raw).toString().toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(a, "toLowerCase(...)");
-        if (StringsKt.contains$default((CharSequence) a, (CharSequence) "business", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) a, (CharSequence) "w4b", false, 2, (Object) null)) {
+        if (KtCompat.contains$default((CharSequence) a, (CharSequence) "business", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) a, (CharSequence) "w4b", false, 2, (Object) null)) {
             return "wa_business";
         }
-        return (StringsKt.contains$default((CharSequence) a, (CharSequence) "messenger", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) a, (CharSequence) "facebook", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) a, (CharSequence) "fb", false, 2, (Object) null)) ? "messenger" : "whatsapp";
+        return (KtCompat.contains$default((CharSequence) a, (CharSequence) "messenger", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) a, (CharSequence) "facebook", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) a, (CharSequence) "fb", false, 2, (Object) null)) ? "messenger" : "whatsapp";
     }
 
     private final ActionResult sendLocationMessage(String appRaw, String contact, String message) {
@@ -843,7 +843,7 @@ public final class LocationTools {
 
     private final boolean permissionDialogOpen(CandyAccessibilityService svc) {
         String strCurrentPackage = svc.currentPackage();
-        return strCurrentPackage != null && StringsKt.contains$default((CharSequence) strCurrentPackage, (CharSequence) "permissioncontroller", false, 2, (Object) null);
+        return strCurrentPackage != null && KtCompat.contains$default((CharSequence) strCurrentPackage, (CharSequence) "permissioncontroller", false, 2, (Object) null);
     }
 
     private final ActionResult whatsappLive(final CandyAccessibilityService svc, final String pkg, String who, int minutes) throws InterruptedException {
@@ -997,7 +997,7 @@ public final class LocationTools {
         CharSequence text = n.getText();
         if ((text == null || (string2 = text.toString()) == null || !StringsKt.contains((CharSequence) string2, (CharSequence) $contact, true)) ? false : true) {
             CharSequence className = n.getClassName();
-            if (!((className == null || (string = className.toString()) == null || !StringsKt.contains$default((CharSequence) string, (CharSequence) "EditText", false, 2, (Object) null)) ? false : true)) {
+            if (!((className == null || (string = className.toString()) == null || !KtCompat.contains$default((CharSequence) string, (CharSequence) "EditText", false, 2, (Object) null)) ? false : true)) {
                 return true;
             }
         }
@@ -1037,7 +1037,7 @@ public final class LocationTools {
     }
 
     private final ActionResult setEmergency(String namesRaw) {
-        Iterable $this$map$iv = StringsKt.split$default((CharSequence) namesRaw, new char[]{',', Typography.amp}, false, 0, 6, (Object) null);
+        Iterable $this$map$iv = KtCompat.split$default((CharSequence) namesRaw, new char[]{',', Typography.amp}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
         for (Object item$iv$iv : $this$map$iv) {
             String it = (String) item$iv$iv;
@@ -1055,8 +1055,8 @@ public final class LocationTools {
         if (names.isEmpty()) {
             return fail("Emergency contact ka naam chahiye (max 3)");
         }
-        emergencyPrefs().edit().putString("__emergency__", CollectionsKt.joinToString$default(names, "|", null, null, 0, null, null, 62, null)).apply();
-        return ok("Emergency contacts save ho gaye: " + CollectionsKt.joinToString$default(names, ", ", null, null, 0, null, null, 62, null) + ".");
+        emergencyPrefs().edit().putString("__emergency__", KtCompat.joinToString$default(names, "|", null, null, 0, null, null, 62, null)).apply();
+        return ok("Emergency contacts save ho gaye: " + KtCompat.joinToString$default(names, ", ", null, null, 0, null, null, 62, null) + ".");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1065,7 +1065,7 @@ public final class LocationTools {
         if (string == null) {
             string = "";
         }
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) string, new char[]{'|'}, false, 0, 6, (Object) null);
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) string, new char[]{'|'}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             if (!StringsKt.isBlank((String) element$iv$iv)) {
@@ -1116,7 +1116,7 @@ public final class LocationTools {
         if (okNames.isEmpty()) {
             return fail("Emergency location kisi ko nahi ja payi: " + ((ActionResult) ((Pair) CollectionsKt.first(bad)).getSecond()).getMessage());
         }
-        return ok("Emergency location " + CollectionsKt.joinToString$default(okNames, ", ", null, null, 0, null, null, 62, null) + " ko bhej di." + (bad.isEmpty() ? "" : " " + CollectionsKt.joinToString$default(bad, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.LocationTools$$ExternalSyntheticLambda10
+        return ok("Emergency location " + KtCompat.joinToString$default(okNames, ", ", null, null, 0, null, null, 62, null) + " ko bhej di." + (bad.isEmpty() ? "" : " " + KtCompat.joinToString$default(bad, ", ", null, null, 0, null, new Function1() { // from class: com.candy.assistant.LocationTools$$ExternalSyntheticLambda10
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return LocationTools.sendEmergency$lambda$35((Pair) obj);

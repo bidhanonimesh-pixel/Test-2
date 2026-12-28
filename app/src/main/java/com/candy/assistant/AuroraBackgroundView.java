@@ -98,50 +98,50 @@ public final class AuroraBackgroundView extends View {
         int i3 = this.nb;
         float[] fArr = new float[i3];
         for (int i4 = 0; i4 < i3; i4++) {
-            fArr[i4] = Random.INSTANCE.nextFloat();
+            fArr[i4] = Random.Default.nextFloat();
         }
         this.bx = fArr;
         int i5 = this.nb;
         float[] fArr2 = new float[i5];
         for (int i6 = 0; i6 < i5; i6++) {
-            fArr2[i6] = Random.INSTANCE.nextFloat();
+            fArr2[i6] = Random.Default.nextFloat();
         }
         this.by = fArr2;
         int i7 = this.nb;
         float[] fArr3 = new float[i7];
         for (int i8 = 0; i8 < i7; i8++) {
-            fArr3[i8] = (Random.INSTANCE.nextFloat() * 0.016f) + 0.01f;
+            fArr3[i8] = (Random.Default.nextFloat() * 0.016f) + 0.01f;
         }
         this.bsp = fArr3;
         int i9 = this.nb;
         float[] fArr4 = new float[i9];
         for (int i10 = 0; i10 < i9; i10++) {
-            fArr4[i10] = this.d * ((Random.INSTANCE.nextFloat() * 26.0f) + 12.0f);
+            fArr4[i10] = this.d * ((Random.Default.nextFloat() * 26.0f) + 12.0f);
         }
         this.brad = fArr4;
         this.n = 26;
         int i11 = this.n;
         float[] fArr5 = new float[i11];
         for (int i12 = 0; i12 < i11; i12++) {
-            fArr5[i12] = Random.INSTANCE.nextFloat();
+            fArr5[i12] = Random.Default.nextFloat();
         }
         this.px = fArr5;
         int i13 = this.n;
         float[] fArr6 = new float[i13];
         for (int i14 = 0; i14 < i13; i14++) {
-            fArr6[i14] = Random.INSTANCE.nextFloat();
+            fArr6[i14] = Random.Default.nextFloat();
         }
         this.py = fArr6;
         int i15 = this.n;
         float[] fArr7 = new float[i15];
         for (int i16 = 0; i16 < i15; i16++) {
-            fArr7[i16] = (Random.INSTANCE.nextFloat() * 0.03f) + 0.012f;
+            fArr7[i16] = (Random.Default.nextFloat() * 0.03f) + 0.012f;
         }
         this.sp = fArr7;
         int i17 = this.n;
         float[] fArr8 = new float[i17];
         for (int i18 = 0; i18 < i17; i18++) {
-            fArr8[i18] = this.d * ((Random.INSTANCE.nextFloat() * 1.8f) + 0.8f);
+            fArr8[i18] = this.d * ((Random.Default.nextFloat() * 1.8f) + 0.8f);
         }
         this.sz = fArr8;
     }

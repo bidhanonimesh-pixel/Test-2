@@ -58,7 +58,7 @@ public final class PublishTools {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     public static final Companion INSTANCE = new Companion(null);
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"publish_status", "telegram_send", "facebook_post", "instagram_post", "youtube_connect", "youtube_upload"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"publish_status", "telegram_send", "facebook_post", "instagram_post", "youtube_connect", "youtube_upload"});
     private static final Lazy<OkHttpClient> http$delegate = LazyKt.lazy(new Function0() { // from class: com.candy.assistant.PublishTools$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function0
         public final Object invoke() {
@@ -234,10 +234,10 @@ public final class PublishTools {
     private final boolean isVideo(String t) {
         String lowerCase = t.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        if (!StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "video", false, 2, (Object) null)) {
+        if (!KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) "video", false, 2, (Object) null)) {
             String lowerCase2 = t.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
-            if (!StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) "reel", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) "reel", false, 2, (Object) null)) {
                 return false;
             }
         }
@@ -272,10 +272,10 @@ public final class PublishTools {
                 type = video ? "video/mp4" : "image/jpeg";
             }
             String mime = type;
-            if (StringsKt.startsWith$default(mime, "video", false, 2, (Object) null)) {
+            if (KtCompat.startsWith$default(mime, "video", false, 2, (Object) null)) {
                 ext = "mp4";
             } else {
-                ext = StringsKt.contains$default((CharSequence) mime, (CharSequence) "png", false, 2, (Object) null) ? "png" : "jpg";
+                ext = KtCompat.contains$default((CharSequence) mime, (CharSequence) "png", false, 2, (Object) null) ? "png" : "jpg";
             }
             File out = new File(getApp().getCacheDir(), "mira_pub_" + System.currentTimeMillis() + "." + ext);
             InputStream inputStreamOpenInputStream = getApp().getContentResolver().openInputStream(uri);
@@ -286,7 +286,7 @@ public final class PublishTools {
                     FileOutputStream fileOutputStream = new FileOutputStream(out);
                     try {
                         FileOutputStream o = fileOutputStream;
-                        ByteStreamsKt.copyTo$default(ins, o, 0, 2, null);
+                        KtCompat.copyTo$default(ins, o, 0, 2, null);
                         CloseableKt.closeFinally(fileOutputStream, null);
                         CloseableKt.closeFinally(inputStream, null);
                         z = true;
@@ -311,7 +311,7 @@ public final class PublishTools {
             }
             boolean okCopy = z;
             if (okCopy && out.length() != 0) {
-                return new Picked(out, mime, StringsKt.startsWith$default(mime, "video", false, 2, (Object) null));
+                return new Picked(out, mime, KtCompat.startsWith$default(mime, "video", false, 2, (Object) null));
             }
             out.delete();
             return null;
@@ -369,7 +369,7 @@ public final class PublishTools {
     }
 
     private final RequestBody fileBody(Picked p) {
-        return RequestBody.INSTANCE.create(p.getFile(), MediaType.INSTANCE.get(p.getMime()));
+        return RequestBody.Companion.create(p.getFile(), MediaType.Companion.get(p.getMime()));
     }
 
     /* JADX WARN: Unreachable blocks removed: 2, instructions: 3 */
@@ -387,8 +387,8 @@ public final class PublishTools {
                 String type = typeRaw.toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(type, "toLowerCase(...)");
                 String base = "https://api.telegram.org/bot" + token;
-                if (!StringsKt.contains$default((CharSequence) type, (CharSequence) "photo", false, 2, (Object) null)) {
-                    if (!StringsKt.contains$default((CharSequence) type, (CharSequence) "video", false, 2, (Object) null)) {
+                if (!KtCompat.contains$default((CharSequence) type, (CharSequence) "photo", false, 2, (Object) null)) {
+                    if (!KtCompat.contains$default((CharSequence) type, (CharSequence) "video", false, 2, (Object) null)) {
                         if (text.length() == 0) {
                             return fail("Bhejne ke liye text khali hai");
                         }
@@ -459,9 +459,9 @@ public final class PublishTools {
                 String text = StringsKt.trim((CharSequence) textRaw).toString();
                 String type = typeRaw.toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(type, "toLowerCase(...)");
-                if (!StringsKt.contains$default((CharSequence) type, (CharSequence) "photo", false, 2, (Object) null)) {
+                if (!KtCompat.contains$default((CharSequence) type, (CharSequence) "photo", false, 2, (Object) null)) {
                     boolean z = false;
-                    if (!StringsKt.contains$default((CharSequence) type, (CharSequence) "video", false, 2, (Object) null)) {
+                    if (!KtCompat.contains$default((CharSequence) type, (CharSequence) "video", false, 2, (Object) null)) {
                         if (text.length() == 0) {
                             return fail("Post ke liye text khali hai");
                         }
@@ -898,7 +898,7 @@ public final class PublishTools {
         new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.candy.assistant.PublishTools$$ExternalSyntheticLambda3
             @Override // java.lang.Runnable
             public final void run() {
-                PublishTools.toast$lambda$7(this.f$0, msg);
+                PublishTools.toast$lambda$7(PublishTools.this, msg);
             }
         });
     }
@@ -935,7 +935,7 @@ public final class PublishTools {
                             new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.candy.assistant.PublishTools$$ExternalSyntheticLambda0
                                 @Override // java.lang.Runnable
                                 public final void run() {
-                                    PublishTools.youtubeConnect$lambda$8(this.f$0, userCode);
+                                    PublishTools.youtubeConnect$lambda$8(PublishTools.this, userCode);
                                 }
                             });
                             try {
@@ -948,9 +948,13 @@ public final class PublishTools {
                             ytPolling = true;
                             new Thread(new Runnable() { // from class: com.candy.assistant.PublishTools$$ExternalSyntheticLambda1
                                 @Override // java.lang.Runnable
-                                public final void run() throws Exception {
+                                public final void run() {
+                try {
                                     PublishTools.youtubeConnect$lambda$9(expires, interval, cid, secret, deviceCode, PublishTools.this);
-                                }
+                                                } catch (Exception _e) {
+                    throw (_e instanceof RuntimeException) ? (RuntimeException) _e : new RuntimeException(_e);
+                }
+            }
                             }).start();
                             return ok("YouTube sign-in shuru. User ko bolo: browser me google.com/device khul gaya hai, code '" + userCode + "' wahan daale (code clipboard me copy hai), apna YouTube account chune aur Allow kare. Phir yahan 'ho gaya' bole, tab youtube_upload chalao.");
                         }
@@ -1127,7 +1131,7 @@ public final class PublishTools {
                     return actionResultFail2;
                 }
                 JSONObject jSONObjectPut = new JSONObject().put("title", StringsKt.take(string, 100)).put("description", StringsKt.trim((CharSequence) descRaw).toString()).put("categoryId", "22");
-                List listSplit$default = StringsKt.split$default((CharSequence) tagsRaw, new String[]{","}, false, 0, 6, (Object) null);
+                List listSplit$default = KtCompat.split$default((CharSequence) tagsRaw, new String[]{","}, false, 0, 6, (Object) null);
                 ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listSplit$default, 10));
                 Iterator it = listSplit$default.iterator();
                 while (it.hasNext()) {
@@ -1156,12 +1160,12 @@ public final class PublishTools {
                     }
                     JSONObject jSONObjectPut2 = new JSONObject().put("snippet", jSONObjectPut).put("status", new JSONObject().put("privacyStatus", str2).put("selfDeclaredMadeForKids", false));
                     Request.Builder builderHeader = new Request.Builder().url("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status").header("Authorization", "Bearer " + strComponent1).header("X-Upload-Content-Length", String.valueOf(pickedPick.getFile().length())).header("X-Upload-Content-Type", pickedPick.getMime());
-                    RequestBody.Companion companion = RequestBody.INSTANCE;
+                    RequestBody.Companion companion = RequestBody.Companion;
                     String string3 = jSONObjectPut2.toString();
                     Intrinsics.checkNotNullExpressionValue(string3, "toString(...)");
                     try {
                         try {
-                            Request requestBuild = builderHeader.post(companion.create(string3, MediaType.INSTANCE.get("application/json; charset=UTF-8"))).build();
+                            Request requestBuild = builderHeader.post(companion.create(string3, MediaType.Companion.get("application/json; charset=UTF-8"))).build();
                             Ref.ObjectRef objectRef = new Ref.ObjectRef();
                             objectRef.element = "";
                             Response responseExecute = INSTANCE.getHttp().newCall(requestBuild).execute();
@@ -1170,7 +1174,7 @@ public final class PublishTools {
                                 int iCode = response.code();
                                 try {
                                     if (200 <= iCode && iCode < 300) {
-                                        String strHeader$default = Response.header$default(response, "Location", null, 2, null);
+                                        String strHeader$default = KtCompat.header$default(response, "Location", null, 2, null);
                                         T t = strHeader$default;
                                         if (strHeader$default == null) {
                                             t = "";

@@ -30,7 +30,7 @@ public final class BrainFuturePack {
     public static final String PROMPT = "\n\nCANDY FUTURE CAPABILITIES: proactive_suggestion_save/list se useful reminder ya suggestion user ke liye store karo (scheduled reminder ke liye reminder_add use karo); multi_app_plan se apps ke beech ek bounded plan banao, execute karne se pehle user confirmation lo; knowledge_brain_search se saved notes/projects/docs me search karo; privacy_risk_check se sensitive/risky action assess karo; automation_recovery_note se failed automation ka safe recovery hint record karo. Password, OTP, PIN, payment details ya private secrets save/search result me expose mat karo. High-impact actions par explicit user confirmation zaroori hai.";
     private static final String SUG = "future_suggestions";
     public static final BrainFuturePack INSTANCE = new BrainFuturePack();
-    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("future", SetsKt.setOf((Object[]) new String[]{"proactive_suggestion_save", "proactive_suggestion_list", "multi_app_plan", "knowledge_brain_search", "privacy_risk_check", "automation_recovery_note"})));
+    private static final Map<String, Set<String>> CATEGORIES = MapsKt.mapOf(TuplesKt.to("future", SetsKt.setOf(new String[]{"proactive_suggestion_save", "proactive_suggestion_list", "multi_app_plan", "knowledge_brain_search", "privacy_risk_check", "automation_recovery_note"})));
 
     private BrainFuturePack() {
     }
@@ -40,7 +40,7 @@ public final class BrainFuturePack {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("proactive_suggestion_save", "Save a useful user-approved proactive suggestion/reminder idea (does not silently schedule).", new JSONObject().put("text", BrainCore.INSTANCE.str("Suggestion or reminder idea")), CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "proactive_suggestion_list", "List saved proactive suggestions.", new JSONObject(), null, 8, null), BrainCore.INSTANCE.decl("multi_app_plan", "Create a bounded multi-app task plan for user review; this only stores the plan and does not execute it.", new JSONObject().put("goal", BrainCore.INSTANCE.str("Task goal")).put("steps_json", BrainCore.INSTANCE.str("JSON array of ordered app/action steps")), CollectionsKt.listOf((Object[]) new String[]{"goal", "steps_json"})), BrainCore.INSTANCE.decl("knowledge_brain_search", "Search Candy's local indexed documents and saved project/notes text by keyword. This helper searches its own saved notes only.", new JSONObject().put("query", BrainCore.INSTANCE.str("Search terms")), CollectionsKt.listOf("query")), BrainCore.INSTANCE.decl("privacy_risk_check", "Classify a proposed action's privacy and safety risk before execution.", new JSONObject().put("action", BrainCore.INSTANCE.str("Proposed action")), CollectionsKt.listOf("action")), BrainCore.INSTANCE.decl("automation_recovery_note", "Record a short safe recovery lesson after an automation failure.", new JSONObject().put("failed_action", BrainCore.INSTANCE.str("What failed")).put("recovery", BrainCore.INSTANCE.str("Safe next step")), CollectionsKt.listOf((Object[]) new String[]{"failed_action", "recovery"})));
+        return BrainCore.INSTANCE.declList(BrainCore.INSTANCE.decl("proactive_suggestion_save", "Save a useful user-approved proactive suggestion/reminder idea (does not silently schedule).", new JSONObject().put("text", BrainCore.INSTANCE.str("Suggestion or reminder idea")), CollectionsKt.listOf("text")), BrainCore.decl$default(BrainCore.INSTANCE, "proactive_suggestion_list", "List saved proactive suggestions.", new JSONObject(), null, 8, null), BrainCore.INSTANCE.decl("multi_app_plan", "Create a bounded multi-app task plan for user review; this only stores the plan and does not execute it.", new JSONObject().put("goal", BrainCore.INSTANCE.str("Task goal")).put("steps_json", BrainCore.INSTANCE.str("JSON array of ordered app/action steps")), CollectionsKt.listOf(new String[]{"goal", "steps_json"})), BrainCore.INSTANCE.decl("knowledge_brain_search", "Search Candy's local indexed documents and saved project/notes text by keyword. This helper searches its own saved notes only.", new JSONObject().put("query", BrainCore.INSTANCE.str("Search terms")), CollectionsKt.listOf("query")), BrainCore.INSTANCE.decl("privacy_risk_check", "Classify a proposed action's privacy and safety risk before execution.", new JSONObject().put("action", BrainCore.INSTANCE.str("Proposed action")), CollectionsKt.listOf("action")), BrainCore.INSTANCE.decl("automation_recovery_note", "Record a short safe recovery lesson after an automation failure.", new JSONObject().put("failed_action", BrainCore.INSTANCE.str("What failed")).put("recovery", BrainCore.INSTANCE.str("Safe next step")), CollectionsKt.listOf(new String[]{"failed_action", "recovery"})));
     }
 
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
@@ -115,7 +115,7 @@ public final class BrainFuturePack {
                                     String q2 = q;
                                     int $i$f$filter3 = $i$f$filter2;
                                     JSONArray lessons2 = lessons;
-                                    if (StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
+                                    if (KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) q, false, 2, (Object) null)) {
                                         destination$iv$iv4.add(element$iv$iv);
                                     }
                                     $i$f$filter2 = $i$f$filter3;
@@ -126,7 +126,7 @@ public final class BrainFuturePack {
                                 }
                                 List lh = CollectionsKt.take((List) destination$iv$iv4, 10);
                                 BrainCore brainCore = BrainCore.INSTANCE;
-                                String strJoinToString$default = CollectionsKt.joinToString$default(CollectionsKt.plus((Collection) hits, (Iterable) lh), "\n- ", "- ", null, 0, null, null, 60, null);
+                                String strJoinToString$default = KtCompat.joinToString$default(CollectionsKt.plus((Collection) hits, (Iterable) lh), "\n- ", "- ", null, 0, null, null, 60, null);
                                 if (StringsKt.isBlank(strJoinToString$default)) {
                                     strJoinToString$default = "Is local notes store me match nahi mila. Documents ke liye index_folder + ask_documents use karo.";
                                 }
@@ -141,7 +141,7 @@ public final class BrainFuturePack {
                             Iterable $this$filterTo$iv$iv2 = $this$filterTo$iv$iv;
                             int $i$f$filterTo2 = $i$f$filterTo;
                             Iterator it6 = it2;
-                            if (StringsKt.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null)) {
+                            if (KtCompat.contains$default((CharSequence) lowerCase2, (CharSequence) q, false, 2, (Object) null)) {
                                 destination$iv$iv2.add(element$iv$iv2);
                             }
                             it2 = it6;
@@ -173,7 +173,7 @@ public final class BrainFuturePack {
                             $this$mapNotNull$iv4 = $this$mapNotNull$iv5;
                             i = i2;
                         }
-                        String strJoinToString$default2 = CollectionsKt.joinToString$default(CollectionsKt.takeLast((List) destination$iv$iv5, 30), "\n- ", "- ", null, 0, null, null, 60, null);
+                        String strJoinToString$default2 = KtCompat.joinToString$default(CollectionsKt.takeLast((List) destination$iv$iv5, 30), "\n- ", "- ", null, 0, null, null, 60, null);
                         if (StringsKt.isBlank(strJoinToString$default2)) {
                             strJoinToString$default2 = "Koi saved suggestion nahi.";
                         }

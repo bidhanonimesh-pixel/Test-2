@@ -36,7 +36,7 @@ public final class SocialAnalyzer {
     private static final String PREVIEW_UA = "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)";
     public static final SocialAnalyzer INSTANCE = new SocialAnalyzer();
     private static final OkHttpClient client = new OkHttpClient.Builder().callTimeout(20, TimeUnit.SECONDS).followRedirects(true).build();
-    private static final List<String> PLATFORMS = CollectionsKt.listOf((Object[]) new String[]{"youtube", "telegram", "facebook", "instagram"});
+    private static final List<String> PLATFORMS = CollectionsKt.listOf(new String[]{"youtube", "telegram", "facebook", "instagram"});
 
     private SocialAnalyzer() {
     }
@@ -75,7 +75,7 @@ public final class SocialAnalyzer {
                 if (StringsKt.startsWith(raw, "http://", true) || StringsKt.startsWith(raw, "https://", true)) {
                     return raw;
                 }
-                if (!StringsKt.startsWith$default(raw, "@", false, 2, (Object) null)) {
+                if (!KtCompat.startsWith$default(raw, "@", false, 2, (Object) null)) {
                     return "https://" + raw;
                 }
                 String h = StringsKt.removePrefix(raw, (CharSequence) "@");
@@ -211,7 +211,7 @@ public final class SocialAnalyzer {
                 return SocialAnalyzer.decode$lambda$2((MatchResult) obj);
             }
         });
-        String t2 = new Regex("&#(\\d+);").replace(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(t, "\\n", " ", false, 4, (Object) null), "\\\"", "\"", false, 4, (Object) null), "\\/", "/", false, 4, (Object) null), "\\\\", "\\", false, 4, (Object) null), "&amp;", "&", false, 4, (Object) null), "&quot;", "\"", false, 4, (Object) null), "&#39;", "'", false, 4, (Object) null), "&#x27;", "'", false, 4, (Object) null), "&lt;", "<", false, 4, (Object) null), "&gt;", ">", false, 4, (Object) null), "&nbsp;", " ", false, 4, (Object) null), new Function1() { // from class: com.candy.assistant.SocialAnalyzer$$ExternalSyntheticLambda1
+        String t2 = new Regex("&#(\\d+);").replace(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(t, "\\n", " ", false, 4, (Object) null), "\\\"", "\"", false, 4, (Object) null), "\\/", "/", false, 4, (Object) null), "\\\\", "\\", false, 4, (Object) null), "&amp;", "&", false, 4, (Object) null), "&quot;", "\"", false, 4, (Object) null), "&#39;", "'", false, 4, (Object) null), "&#x27;", "'", false, 4, (Object) null), "&lt;", "<", false, 4, (Object) null), "&gt;", ">", false, 4, (Object) null), "&nbsp;", " ", false, 4, (Object) null), new Function1() { // from class: com.candy.assistant.SocialAnalyzer$$ExternalSyntheticLambda1
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return SocialAnalyzer.decode$lambda$3((MatchResult) obj);
@@ -245,8 +245,8 @@ public final class SocialAnalyzer {
         List<String> groupValues;
         String it;
         String it2;
-        MatchResult a = Regex.find$default(new Regex("<meta[^>]+(?:property|name)=[\"']" + prop + "[\"'][^>]*content=[\"']([^\"']*)[\"']", RegexOption.IGNORE_CASE), html, 0, 2, null);
-        MatchResult b = Regex.find$default(new Regex("<meta[^>]+content=[\"']([^\"']*)[\"'][^>]*(?:property|name)=[\"']" + prop + "[\"']", RegexOption.IGNORE_CASE), html, 0, 2, null);
+        MatchResult a = KtCompat.find$default(new Regex("<meta[^>]+(?:property|name)=[\"']" + prop + "[\"'][^>]*content=[\"']([^\"']*)[\"']", RegexOption.IGNORE_CASE), html, 0, 2, null);
+        MatchResult b = KtCompat.find$default(new Regex("<meta[^>]+content=[\"']([^\"']*)[\"'][^>]*(?:property|name)=[\"']" + prop + "[\"']", RegexOption.IGNORE_CASE), html, 0, 2, null);
         MatchResult matchResult = a == null ? b : a;
         if (matchResult == null || (groupValues = matchResult.getGroupValues()) == null || (it = groupValues.get(1)) == null || (it2 = INSTANCE.decode(it)) == null || StringsKt.isBlank(it2)) {
             return null;
@@ -289,7 +289,7 @@ public final class SocialAnalyzer {
     private final String telegramName(String url) {
         List<String> groupValues;
         String name;
-        MatchResult m = Regex.find$default(new Regex("(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:s/)?([A-Za-z0-9_]{4,})", RegexOption.IGNORE_CASE), url, 0, 2, null);
+        MatchResult m = KtCompat.find$default(new Regex("(?:t\\.me|telegram\\.me|telegram\\.dog)/(?:s/)?([A-Za-z0-9_]{4,})", RegexOption.IGNORE_CASE), url, 0, 2, null);
         if (m == null || (groupValues = m.getGroupValues()) == null || (name = groupValues.get(1)) == null || StringsKt.equals(name, "joinchat", true) || StringsKt.equals(name, "addstickers", true)) {
             return null;
         }
@@ -300,7 +300,7 @@ public final class SocialAnalyzer {
         String name = telegramName(url);
         if (name != null) {
             String html = fetch("https://t.me/s/" + name, BROWSER_UA);
-            if (!StringsKt.contains$default((CharSequence) html, (CharSequence) "tgme_channel_info", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) html, (CharSequence) "tgme_widget_message", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) html, (CharSequence) "tgme_channel_info", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) html, (CharSequence) "tgme_widget_message", false, 2, (Object) null)) {
                 String t = meta(html, "og:title");
                 String d = meta(html, "og:description");
                 StringBuilder $this$telegram_u24lambda_u246 = new StringBuilder();
@@ -316,20 +316,20 @@ public final class SocialAnalyzer {
                 return string;
             }
             StringBuilder sb = new StringBuilder();
-            MatchResult it = Regex.find$default(new Regex("tgme_channel_info_header_title[^>]*>(.*?)</div>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
+            MatchResult it = KtCompat.find$default(new Regex("tgme_channel_info_header_title[^>]*>(.*?)</div>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
             if (it != null) {
                 sb.append("Channel: ").append(INSTANCE.clip(INSTANCE.stripTags(it.getGroupValues().get(1)), 100)).append('\n');
             }
-            Sequence $this$forEach$iv = Regex.findAll$default(new Regex("tgme_channel_info_counter\"?>\\s*<span class=\"counter_value\">(.*?)</span>\\s*<span class=\"counter_type\">(.*?)</span>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
+            Sequence $this$forEach$iv = KtCompat.findAll$default(new Regex("tgme_channel_info_counter\"?>\\s*<span class=\"counter_value\">(.*?)</span>\\s*<span class=\"counter_type\">(.*?)</span>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
             for (Object element$iv : $this$forEach$iv) {
                 MatchResult it2 = (MatchResult) element$iv;
                 sb.append(INSTANCE.stripTags(it2.getGroupValues().get(2))).append(": ").append(INSTANCE.stripTags(it2.getGroupValues().get(1))).append('\n');
             }
-            MatchResult it3 = Regex.find$default(new Regex("tgme_channel_info_description[^>]*>(.*?)</div>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
+            MatchResult it3 = KtCompat.find$default(new Regex("tgme_channel_info_description[^>]*>(.*?)</div>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null);
             if (it3 != null) {
                 sb.append("Description: ").append(INSTANCE.clip(INSTANCE.stripTags(it3.getGroupValues().get(1)), 300)).append('\n');
             }
-            List posts = CollectionsKt.takeLast(SequencesKt.toList(SequencesKt.filter(SequencesKt.map(Regex.findAll$default(new Regex("tgme_widget_message_text[^>]*>(.*?)</div>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null), new Function1() { // from class: com.candy.assistant.SocialAnalyzer$$ExternalSyntheticLambda2
+            List posts = CollectionsKt.takeLast(SequencesKt.toList(SequencesKt.filter(SequencesKt.map(KtCompat.findAll$default(new Regex("tgme_widget_message_text[^>]*>(.*?)</div>", RegexOption.DOT_MATCHES_ALL), html, 0, 2, null), new Function1() { // from class: com.candy.assistant.SocialAnalyzer$$ExternalSyntheticLambda2
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return SocialAnalyzer.telegram$lambda$10((MatchResult) obj);
@@ -340,7 +340,7 @@ public final class SocialAnalyzer {
                     return Boolean.valueOf(SocialAnalyzer.telegram$lambda$11((String) obj));
                 }
             })), 5);
-            List views = CollectionsKt.takeLast(SequencesKt.toList(SequencesKt.map(Regex.findAll$default(new Regex("tgme_widget_message_views\">([^<]+)<"), html, 0, 2, null), new Function1() { // from class: com.candy.assistant.SocialAnalyzer$$ExternalSyntheticLambda4
+            List views = CollectionsKt.takeLast(SequencesKt.toList(SequencesKt.map(KtCompat.findAll$default(new Regex("tgme_widget_message_views\">([^<]+)<"), html, 0, 2, null), new Function1() { // from class: com.candy.assistant.SocialAnalyzer$$ExternalSyntheticLambda4
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return SocialAnalyzer.telegram$lambda$12((MatchResult) obj);
@@ -401,13 +401,13 @@ public final class SocialAnalyzer {
         String it3;
         List<String> groupValues4;
         List<String> groupValues5;
-        String base = StringsKt.removeSuffix(StringsKt.removeSuffix(StringsKt.removeSuffix(StringsKt.trimEnd(StringsKt.substringBefore$default(urlIn, '?', (String) null, 2, (Object) null), '/'), (CharSequence) "/videos"), (CharSequence) "/featured"), (CharSequence) "/about");
+        String base = StringsKt.removeSuffix(StringsKt.removeSuffix(StringsKt.removeSuffix(StringsKt.trimEnd(KtCompat.substringBefore$default(urlIn, '?', (String) null, 2, (Object) null), '/'), (CharSequence) "/videos"), (CharSequence) "/featured"), (CharSequence) "/about");
         String home = fetch(base, BROWSER_UA);
         String title = meta(home, "og:title");
         String desc = meta(home, "og:description");
-        MatchResult matchResultFind$default = Regex.find$default(new Regex("\"([0-9][0-9.,]*\\s?[KMBkmb]?)\\s+subscribers?\""), home, 0, 2, null);
+        MatchResult matchResultFind$default = KtCompat.find$default(new Regex("\"([0-9][0-9.,]*\\s?[KMBkmb]?)\\s+subscribers?\""), home, 0, 2, null);
         String subs = (matchResultFind$default == null || (groupValues5 = matchResultFind$default.getGroupValues()) == null) ? null : groupValues5.get(1);
-        MatchResult matchResultFind$default2 = Regex.find$default(new Regex("\"([0-9][0-9,]*)\\s+videos?\""), home, 0, 2, null);
+        MatchResult matchResultFind$default2 = KtCompat.find$default(new Regex("\"([0-9][0-9,]*)\\s+videos?\""), home, 0, 2, null);
         String vids = (matchResultFind$default2 == null || (groupValues4 = matchResultFind$default2.getGroupValues()) == null) ? null : groupValues4.get(1);
         if (title == null && subs == null) {
             return "YouTube channel page padha nahi ja saka (link galat ho sakta hai ya YouTube ne page block kiya).";
@@ -428,24 +428,24 @@ public final class SocialAnalyzer {
         try {
             String vp = fetch(base + "/videos", BROWSER_UA);
             ArrayList items = new ArrayList();
-            Sequence $this$forEach$iv = Regex.findAll$default(new Regex("\"videoRenderer\":\\{\"videoId\":\"([A-Za-z0-9_-]{11})\""), vp, 0, 2, null);
+            Sequence $this$forEach$iv = KtCompat.findAll$default(new Regex("\"videoRenderer\":\\{\"videoId\":\"([A-Za-z0-9_-]{11})\""), vp, 0, 2, null);
             int $i$f$forEach = 0;
             for (Object element$iv : $this$forEach$iv) {
                 MatchResult m = (MatchResult) element$iv;
                 if (items.size() < 8) {
                     String chunk = vp.substring(m.getRange().getFirst(), Math.min(vp.length(), m.getRange().getFirst() + 2500));
                     Intrinsics.checkNotNullExpressionValue(chunk, "substring(...)");
-                    MatchResult matchResultFind$default3 = Regex.find$default(new Regex("\"title\":\\{\"runs\":\\[\\{\"text\":\"(.*?)\"\\}"), chunk, 0, 2, null);
+                    MatchResult matchResultFind$default3 = KtCompat.find$default(new Regex("\"title\":\\{\"runs\":\\[\\{\"text\":\"(.*?)\"\\}"), chunk, 0, 2, null);
                     String t = (matchResultFind$default3 == null || (groupValues3 = matchResultFind$default3.getGroupValues()) == null || (it3 = groupValues3.get(1)) == null) ? null : INSTANCE.decode(it3);
-                    MatchResult matchResultFind$default4 = Regex.find$default(new Regex("\"viewCountText\":\\{\"simpleText\":\"(.*?)\""), chunk, 0, 2, null);
+                    MatchResult matchResultFind$default4 = KtCompat.find$default(new Regex("\"viewCountText\":\\{\"simpleText\":\"(.*?)\""), chunk, 0, 2, null);
                     String v = (matchResultFind$default4 == null || (groupValues2 = matchResultFind$default4.getGroupValues()) == null || (it2 = groupValues2.get(1)) == null) ? null : INSTANCE.decode(it2);
-                    MatchResult matchResultFind$default5 = Regex.find$default(new Regex("\"publishedTimeText\":\\{\"simpleText\":\"(.*?)\""), chunk, 0, 2, null);
+                    MatchResult matchResultFind$default5 = KtCompat.find$default(new Regex("\"publishedTimeText\":\\{\"simpleText\":\"(.*?)\""), chunk, 0, 2, null);
                     String d = (matchResultFind$default5 == null || (groupValues = matchResultFind$default5.getGroupValues()) == null || (it = groupValues.get(1)) == null) ? null : INSTANCE.decode(it);
                     if (t != null) {
                         ArrayList arrayList = items;
                         String strClip = INSTANCE.clip(t, 90);
                         z = false;
-                        String it4 = CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull((Object[]) new String[]{v, d}), null, " [", "]", 0, null, null, 57, null);
+                        String it4 = KtCompat.joinToString$default(CollectionsKt.listOfNotNull((Object[]) new String[]{v, d}), null, " [", "]", 0, null, null, 57, null);
                         if (v == null && d == null) {
                             it4 = "";
                         }

@@ -109,13 +109,13 @@ public final class Live2dCharacterProvider implements CharacterProvider {
             @Override // java.lang.Runnable
             public void run() {
                 float lvl;
-                WebView w = this.this$0.web;
+                WebView w = Live2dCharacterProvider.this.web;
                 if (w == null) {
                     return;
                 }
-                if (this.this$0.pageReady && !this.this$0.paused) {
+                if (Live2dCharacterProvider.this.pageReady && !Live2dCharacterProvider.this.paused) {
                     try {
-                        lvl = ((Number) this.this$0.speechLevel.invoke()).floatValue();
+                        lvl = ((Number) Live2dCharacterProvider.this.speechLevel.invoke()).floatValue();
                     } catch (Throwable th) {
                         lvl = 0.0f;
                     }
@@ -124,13 +124,13 @@ public final class Live2dCharacterProvider implements CharacterProvider {
                     Intrinsics.checkNotNullExpressionValue(str, "format(...)");
                     w.evaluateJavascript("window.candySpeech&&candySpeech(" + str + ")", null);
                 }
-                this.this$0.handler.postDelayed(this, 40L);
+                Live2dCharacterProvider.this.handler.postDelayed(this, 40L);
             }
         };
         this.timeout = new Runnable() { // from class: com.candy.assistant.Live2dCharacterProvider$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
             public final void run() {
-                Live2dCharacterProvider.timeout$lambda$0(this.f$0);
+                Live2dCharacterProvider.timeout$lambda$0(Live2dCharacterProvider.this);
             }
         };
     }
@@ -180,7 +180,7 @@ public final class Live2dCharacterProvider implements CharacterProvider {
         /* JADX INFO: Access modifiers changed from: private */
         public static final void warmUp$lambda$1(Context $app) {
             byte[] buf = new byte[65536];
-            List<String> files = CollectionsKt.listOf((Object[]) new String[]{"live2d/lib/live2dcubismcore.min.js", "live2d/lib/pixi.min.js", "live2d/lib/cubism4.min.js", "live2d/mao_pro/runtime/mao_pro.moc3", "live2d/mao_pro/runtime/mao_pro.4096/texture_00.png"});
+            List<String> files = CollectionsKt.listOf(new String[]{"live2d/lib/live2dcubismcore.min.js", "live2d/lib/pixi.min.js", "live2d/lib/cubism4.min.js", "live2d/mao_pro/runtime/mao_pro.moc3", "live2d/mao_pro/runtime/mao_pro.4096/texture_00.png"});
             for (String f : files) {
                 InputStream inputStreamOpen = $app.getAssets().open(f);
                 try {
@@ -306,13 +306,13 @@ public final class Live2dCharacterProvider implements CharacterProvider {
     }
 
     private final String mimeFor(String path) {
-        if (StringsKt.endsWith$default(path, ".json", false, 2, (Object) null)) {
+        if (KtCompat.endsWith$default(path, ".json", false, 2, (Object) null)) {
             return "application/json";
         }
-        if (StringsKt.endsWith$default(path, ".png", false, 2, (Object) null)) {
+        if (KtCompat.endsWith$default(path, ".png", false, 2, (Object) null)) {
             return "image/png";
         }
-        return StringsKt.endsWith$default(path, ".html", false, 2, (Object) null) ? "text/html" : "application/octet-stream";
+        return KtCompat.endsWith$default(path, ".html", false, 2, (Object) null) ? "text/html" : "application/octet-stream";
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -327,10 +327,10 @@ public final class Live2dCharacterProvider implements CharacterProvider {
         }
         try {
             if (!Intrinsics.areEqual(path, "/") && !Intrinsics.areEqual(path, "/index.html")) {
-                if (StringsKt.startsWith$default(path, "/lib/", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) path, (CharSequence) "..", false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(path, "/lib/", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) path, (CharSequence) "..", false, 2, (Object) null)) {
                     return new WebResourceResponse("application/javascript", "utf-8", 200, "OK", h, this.ctx.getAssets().open("live2d/lib/" + StringsKt.removePrefix(path, (CharSequence) "/lib/")));
                 }
-                if (StringsKt.startsWith$default(path, "/model/", false, 2, (Object) null) && !StringsKt.contains$default((CharSequence) path, (CharSequence) "..", false, 2, (Object) null)) {
+                if (KtCompat.startsWith$default(path, "/model/", false, 2, (Object) null) && !KtCompat.contains$default((CharSequence) path, (CharSequence) "..", false, 2, (Object) null)) {
                     String rel = StringsKt.removePrefix(path, (CharSequence) "/model/");
                     return new WebResourceResponse(mimeFor(rel), null, 200, "OK", h, this.ctx.getAssets().open("live2d/mao_pro/runtime/" + rel));
                 }

@@ -19,7 +19,7 @@ public final class WhiteboardActivity extends Activity {
     private final Runnable refresh = new Runnable() { // from class: com.candy.assistant.WhiteboardActivity$$ExternalSyntheticLambda0
         @Override // java.lang.Runnable
         public final void run() {
-            WhiteboardActivity.refresh$lambda$0(this.f$0);
+            WhiteboardActivity.refresh$lambda$0(WhiteboardActivity.this);
         }
     };
     private TextView titleView;
@@ -64,7 +64,7 @@ public final class WhiteboardActivity extends Activity {
         $this$onCreate_u24lambda_u244.setOnClickListener(new View.OnClickListener() { // from class: com.candy.assistant.WhiteboardActivity$$ExternalSyntheticLambda1
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                this.f$0.finish();
+                WhiteboardActivity.this.finish();
             }
         });
         int size = (int) (40 * density);
@@ -79,7 +79,7 @@ public final class WhiteboardActivity extends Activity {
         WhiteboardState.INSTANCE.setListener(new Function0() { // from class: com.candy.assistant.WhiteboardActivity$$ExternalSyntheticLambda2
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return WhiteboardActivity.onCreate$lambda$6(this.f$0);
+                return WhiteboardActivity.onCreate$lambda$6(WhiteboardActivity.this);
             }
         });
     }

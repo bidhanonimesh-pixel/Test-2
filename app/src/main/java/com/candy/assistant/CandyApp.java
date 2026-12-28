@@ -56,7 +56,7 @@ public final class CandyApp extends Application {
         Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() { // from class: com.candy.assistant.CandyApp$$ExternalSyntheticLambda0
             @Override // java.lang.Thread.UncaughtExceptionHandler
             public final void uncaughtException(Thread thread, Throwable th10) {
-                CandyApp.onCreate$lambda$0(this.f$0, prev, thread, th10);
+                CandyApp.onCreate$lambda$0(CandyApp.this, prev, thread, th10);
             }
         });
     }

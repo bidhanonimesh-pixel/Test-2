@@ -210,8 +210,8 @@ public final class MemoryDigest {
                 return;
             }
             String t = StringsKt.trim((CharSequence) StringsKt.removeSuffix(StringsKt.removePrefix(StringsKt.removePrefix(StringsKt.trim((CharSequence) text).toString(), (CharSequence) "```json"), (CharSequence) "```"), (CharSequence) "```")).toString();
-            int i = StringsKt.indexOf$default((CharSequence) t, '{', 0, false, 6, (Object) null);
-            int b = StringsKt.lastIndexOf$default((CharSequence) t, '}', 0, false, 6, (Object) null);
+            int i = KtCompat.indexOf$default((CharSequence) t, '{', 0, false, 6, (Object) null);
+            int b = KtCompat.lastIndexOf$default((CharSequence) t, '}', 0, false, 6, (Object) null);
             if (i >= 0 && b > i) {
                 try {
                     try {
@@ -439,7 +439,7 @@ public final class MemoryDigest {
                 if (!GeminiKeys.INSTANCE.isBlocked(k, m)) {
                     try {
                         try {
-                            Request req = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent").header("x-goog-api-key", k).post(RequestBody.INSTANCE.create(body, MediaType.INSTANCE.get("application/json"))).build();
+                            Request req = new Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent").header("x-goog-api-key", k).post(RequestBody.Companion.create(body, MediaType.Companion.get("application/json"))).build();
                             String string = "";
                             Response responseExecute = getHttp().newCall(req).execute();
                             try {
@@ -571,8 +571,8 @@ public final class MemoryDigest {
             return;
         }
         String t = StringsKt.trim((CharSequence) StringsKt.removeSuffix(StringsKt.removePrefix(StringsKt.removePrefix(StringsKt.trim((CharSequence) text).toString(), (CharSequence) "```json"), (CharSequence) "```"), (CharSequence) "```")).toString();
-        int a = StringsKt.indexOf$default((CharSequence) t, '{', 0, false, 6, (Object) null);
-        int b = StringsKt.lastIndexOf$default((CharSequence) t, '}', 0, false, 6, (Object) null);
+        int a = KtCompat.indexOf$default((CharSequence) t, '{', 0, false, 6, (Object) null);
+        int b = KtCompat.lastIndexOf$default((CharSequence) t, '}', 0, false, 6, (Object) null);
         if (a >= 0 && b > a) {
             String strSubstring = t.substring(a, b + 1);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");

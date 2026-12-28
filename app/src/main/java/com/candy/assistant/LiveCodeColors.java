@@ -15,7 +15,7 @@ import kotlin.ranges.RangesKt;
 public final class LiveCodeColors {
     public static final String PREF = "live_code_color";
     public static final LiveCodeColors INSTANCE = new LiveCodeColors();
-    private static final List<String> names = CollectionsKt.listOf((Object[]) new String[]{"Green", "Cyan", "Blue", "Purple", "Pink", "Orange", "Yellow", "White"});
+    private static final List<String> names = CollectionsKt.listOf(new String[]{"Green", "Cyan", "Blue", "Purple", "Pink", "Orange", "Yellow", "White"});
     private static final int[] values = {Color.parseColor("#3DFF7A"), Color.parseColor("#4CE0F5"), Color.parseColor("#5B8CFF"), Color.parseColor("#B58CFF"), Color.parseColor("#FF6FB5"), Color.parseColor("#FFA24C"), Color.parseColor("#FFE066"), Color.parseColor("#FFFFFF")};
 
     private LiveCodeColors() {

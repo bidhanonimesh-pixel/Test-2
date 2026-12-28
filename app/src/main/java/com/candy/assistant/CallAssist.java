@@ -63,7 +63,7 @@ public final class CallAssist {
     private static volatile boolean screening;
     private static volatile boolean speakerSetByCandy;
     public static final CallAssist INSTANCE = new CallAssist();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"answer_call", "decline_call", "end_call", "set_call_speaker", "log_call_summary", "set_call_autoanswer"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"answer_call", "decline_call", "end_call", "set_call_speaker", "log_call_summary", "set_call_autoanswer"});
     private static final int[] AUTO_DELAYS = {5, 10, 15, 20, 25, 30};
     private static final ScheduledExecutorService autoExec = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() { // from class: com.candy.assistant.CallAssist$$ExternalSyntheticLambda13
         @Override // java.util.concurrent.ThreadFactory
@@ -400,7 +400,7 @@ public final class CallAssist {
     private final boolean isGenericCallText(String s) {
         String l = s.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(l, "toLowerCase(...)");
-        return StringsKt.contains$default((CharSequence) l, (CharSequence) "incoming", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) l, (CharSequence) "ringing", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) l, (CharSequence) "calling", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) l, (CharSequence) "voice call", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) l, (CharSequence) "video call", false, 2, (Object) null) || StringsKt.contains$default((CharSequence) l, (CharSequence) "कॉल", false, 2, (Object) null);
+        return KtCompat.contains$default((CharSequence) l, (CharSequence) "incoming", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) l, (CharSequence) "ringing", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) l, (CharSequence) "calling", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) l, (CharSequence) "voice call", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) l, (CharSequence) "video call", false, 2, (Object) null) || KtCompat.contains$default((CharSequence) l, (CharSequence) "कॉल", false, 2, (Object) null);
     }
 
     private final String callerOf(Notification n) {
@@ -545,7 +545,7 @@ public final class CallAssist {
                     String packageName = sbn.getPackageName();
                     Intrinsics.checkNotNullExpressionValue(packageName, "getPackageName(...)");
                     Intrinsics.checkNotNull(appName);
-                    IncomingCall call = new IncomingCall(key, packageName, appName, caller, isUnknown(caller), StringsKt.contains$default((CharSequence) allText, (CharSequence) "video", false, 2, (Object) null));
+                    IncomingCall call = new IncomingCall(key, packageName, appName, caller, isUnknown(caller), KtCompat.contains$default((CharSequence) allText, (CharSequence) "video", false, 2, (Object) null));
                     ringing = call;
                     answeredByCandy = false;
                     screening = false;
@@ -749,7 +749,7 @@ public final class CallAssist {
     }
 
     private final String clean(String s, int max) {
-        return StringsKt.take(StringsKt.trim((CharSequence) StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(s, '\n', ' ', false, 4, (Object) null), '\r', ' ', false, 4, (Object) null), Typography.quote, '\'', false, 4, (Object) null)).toString(), max);
+        return StringsKt.take(StringsKt.trim((CharSequence) KtCompat.replace$default(KtCompat.replace$default(KtCompat.replace$default(s, '\n', ' ', false, 4, (Object) null), '\r', ' ', false, 4, (Object) null), Typography.quote, '\'', false, 4, (Object) null)).toString(), max);
     }
 
     private final String buildPrompt(Context ctx, IncomingCall c) {
@@ -943,7 +943,7 @@ public final class CallAssist {
         strArr[0] = text != null ? text.toString() : null;
         CharSequence contentDescription = n.getContentDescription();
         strArr[1] = contentDescription != null ? contentDescription.toString() : null;
-        return StringsKt.trim((CharSequence) CollectionsKt.joinToString$default(CollectionsKt.listOfNotNull((Object[]) strArr), " ", null, null, 0, null, null, 62, null)).toString();
+        return StringsKt.trim((CharSequence) KtCompat.joinToString$default(CollectionsKt.listOfNotNull((Object[]) strArr), " ", null, null, 0, null, null, 62, null)).toString();
     }
 
     static /* synthetic */ boolean clickByLabel$default(CallAssist callAssist, Regex regex, Regex regex2, int i, Object obj) {

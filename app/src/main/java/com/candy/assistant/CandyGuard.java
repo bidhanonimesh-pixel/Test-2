@@ -58,7 +58,7 @@ public final class CandyGuard {
     private static volatile boolean receiverOn;
     private static volatile boolean sirenOn;
     public static final CandyGuard INSTANCE = new CandyGuard();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"guard_arm", "guard_disarm", "guard_verify", "guard_status"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"guard_arm", "guard_disarm", "guard_verify", "guard_status"});
     private static final ScheduledExecutorService exec = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() { // from class: com.candy.assistant.CandyGuard$$ExternalSyntheticLambda4
         @Override // java.util.concurrent.ThreadFactory
         public final Thread newThread(Runnable runnable) {
@@ -117,7 +117,7 @@ public final class CandyGuard {
             Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
             byte[] bArrDigest = messageDigest.digest(bytes);
             Intrinsics.checkNotNullExpressionValue(bArrDigest, "digest(...)");
-            return ArraysKt.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.CandyGuard$$ExternalSyntheticLambda0
+            return KtCompat.joinToString$default(bArrDigest, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1() { // from class: com.candy.assistant.CandyGuard$$ExternalSyntheticLambda0
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return CandyGuard.sha$lambda$2(((Byte) obj).byteValue());

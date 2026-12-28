@@ -20,7 +20,7 @@ public final class EmotionReader {
     private final int hits(String t, String... words) {
         int n = 0;
         for (String w : words) {
-            if (StringsKt.contains$default((CharSequence) t, (CharSequence) w, false, 2, (Object) null)) {
+            if (KtCompat.contains$default((CharSequence) t, (CharSequence) w, false, 2, (Object) null)) {
                 n++;
             }
         }
@@ -48,7 +48,7 @@ public final class EmotionReader {
         linkedHashMap.put(Face.REASSURING, Float.valueOf(hits(lowerCase, "don't worry", "dont worry", "chinta mat", "tension mat", "sab theek", "it will be fine", "it's okay", "its okay", "koi baat nahi", "relax", "you can do it", "tum kar loge") * 0.4f));
         linkedHashMap.put(Face.THINKING, Float.valueOf(hits(lowerCase, "hmm", "let me think", "sochne", "soch rahi", "let me check", "ek minute", "dekhti hoon", "let me see", "umm") * 0.4f));
         linkedHashMap.put(Face.CONFUSED, Float.valueOf(hits(lowerCase, "confused", "samajh nahi", "not sure", "pata nahi", "kya matlab", "didn't get", "what do you mean") * 0.4f));
-        linkedHashMap.put(Face.CURIOUS, Float.valueOf(((StringsKt.contains$default((CharSequence) lowerCase, (CharSequence) "?", false, 2, (Object) null) ? 1.0f : 0.0f) * 0.3f) + (hits(lowerCase, "kya", "kyun", "kaise", "tell me", "batao", "interesting") * 0.2f)));
+        linkedHashMap.put(Face.CURIOUS, Float.valueOf(((KtCompat.contains$default((CharSequence) lowerCase, (CharSequence) "?", false, 2, (Object) null) ? 1.0f : 0.0f) * 0.3f) + (hits(lowerCase, "kya", "kyun", "kaise", "tell me", "batao", "interesting") * 0.2f)));
         return best(linkedHashMap, 0.3f, 0.45f);
     }
 
@@ -271,7 +271,7 @@ public final class EmotionReader {
         linkedHashMap.put(Face.SHY, Float.valueOf(hits(lowerCase, "cute", "beautiful", "pretty", "sundar", "pyari", "love you", "you are the best") * 0.5f));
         linkedHashMap.put(Face.LAUGHING, Float.valueOf(hits(lowerCase, "haha", "lol", "joke", "funny", "hasi", "mazaak") * 0.5f));
         linkedHashMap.put(Face.SURPRISED, Float.valueOf(hits(lowerCase, "guess what", "believe nahi", "shocking", "omg", "wow", "achanak") * 0.5f));
-        linkedHashMap.put(Face.CURIOUS, Float.valueOf(((StringsKt.endsWith$default(StringsKt.trim((CharSequence) lowerCase).toString(), "?", false, 2, (Object) null) ? 1.0f : 0.0f) * 0.25f) + (hits(lowerCase, "kya", "kyun", "what", "why", "how", "kaun") * 0.15f)));
+        linkedHashMap.put(Face.CURIOUS, Float.valueOf(((KtCompat.endsWith$default(StringsKt.trim((CharSequence) lowerCase).toString(), "?", false, 2, (Object) null) ? 1.0f : 0.0f) * 0.25f) + (hits(lowerCase, "kya", "kyun", "what", "why", "how", "kaun") * 0.15f)));
         return best(linkedHashMap, 0.3f, 0.4f);
     }
 

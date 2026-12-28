@@ -72,7 +72,7 @@ public final class AppBuilder {
     private static volatile int runToken;
     private static volatile boolean running;
     public static final AppBuilder INSTANCE = new AppBuilder();
-    private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"build_app", "build_project_zip", "app_build_status", "cancel_app_build"});
+    private static final Set<String> NAMES = SetsKt.setOf(new String[]{"build_app", "build_project_zip", "app_build_status", "cancel_app_build"});
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler ui = new Handler(Looper.getMainLooper());
     private static final OkHttpClient http = new OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS).readTimeout(420, TimeUnit.SECONDS).build();
@@ -155,17 +155,17 @@ public final class AppBuilder {
     }
 
     private final ActionResult startZip(Context app, String zipRaw, String notes) {
-        String zip = StringsKt.substringAfterLast$default(StringsKt.trim((CharSequence) zipRaw).toString(), '/', (String) null, 2, (Object) null);
+        String zip = KtCompat.substringAfterLast$default(StringsKt.trim((CharSequence) zipRaw).toString(), '/', (String) null, 2, (Object) null);
         if (StringsKt.isBlank(zip)) {
             return new ActionResult(false, "Zip ka naam nahi mila. User se poochho ki Download folder me kaunsi zip hai.");
         }
-        if (!StringsKt.contains$default((CharSequence) zip, '.', false, 2, (Object) null)) {
+        if (!KtCompat.contains$default((CharSequence) zip, '.', false, 2, (Object) null)) {
             zip = zip + ".zip";
         }
         if (new Regex("[A-Za-z0-9._ \\-()]{1,80}").matches(zip)) {
             String lowerCase = zip.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-            if (StringsKt.endsWith$default(lowerCase, ".zip", false, 2, (Object) null)) {
+            if (KtCompat.endsWith$default(lowerCase, ".zip", false, 2, (Object) null)) {
                 String lowerCase2 = zip.toLowerCase(Locale.ROOT);
                 Intrinsics.checkNotNullExpressionValue(lowerCase2, "toLowerCase(...)");
                 String str = "";
@@ -225,7 +225,7 @@ public final class AppBuilder {
     private final String slugOf(String request) {
         String lowerCase = request.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        Iterable $this$filter$iv = StringsKt.split$default((CharSequence) StringsKt.trim((CharSequence) new Regex("[^a-z0-9]+").replace(lowerCase, " ")).toString(), new String[]{" "}, false, 0, 6, (Object) null);
+        Iterable $this$filter$iv = KtCompat.split$default((CharSequence) StringsKt.trim((CharSequence) new Regex("[^a-z0-9]+").replace(lowerCase, " ")).toString(), new String[]{" "}, false, 0, 6, (Object) null);
         Collection destination$iv$iv = new ArrayList();
         for (Object element$iv$iv : $this$filter$iv) {
             String it = (String) element$iv$iv;
@@ -233,7 +233,7 @@ public final class AppBuilder {
                 destination$iv$iv.add(element$iv$iv);
             }
         }
-        String strTake = StringsKt.take(CollectionsKt.joinToString$default(CollectionsKt.take((List) destination$iv$iv, 2), "", null, null, 0, null, null, 62, null), 14);
+        String strTake = StringsKt.take(KtCompat.joinToString$default(CollectionsKt.take((List) destination$iv$iv, 2), "", null, null, 0, null, null, 62, null), 14);
         if (StringsKt.isBlank(strTake)) {
             strTake = AssistantState.OWNER_APP;
         }
@@ -260,7 +260,7 @@ public final class AppBuilder {
         int maxTurns2 = project ? 28 : 14;
         setStatus("Termux check kar rahi hoon…");
         TermuxBridge.Result probe2 = TermuxBridge.INSTANCE.run(app, "echo CANDY_OK; uname -m; java -version 2>&1 | head -1; df -h $HOME | tail -1", 90L);
-        if (!StringsKt.contains$default((CharSequence) probe2.getOut(), (CharSequence) "CANDY_OK", false, 2, (Object) null)) {
+        if (!KtCompat.contains$default((CharSequence) probe2.getOut(), (CharSequence) "CANDY_OK", false, 2, (Object) null)) {
             String problem = probe2.getProblem();
             if (problem == null) {
                 problem = "Termux se jawab nahi aaya. Termux setup (sirf ek baar): 1) Termux (F-Droid ya GitHub wala, Play Store wala nahi) install karo aur ek baar kholo. 2) Termux me ye chalao: mkdir -p ~/.termux && echo 'allow-external-apps=true' >> ~/.termux/termux.properties && termux-setup-storage 3) Termux ko poori tarah band karke dobara kholo. 4) Android Settings > Apps > Candy > Permissions me 'Run commands in Termux environment' allow karo. 5) Termux ko battery 'Unrestricted' karo aur Termux ko 'Display over other apps' do.";
@@ -274,12 +274,12 @@ public final class AppBuilder {
             String z = "/sdcard/Download/" + zipName;
             str = "";
             TermuxBridge.Result pre = TermuxBridge.INSTANCE.run(app, "Z='" + z + "'\n[ -f \"$Z\" ] || { echo ZIP_MISSING; ls /sdcard/Download 2>&1 | head -40; exit 3; }\ncommand -v unzip >/dev/null 2>&1 || pkg install -y unzip >/dev/null 2>&1\nD=\"$HOME/candy_apps/" + slug + "\"\nif [ ! -f \"$D/.candy_unzipped\" ] || [ \"$Z\" -nt \"$D/.candy_unzipped\" ]; then rm -rf \"$D\"; mkdir -p \"$D\" && unzip -q -o \"$Z\" -d \"$D\" && touch \"$D/.candy_unzipped\" || { echo UNZIP_FAIL; exit 4; }; fi\necho UNZIP_OK\ncd \"$D\" && find . -maxdepth 4 -not -path '*/.git/*' -not -path '*/build/*' -not -name '.candy_unzipped' | head -120", 300L);
-            if (StringsKt.contains$default((CharSequence) pre.getOut(), (CharSequence) "ZIP_MISSING", false, 2, (Object) null)) {
-                finish(app, token, slug, false, "Download folder me '" + zipName + "' nahi mili, ya Termux ko storage access nahi hai (Termux me termux-setup-storage chalao). Download me ye files dikhi: " + StringsKt.take(StringsKt.replace$default(StringsKt.trim((CharSequence) StringsKt.replace$default(pre.getOut(), "ZIP_MISSING", "", false, 4, (Object) null)).toString(), "\n", ", ", false, 4, (Object) null), 250));
+            if (KtCompat.contains$default((CharSequence) pre.getOut(), (CharSequence) "ZIP_MISSING", false, 2, (Object) null)) {
+                finish(app, token, slug, false, "Download folder me '" + zipName + "' nahi mili, ya Termux ko storage access nahi hai (Termux me termux-setup-storage chalao). Download me ye files dikhi: " + StringsKt.take(KtCompat.replace$default(StringsKt.trim((CharSequence) KtCompat.replace$default(pre.getOut(), "ZIP_MISSING", "", false, 4, (Object) null)).toString(), "\n", ", ", false, 4, (Object) null), 250));
                 return;
             }
             history = history2;
-            if (!StringsKt.contains$default((CharSequence) pre.getOut(), (CharSequence) "UNZIP_OK", false, 2, (Object) null)) {
+            if (!KtCompat.contains$default((CharSequence) pre.getOut(), (CharSequence) "UNZIP_OK", false, 2, (Object) null)) {
                 String err = pre.getErr();
                 String out = pre.getOut();
                 String problem2 = pre.getProblem();
@@ -348,7 +348,7 @@ public final class AppBuilder {
                                 TermuxBridge.Result r = TermuxBridge.INSTANCE.run(app, script, 1500L);
                                 if (r.getProblem() == null || r.getExitCode() != -1 || !StringsKt.isBlank(r.getOut())) {
                                     run = run2;
-                                } else if (!StringsKt.contains$default((CharSequence) r.getProblem(), (CharSequence) "timeout", false, 2, (Object) null)) {
+                                } else if (!KtCompat.contains$default((CharSequence) r.getProblem(), (CharSequence) "timeout", false, 2, (Object) null)) {
                                     finish(app, token, slug, false, r.getProblem());
                                     return;
                                 } else {
@@ -370,7 +370,7 @@ public final class AppBuilder {
                                 String pkg = string;
                                 if (project && !new Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+").matches(pkg)) {
                                     history.put(turn("user", ((Object) feedback) + "\nPROJECT MODE: set 'package' to the real applicationId of the built APK (e.g. com.example.app). Then done=true again."));
-                                } else if (!new Regex("candy_apps/[A-Za-z0-9._/\\-]+\\.apk").matches(apk) || StringsKt.contains$default((CharSequence) apk, (CharSequence) "..", false, 2, (Object) null)) {
+                                } else if (!new Regex("candy_apps/[A-Za-z0-9._/\\-]+\\.apk").matches(apk) || KtCompat.contains$default((CharSequence) apk, (CharSequence) "..", false, 2, (Object) null)) {
                                     history.put(turn("user", ((Object) feedback) + "\nINVALID apk path '" + apk + "'. It must be relative to Termux home and start with candy_apps/ and end with .apk."));
                                 } else {
                                     if (stop(app, token, slug)) {
@@ -378,10 +378,10 @@ public final class AppBuilder {
                                     }
                                     setStatus("APK phone me copy kar rahi hoon…");
                                     TermuxBridge.Result copy = TermuxBridge.INSTANCE.run(app, "test -f \"$HOME/" + apk + "\" || { echo APK_MISSING; exit 3; }\nmkdir -p /sdcard/Download/CandyApps && cp -f \"$HOME/" + apk + "\" /sdcard/Download/CandyApps/" + slug + ".apk && echo COPY_OK", 180L);
-                                    if (StringsKt.contains$default((CharSequence) copy.getOut(), (CharSequence) "APK_MISSING", false, 2, (Object) null)) {
+                                    if (KtCompat.contains$default((CharSequence) copy.getOut(), (CharSequence) "APK_MISSING", false, 2, (Object) null)) {
                                         history.put(turn("user", ((Object) feedback) + "\nAPK file not found at ~/" + apk + ". Build it properly, then set done=true again."));
                                     } else {
-                                        if (!StringsKt.contains$default((CharSequence) copy.getOut(), (CharSequence) "COPY_OK", false, 2, (Object) null)) {
+                                        if (!KtCompat.contains$default((CharSequence) copy.getOut(), (CharSequence) "COPY_OK", false, 2, (Object) null)) {
                                             String err2 = copy.getErr();
                                             String problem3 = copy.getProblem();
                                             finish(app, token, slug, false, "APK ban gaya par phone ki storage me copy nahi ho paya. Termux me 'termux-setup-storage' chalao aur permission do. Detail: " + StringsKt.take(err2 + (problem3 == null ? str : problem3), 200));
@@ -534,10 +534,10 @@ public final class AppBuilder {
                 String strOptString = f.optString("path");
                 Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                 String path = StringsKt.trim((CharSequence) strOptString).toString();
-                if (!new Regex("candy_apps/" + slug + "/[A-Za-z0-9._/\\-]+").matches(path) || StringsKt.contains$default((CharSequence) path, (CharSequence) "..", false, 2, (Object) null) || StringsKt.endsWith$default(path, "/", false, 2, (Object) null)) {
+                if (!new Regex("candy_apps/" + slug + "/[A-Za-z0-9._/\\-]+").matches(path) || KtCompat.contains$default((CharSequence) path, (CharSequence) "..", false, 2, (Object) null) || KtCompat.endsWith$default(path, "/", false, 2, (Object) null)) {
                     return "Bad path '" + path + "'. Paths must start with candy_apps/" + slug + "/ and use only letters, digits . _ - /";
                 }
-                String dir = StringsKt.substringBeforeLast$default(path, '/', (String) null, 2, (Object) null);
+                String dir = KtCompat.substringBeforeLast$default(path, '/', (String) null, 2, (Object) null);
                 String strOptString2 = f.optString("content");
                 Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
                 byte[] bytes = strOptString2.getBytes(Charsets.UTF_8);
@@ -637,10 +637,10 @@ public final class AppBuilder {
                             List<String> list2 = listCodingCandidates;
                             JSONObject body = new JSONObject().put("systemInstruction", new JSONObject().put("parts", new JSONArray().put(new JSONObject().put("text", project ? AGENT_SYSTEM_PROJECT : AGENT_SYSTEM)))).put("contents", contents).put("generationConfig", new JSONObject().put("responseMimeType", "application/json").put("maxOutputTokens", maxTok));
                             Request.Builder builderHeader = new Request.Builder().url(ENDPOINT + m + ":generateContent").header("x-goog-api-key", k);
-                            RequestBody.Companion companion = RequestBody.INSTANCE;
+                            RequestBody.Companion companion = RequestBody.Companion;
                             String string = body.toString();
                             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
-                            Request req = builderHeader.post(companion.create(string, MediaType.INSTANCE.get("application/json"))).build();
+                            Request req = builderHeader.post(companion.create(string, MediaType.Companion.get("application/json"))).build();
                             try {
                                 Response responseExecute = http.newCall(req).execute();
                                 try {
@@ -731,7 +731,7 @@ public final class AppBuilder {
                                                         try {
                                                             it = it2;
                                                             try {
-                                                                String str3 = m + " HTTP " + iCode + ": " + StringsKt.take(StringsKt.replace$default(why, '\n', ' ', false, 4, (Object) null), 160);
+                                                                String str3 = m + " HTTP " + iCode + ": " + StringsKt.take(KtCompat.replace$default(why, '\n', ' ', false, 4, (Object) null), 160);
                                                                 try {
                                                                     if (r.code() == 400) {
                                                                         c = 8192;
@@ -859,8 +859,8 @@ public final class AppBuilder {
 
     private final JSONObject parseJson(String raw) {
         String t = StringsKt.trim((CharSequence) StringsKt.removeSuffix(StringsKt.removePrefix(StringsKt.removePrefix(StringsKt.trim((CharSequence) raw).toString(), (CharSequence) "```json"), (CharSequence) "```"), (CharSequence) "```")).toString();
-        int a = StringsKt.indexOf$default((CharSequence) t, '{', 0, false, 6, (Object) null);
-        int b = StringsKt.lastIndexOf$default((CharSequence) t, '}', 0, false, 6, (Object) null);
+        int a = KtCompat.indexOf$default((CharSequence) t, '{', 0, false, 6, (Object) null);
+        int b = KtCompat.lastIndexOf$default((CharSequence) t, '}', 0, false, 6, (Object) null);
         if (a < 0 || b <= a) {
             return null;
         }
@@ -1011,7 +1011,7 @@ public final class AppBuilder {
                                     FileInputStream fileInputStream2 = ins;
                                     Intrinsics.checkNotNull(out);
                                     try {
-                                        ByteStreamsKt.copyTo$default(fileInputStream2, out, 0, 2, null);
+                                        KtCompat.copyTo$default(fileInputStream2, out, 0, 2, null);
                                         try {
                                             s.fsync(out);
                                             Unit unit = Unit.INSTANCE;
@@ -1132,7 +1132,7 @@ public final class AppBuilder {
         if (svc == null) {
             return;
         }
-        List<String> labels = CollectionsKt.listOf((Object[]) new String[]{"Install", "इंस्टॉल", "Update", "अपडेट", "Install anyway", "फिर भी इंस्टॉल करें", "Install without scanning"});
+        List<String> labels = CollectionsKt.listOf(new String[]{"Install", "इंस्टॉल", "Update", "अपडेट", "Install anyway", "फिर भी इंस्टॉल करें", "Install without scanning"});
         for (String l : labels) {
             try {
                 AccessibilityNodeInfo node = CandyAccessibilityService.findByText$default(svc, l, null, 2, null);

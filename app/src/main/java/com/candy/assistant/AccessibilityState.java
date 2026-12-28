@@ -14,7 +14,7 @@ public enum AccessibilityState {
     ACCESSIBILITY_RECOVERING,
     ACCESSIBILITY_RECOVERY_FAILED;
 
-    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+    private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
     public static EnumEntries<AccessibilityState> getEntries() {
         return $ENTRIES;

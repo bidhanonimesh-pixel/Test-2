@@ -122,7 +122,7 @@ public final class ConfirmationGate {
         TIMEOUT,
         ERROR;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Answer> getEntries() {
             return $ENTRIES;

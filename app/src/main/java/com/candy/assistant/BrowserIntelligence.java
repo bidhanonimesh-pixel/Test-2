@@ -20,7 +20,7 @@ import org.json.JSONObject;
 public final class BrowserIntelligence {
     public static final String EXTRA_URL = "candy.browser.url";
     public static final BrowserIntelligence INSTANCE = new BrowserIntelligence();
-    private static final Set<String> TOOL_NAMES = SetsKt.setOf((Object[]) new String[]{"browser_open_url", "browser_search", "browser_read_page", "browser_inspect_page", "browser_go_back", "browser_scroll", "browser_click_control", "browser_type_into_control", "browser_plan_task", "browser_run_next_step", "browser_task_status", "browser_cancel_task"});
+    private static final Set<String> TOOL_NAMES = SetsKt.setOf(new String[]{"browser_open_url", "browser_search", "browser_read_page", "browser_inspect_page", "browser_go_back", "browser_scroll", "browser_click_control", "browser_type_into_control", "browser_plan_task", "browser_run_next_step", "browser_task_status", "browser_cancel_task"});
 
     private BrowserIntelligence() {
     }
@@ -48,14 +48,14 @@ public final class BrowserIntelligence {
                 scheme = null;
             }
             String host = u.getHost();
-            if (!CollectionsKt.contains(SetsKt.setOf((Object[]) new String[]{"http", "https"}), scheme)) {
+            if (!CollectionsKt.contains(SetsKt.setOf(new String[]{"http", "https"}), scheme)) {
                 return null;
             }
             String str = host;
             if (str != null && !StringsKt.isBlank(str)) {
                 z = false;
             }
-            if (!z && u.getUserInfo() == null && !StringsKt.contains$default((CharSequence) host, (CharSequence) " ", false, 2, (Object) null)) {
+            if (!z && u.getUserInfo() == null && !KtCompat.contains$default((CharSequence) host, (CharSequence) " ", false, 2, (Object) null)) {
                 return u.toASCIIString();
             }
             return null;

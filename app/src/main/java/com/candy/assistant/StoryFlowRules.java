@@ -22,19 +22,19 @@ import kotlin.text.Typography;
 @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u0006\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001'B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0005J\u001e\u0010\u000f\u001a\u00020\u00102\f\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00050\f2\b\u0010\u0012\u001a\u0004\u0018\u00010\u0005J\u0010\u0010\u0013\u001a\u00020\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u0005J\u0012\u0010\u0014\u001a\u0004\u0018\u00010\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0005J\u0014\u0010\u0019\u001a\u00020\u00102\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00050\fJ\u0014\u0010\u001b\u001a\u00020\u00102\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00050\fJ\u0016\u0010\u001d\u001a\u0004\u0018\u00010\u00052\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00050\fJ\u0014\u0010\u001f\u001a\u00020\u00102\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u00050\fJ\"\u0010$\u001a\u00020\u00102\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00050\f2\f\u0010&\u001a\b\u0012\u0004\u0012\u00020\u00050\fR\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00050\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u00050\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00050\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00050\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010#\u001a\b\u0012\u0004\u0012\u00020\u00050\bX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006("}, d2 = {"Lcom/candy/assistant/StoryFlowRules;", "", "<init>", "()V", "normalize", "", "raw", "PUBLISH_LABELS", "", "NEXT_LABELS", "SHARE_LABELS", "FORBIDDEN_WORDS", "", "FORBIDDEN_ID_PARTS", "NON_COMPOSER_ID_PARTS", "isForbiddenControl", "", "labels", "viewId", "isNonComposerId", "classifyLabel", "Lcom/candy/assistant/StoryFlowRules$Control;", "label", "COMPOSER_MARKERS", "FEED_MARKERS", "hasComposerContext", "texts", "looksLikeHomeFeed", "ERROR_MARKERS", "errorText", "PROGRESS_MARKERS", "inProgress", "SUBSCRIPTION_TERMS", "BILLING_SIGNALS", "Lkotlin/text/Regex;", "PAYWALL_CTAS", "isPaywall", "visibleTexts", "clickableLabels", "Control", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
 public final class StoryFlowRules {
     public static final StoryFlowRules INSTANCE = new StoryFlowRules();
-    private static final Set<String> PUBLISH_LABELS = SetsKt.setOf((Object[]) new String[]{"your story", "your stories", "add to your story", "share to your story", "share to story", "share to stories", "share now", "share story", "add to story", "आपकी स्टोरी", "अपनी स्टोरी", "स्टोरी पर साझा करें", "आपकी स्टोरी में जोड़ें"});
-    private static final Set<String> NEXT_LABELS = SetsKt.setOf((Object[]) new String[]{"next", "अगला"});
-    private static final Set<String> SHARE_LABELS = SetsKt.setOf((Object[]) new String[]{"share", "शेयर करें", "साझा करें"});
-    private static final List<String> FORBIDDEN_WORDS = CollectionsKt.listOf((Object[]) new String[]{"subscribe", "subscription", "meta verified", "get verified", "verified badge", "upgrade", "membership", "free trial", "premium"});
-    private static final List<String> FORBIDDEN_ID_PARTS = CollectionsKt.listOf((Object[]) new String[]{"subscri", "verified", "paywall", "upsell", "upgrade", "membership", "premium", "billing", "purchase", "payment"});
-    private static final List<String> NON_COMPOSER_ID_PARTS = CollectionsKt.listOf((Object[]) new String[]{"row_feed", "tray", "comment", "tab_bar", "direct_thread", "profile_header"});
-    private static final List<String> COMPOSER_MARKERS = CollectionsKt.listOf((Object[]) new String[]{"close friends", "your story", "share to", "add to your story", "text", "stickers", "sticker", "effects", "draw", "music", "mention", "tag people", "add location", "who can see", "story settings", "save to camera roll", "आपकी स्टोरी", "क्लोज़ फ़्रेंड्स", "close friends"});
-    private static final List<String> FEED_MARKERS = CollectionsKt.listOf((Object[]) new String[]{"home", "reels", "search and explore", "messages", "direct", "profile", "creation tab", "new post"});
-    private static final List<String> ERROR_MARKERS = CollectionsKt.listOf((Object[]) new String[]{"couldn't share", "could not share", "couldn't post", "try again", "something went wrong", "failed to share", "upload failed", "can't share", "isn't available", "not available right now"});
-    private static final List<String> PROGRESS_MARKERS = CollectionsKt.listOf((Object[]) new String[]{"sharing", "uploading", "posting", "sending", "processing"});
-    private static final List<String> SUBSCRIPTION_TERMS = CollectionsKt.listOf((Object[]) new String[]{"meta verified", "get verified", "subscribe", "subscription", "upgrade plan", "payment required", "verified badge"});
+    private static final Set<String> PUBLISH_LABELS = SetsKt.setOf(new String[]{"your story", "your stories", "add to your story", "share to your story", "share to story", "share to stories", "share now", "share story", "add to story", "आपकी स्टोरी", "अपनी स्टोरी", "स्टोरी पर साझा करें", "आपकी स्टोरी में जोड़ें"});
+    private static final Set<String> NEXT_LABELS = SetsKt.setOf(new String[]{"next", "अगला"});
+    private static final Set<String> SHARE_LABELS = SetsKt.setOf(new String[]{"share", "शेयर करें", "साझा करें"});
+    private static final List<String> FORBIDDEN_WORDS = CollectionsKt.listOf(new String[]{"subscribe", "subscription", "meta verified", "get verified", "verified badge", "upgrade", "membership", "free trial", "premium"});
+    private static final List<String> FORBIDDEN_ID_PARTS = CollectionsKt.listOf(new String[]{"subscri", "verified", "paywall", "upsell", "upgrade", "membership", "premium", "billing", "purchase", "payment"});
+    private static final List<String> NON_COMPOSER_ID_PARTS = CollectionsKt.listOf(new String[]{"row_feed", "tray", "comment", "tab_bar", "direct_thread", "profile_header"});
+    private static final List<String> COMPOSER_MARKERS = CollectionsKt.listOf(new String[]{"close friends", "your story", "share to", "add to your story", "text", "stickers", "sticker", "effects", "draw", "music", "mention", "tag people", "add location", "who can see", "story settings", "save to camera roll", "आपकी स्टोरी", "क्लोज़ फ़्रेंड्स", "close friends"});
+    private static final List<String> FEED_MARKERS = CollectionsKt.listOf(new String[]{"home", "reels", "search and explore", "messages", "direct", "profile", "creation tab", "new post"});
+    private static final List<String> ERROR_MARKERS = CollectionsKt.listOf(new String[]{"couldn't share", "could not share", "couldn't post", "try again", "something went wrong", "failed to share", "upload failed", "can't share", "isn't available", "not available right now"});
+    private static final List<String> PROGRESS_MARKERS = CollectionsKt.listOf(new String[]{"sharing", "uploading", "posting", "sending", "processing"});
+    private static final List<String> SUBSCRIPTION_TERMS = CollectionsKt.listOf(new String[]{"meta verified", "get verified", "subscribe", "subscription", "upgrade plan", "payment required", "verified badge"});
     private static final Regex BILLING_SIGNALS = new Regex("(₹|\\$|€|£|rs\\.?)\\s?\\d|\\d\\s?(/|per )\\s?(mo|month|year|yr)|\\bper month\\b|\\bbilled\\b|\\bfree trial\\b|\\bcancel anytime\\b|\\bauto-?renew", RegexOption.IGNORE_CASE);
-    private static final Set<String> PAYWALL_CTAS = SetsKt.setOf((Object[]) new String[]{"subscribe", "subscribe now", "get meta verified", "start free trial", "upgrade", "upgrade now", "continue to payment", "subscribe to meta verified"});
+    private static final Set<String> PAYWALL_CTAS = SetsKt.setOf(new String[]{"subscribe", "subscribe now", "get meta verified", "start free trial", "upgrade", "upgrade now", "continue to payment", "subscribe to meta verified"});
 
     private StoryFlowRules() {
     }
@@ -46,7 +46,7 @@ public final class StoryFlowRules {
         NEXT,
         SHARE;
 
-        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries($VALUES);
+        private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         public static EnumEntries<Control> getEntries() {
             return $ENTRIES;
@@ -56,7 +56,7 @@ public final class StoryFlowRules {
     public final String normalize(String raw) {
         String lowerCase = (raw == null ? "" : raw).toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
-        return StringsKt.trimEnd(StringsKt.trim((CharSequence) new Regex("\\s+").replace(StringsKt.replace$default(lowerCase, Typography.nbsp, ' ', false, 4, (Object) null), " ")).toString(), '.', Typography.ellipsis, ':', '!', ',', ' ');
+        return StringsKt.trimEnd(StringsKt.trim((CharSequence) new Regex("\\s+").replace(KtCompat.replace$default(lowerCase, Typography.nbsp, ' ', false, 4, (Object) null), " ")).toString(), '.', Typography.ellipsis, ':', '!', ',', ' ');
     }
 
     public final boolean isForbiddenControl(List<String> labels, String viewId) {
@@ -74,7 +74,7 @@ public final class StoryFlowRules {
                 }
                 Object element$iv = it.next();
                 String it2 = (String) element$iv;
-                if (StringsKt.contains$default((CharSequence) id, (CharSequence) it2, false, 2, (Object) null)) {
+                if (KtCompat.contains$default((CharSequence) id, (CharSequence) it2, false, 2, (Object) null)) {
                     z = true;
                     break;
                 }
@@ -102,7 +102,7 @@ public final class StoryFlowRules {
                     }
                     Object element$iv3 = it3.next();
                     String it4 = (String) element$iv3;
-                    if (StringsKt.contains$default((CharSequence) n, (CharSequence) it4, false, 2, (Object) null)) {
+                    if (KtCompat.contains$default((CharSequence) n, (CharSequence) it4, false, 2, (Object) null)) {
                         z2 = true;
                         break;
                     }
@@ -128,7 +128,7 @@ public final class StoryFlowRules {
                     if (it.hasNext()) {
                         Object element$iv = it.next();
                         String it2 = (String) element$iv;
-                        if (StringsKt.contains$default((CharSequence) id, (CharSequence) it2, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) id, (CharSequence) it2, false, 2, (Object) null)) {
                             z = true;
                             break;
                         }
@@ -266,7 +266,7 @@ public final class StoryFlowRules {
                             set = set;
                         } else {
                             set = set;
-                            if (!StringsKt.startsWith$default(it2, m + ",", false, 2, (Object) null) && !StringsKt.startsWith$default(it2, m + " tab", false, 2, (Object) null)) {
+                            if (!KtCompat.startsWith$default(it2, m + ",", false, 2, (Object) null) && !KtCompat.startsWith$default(it2, m + " tab", false, 2, (Object) null)) {
                                 z3 = false;
                             }
                             if (z3) {
@@ -309,7 +309,7 @@ public final class StoryFlowRules {
                 if (!($this$any$iv instanceof Collection) || !((Collection) $this$any$iv).isEmpty()) {
                     for (Object element$iv : $this$any$iv) {
                         String it = (String) element$iv;
-                        if (StringsKt.contains$default((CharSequence) n, (CharSequence) it, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) n, (CharSequence) it, false, 2, (Object) null)) {
                             z = true;
                             break;
                         }
@@ -346,7 +346,7 @@ public final class StoryFlowRules {
                         }
                         Object element$iv2 = it.next();
                         String it2 = (String) element$iv2;
-                        if (StringsKt.startsWith$default(n, it2, false, 2, (Object) null)) {
+                        if (KtCompat.startsWith$default(n, it2, false, 2, (Object) null)) {
                             z2 = true;
                             break;
                         }
@@ -412,7 +412,7 @@ public final class StoryFlowRules {
                         Object element$iv2 = it3.next();
                         String it4 = (String) element$iv2;
                         all = all2;
-                        if (StringsKt.contains$default((CharSequence) t, (CharSequence) it4, false, 2, (Object) null)) {
+                        if (KtCompat.contains$default((CharSequence) t, (CharSequence) it4, false, 2, (Object) null)) {
                             z = true;
                             break;
                         }
