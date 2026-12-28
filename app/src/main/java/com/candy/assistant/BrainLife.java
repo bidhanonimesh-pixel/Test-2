@@ -833,32 +833,32 @@ public final class BrainLife {
         private final long ts;
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final long getTs() {
+        public final long component1() {
             return this.ts;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final double getAmt() {
+        public final double component2() {
             return this.amt;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final String getDir() {
+        public final String component3() {
             return this.dir;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final String getMerchant() {
+        public final String component4() {
             return this.merchant;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final String getCat() {
+        public final String component5() {
             return this.cat;
         }
 
         /* JADX INFO: renamed from: component6, reason: from getter */
-        public final String getSrc() {
+        public final String component6() {
             return this.src;
         }
 

@@ -79,7 +79,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             this.f$0.evaluateForeground();
         }
     };
-    private final CandyAccessibilityService$pollRunnable$1 pollRunnable = new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$pollRunnable$1
+    private final Runnable pollRunnable = new Runnable() { // from class: com.candy.assistant.CandyAccessibilityService$pollRunnable$1
         @Override // java.lang.Runnable
         public void run() {
             this.this$0.pollScheduled = false;
@@ -749,17 +749,17 @@ public final class CandyAccessibilityService extends AccessibilityService {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final boolean getCompleted() {
+        public final boolean component1() {
             return this.completed;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final String getGridSource() {
+        public final String component2() {
             return this.gridSource;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final String getMessage() {
+        public final String component3() {
             return this.message;
         }
 

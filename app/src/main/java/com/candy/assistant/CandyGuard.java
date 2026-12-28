@@ -67,7 +67,7 @@ public final class CandyGuard {
     });
     private static final Handler main = new Handler(Looper.getMainLooper());
     private static volatile int savedAlarmVol = -1;
-    private static final CandyGuard$receiver$1 receiver = new BroadcastReceiver() { // from class: com.candy.assistant.CandyGuard$receiver$1
+    private static final BroadcastReceiver receiver = new BroadcastReceiver() { // from class: com.candy.assistant.CandyGuard$receiver$1
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
             Intrinsics.checkNotNullParameter(context, "context");

@@ -65,7 +65,7 @@ public final class GameCommentary {
     private static final long MIN_FRAME_MS = 2000;
     private static long frameMs = MIN_FRAME_MS;
     private static final Set<String> NAMES = SetsKt.setOf((Object[]) new String[]{"start_game_commentary", "stop_game_commentary"});
-    private static final GameCommentary$tick$1 tick = new Runnable() { // from class: com.candy.assistant.GameCommentary$tick$1
+    private static final Runnable tick = new Runnable() { // from class: com.candy.assistant.GameCommentary$tick$1
         @Override // java.lang.Runnable
         public void run() {
             Handler h = GameCommentary.handler;

@@ -31,7 +31,7 @@ public final class ScreenWatch {
     private static int dim = DIM_MAX;
     private static int quality = 62;
     private static long lastVisualHash = Long.MIN_VALUE;
-    private static final ScreenWatch$tick$1 tick = new Runnable() { // from class: com.candy.assistant.ScreenWatch$tick$1
+    private static final Runnable tick = new Runnable() { // from class: com.candy.assistant.ScreenWatch$tick$1
         @Override // java.lang.Runnable
         public void run() {
             byte[] jpeg;

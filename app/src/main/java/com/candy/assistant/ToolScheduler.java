@@ -97,12 +97,12 @@ public final class ToolScheduler {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final boolean getOk() {
+        public final boolean component1() {
             return this.ok;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final String getMessage() {
+        public final String component2() {
             return this.message;
         }
 

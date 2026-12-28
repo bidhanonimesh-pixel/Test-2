@@ -61,7 +61,7 @@ public final class Live2dCharacterProvider implements CharacterProvider {
     private boolean pageReady;
     private boolean paused;
     private ImageView placeholder;
-    private final Live2dCharacterProvider$pump$1 pump;
+    private final Runnable pump;
     private final Function0<Float> speechLevel;
     private VoiceState state;
     private final Runnable timeout;

@@ -26,17 +26,17 @@ public final /* data */ class SegResult {
     }
 
     /* JADX INFO: renamed from: component1, reason: from getter */
-    public final SpeakerState getState() {
+    public final SpeakerState component1() {
         return this.state;
     }
 
     /* JADX INFO: renamed from: component2, reason: from getter */
-    public final boolean getContinuation() {
+    public final boolean component2() {
         return this.continuation;
     }
 
     /* JADX INFO: renamed from: component3, reason: from getter */
-    public final boolean getSoft() {
+    public final boolean component3() {
         return this.soft;
     }
 

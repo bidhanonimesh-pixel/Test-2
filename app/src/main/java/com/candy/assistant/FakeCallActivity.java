@@ -38,7 +38,7 @@ public final class FakeCallActivity extends Activity {
     private int seconds;
     private TextView status;
     private final Handler h = new Handler(Looper.getMainLooper());
-    private final FakeCallActivity$tick$1 tick = new Runnable() { // from class: com.candy.assistant.FakeCallActivity$tick$1
+    private final Runnable tick = new Runnable() { // from class: com.candy.assistant.FakeCallActivity$tick$1
         @Override // java.lang.Runnable
         public void run() {
             this.this$0.seconds++;

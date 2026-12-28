@@ -347,7 +347,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             return MainActivity.a11yListener$lambda$24(this.f$0, (AccessibilityState) obj);
         }
     };
-    private final MainActivity$wakeTick$1 wakeTick = new Runnable() { // from class: com.candy.assistant.MainActivity$wakeTick$1
+    private final Runnable wakeTick = new Runnable() { // from class: com.candy.assistant.MainActivity$wakeTick$1
         @Override // java.lang.Runnable
         public void run() {
             if (this.this$0.page == MainActivity.Page.WAKE && !this.this$0.isFinishing() && !this.this$0.isDestroyed()) {
@@ -554,22 +554,22 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final String getKey() {
+        public final String component1() {
             return this.key;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final String getLabel() {
+        public final String component2() {
             return this.label;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final boolean getOptional() {
+        public final boolean component3() {
             return this.optional;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final String getHint() {
+        public final String component4() {
             return this.hint;
         }
 
@@ -10849,17 +10849,17 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final int getChoice() {
+        public final int component1() {
             return this.choice;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final String getName() {
+        public final String component2() {
             return this.name;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final String getHint() {
+        public final String component3() {
             return this.hint;
         }
 

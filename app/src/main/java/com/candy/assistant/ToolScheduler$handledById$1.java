@@ -54,14 +54,6 @@ public final class ToolScheduler$handledById$1 extends LinkedHashMap<String, Too
         return (ToolScheduler.Result) super.get((Object) p0);
     }
 
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final /* bridge */ /* synthetic */ Object get(Object key) {
-        if (key instanceof String) {
-            return get((String) key);
-        }
-        return null;
-    }
-
     public /* bridge */ Set<Map.Entry<String, ToolScheduler.Result>> getEntries() {
         return super.entrySet();
     }
@@ -106,14 +98,6 @@ public final class ToolScheduler$handledById$1 extends LinkedHashMap<String, Too
 
     public /* bridge */ ToolScheduler.Result remove(String p0) {
         return (ToolScheduler.Result) super.remove((Object) p0);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final /* bridge */ /* synthetic */ Object remove(Object key) {
-        if (key instanceof String) {
-            return remove((String) key);
-        }
-        return null;
     }
 
     @Override // java.util.HashMap, java.util.Map

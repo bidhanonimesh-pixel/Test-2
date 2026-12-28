@@ -30,22 +30,22 @@ public final /* data */ class IncomingMessage {
     }
 
     /* JADX INFO: renamed from: component1, reason: from getter */
-    public final String getApp() {
+    public final String component1() {
         return this.app;
     }
 
     /* JADX INFO: renamed from: component2, reason: from getter */
-    public final String getSender() {
+    public final String component2() {
         return this.sender;
     }
 
     /* JADX INFO: renamed from: component3, reason: from getter */
-    public final String getText() {
+    public final String component3() {
         return this.text;
     }
 
     /* JADX INFO: renamed from: component4, reason: from getter */
-    public final boolean getVip() {
+    public final boolean component4() {
         return this.vip;
     }
 

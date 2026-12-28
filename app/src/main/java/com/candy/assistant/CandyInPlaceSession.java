@@ -68,7 +68,7 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
             CandyInPlaceSession.endRunnable$lambda$3();
         }
     };
-    private static final CandyInPlaceSession$idleCheck$1 idleCheck = new Runnable() { // from class: com.candy.assistant.CandyInPlaceSession$idleCheck$1
+    private static final Runnable idleCheck = new Runnable() { // from class: com.candy.assistant.CandyInPlaceSession$idleCheck$1
         @Override // java.lang.Runnable
         public void run() {
             if (CandyInPlaceSession.INSTANCE.getRunning()) {
@@ -92,7 +92,7 @@ public final class CandyInPlaceSession implements CandyLiveClient.Listener {
             }
         }
     };
-    private static final CandyInPlaceSession$levelTick$1 levelTick = new Runnable() { // from class: com.candy.assistant.CandyInPlaceSession$levelTick$1
+    private static final Runnable levelTick = new Runnable() { // from class: com.candy.assistant.CandyInPlaceSession$levelTick$1
         @Override // java.lang.Runnable
         public void run() {
             CandyInPlaceSession.Pill pill2;

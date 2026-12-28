@@ -84,7 +84,7 @@ public final class IntroActivity extends Activity {
             IntroActivity.advance$lambda$0(this.f$0);
         }
     };
-    private final IntroActivity$typer$1 typer = new Runnable() { // from class: com.candy.assistant.IntroActivity$typer$1
+    private final Runnable typer = new Runnable() { // from class: com.candy.assistant.IntroActivity$typer$1
         @Override // java.lang.Runnable
         public void run() {
             String full = ((IntroActivity.Page) this.this$0.pages.get(this.this$0.index)).getBody();

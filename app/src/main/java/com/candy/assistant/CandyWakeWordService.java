@@ -80,7 +80,7 @@ public final class CandyWakeWordService extends Service {
     private static volatile String modelError = "";
     private static volatile String status = "—";
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final CandyWakeWordService$watchdog$1 watchdog = new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$watchdog$1
+    private final Runnable watchdog = new Runnable() { // from class: com.candy.assistant.CandyWakeWordService$watchdog$1
         @Override // java.lang.Runnable
         public void run() {
             if (this.this$0.destroyed) {

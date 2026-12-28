@@ -71,7 +71,7 @@ public final class ScreenCaptureService extends Service {
             ScreenCaptureService.onImage$lambda$4(this.f$0, imageReader);
         }
     };
-    private final ScreenCaptureService$sizeCheck$1 sizeCheck = new Runnable() { // from class: com.candy.assistant.ScreenCaptureService$sizeCheck$1
+    private final Runnable sizeCheck = new Runnable() { // from class: com.candy.assistant.ScreenCaptureService$sizeCheck$1
         @Override // java.lang.Runnable
         public void run() {
             if (!ScreenCaptureService.INSTANCE.getActive() || this.this$0.closing) {

@@ -44,11 +44,18 @@ android {
     buildFeatures {
         buildConfig = false
     }
+
+    packaging {
+        jniLibs {
+            pickFirsts += ['**/libjnidispatch.so']
+        }
+    }
 }
 
 dependencies {
-    // The archive originally bundled decompiled Kotlin/OkHttp/Okio sources.
-    // Use their maintained artifacts instead of shipping damaged decompiler output.
+    // The archive originally bundled decompiled Kotlin/OkHttp/Okio/JNA sources.
+    // Use their maintained Android artifacts instead of shipping damaged decompiler output.
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'net.java.dev.jna:jna:5.13.0@aar'
 }

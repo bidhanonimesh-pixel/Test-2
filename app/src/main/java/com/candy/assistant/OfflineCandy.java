@@ -43,7 +43,7 @@ public final class OfflineCandy {
     private volatile long awakeUntil;
     private final Callback cb;
     private final Handler main;
-    private final OfflineCandy$netCheck$1 netCheck;
+    private final Runnable netCheck;
     private volatile boolean running;
     private volatile boolean speaking;
     private Thread thread;

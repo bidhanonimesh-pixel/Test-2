@@ -77,62 +77,62 @@ public final class AudioCaps {
         private final Tier tier;
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final Tier getTier() {
+        public final Tier component1() {
             return this.tier;
         }
 
         /* JADX INFO: renamed from: component10, reason: from getter */
-        public final int getMaxPending() {
+        public final int component10() {
             return this.maxPending;
         }
 
         /* JADX INFO: renamed from: component11, reason: from getter */
-        public final int getMinSpeechMs() {
+        public final int component11() {
             return this.minSpeechMs;
         }
 
         /* JADX INFO: renamed from: component12, reason: from getter */
-        public final int getHangoverMs() {
+        public final int component12() {
             return this.hangoverMs;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final int getCores() {
+        public final int component2() {
             return this.cores;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final int getMemClassMb() {
+        public final int component3() {
             return this.memClassMb;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final boolean getLowRam() {
+        public final boolean component4() {
             return this.lowRam;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final int getSdk() {
+        public final int component5() {
             return this.sdk;
         }
 
         /* JADX INFO: renamed from: component6, reason: from getter */
-        public final boolean getAec() {
+        public final boolean component6() {
             return this.aec;
         }
 
         /* JADX INFO: renamed from: component7, reason: from getter */
-        public final boolean getNs() {
+        public final boolean component7() {
             return this.ns;
         }
 
         /* JADX INFO: renamed from: component8, reason: from getter */
-        public final boolean getAgc() {
+        public final boolean component8() {
             return this.agc;
         }
 
         /* JADX INFO: renamed from: component9, reason: from getter */
-        public final int getMaxSegmentMs() {
+        public final int component9() {
             return this.maxSegmentMs;
         }
 

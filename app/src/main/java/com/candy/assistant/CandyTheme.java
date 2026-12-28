@@ -27,67 +27,67 @@ public final /* data */ class CandyTheme {
     private final int text;
 
     /* JADX INFO: renamed from: component1, reason: from getter */
-    public final String getName() {
+    public final String component1() {
         return this.name;
     }
 
     /* JADX INFO: renamed from: component10, reason: from getter */
-    public final int getAccentSoft() {
+    public final int component10() {
         return this.accentSoft;
     }
 
     /* JADX INFO: renamed from: component11, reason: from getter */
-    public final int getAccent3() {
+    public final int component11() {
         return this.accent3;
     }
 
     /* JADX INFO: renamed from: component12, reason: from getter */
-    public final float getLight() {
+    public final float component12() {
         return this.light;
     }
 
     /* JADX INFO: renamed from: component13, reason: from getter */
-    public final String getTagline() {
+    public final String component13() {
         return this.tagline;
     }
 
     /* JADX INFO: renamed from: component2, reason: from getter */
-    public final int getBgTop() {
+    public final int component2() {
         return this.bgTop;
     }
 
     /* JADX INFO: renamed from: component3, reason: from getter */
-    public final int getBgBottom() {
+    public final int component3() {
         return this.bgBottom;
     }
 
     /* JADX INFO: renamed from: component4, reason: from getter */
-    public final int getSurface() {
+    public final int component4() {
         return this.surface;
     }
 
     /* JADX INFO: renamed from: component5, reason: from getter */
-    public final int getSurface2() {
+    public final int component5() {
         return this.surface2;
     }
 
     /* JADX INFO: renamed from: component6, reason: from getter */
-    public final int getText() {
+    public final int component6() {
         return this.text;
     }
 
     /* JADX INFO: renamed from: component7, reason: from getter */
-    public final int getMuted() {
+    public final int component7() {
         return this.muted;
     }
 
     /* JADX INFO: renamed from: component8, reason: from getter */
-    public final int getAccent() {
+    public final int component8() {
         return this.accent;
     }
 
     /* JADX INFO: renamed from: component9, reason: from getter */
-    public final int getAccent2() {
+    public final int component9() {
         return this.accent2;
     }
 

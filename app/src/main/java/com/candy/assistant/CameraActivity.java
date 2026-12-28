@@ -90,7 +90,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
             this.f$0.returnHome$app_debug();
         }
     };
-    private final CameraActivity$frameLoop$1 frameLoop = new Runnable() { // from class: com.candy.assistant.CameraActivity$frameLoop$1
+    private final Runnable frameLoop = new Runnable() { // from class: com.candy.assistant.CameraActivity$frameLoop$1
         @Override // java.lang.Runnable
         public void run() throws JSONException {
             byte[] frame;
@@ -109,7 +109,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
             }
         }
     };
-    private final CameraActivity$describeLoop$1 describeLoop = new Runnable() { // from class: com.candy.assistant.CameraActivity$describeLoop$1
+    private final Runnable describeLoop = new Runnable() { // from class: com.candy.assistant.CameraActivity$describeLoop$1
         @Override // java.lang.Runnable
         public void run() throws JSONException {
             byte[] jpg;

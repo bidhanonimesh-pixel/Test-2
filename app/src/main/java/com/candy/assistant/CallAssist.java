@@ -263,32 +263,32 @@ public final class CallAssist {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final String getKey() {
+        public final String component1() {
             return this.key;
         }
 
         /* JADX INFO: renamed from: component2, reason: from getter */
-        public final String getPkg() {
+        public final String component2() {
             return this.pkg;
         }
 
         /* JADX INFO: renamed from: component3, reason: from getter */
-        public final String getApp() {
+        public final String component3() {
             return this.app;
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final String getCaller() {
+        public final String component4() {
             return this.caller;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final boolean getUnknown() {
+        public final boolean component5() {
             return this.unknown;
         }
 
         /* JADX INFO: renamed from: component6, reason: from getter */
-        public final boolean getVideo() {
+        public final boolean component6() {
             return this.video;
         }
 

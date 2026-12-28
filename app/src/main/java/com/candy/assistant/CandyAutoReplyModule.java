@@ -112,7 +112,7 @@ public final class CandyAutoReplyModule {
         }
 
         /* JADX INFO: renamed from: component1, reason: from getter */
-        public final boolean getEnabled() {
+        public final boolean component1() {
             return this.enabled;
         }
 
@@ -125,22 +125,22 @@ public final class CandyAutoReplyModule {
         }
 
         /* JADX INFO: renamed from: component4, reason: from getter */
-        public final long getCooldownMs() {
+        public final long component4() {
             return this.cooldownMs;
         }
 
         /* JADX INFO: renamed from: component5, reason: from getter */
-        public final boolean getReplyToAll() {
+        public final boolean component5() {
             return this.replyToAll;
         }
 
         /* JADX INFO: renamed from: component6, reason: from getter */
-        public final boolean getReplyGroups() {
+        public final boolean component6() {
             return this.replyGroups;
         }
 
         /* JADX INFO: renamed from: component7, reason: from getter */
-        public final int getDelaySec() {
+        public final int component7() {
             return this.delaySec;
         }
 
