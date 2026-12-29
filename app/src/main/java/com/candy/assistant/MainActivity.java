@@ -8230,26 +8230,24 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                             }
                         }
                     } catch (Throwable th5) {
-                        throw th5;
-                    }
-                    } catch (Throwable th9) {
-                        Throwable th = th9;
-                    Log.e("CandyPdf", "PDF export failed", th);
-                    String message = th.getMessage();
-                    String simpleName = message;
-                    if (message == null) {
-                        simpleName = th.getClass().getSimpleName();
-                    }
-                    objectRef = objectRef2;
-                    objectRef.element = simpleName;
-                    final String r3 = mainActivity2;
-                    mainActivity.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda80
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            MainActivity.writeDocumentPdf$lambda$443$lambda$442(objectRef, mainActivity, r3);
+                        Throwable th = th5;
+                        Log.e("CandyPdf", "PDF export failed", th);
+                        String message = th.getMessage();
+                        String simpleName = message;
+                        if (message == null) {
+                            simpleName = th.getClass().getSimpleName();
                         }
-                    });
-                    return;
+                        final Ref.ObjectRef _errRef = objectRef2;
+                        _errRef.element = simpleName;
+                        final String _errMsg = mainActivity2;
+                        mainActivity.runOnUiThread(new Runnable() { // from class: com.candy.assistant.MainActivity$$ExternalSyntheticLambda80
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                MainActivity.writeDocumentPdf$lambda$443$lambda$442(_errRef, mainActivity, _errMsg);
+                            }
+                        });
+                        return;
+                    }
                 }
                 OutputStream outputStream3 = (OutputStream) function0.invoke();
                 try {
@@ -8281,13 +8279,10 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                     throw th8;
                 }
             } catch (Throwable th9) {
-                Throwable th = th9;
-                mainActivity2 = str2;
+                Log.e("CandyPdf", "PDF export failed", th9);
             }
         } catch (Throwable th10) {
-            th = th10;
-            mainActivity2 = str2;
-            objectRef2 = objectRef2;
+            Log.e("CandyPdf", "PDF export failed", th10);
         }
     }
 
