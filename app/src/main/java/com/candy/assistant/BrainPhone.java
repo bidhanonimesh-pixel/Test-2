@@ -59,6 +59,7 @@ import kotlin.text.Regex;
 import kotlin.text.StringsKt;
 import okio.Segment;
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 /* JADX INFO: compiled from: BrainPhone.kt */
