@@ -100,7 +100,7 @@ public final class BrainSkills {
         return null;
     }
 
-    private final void saveVersion(Context c, JSONObject skill) {
+    private final void saveVersion(Context c, JSONObject skill) throws JSONException {
         synchronized (lock) {
             JSONObject store = INSTANCE.readStore(c);
             String name = skill.optString("name");
@@ -385,7 +385,7 @@ public final class BrainSkills {
         return jSONObjectPut.put("description", str2).put("type", "prompt").put("instructions", body);
     }
 
-    private final JSONObject parseSkillText(String text) {
+    private final JSONObject parseSkillText(String text) throws JSONException {
         String t = StringsKt.trim((CharSequence) text).toString();
         if (KtCompat.startsWith$default(t, "---", false, 2, (Object) null)) {
             return parseSkillMd(t);
@@ -482,7 +482,7 @@ public final class BrainSkills {
         return jSONObjectPut;
     }
 
-    static /* synthetic */ JSONObject step$default(BrainSkills brainSkills, String str, JSONObject jSONObject, int i, int i2, Object obj) {
+    static /* synthetic */ JSONObject step$default(BrainSkills brainSkills, String str, JSONObject jSONObject, int i, int i2, Object obj) throws JSONException {
         if ((i2 & 2) != 0) {
             jSONObject = new JSONObject();
         }
@@ -499,7 +499,11 @@ public final class BrainSkills {
     }
 
     private final List<JSONObject> catalog() {
-        return CollectionsKt.listOf(new JSONObject[]{promptSkill("meeting_notes", "Meeting ki baat se saaf notes, decisions aur action items", "Jab user meeting ya call ka text/yaad bataye: 1) Ek line me meeting ka maqsad. 2) Decisions (bullet). 3) Action items: kaam, zimmedar, deadline (agar bataya ho, warna 'tay nahi'). 4) Khule sawal. Kuch invent mat karo; jo nahi bataya use 'pata nahi' likho. Phir poochho: save_note kar dun? Haan par save_note call karo."), promptSkill("email_polish", "Email ko professional, chhota aur saaf banao", "User ka email draft lo. Rules: purpose pehli line me, 120 shabd se kam, politeness barkarar, ek clear ask, sahi greeting aur closing. User ki bhasha/tone rakho (Hindi/Hinglish/English). Do versions do: formal aur friendly. Bhejna ho to user se confirm karo; khud mat bhejo."), promptSkill("study_planner", "Exam tak ka din-ba-din padhai plan", "Poochho: exam ki date, subjects, har subject ki strength (kamzor/theek/strong), roz kitne ghante. get_current_time se aaj ki date lo. Plan banao: kamzor subject ko zyada time, har 3rd din revision, exam se pehle 2 din sirf revision + mock test. Roz ka plan 3-4 chhote bullets me bolo. Poochho: tasks me add kar dun? Haan par add_task."), promptSkill("trip_planner", "Budget ke hisaab se trip ka plan", "Poochho: kahan, kitne din, budget, kitne log, kis cheez ka shauk. Plan: din-ba-din 3 cheezein (subah/dopahar/shaam), rehne ka area, local khana, aane-jaane ka tareeka, kharche ka rough breakdown (travel/stay/food/misc). Taaza daam ya timing ke liye web_search use karo, andaza mat lagao. Aakhir me packing ki chhoti list."), promptSkill("workout_coach", "Ghar par chhota workout plan aur form tips", "Poochho: goal (fat loss/strength/stamina), kitna time, koi chot ya dikkat, equipment. Safe, beginner-friendly plan do: warm-up 5 min, 4-5 exercises (sets x reps), cool-down. Har exercise ka ek form tip. Dard, chakkar ya chot ho to rukne aur doctor ko dikhane ko bolo. Medical diagnosis mat do."), promptSkill("expense_review", "Kharche dekhkar bachat ke practical sujhav", "expense_summary (period month) call karo, phir category-wise dekho. Batao: sabse bada kharcha, kaunsi category ghat sakti hai, ek simple monthly limit. Judgement mat karo, sirf numbers aur 2-3 actionable tips. Numbers wahi bolo jo tool ne diye."), new JSONObject().put("name", "daily_routine").put("description", "Subah ka mausam, samay aur tasks ek saath").put("type", "recipe").put("author", "candy").put("steps", new JSONArray().put(step$default(this, "get_current_time", null, 0, 6, null)).put(step$default(this, "weather_now", null, 0, 6, null)).put(step$default(this, "list_tasks", null, 0, 6, null)).put(step$default(this, "daily_briefing", null, 0, 6, null))).put("params", new JSONArray()), promptSkill("reading_summary", "Lambe text ya article ka saaf saransh", "User ka text ya screen ka content (zarurat ho to read_screen / look_at_screen) lo. Output: 1 line me mool baat, 3-5 key points, kaam ki baat/next step, aur agar claims shaky lagein to batao. Apni taraf se tathya mat jodo. Lamba ho to pehle sections me baanto."), promptSkill("decision_helper", "Do ya zyada options me se sochkar chunna", "Poochho kya decide karna hai aur user ke 3 sabse zaroori criteria. Har option ko criteria par 1-5 score do, fayde/nuksaan ek-ek line me, phir saaf recommendation do aur kaunsi ek baat badli to faisla badal jayega. Jo pata nahi use maan kar mat chalo, poochho."), promptSkill("interview_prep", "Interview ke sawal practice aur feedback", "Poochho role aur company/level. Ek ek karke 5 sawal poochho (mix: intro, technical/role, behavioural). Har jawab ke baad: kya achha tha, kya kam tha, STAR format me behtar version ek line me. Aakhir me top 3 sudhar. Sawal ek-ek poochho, saare ek saath nahi."), promptSkill("habit_tracker", "Roz ki aadat ka simple tracking aur yaad", "User se ek aadat aur samay poochho. remember_fact se aadat save karo aur set_alarm / reminder se roz ki yaad lagao. Agle din poochho 'ho gaya?', streak count rakho (fact update karke). Fail hone par daantna nahi, chhota restart plan do.")});
+        try {
+            return CollectionsKt.listOf(new JSONObject[]{promptSkill("meeting_notes", "Meeting ki baat se saaf notes, decisions aur action items", "Jab user meeting ya call ka text/yaad bataye: 1) Ek line me meeting ka maqsad. 2) Decisions (bullet). 3) Action items: kaam, zimmedar, deadline (agar bataya ho, warna 'tay nahi'). 4) Khule sawal. Kuch invent mat karo; jo nahi bataya use 'pata nahi' likho. Phir poochho: save_note kar dun? Haan par save_note call karo."), promptSkill("email_polish", "Email ko professional, chhota aur saaf banao", "User ka email draft lo. Rules: purpose pehli line me, 120 shabd se kam, politeness barkarar, ek clear ask, sahi greeting aur closing. User ki bhasha/tone rakho (Hindi/Hinglish/English). Do versions do: formal aur friendly. Bhejna ho to user se confirm karo; khud mat bhejo."), promptSkill("study_planner", "Exam tak ka din-ba-din padhai plan", "Poochho: exam ki date, subjects, har subject ki strength (kamzor/theek/strong), roz kitne ghante. get_current_time se aaj ki date lo. Plan banao: kamzor subject ko zyada time, har 3rd din revision, exam se pehle 2 din sirf revision + mock test. Roz ka plan 3-4 chhote bullets me bolo. Poochho: tasks me add kar dun? Haan par add_task."), promptSkill("trip_planner", "Budget ke hisaab se trip ka plan", "Poochho: kahan, kitne din, budget, kitne log, kis cheez ka shauk. Plan: din-ba-din 3 cheezein (subah/dopahar/shaam), rehne ka area, local khana, aane-jaane ka tareeka, kharche ka rough breakdown (travel/stay/food/misc). Taaza daam ya timing ke liye web_search use karo, andaza mat lagao. Aakhir me packing ki chhoti list."), promptSkill("workout_coach", "Ghar par chhota workout plan aur form tips", "Poochho: goal (fat loss/strength/stamina), kitna time, koi chot ya dikkat, equipment. Safe, beginner-friendly plan do: warm-up 5 min, 4-5 exercises (sets x reps), cool-down. Har exercise ka ek form tip. Dard, chakkar ya chot ho to rukne aur doctor ko dikhane ko bolo. Medical diagnosis mat do."), promptSkill("expense_review", "Kharche dekhkar bachat ke practical sujhav", "expense_summary (period month) call karo, phir category-wise dekho. Batao: sabse bada kharcha, kaunsi category ghat sakti hai, ek simple monthly limit. Judgement mat karo, sirf numbers aur 2-3 actionable tips. Numbers wahi bolo jo tool ne diye."), new JSONObject().put("name", "daily_routine").put("description", "Subah ka mausam, samay aur tasks ek saath").put("type", "recipe").put("author", "candy").put("steps", new JSONArray().put(step$default(this, "get_current_time", null, 0, 6, null)).put(step$default(this, "weather_now", null, 0, 6, null)).put(step$default(this, "list_tasks", null, 0, 6, null)).put(step$default(this, "daily_briefing", null, 0, 6, null))).put("params", new JSONArray()), promptSkill("reading_summary", "Lambe text ya article ka saaf saransh", "User ka text ya screen ka content (zarurat ho to read_screen / look_at_screen) lo. Output: 1 line me mool baat, 3-5 key points, kaam ki baat/next step, aur agar claims shaky lagein to batao. Apni taraf se tathya mat jodo. Lamba ho to pehle sections me baanto."), promptSkill("decision_helper", "Do ya zyada options me se sochkar chunna", "Poochho kya decide karna hai aur user ke 3 sabse zaroori criteria. Har option ko criteria par 1-5 score do, fayde/nuksaan ek-ek line me, phir saaf recommendation do aur kaunsi ek baat badli to faisla badal jayega. Jo pata nahi use maan kar mat chalo, poochho."), promptSkill("interview_prep", "Interview ke sawal practice aur feedback", "Poochho role aur company/level. Ek ek karke 5 sawal poochho (mix: intro, technical/role, behavioural). Har jawab ke baad: kya achha tha, kya kam tha, STAR format me behtar version ek line me. Aakhir me top 3 sudhar. Sawal ek-ek poochho, saare ek saath nahi."), promptSkill("habit_tracker", "Roz ki aadat ka simple tracking aur yaad", "User se ek aadat aur samay poochho. remember_fact se aadat save karo aur set_alarm / reminder se roz ki yaad lagao. Agle din poochho 'ho gaya?', streak count rakho (fact update karke). Fail hone par daantna nahi, chhota restart plan do.")});
+        } catch (JSONException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     private final List<JSONObject> remoteCatalog(Context c) {
@@ -524,7 +528,11 @@ public final class BrainSkills {
     }
 
     public final JSONArray declarations() {
-        return BrainCore.INSTANCE.declList(BrainCore.decl$default(BrainCore.INSTANCE, "skill_list", "List installed skills (prompt and recipe).", null, null, 12, null), BrainCore.INSTANCE.decl("skill_show", "Show one skill's details and instructions/steps.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_run", "Run a skill. Prompt skill: returns instructions to follow. Recipe: runs its tool steps.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")).put("input", BrainCore.INSTANCE.str("User input, or JSON of params")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_create", "Author a brand new skill from the user's need; it is tested and installed.", new JSONObject().put("request", BrainCore.INSTANCE.str("What the skill should do")), CollectionsKt.listOf("request")), BrainCore.INSTANCE.decl("skill_improve", "Make a better version of a skill using feedback; old version is kept.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")).put("feedback", BrainCore.INSTANCE.str("What to fix or add")), CollectionsKt.listOf(new String[]{"name", "feedback"})), BrainCore.INSTANCE.decl("skill_rollback", "Restore the previous version of a skill.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_remove", "Delete an installed skill.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_install", "Install a skill from marketplace name, https URL (JSON/SKILL.md/zip) or pasted JSON.", new JSONObject().put("source", BrainCore.INSTANCE.str("Marketplace name, URL or JSON text")), CollectionsKt.listOf("source")), BrainCore.decl$default(BrainCore.INSTANCE, "skill_marketplace", "Browse the skill marketplace (optionally filtered).", new JSONObject().put("query", BrainCore.INSTANCE.str("Optional search words")), null, 8, null), BrainCore.INSTANCE.decl("skill_export", "Export a skill as JSON and open the share sheet.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")));
+        try {
+            return BrainCore.INSTANCE.declList(BrainCore.decl$default(BrainCore.INSTANCE, "skill_list", "List installed skills (prompt and recipe).", null, null, 12, null), BrainCore.INSTANCE.decl("skill_show", "Show one skill's details and instructions/steps.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_run", "Run a skill. Prompt skill: returns instructions to follow. Recipe: runs its tool steps.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")).put("input", BrainCore.INSTANCE.str("User input, or JSON of params")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_create", "Author a brand new skill from the user's need; it is tested and installed.", new JSONObject().put("request", BrainCore.INSTANCE.str("What the skill should do")), CollectionsKt.listOf("request")), BrainCore.INSTANCE.decl("skill_improve", "Make a better version of a skill using feedback; old version is kept.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")).put("feedback", BrainCore.INSTANCE.str("What to fix or add")), CollectionsKt.listOf(new String[]{"name", "feedback"})), BrainCore.INSTANCE.decl("skill_rollback", "Restore the previous version of a skill.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_remove", "Delete an installed skill.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")), BrainCore.INSTANCE.decl("skill_install", "Install a skill from marketplace name, https URL (JSON/SKILL.md/zip) or pasted JSON.", new JSONObject().put("source", BrainCore.INSTANCE.str("Marketplace name, URL or JSON text")), CollectionsKt.listOf("source")), BrainCore.decl$default(BrainCore.INSTANCE, "skill_marketplace", "Browse the skill marketplace (optionally filtered).", new JSONObject().put("query", BrainCore.INSTANCE.str("Optional search words")), null, 8, null), BrainCore.INSTANCE.decl("skill_export", "Export a skill as JSON and open the share sheet.", new JSONObject().put("name", BrainCore.INSTANCE.str("Skill name")), CollectionsKt.listOf("name")));
+        } catch (JSONException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -592,8 +600,6 @@ public final class BrainSkills {
                     break;
             }
             return actionResultFail;
-        } catch (BrainLlmException e) {
-            return BrainCore.INSTANCE.fail("Skill kaam nahi hua: " + e.getMessage());
         } catch (Throwable e2) {
             return BrainCore.INSTANCE.fail("Skill kaam nahi hua (" + e2.getClass().getSimpleName() + ": " + e2.getMessage() + ").");
         }
@@ -873,7 +879,7 @@ public final class BrainSkills {
         }
     }
 
-    private final ActionResult rollback(Context c, String raw) {
+    private final ActionResult rollback(Context c, String raw) throws JSONException {
         synchronized (lock) {
             JSONObject store = INSTANCE.readStore(c);
             String n = INSTANCE.findName(store, raw);
@@ -910,7 +916,7 @@ public final class BrainSkills {
         }
     }
 
-    private final ActionResult install(Context c, String sourceRaw) throws JSONException, IOException {
+    private final ActionResult install(Context c, String sourceRaw) throws JSONException, IOException, BrainLlmException {
         JSONObject skill;
         boolean trusted;
         Object element$iv;
