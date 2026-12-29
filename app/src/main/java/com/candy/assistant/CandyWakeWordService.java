@@ -1505,16 +1505,9 @@ public final class CandyWakeWordService extends Service {
                                                                     this$0.silentSince = this$0.lastBeatAt;
                                                                 } else {
                                                                     if (this$0.lastBeatAt - this$0.silentSince <= AssistantStateMachine.BACKOFF_BASE_MS) {
-                                                                        str14 = str14;
-                                                                        audioRecord2 = audioRecord2;
-                                                                        model = model;
                                                                         candyWakeWordService.silentSince = 0L;
                                                                         throw new IllegalStateException("mic silenced");
                                                                     }
-                                                                    throw th7;
-                                                                    stage = stage;
-                                                                    model = model;
-                                                                    audioRecord2 = audioRecord2;
                                                                 }
                                                             }
                                                             while (k < n) {

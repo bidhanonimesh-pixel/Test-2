@@ -687,7 +687,7 @@ public final class DocumentPdf {
                         CollectionsKt.throwIndexOverflow();
                     }
                     String ln = (String) item$iv;
-                    List $this$forEach$iv2 = $this$forEach$iv;
+                    ArrayList $this$forEach$iv2 = $this$forEach$iv;
                     if (sy.element > 808.0f) {
                         $i$f$forEach = $i$f$forEach;
                         it = it;
@@ -864,7 +864,7 @@ public final class DocumentPdf {
         while (it.hasNext()) {
             Object element$iv3 = it.next();
             Pair pair = (Pair) element$iv3;
-            List $this$forEach$iv2 = $this$forEach$iv;
+            ArrayList $this$forEach$iv2 = $this$forEach$iv;
             String label2 = (String) pair.component1();
             int $i$f$forEach2 = $i$f$forEach;
             Iterator it2 = it;
@@ -899,7 +899,7 @@ public final class DocumentPdf {
             Intrinsics.checkNotNullExpressionValue(locale, "getDefault(...)");
             String upperCase = label2.toUpperCase(locale);
             Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
-            List rows2 = rows;
+            ArrayList rows2 = rows;
             Paint labelP2 = labelP;
             canvas4.drawText(upperCase, box.left + 16.0f, y + 22.0f, labelP2);
             float vy = y + 22.0f;
@@ -927,7 +927,7 @@ public final class DocumentPdf {
             page2 = page;
             pageNum = pageNum2;
             str3 = str4;
-            rows = (List) rows2;
+            rows = rows2;
         }
         pdf.finishPage(page2);
     }

@@ -733,6 +733,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
             default:
                 return false;
         }
+        return false;
     }
 
     /* JADX INFO: compiled from: CandyAccessibilityService.kt */

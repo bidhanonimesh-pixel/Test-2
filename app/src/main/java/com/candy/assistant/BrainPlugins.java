@@ -121,7 +121,7 @@ public final class BrainPlugins {
     }
 
     public final void load(Context c) {
-        LinkedHashMap linkedHashMapEmptyMap;
+        Map linkedHashMapEmptyMap;
         Intrinsics.checkNotNullParameter(c, "c");
         try {
             JSONArray arr = BrainCore.INSTANCE.readArr(c, KEY);
@@ -135,7 +135,7 @@ public final class BrainPlugins {
             }
             linkedHashMapEmptyMap = map;
         } catch (Throwable th) {
-            linkedHashMapEmptyMap = (Map) MapsKt.emptyMap();
+            linkedHashMapEmptyMap = MapsKt.emptyMap();
         }
         byTool = linkedHashMapEmptyMap;
     }
