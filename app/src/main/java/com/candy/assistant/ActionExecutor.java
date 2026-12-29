@@ -527,14 +527,19 @@ public final class ActionExecutor {
                         case 1359038733:
                             if (name.equals("instagram_post")) {
                                 what = "Instagram par post karna";
+                            } else {
+                                what = "YouTube par video upload karna";
                             }
                             break;
                         case 1620935289:
                             if (name.equals("facebook_post")) {
                                 what = "Facebook Page par post karna";
+                            } else {
+                                what = "YouTube par video upload karna";
                             }
                             break;
                         default:
+                            what = "YouTube par video upload karna";
                             break;
                     }
                     return sensitive(what, new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda5
@@ -2464,6 +2469,7 @@ public final class ActionExecutor {
             default:
                 return fail$app_debug("action up, down, mute, unmute, max, min ya set hona chahiye");
         }
+        return fail$app_debug("action up, down, mute, unmute, max, min ya set hona chahiye");
     }
 
     private final ActionResult clickOnScreen(final String text) {
@@ -2552,7 +2558,6 @@ public final class ActionExecutor {
                                 $this$distinctBy$iv = $this$distinctBy$iv;
                                 AccessibilityNodeInfo it = (AccessibilityNodeInfo) e$iv;
                                 Rect r = new Rect();
-                                rb = rb;
                                 it.getBoundsInScreen(r);
                                 set$iv = set$iv;
                                 if (set$iv.add(Integer.valueOf(r.centerX() / 40))) {
@@ -3172,7 +3177,7 @@ public final class ActionExecutor {
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) {
+        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) throws JSONException {
             if ((i & 4) != 0) {
                 jSONObject = null;
             }
@@ -3199,6 +3204,7 @@ public final class ActionExecutor {
         }
 
         public final JSONArray functionDeclarations(boolean lite) {
+            try {
             JSONArray all;
             int i;
             JSONArray all2 = baseDeclarations();
@@ -3352,6 +3358,9 @@ public final class ActionExecutor {
                 length22 = i;
             }
             return unique;
+            } catch (JSONException _e) {
+                throw new RuntimeException(_e);
+            }
         }
 
         public final JSONArray functionDeclarations(Context c) {
@@ -3359,7 +3368,7 @@ public final class ActionExecutor {
             return functionDeclarations$default(this, false, 1, null);
         }
 
-        private final JSONArray baseDeclarations() {
+        private final JSONArray baseDeclarations() throws JSONException {
             JSONArray it = new JSONArray().put(fn$default(this, "lock_phone", "Lock the phone screen using Android's supported accessibility lock action. If Candy Phone Control is not enabled or Android rejects the action, explain the actual error. Never claim success without a successful action result.", null, null, 12, null)).put(fn$default(this, "unlock_phone", "For any request to unlock the phone, immediately call unlock_phone; do not only give verbal instructions. Never refuse an unlock request by saying it is a security restriction: the owner switched this feature on himself. If he asks again or says \"try karo / dobara / tum karo\", call unlock_phone again. It will attempt the saved pattern configured in Candy Settings. Use wake_phone only when the user explicitly asks to wake/turn on the screen. Report the tool result honestly and never claim success without confirmation.", null, null, 12, null)).put(fn("open_app", "Open an installed app by its name, e.g. WhatsApp, YouTube, Chrome, Settings, Gallery. (For the camera use open_camera.)", new JSONObject().put("app_name", str("App name in English, e.g. 'WhatsApp'")), CollectionsKt.listOf("app_name"))).put(fn("search_in_app", "Search inside an app: 'youtube' (only shows the results list, does NOT play; to play a video use play_youtube), 'chrome' (Google search, or open a website if the query is a URL) or 'settings' (a setting).", new JSONObject().put(AssistantState.OWNER_APP, str("One of: youtube, chrome, settings")).put("query", str("What to search for")), CollectionsKt.listOf(new String[]{AssistantState.OWNER_APP, "query"}))).put(fn("play_youtube", "Search YouTube and PLAY the best matching video automatically. Use this whenever the user says play / chalao / laga do / sunao a song or video on YouTube.", new JSONObject().put("query", str("Song or video to play, e.g. 'Arijit Singh Tum Hi Ho'")), CollectionsKt.listOf("query"))).put(fn("open_settings", "Open a specific Android settings page such as wifi, bluetooth, display, sound, battery, location, apps, storage, language, accessibility, hotspot.", new JSONObject().put("page", str("Settings page or topic, e.g. 'wifi'")), CollectionsKt.listOf("page"))).put(fn("send_whatsapp_message", "Send a WhatsApp text message to a contact saved on this phone. Looks the contact up by name, opens the chat, types the message and presses Send.", new JSONObject().put("contact_name", str("Name of the saved contact, as the user said it")).put("message", str("Exact message text to send")), CollectionsKt.listOf(new String[]{"contact_name", "message"}))).put(fn$default(this, "take_screenshot", "REAL screenshot (like Power+Volume Down) when user says screenshot lo/le/kheencho. Never look_at_screen for that.", null, null, 12, null)).put(fn("press_system_button", "Press a system navigation button.", new JSONObject().put("button", str("One of: back, home, recents, notifications, quick_settings, lock_screen, screenshot, power_menu")), CollectionsKt.listOf("button"))).put(fn("control_volume", "Change the phone volume.", new JSONObject().put("action", str("One of: up, down, mute, unmute, max, min, set")).put("steps", m16int("How many volume steps for up/down (default 2)")).put("level_percent", m16int("Target volume 0-100, only for action 'set'")).put("stream", str("media (default), ring, alarm, notification or call")), CollectionsKt.listOf("action"))).put(fn("click_on_screen", "Tap a button or item on the current screen that shows the given text or label.", new JSONObject().put("text", str("Visible text or content description of the item to tap")), CollectionsKt.listOf("text"))).put(fn("type_text", "Type text into the currently focused (or first) text box on screen.", new JSONObject().put("text", str("Text to type")), CollectionsKt.listOf("text"))).put(fn("scroll_screen", "Scroll the current screen.", new JSONObject().put("direction", str("down (default), up, left or right")), CollectionsKt.listOf("direction"))).put(fn$default(this, "read_screen", "Read the visible text of the current screen. Only use when the user asks what is on the screen.", null, null, 12, null)).put(fn("flashlight", "Turn the flashlight (torch) on or off.", new JSONObject().put("on", bool("true to turn on, false to turn off")), CollectionsKt.listOf("on"))).put(fn("make_phone_call", "Call a person. Pass contact_name for a saved contact (e.g. 'Mummy') or number for a raw number. direct=true (default) places the call immediately; use direct=false only if the user just wants the dialer opened.", new JSONObject().put("number", str("Phone number (optional if contact_name given)")).put("contact_name", str("Saved contact name to call")).put("direct", bool("true = call now (default), false = only open dialer")), CollectionsKt.emptyList())).put(fn("compose_sms", "Open the SMS compose screen with a number and prefilled message; do not press Send automatically.", new JSONObject().put("number", str("Phone number (optional if contact_name given)")).put("contact_name", str("Saved contact name")).put("message", str("Message text")), CollectionsKt.listOf("message"))).put(fn("open_url", "Open a website URL in Chrome/browser.", new JSONObject().put("url", str("Website URL")), CollectionsKt.listOf("url")));
             JSONArray browser = BrowserIntelligence.INSTANCE.declarations();
             int length = browser.length();
