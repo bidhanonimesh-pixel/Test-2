@@ -135,7 +135,7 @@ public final class BrainPlugins {
             }
             linkedHashMapEmptyMap = map;
         } catch (Throwable th) {
-            linkedHashMapEmptyMap = MapsKt.emptyMap();
+            linkedHashMapEmptyMap = (Map) MapsKt.emptyMap();
         }
         byTool = linkedHashMapEmptyMap;
     }
@@ -487,7 +487,7 @@ public final class BrainPlugins {
             ResponseBody responseBodyBody = r.body();
             if (responseBodyBody != null) {
                 try {
-                    bodySource = responseBodyBody.getBodySource();
+                    bodySource = responseBodyBody.source();
                 } catch (Throwable th2) {
                     th = th2;
                     try {
@@ -1006,7 +1006,7 @@ public final class BrainPlugins {
                 throw new IllegalStateException("link se file nahi mili (HTTP " + r.code() + ")");
             }
             ResponseBody responseBodyBody = r.body();
-            if (responseBodyBody == null || (src = responseBodyBody.getBodySource()) == null) {
+            if (responseBodyBody == null || (src = responseBodyBody.source()) == null) {
                 throw new IllegalStateException("khaali jawab mila");
             }
             src.request(8193L);

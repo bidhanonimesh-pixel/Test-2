@@ -457,7 +457,7 @@ public final class DocumentPdf {
                         }
                         Iterable $this$forEach$iv = (List) destination$iv$iv2;
                         for (Object element$iv : $this$forEach$iv) {
-                            List $this$forEach$iv2 = $this$forEach$iv;
+                            Iterable $this$forEach$iv2 = $this$forEach$iv;
                             String it3 = (String) element$iv;
                             contact.add(it3);
                             $this$forEach$iv = $this$forEach$iv2;
@@ -568,7 +568,7 @@ public final class DocumentPdf {
         int $i$f$forEach = 0;
         for (Object element$iv : $this$forEach$iv) {
             Section sec = (Section) element$iv;
-            List $this$forEach$iv2 = $this$forEach$iv;
+            Iterable $this$forEach$iv2 = $this$forEach$iv;
             Iterable $this$map$iv = new Regex("[\\n,;•]").split(sec.getBody(), 0);
             int $i$f$map = 0;
             int $i$f$forEach2 = $i$f$forEach;
@@ -927,7 +927,7 @@ public final class DocumentPdf {
             page2 = page;
             pageNum = pageNum2;
             str3 = str4;
-            rows = (ArrayList) rows2;
+            rows = (List) rows2;
         }
         pdf.finishPage(page2);
     }

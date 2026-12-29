@@ -286,11 +286,10 @@ public final class AssistTools {
                                 remoteInputArr = remoteInputArr2;
                                 n = n3;
                             } catch (Exception e) {
-                                e = e;
                                 return new ActionResult(false, "Reply bhejna fail hua (" + e.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
                             }
                         } catch (Exception e2) {
-                            e = e2;
+                            return new ActionResult(false, "Reply bhejna fail hua (" + e2.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
                         }
                     }
                     Notification n4 = n;
@@ -316,17 +315,16 @@ public final class AssistTools {
                                 messageInbox.addOwnerReply(c, messageInbox2.appLabel(c, packageName), title, msg);
                                 return new ActionResult(true, "Reply bhej diya (" + title + " ko). Chhote vakya me user ko confirm karo.");
                             } catch (Exception e3) {
-                                e = e3;
-                                return new ActionResult(false, "Reply bhejna fail hua (" + e.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
+                                return new ActionResult(false, "Reply bhejna fail hua (" + e3.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
                             }
                         } catch (Exception e4) {
-                            e = e4;
+                            return new ActionResult(false, "Reply bhejna fail hua (" + e4.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
                         }
                     } catch (Exception e5) {
-                        e = e5;
+                        return new ActionResult(false, "Reply bhejna fail hua (" + e5.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
                     }
                 } catch (Exception e6) {
-                    e = e6;
+                    return new ActionResult(false, "Reply bhejna fail hua (" + e6.getClass().getSimpleName() + "). send_whatsapp_message try karo.");
                 }
             }
         }

@@ -199,11 +199,10 @@ public final class WbRenderer {
                         strArr2[0] = "\n";
                         lines = KtCompat.split$default((CharSequence) str2, strArr2, false, 0, 6, (Object) null);
                         y = (((float) o.optDouble("y", 0.0d)) / 100.0f) * h;
-                        while (r3.hasNext()) {
+                        for (Object _ln : lines) {
+                            String ln = (String) _ln;
                             canvas.drawText(ln, (((float) o.optDouble("x", 0.0d)) / 100.0f) * w, y, text2);
                             y += text2.getTextSize() * 1.3f;
-                            size = size;
-                            lines = lines;
                         }
                         wbRenderer = this;
                         text = text2;

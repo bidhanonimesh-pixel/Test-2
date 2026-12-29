@@ -882,7 +882,7 @@ public final class CandyWakeWordService extends Service {
         String stage = "model";
         try {
             Process.setThreadPriority(-19);
-        } catch (Throwable th) {
+        } catch (Throwable _t0) {
         }
         try {
             try {
@@ -1435,7 +1435,7 @@ public final class CandyWakeWordService extends Service {
                                                                                                             s4 = 0.0f;
                                                                                                             str12 = str12;
                                                                                                         } catch (Throwable th7) {
-                                                                                                            th = th7;
+                                                                                                            throw th7;
                                                                                                         }
                                                                                                     }
                                                                                                 } catch (Throwable th8) {
@@ -1511,7 +1511,7 @@ public final class CandyWakeWordService extends Service {
                                                                         candyWakeWordService.silentSince = 0L;
                                                                         throw new IllegalStateException("mic silenced");
                                                                     }
-                                                                    th = th7;
+                                                                    throw th7;
                                                                     stage = stage;
                                                                     model = model;
                                                                     audioRecord2 = audioRecord2;
@@ -2080,7 +2080,7 @@ public final class CandyWakeWordService extends Service {
             if (audioRecord != null) {
                 audioRecord.stop();
             }
-        } catch (Throwable th) {
+        } catch (Throwable _t0) {
         }
         Thread t = this.micThread;
         this.micThread = null;

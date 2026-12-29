@@ -482,7 +482,7 @@ public final class OwnerAudioGate {
                                     }
                                 } catch (Throwable th4) {
                                 }
-                                this.pending.set(false);
+                                this.pending.set(0);
                                 VoiceLock.INSTANCE.setGateBusy(false);
                                 if (!this.closed || this.msgs.isEmpty()) {
                                     return;
@@ -496,7 +496,7 @@ public final class OwnerAudioGate {
                                 }
                             } catch (Throwable th6) {
                             }
-                            this.pending.set(false);
+                            this.pending.set(0);
                             VoiceLock.INSTANCE.setGateBusy(false);
                             if (this.closed || this.msgs.isEmpty()) {
                                 throw th5;
@@ -513,7 +513,7 @@ public final class OwnerAudioGate {
                         if (recognizer != null) {
                             recognizer.close();
                         }
-                        this.pending.set(false);
+                        this.pending.set(0);
                         VoiceLock.INSTANCE.setGateBusy(false);
                         if (!this.closed) {
                             return;

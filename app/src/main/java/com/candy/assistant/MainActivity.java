@@ -17155,11 +17155,10 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                         throw th;
                     }
                 } catch (Throwable th3) {
-                    th = th3;
+                    throw th3;
                 }
             } catch (Throwable th4) {
-                th = th4;
-                Throwable th5 = th;
+                Throwable th5 = th4;
                 try {
                     pfd.close();
                     throw th5;
@@ -17168,7 +17167,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
                 }
             }
         } catch (Throwable th6) {
-            th = th6;
+            throw th6;
         }
     }
 

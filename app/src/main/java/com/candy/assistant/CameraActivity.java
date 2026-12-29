@@ -482,7 +482,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { // from class: com.candy.assistant.CameraActivity$$ExternalSyntheticLambda15
             @Override // android.view.View.OnApplyWindowInsetsListener
             public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-                return CameraActivity.buildUi$lambda$17($this$buildUi_u24lambda_u245, this, $this$buildUi_u24lambda_u2410, view, windowInsets);
+                return CameraActivity.buildUi$lambda$17($this$buildUi_u24lambda_u245, CameraActivity.this, $this$buildUi_u24lambda_u2410, view, windowInsets);
             }
         });
         setContentView(root);
@@ -923,7 +923,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
         boolean z = !front;
         for (String id : mgr.getCameraIdList()) {
             Integer num = (Integer) mgr.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING);
-            if (num != null && num.intValue() == z) {
+            if (num != null && num.intValue() == (z ? 1 : 0)) {
                 return id;
             }
         }
@@ -1076,7 +1076,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
     /* JADX INFO: renamed from: com.candy.assistant.CameraActivity$openCamera$2, reason: invalid class name */
     /* JADX INFO: compiled from: CameraActivity.kt */
     @Metadata(d1 = {"\u0000\u001f\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0018\u0010\u0007\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\tH\u0016¨\u0006\n"}, d2 = {"com/candy/assistant/CameraActivity$openCamera$2", "Landroid/hardware/camera2/CameraDevice$StateCallback;", "onOpened", "", "device", "Landroid/hardware/camera2/CameraDevice;", "onDisconnected", "onError", "error", "", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
-    public static final class AnonymousClass2 extends CameraDevice.StateCallback {
+    public final class AnonymousClass2 extends CameraDevice.StateCallback {
         AnonymousClass2() {
         }
 
@@ -1161,7 +1161,7 @@ public final class CameraActivity extends Activity implements CandyLiveClient.Li
     /* JADX INFO: renamed from: com.candy.assistant.CameraActivity$startPreview$1, reason: invalid class name */
     /* JADX INFO: compiled from: CameraActivity.kt */
     @Metadata(d1 = {"\u0000\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016¨\u0006\u0007"}, d2 = {"com/candy/assistant/CameraActivity$startPreview$1", "Landroid/hardware/camera2/CameraCaptureSession$StateCallback;", "onConfigured", "", "s", "Landroid/hardware/camera2/CameraCaptureSession;", "onConfigureFailed", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = EnergyCoreView.BARS)
-    public static final class AnonymousClass1 extends CameraCaptureSession.StateCallback {
+    public final class AnonymousClass1 extends CameraCaptureSession.StateCallback {
         final /* synthetic */ CaptureRequest.Builder $req;
 
         AnonymousClass1(CaptureRequest.Builder $req) {

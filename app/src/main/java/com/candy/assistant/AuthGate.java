@@ -22,7 +22,7 @@ public final class AuthGate {
     }
 
     public final Function1<Boolean, Unit> getPending$app_debug() {
-        return pending;
+        return (Function1<Boolean, Unit>) pending;
     }
 
     public final void setPending$app_debug(Function1<? super Boolean, Unit> function1) {

@@ -195,11 +195,11 @@ public final class CandyLiveClient {
     private volatile long playbackGeneration;
     private int prebufBytes;
     private volatile int prebufTarget;
-    private volatile boolean ready;
-    private volatile int reconnectAttempt;
-    private final ScheduledExecutorService reconnectExecutor;
-    private volatile boolean reconnectScheduled;
-    private ScheduledFuture<?> reconnectTask;
+    volatile boolean ready;
+    volatile int reconnectAttempt;
+    final ScheduledExecutorService reconnectExecutor;
+    volatile boolean reconnectScheduled;
+    ScheduledFuture<?> reconnectTask;
     private volatile AudioRecord recorder;
     private final AtomicInteger recordingGen;
     private volatile boolean replyStarted;

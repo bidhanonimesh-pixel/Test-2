@@ -199,7 +199,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
                                 if (KtCompat.startsWith$default(it, app.getPackageName() + "/", false, 2, (Object) null)) {
                                     try {
                                         z2 = false;
-                                        boolean z = false;
+                                        z = false;
                                         try {
                                             if (!KtCompat.contains$default((CharSequence) it, (CharSequence) "CandyAccessibilityService", false, 2, (Object) null)) {
                                             }

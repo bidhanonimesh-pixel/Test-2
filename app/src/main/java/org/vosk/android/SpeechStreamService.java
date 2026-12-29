@@ -91,7 +91,7 @@ public class SpeechStreamService {
                         SpeechStreamService.this.mainHandler.post(new Runnable() { // from class: org.vosk.android.SpeechStreamService$RecognizerThread$$ExternalSyntheticLambda0
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.m1962x838e53c6(result);
+                                RecognizerThread.this.m1962x838e53c6(result);
                             }
                         });
                     } else {
@@ -99,7 +99,7 @@ public class SpeechStreamService {
                         SpeechStreamService.this.mainHandler.post(new Runnable() { // from class: org.vosk.android.SpeechStreamService$RecognizerThread$$ExternalSyntheticLambda1
                             @Override // java.lang.Runnable
                             public final void run() {
-                                this.f$0.m1963xace2a907(partialResult);
+                                RecognizerThread.this.m1963xace2a907(partialResult);
                             }
                         });
                     }
@@ -110,7 +110,7 @@ public class SpeechStreamService {
                     SpeechStreamService.this.mainHandler.post(new Runnable() { // from class: org.vosk.android.SpeechStreamService$RecognizerThread$$ExternalSyntheticLambda2
                         @Override // java.lang.Runnable
                         public final void run() {
-                            this.f$0.m1964xd636fe48(e);
+                            RecognizerThread.this.m1964xd636fe48(e);
                         }
                     });
                 }
@@ -120,14 +120,14 @@ public class SpeechStreamService {
                 SpeechStreamService.this.mainHandler.post(new Runnable() { // from class: org.vosk.android.SpeechStreamService$RecognizerThread$$ExternalSyntheticLambda4
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m1966x28dfa8ca(finalResult);
+                        RecognizerThread.this.m1966x28dfa8ca(finalResult);
                     }
                 });
             } else {
                 SpeechStreamService.this.mainHandler.post(new Runnable() { // from class: org.vosk.android.SpeechStreamService$RecognizerThread$$ExternalSyntheticLambda3
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f$0.m1965xff8b5389();
+                        RecognizerThread.this.m1965xff8b5389();
                     }
                 });
             }

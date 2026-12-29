@@ -57,7 +57,7 @@ public final class SingTools {
                     destination$iv$iv.add(element$iv$iv);
                 }
             }
-            ArrayList arrayList = (List) destination$iv$iv;
+            List arrayList = (List) destination$iv$iv;
             if (!arrayList.isEmpty()) {
                 list2 = arrayList;
             }
@@ -74,7 +74,7 @@ public final class SingTools {
         if (collection.isEmpty()) {
             collection = list2;
         }
-        List fresh = collection;
+        List fresh = (List) collection;
         String choice = (String) CollectionsKt.random(fresh, Random.Default);
         recent.addLast(choice);
         while (recent.size() > 6) {

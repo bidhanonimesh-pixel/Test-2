@@ -69,7 +69,8 @@ public final class LocalMemory {
             int i = 2;
             List patterns = CollectionsKt.listOf(new Regex[]{new Regex("(?:mera|meraa|mere)\\s+(?:pyaara\\s+|pyara\\s+)?naam\\s+(?:hai\\s+)?([\\p{L}\\p{M}]{2,20})(?:\\s+(?:hai|h|he|hain))?", RegexOption.IGNORE_CASE), new Regex("(?:my\\s+name\\s+is|my\\s+name's|i\\s+am\\s+called|call\\s+me)\\s+([\\p{L}\\p{M}]{2,20})", RegexOption.IGNORE_CASE), new Regex("(?:mujhe|mujhko|muje)\\s+([\\p{L}\\p{M}]{2,20})\\s+(?:bulao|bulaya\\s+karo|bula\\s+sakti|kehna|bolna|bolo|kaho|kehte|bulate|bulaate)", RegexOption.IGNORE_CASE), new Regex("(?:मेरा|मेरे)\\s+नाम\\s+(?:है\\s+)?([\\p{L}\\p{M}]{2,20})(?:\\s+(?:है|हूँ|हूं))?"), new Regex("(?:sab|log|ghar\\s+wale|dost)\\s+mujhe\\s+([\\p{L}\\p{M}]{2,20})\\s+(?:bulate|bulaate|kehte|bolte)", RegexOption.IGNORE_CASE)});
             List answer = !askedName ? CollectionsKt.emptyList() : CollectionsKt.listOf(new Regex("^(?:haan\\s+|ji\\s+|arre\\s+|oh\\s+)?(?:main|mai|mein|me|i\\s+am|i'm|मैं)?\\s*([\\p{L}\\p{M}]{2,20})(?:\\s+(?:hoon|hu|hun|hai|h|he|bol\\s+raha\\s+hu|bol\\s+raha\\s+hoon|bol\\s+rahi\\s+hu|हूँ|हूं|है))?[.!?\\s]*$", RegexOption.IGNORE_CASE));
-            for (Regex re : CollectionsKt.plus((Collection) patterns, (Iterable) answer)) {
+            for (Object _re : CollectionsKt.plus((Collection) patterns, (Iterable) answer)) {
+                Regex re = (Regex) _re;
                 MatchResult m = KtCompat.find$default(re, t, 0, i, obj);
                 if (m != null) {
                     String n = StringsKt.trim((CharSequence) m.getGroupValues().get(1)).toString();
