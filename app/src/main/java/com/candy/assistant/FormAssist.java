@@ -167,36 +167,40 @@ public final class FormAssist {
     public final ActionResult execute(String name, JSONObject args) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
-        switch (name.hashCode()) {
-            case -1735694248:
-                if (name.equals("look_at_screen")) {
-                    return lookAtScreen();
-                }
-                return null;
-            case -1553684686:
-                if (name.equals("end_session")) {
-                    return endSession();
-                }
-                return null;
-            case -1116288512:
-                if (name.equals("fill_form")) {
-                    return fillForm(args.optJSONArray("fields"));
-                }
-                return null;
-            case -1113851443:
-                if (name.equals("read_form")) {
-                    return readForm();
-                }
-                return null;
-            case -514694303:
-                if (name.equals("get_saved_details")) {
-                    String strOptString = args.optString("topic");
-                    Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
-                    return savedDetails(strOptString);
-                }
-                return null;
-            default:
-                return null;
+        try {
+            switch (name.hashCode()) {
+                case -1735694248:
+                    if (name.equals("look_at_screen")) {
+                        return lookAtScreen();
+                    }
+                    return null;
+                case -1553684686:
+                    if (name.equals("end_session")) {
+                        return endSession();
+                    }
+                    return null;
+                case -1116288512:
+                    if (name.equals("fill_form")) {
+                        return fillForm(args.optJSONArray("fields"));
+                    }
+                    return null;
+                case -1113851443:
+                    if (name.equals("read_form")) {
+                        return readForm();
+                    }
+                    return null;
+                case -514694303:
+                    if (name.equals("get_saved_details")) {
+                        String strOptString = args.optString("topic");
+                        Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
+                        return savedDetails(strOptString);
+                    }
+                    return null;
+                default:
+                    return null;
+            }
+        } catch (JSONException | InterruptedException _e) {
+            return new ActionResult(false, "Form assist error: " + _e.getMessage());
         }
     }
 
@@ -665,6 +669,7 @@ public final class FormAssist {
                         pkgNow2 = pkgNow3;
                         i2 = length;
                         entry = entry2;
+                        z2 = false;
                     }
                     if (z2) {
                         destination$iv$iv.add(element$iv$iv);
@@ -696,9 +701,9 @@ public final class FormAssist {
                             $this$firstOrNull$iv2 = $this$firstOrNull$iv;
                         } else {
                             $this$firstOrNull$iv = $this$firstOrNull$iv2;
+                            z = false;
                         }
                         if (z) {
-                            break;
                             break;
                         }
                         $this$firstOrNull$iv2 = $this$firstOrNull$iv;
@@ -1169,12 +1174,12 @@ public final class FormAssist {
             return o;
         }
 
-        private final JSONObject s(String desc) {
+        private final JSONObject s(String desc) throws JSONException {
             return new JSONObject().put("type", "STRING").put("description", desc);
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) {
+        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) throws JSONException {
             if ((i & 4) != 0) {
                 jSONObject = null;
             }
@@ -1194,10 +1199,14 @@ public final class FormAssist {
         }
 
         public final JSONArray declarations() {
-            JSONObject item = new JSONObject().put("type", "OBJECT").put("properties", obj(TuplesKt.to("index", new JSONObject().put("type", "INTEGER").put("description", "Field number from the latest read_form")), TuplesKt.to("label", s("Field label (only if you have no index)")), TuplesKt.to("value", s("Text to type, or for checkbox/radio/switch: 'true' / 'false', or for a dropdown: the option text")))).put("required", new JSONArray((Collection) CollectionsKt.listOf("value")));
-            JSONArray jSONArrayPut = new JSONArray().put(fn$default(this, "read_form", "List the fields, checkboxes, dropdowns and buttons of the form/screen the user is on right now, numbered, with their labels and current values. Call it when the user asks what to fill / what is on this screen, and again after fill_form to verify. Never shows passwords.", null, null, 12, null)).put(fn("fill_form", "Fill several fields of the CURRENT screen in one call (text, checkbox/radio/switch, simple dropdown). Use the numbers from the latest read_form. Never presses Submit/Next/Pay. Owner's voice must be recognised.", new JSONObject().put("fields", new JSONObject().put("type", "ARRAY").put("description", "Fields to fill").put("items", item)), CollectionsKt.listOf("fields"))).put(fn$default(this, "get_saved_details", "Get the owner's own saved profile details (name, date of birth, phone, email, address, class, ...) so you can fill a form. Private: never read aloud unless asked. Owner's voice must be recognised.", new JSONObject().put("topic", s("What you need, e.g. 'name phone email address', or 'all'")), null, 8, null)).put(fn$default(this, "look_at_screen", "Take a screenshot of the PHONE SCREEN and look at it (picture + written description). Use it whenever the user asks what is on the screen: 'screen par kya dikh raha hai / yahan kya likha hai / ye post, reel, video, page kya hai / kya bharna hai', and for images, PDFs, games, custom-drawn forms. Never use open_camera for the phone screen.", null, null, 12, null)).put(fn$default(this, "end_session", "Close the floating Candy session. Call it after a short goodbye when the user says bas / band karo / bye / ho gaya.", null, null, 12, null));
-            Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
-            return jSONArrayPut;
+            try {
+                JSONObject item = new JSONObject().put("type", "OBJECT").put("properties", obj(TuplesKt.to("index", new JSONObject().put("type", "INTEGER").put("description", "Field number from the latest read_form")), TuplesKt.to("label", s("Field label (only if you have no index)")), TuplesKt.to("value", s("Text to type, or for checkbox/radio/switch: 'true' / 'false', or for a dropdown: the option text")))).put("required", new JSONArray((Collection) CollectionsKt.listOf("value")));
+                JSONArray jSONArrayPut = new JSONArray().put(fn$default(this, "read_form", "List the fields, checkboxes, dropdowns and buttons of the form/screen the user is on right now, numbered, with their labels and current values. Call it when the user asks what to fill / what is on this screen, and again after fill_form to verify. Never shows passwords.", null, null, 12, null)).put(fn("fill_form", "Fill several fields of the CURRENT screen in one call (text, checkbox/radio/switch, simple dropdown). Use the numbers from the latest read_form. Never presses Submit/Next/Pay. Owner's voice must be recognised.", new JSONObject().put("fields", new JSONObject().put("type", "ARRAY").put("description", "Fields to fill").put("items", item)), CollectionsKt.listOf("fields"))).put(fn$default(this, "get_saved_details", "Get the owner's own saved profile details (name, date of birth, phone, email, address, class, ...) so you can fill a form. Private: never read aloud unless asked. Owner's voice must be recognised.", new JSONObject().put("topic", s("What you need, e.g. 'name phone email address', or 'all'")), null, 8, null)).put(fn$default(this, "look_at_screen", "Take a screenshot of the PHONE SCREEN and look at it (picture + written description). Use it whenever the user asks what is on the screen: 'screen par kya dikh raha hai / yahan kya likha hai / ye post, reel, video, page kya hai / kya bharna hai', and for images, PDFs, games, custom-drawn forms. Never use open_camera for the phone screen.", null, null, 12, null)).put(fn$default(this, "end_session", "Close the floating Candy session. Call it after a short goodbye when the user says bas / band karo / bye / ho gaya.", null, null, 12, null));
+                Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
+                return jSONArrayPut;
+            } catch (JSONException _e) {
+                throw new RuntimeException(_e);
+            }
         }
     }
 }
