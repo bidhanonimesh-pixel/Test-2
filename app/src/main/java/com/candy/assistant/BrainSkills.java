@@ -442,7 +442,7 @@ public final class BrainSkills {
         }
     }
 
-    private final JSONObject skillFromBytes(byte[] bytes) throws IOException {
+    private final JSONObject skillFromBytes(byte[] bytes) throws IOException, JSONException {
         if (bytes.length > 4 && bytes[0] == 80 && bytes[1] == 75) {
             ZipInputStream zipInputStream = new ZipInputStream(new ByteArrayInputStream(bytes));
             try {
