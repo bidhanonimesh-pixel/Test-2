@@ -687,7 +687,7 @@ public final class DocumentPdf {
                         CollectionsKt.throwIndexOverflow();
                     }
                     String ln = (String) item$iv;
-                    ArrayList $this$forEach$iv2 = $this$forEach$iv;
+                    List $this$forEach$iv2 = $this$forEach$iv;
                     if (sy.element > 808.0f) {
                         $i$f$forEach = $i$f$forEach;
                         it = it;

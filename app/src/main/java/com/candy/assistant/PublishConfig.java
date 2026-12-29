@@ -87,9 +87,7 @@ public final class PublishConfig {
             ig = false;
         }
         boolean yt = get(c, YT_REFRESH).length() > 0;
-        if (get(c, YT_CLIENT_ID).length() > 0) {
-            ytKeys = get(c, YT_CLIENT_SECRET).length() > 0;
-        }
+        ytKeys = get(c, YT_CLIENT_ID).length() > 0 && get(c, YT_CLIENT_SECRET).length() > 0;
         String strSummary$f = summary$f(tg);
         String strSummary$f2 = summary$f(fb);
         String strSummary$f3 = summary$f(ig);
