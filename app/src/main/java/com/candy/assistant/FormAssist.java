@@ -199,7 +199,7 @@ public final class FormAssist {
                 default:
                     return null;
             }
-        } catch (JSONException | InterruptedException _e) {
+        } catch (JSONException | InterruptedException | java.io.IOException _e) {
             return new ActionResult(false, "Form assist error: " + _e.getMessage());
         }
     }
