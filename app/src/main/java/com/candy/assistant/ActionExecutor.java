@@ -252,7 +252,11 @@ public final class ActionExecutor {
                 return sensitive("Phone unlock karna", new Function0() { // from class: com.candy.assistant.ActionExecutor$$ExternalSyntheticLambda1
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return ActionExecutor.this.unlockWithSavedLock();
+                        try {
+                            return ActionExecutor.this.unlockWithSavedLock();
+                        } catch (InterruptedException _e) {
+                            throw new RuntimeException(_e);
+                        }
                     }
                 });
             }
@@ -1046,7 +1050,7 @@ public final class ActionExecutor {
         return fail$app_debug(CandyAccessibilityService.INSTANCE.explain(this.app) + (opened ? " Accessibility settings khol di hain. User ko yehi bolo." : " User ko bolo Candy menu > Phone control me status dekhe."));
     }
 
-    public final String norm$app_debug(String s) throws IOException {
+    public final String norm$app_debug(String s) {
         Intrinsics.checkNotNullParameter(s, "s");
         CharSequence $this$filter$iv = s.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
@@ -1064,7 +1068,7 @@ public final class ActionExecutor {
         return string;
     }
 
-    public final ActionResult openApp$app_debug(String nameRaw) throws IOException {
+    public final ActionResult openApp$app_debug(String nameRaw) {
         List<String> known;
         Intrinsics.checkNotNullParameter(nameRaw, "nameRaw");
         String name = StringsKt.trim((CharSequence) nameRaw).toString();
@@ -1110,7 +1114,7 @@ public final class ActionExecutor {
         return launch$app_debug(i2) ? ok$app_debug(name + " khul gaya") : fail$app_debug("'" + name + "' khul nahi paya");
     }
 
-    private final String findLauncherPackage(String name) throws IOException {
+    private final String findLauncherPackage(String name) {
         Intent query = new Intent("android.intent.action.MAIN").addCategory("android.intent.category.LAUNCHER");
         Intrinsics.checkNotNullExpressionValue(query, "addCategory(...)");
         List<ResolveInfo> listQueryIntentActivities = getPm().queryIntentActivities(query, 0);
@@ -1144,7 +1148,7 @@ public final class ActionExecutor {
         return best;
     }
 
-    private final ActionResult searchInApp(String appRaw, String queryRaw) throws IOException {
+    private final ActionResult searchInApp(String appRaw, String queryRaw) throws InterruptedException {
         Uri uri;
         String query = StringsKt.trim((CharSequence) queryRaw).toString();
         boolean looksLikeUrl = true;
@@ -1390,7 +1394,7 @@ public final class ActionExecutor {
         return KtCompat.endsWith$default(id, ":id/watch_player", false, 2, (Object) null) || KtCompat.endsWith$default(id, ":id/player_view", false, 2, (Object) null) || KtCompat.endsWith$default(id, ":id/watch_while_layout", false, 2, (Object) null) || KtCompat.endsWith$default(id, ":id/player_fragment_container", false, 2, (Object) null) || Intrinsics.areEqual(d, "minimize") || Intrinsics.areEqual(d, "pause video") || Intrinsics.areEqual(d, "enter fullscreen") || Intrinsics.areEqual(d, "play video");
     }
 
-    private final ActionResult openSettings(String pageRaw) {
+    private final ActionResult openSettings(String pageRaw) throws InterruptedException {
         boolean z;
         boolean z2;
         String page = StringsKt.trim((CharSequence) pageRaw).toString();
@@ -1563,7 +1567,7 @@ public final class ActionExecutor {
         }
     }
 
-    private final int contactScore(String displayName, String wanted) throws IOException {
+    private final int contactScore(String displayName, String wanted) {
         String n = norm$app_debug(displayName);
         String t = norm$app_debug(wanted);
         int i = 0;
@@ -1613,7 +1617,7 @@ public final class ActionExecutor {
         return i * 10;
     }
 
-    private final ContactMatch findContact(String wanted) throws IOException {
+    private final ContactMatch findContact(String wanted) {
         Object maxElem$iv;
         Throwable th;
         Uri phone = ContactsContract.CommonDataKinds.Phone.CONTENT_URI;
@@ -1756,7 +1760,7 @@ public final class ActionExecutor {
     }
 
     /* JADX WARN: Code duplicated, block: B:9:0x0015  */
-    private final String internationalDigits(String number, String normalized) throws IOException {
+    private final String internationalDigits(String number, String normalized) {
         String str;
         CharSequence digits;
         if (normalized == null) {
@@ -1815,7 +1819,7 @@ public final class ActionExecutor {
         return null;
     }
 
-    private final Uri whatsappProfileUri(long contactId) throws IOException {
+    private final Uri whatsappProfileUri(long contactId) {
         Cursor cursorQuery = this.app.getContentResolver().query(ContactsContract.Data.CONTENT_URI, new String[]{"_id"}, "contact_id=? AND mimetype=?", new String[]{String.valueOf(contactId), WHATSAPP_PROFILE_MIME}, null);
         if (cursorQuery != null) {
             Cursor cursor = cursorQuery;
@@ -1876,7 +1880,7 @@ public final class ActionExecutor {
     }
 
     /* JADX WARN: Code duplicated, block: B:66:0x0138  */
-    public final Object openWhatsAppChat$app_debug(String contactRaw, String message, boolean preferBusiness) throws IOException {
+    public final Object openWhatsAppChat$app_debug(String contactRaw, String message, boolean preferBusiness) {
         List order;
         String str;
         Object element$iv;
@@ -1984,7 +1988,7 @@ public final class ActionExecutor {
         return actionExecutor.sendWhatsApp$app_debug(str, str2, z);
     }
 
-    public final ActionResult sendWhatsApp$app_debug(String contactRaw, String messageRaw, boolean preferBusiness) throws IOException {
+    public final ActionResult sendWhatsApp$app_debug(String contactRaw, String messageRaw, boolean preferBusiness) {
         Intrinsics.checkNotNullParameter(contactRaw, "contactRaw");
         Intrinsics.checkNotNullParameter(messageRaw, "messageRaw");
         String contactName = StringsKt.trim((CharSequence) contactRaw).toString();
@@ -2003,7 +2007,14 @@ public final class ActionExecutor {
         if (o instanceof ActionResult) {
             return (ActionResult) o;
         }
-        return o instanceof ChatOpen ? fillAndSend(svc, ((ChatOpen) o).getPkg(), message, ((ChatOpen) o).getWho(), ((ChatOpen) o).getPrefilled()) : fail$app_debug("WhatsApp chat khul nahi payi");
+        if (o instanceof ChatOpen) {
+            try {
+                return fillAndSend(svc, ((ChatOpen) o).getPkg(), message, ((ChatOpen) o).getWho(), ((ChatOpen) o).getPrefilled());
+            } catch (InterruptedException _e) {
+                throw new RuntimeException(_e);
+            }
+        }
+        return fail$app_debug("WhatsApp chat khul nahi payi");
     }
 
     /* JADX WARN: Code duplicated, block: B:15:0x002d A[Catch: Exception -> 0x0034, TRY_LEAVE, TryCatch #0 {Exception -> 0x0034, blocks: (B:3:0x0003, B:5:0x000f, B:8:0x0017, B:10:0x001e, B:15:0x002d), top: B:76:0x0003 }] */
@@ -2073,7 +2084,7 @@ public final class ActionExecutor {
         }
     }
 
-    private final String localToInternational(String number) throws IOException {
+    private final String localToInternational(String number) {
         String code = defaultCallingCode();
         if (code == null) {
             return null;
@@ -2097,7 +2108,7 @@ public final class ActionExecutor {
         return null;
     }
 
-    private final ActionResult fillAndSend(final CandyAccessibilityService svc, final String pkg, final String message, String who, boolean prefilled) throws InterruptedException, IOException {
+    private final ActionResult fillAndSend(final CandyAccessibilityService svc, final String pkg, final String message, String who, boolean prefilled) throws InterruptedException {
         if (!svc.waitForPackage(pkg, 8000L)) {
             return fail$app_debug("WhatsApp screen par nahi aaya");
         }
@@ -2191,7 +2202,7 @@ public final class ActionExecutor {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final AccessibilityNodeInfo fillAndSend$lambda$63(CandyAccessibilityService $svc, String $pkg, ActionExecutor this$0, String $wanted) throws IOException {
+    public static final AccessibilityNodeInfo fillAndSend$lambda$63(CandyAccessibilityService $svc, String $pkg, ActionExecutor this$0, String $wanted) {
         AccessibilityNodeInfo it = $svc.findById($pkg + ":id/conversation_contact_name", $pkg);
         if (it != null) {
             CharSequence text = it.getText();
@@ -2472,7 +2483,7 @@ public final class ActionExecutor {
         return fail$app_debug("action up, down, mute, unmute, max, min ya set hona chahiye");
     }
 
-    private final ActionResult clickOnScreen(final String text) {
+    private final ActionResult clickOnScreen(final String text) throws InterruptedException {
         List<String> alias;
         String str;
         int tabIdx;
@@ -2648,7 +2659,11 @@ public final class ActionExecutor {
     /* JADX INFO: Access modifiers changed from: private */
     public static final ActionResult clickOnScreen$lambda$74(CandyAccessibilityService $svc, String $text, ActionExecutor this$0, String $shown) {
         AccessibilityNodeInfo again = CandyAccessibilityService.findByText$default($svc, $text, null, 2, null);
-        return (again == null || !$svc.click(again)) ? this$0.fail$app_debug("'" + $shown + "' par tap nahi ho paya") : this$0.ok$app_debug("'" + $shown + "' par tap kar diya");
+        try {
+            return (again == null || !$svc.click(again)) ? this$0.fail$app_debug("'" + $shown + "' par tap nahi ho paya") : this$0.ok$app_debug("'" + $shown + "' par tap kar diya");
+        } catch (InterruptedException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     private final ActionResult typeText(String text) {
@@ -2788,7 +2803,7 @@ public final class ActionExecutor {
         }
     }
 
-    private final ActionResult makePhoneCall(String numberRaw, String contactName, boolean direct) throws IOException {
+    private final ActionResult makePhoneCall(String numberRaw, String contactName, boolean direct) {
         String number = StringsKt.trim((CharSequence) numberRaw).toString();
         String who = "";
         if ((number.length() == 0) && !StringsKt.isBlank(contactName)) {
@@ -2855,7 +2870,7 @@ public final class ActionExecutor {
         return actionExecutor.composeSms(str, str2, str3);
     }
 
-    private final ActionResult composeSms(String numberRaw, String message, String contactName) throws IOException {
+    private final ActionResult composeSms(String numberRaw, String message, String contactName) {
         String number = StringsKt.trim((CharSequence) numberRaw).toString();
         if ((number.length() == 0) && !StringsKt.isBlank(contactName)) {
             if (!ensureContactsPermission()) {
@@ -2987,7 +3002,7 @@ public final class ActionExecutor {
         }
     }
 
-    private final ActionResult playFavoriteSong(String appName) {
+    private final ActionResult playFavoriteSong(String appName) throws InterruptedException {
         String string = settingsPrefs().getString("fav_song", "");
         String saved = StringsKt.trim((CharSequence) (string != null ? string : "")).toString();
         if (saved.length() == 0) {
@@ -3011,7 +3026,7 @@ public final class ActionExecutor {
         return ok$app_debug("Favourite song save kar liya: " + v);
     }
 
-    private final ActionResult playMusic(String queryRaw, String appName) {
+    private final ActionResult playMusic(String queryRaw, String appName) throws InterruptedException {
         String q = StringsKt.trim((CharSequence) queryRaw).toString();
         if (q.length() == 0) {
             return fail$app_debug("gaane ka naam ya link chahiye");

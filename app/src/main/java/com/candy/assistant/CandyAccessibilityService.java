@@ -1737,7 +1737,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return click(node);
     }
 
-    private final String normTxt(String t) throws IOException {
+    private final String normTxt(String t) {
         CharSequence $this$filter$iv = t.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
         CharSequence $this$filterTo$iv$iv = $this$filter$iv;
@@ -1767,7 +1767,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return string == null ? "" : string;
     }
 
-    private final boolean collapseDouble(AccessibilityNodeInfo node, String text) throws IOException {
+    private final boolean collapseDouble(AccessibilityNodeInfo node, String text) {
         String want = normTxt(text);
         if (want.length() == 0) {
             return true;
@@ -1783,7 +1783,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return true;
     }
 
-    public final boolean setTextRobust(AccessibilityNodeInfo node, String text) throws IOException {
+    public final boolean setTextRobust(AccessibilityNodeInfo node, String text) {
         boolean z;
         boolean z2;
         Intrinsics.checkNotNullParameter(node, "node");
@@ -1912,7 +1912,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         return false;
     }
 
-    public final boolean typeText(String text) throws IOException {
+    public final boolean typeText(String text) {
         Intrinsics.checkNotNullParameter(text, "text");
         AccessibilityNodeInfo field = findEditable$default(this, null, 1, null);
         if (field == null && (field = findEditorLike()) == null) {
