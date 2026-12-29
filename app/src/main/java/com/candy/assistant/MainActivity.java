@@ -16176,7 +16176,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
             $this$fillPaint_u24lambda_u241.setStyle(Paint.Style.FILL);
             this.fillPaint = $this$fillPaint_u24lambda_u241;
             String $this$filterTo$iv$iv = initial;
-            Appendable destination$iv$iv = new StringBuilder();
+            StringBuilder destination$iv$iv = new StringBuilder();
             int length = $this$filterTo$iv$iv.length();
             for (int index$iv$iv = 0; index$iv$iv < length; index$iv$iv++) {
                 char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);

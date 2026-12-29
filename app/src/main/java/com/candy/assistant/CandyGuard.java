@@ -585,7 +585,7 @@ public final class CandyGuard {
                     CharSequence $this$filter$iv = args.optString("alert_number");
                     Intrinsics.checkNotNullExpressionValue($this$filter$iv, "optString(...)");
                     CharSequence $this$filterTo$iv$iv = $this$filter$iv;
-                    Appendable destination$iv$iv = new StringBuilder();
+                    StringBuilder destination$iv$iv = new StringBuilder();
                     int length2 = $this$filterTo$iv$iv.length();
                     for (int index$iv$iv = 0; index$iv$iv < length2; index$iv$iv++) {
                         char it = $this$filterTo$iv$iv.charAt(index$iv$iv);

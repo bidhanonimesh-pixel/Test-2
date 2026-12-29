@@ -38,7 +38,7 @@ public final class GeminiKeys {
         for (Object item$iv$iv : $this$map$iv2) {
             CharSequence t = (String) item$iv$iv;
             CharSequence $this$filterNotTo$iv$iv = t;
-            Appendable destination$iv$iv2 = new StringBuilder();
+            StringBuilder destination$iv$iv2 = new StringBuilder();
             while (i < $this$filterNotTo$iv$iv.length()) {
                 char element$iv$iv = $this$filterNotTo$iv$iv.charAt(i);
                 if (CharsKt.isWhitespace(element$iv$iv)) {

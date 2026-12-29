@@ -1741,7 +1741,7 @@ public final class CandyAccessibilityService extends AccessibilityService {
         CharSequence $this$filter$iv = t.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
         CharSequence $this$filterTo$iv$iv = $this$filter$iv;
-        Appendable destination$iv$iv = new StringBuilder();
+        StringBuilder destination$iv$iv = new StringBuilder();
         int length = $this$filterTo$iv$iv.length();
         for (int index$iv$iv = 0; index$iv$iv < length; index$iv$iv++) {
             char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);

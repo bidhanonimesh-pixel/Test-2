@@ -1046,7 +1046,7 @@ public final class ActionExecutor {
         CharSequence $this$filter$iv = s.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
         CharSequence $this$filterTo$iv$iv = $this$filter$iv;
-        Appendable destination$iv$iv = new StringBuilder();
+        StringBuilder destination$iv$iv = new StringBuilder();
         int length = $this$filterTo$iv$iv.length();
         for (int index$iv$iv = 0; index$iv$iv < length; index$iv$iv++) {
             char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);
@@ -1764,7 +1764,7 @@ public final class ActionExecutor {
         }
         CharSequence raw = StringsKt.trim((CharSequence) str).toString();
         CharSequence $this$filterTo$iv$iv = raw;
-        Appendable destination$iv$iv = new StringBuilder();
+        StringBuilder destination$iv$iv = new StringBuilder();
         int index$iv$iv = 0;
         int length = $this$filterTo$iv$iv.length();
         while (true) {
@@ -1793,7 +1793,7 @@ public final class ActionExecutor {
         }
         CharSequence $this$filter$iv = digits;
         CharSequence $this$filterTo$iv$iv2 = $this$filter$iv;
-        Appendable destination$iv$iv2 = new StringBuilder();
+        StringBuilder destination$iv$iv2 = new StringBuilder();
         int length2 = $this$filterTo$iv$iv2.length();
         for (int index$iv$iv2 = 0; index$iv$iv2 < length2; index$iv$iv2++) {
             char element$iv$iv2 = $this$filterTo$iv$iv2.charAt(index$iv$iv2);
@@ -2074,7 +2074,7 @@ public final class ActionExecutor {
             return null;
         }
         String $this$filterTo$iv$iv = number;
-        Appendable destination$iv$iv = new StringBuilder();
+        StringBuilder destination$iv$iv = new StringBuilder();
         int length = $this$filterTo$iv$iv.length();
         for (int index$iv$iv = 0; index$iv$iv < length; index$iv$iv++) {
             char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);
@@ -2810,7 +2810,7 @@ public final class ActionExecutor {
         }
         String $this$filter$iv = number;
         String $this$filterTo$iv$iv = $this$filter$iv;
-        Appendable destination$iv$iv = new StringBuilder();
+        StringBuilder destination$iv$iv = new StringBuilder();
         int length = $this$filterTo$iv$iv.length();
         for (int index$iv$iv = 0; index$iv$iv < length; index$iv$iv++) {
             char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);
@@ -2869,7 +2869,7 @@ public final class ActionExecutor {
         }
         String $this$filter$iv = number;
         String $this$filterTo$iv$iv = $this$filter$iv;
-        Appendable destination$iv$iv = new StringBuilder();
+        StringBuilder destination$iv$iv = new StringBuilder();
         int length = $this$filterTo$iv$iv.length();
         for (int index$iv$iv = 0; index$iv$iv < length; index$iv$iv++) {
             char element$iv$iv = $this$filterTo$iv$iv.charAt(index$iv$iv);
