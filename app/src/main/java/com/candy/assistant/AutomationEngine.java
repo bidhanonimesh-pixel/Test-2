@@ -336,7 +336,7 @@ public final class AutomationEngine {
         return fail(CandyAccessibilityService.INSTANCE.explain(this.app) + (opened ? " Accessibility settings khol di hain. User ko yehi bolo." : " User ko bolo Candy menu > Phone control me status dekhe.") + " (Agar option grey ho to App info > 3 dots > Allow restricted settings.)");
     }
 
-    private final String norm(String s) throws IOException {
+    private final String norm(String s) {
         CharSequence $this$filter$iv = s.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
         CharSequence $this$filterTo$iv$iv = $this$filter$iv;
@@ -1467,7 +1467,7 @@ public final class AutomationEngine {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean pickContact$lambda$48$lambda$47(AutomationEngine this$0, String $want, AccessibilityNodeInfo n) throws IOException {
+    public static final boolean pickContact$lambda$48$lambda$47(AutomationEngine this$0, String $want, AccessibilityNodeInfo n) {
         boolean z;
         Intrinsics.checkNotNullParameter(n, "n");
         if (n.isEditable()) {
@@ -1495,7 +1495,7 @@ public final class AutomationEngine {
         return accessibilityNodeInfoFindById == null ? findAny$default(this, svc, wa, SEND_LABELS, false, 8, null) : accessibilityNodeInfoFindById;
     }
 
-    private final boolean chatOpenFor(CandyAccessibilityService svc, String wa, String contact) throws IOException {
+    private final boolean chatOpenFor(CandyAccessibilityService svc, String wa, String contact) {
         AccessibilityNodeInfo n = svc.findById(wa + ":id/conversation_contact_name", wa);
         if (n == null) {
             return false;
@@ -4194,7 +4194,7 @@ public final class AutomationEngine {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean maps$lambda$142(AutomationEngine this$0, CandyAccessibilityService $svc, String $token, boolean $directions) throws IOException {
+    public static final boolean maps$lambda$142(AutomationEngine this$0, CandyAccessibilityService $svc, String $token, boolean $directions) {
         String t = this$0.norm($svc.readScreen(1200));
         if (($token.length() > 0) && KtCompat.contains$default((CharSequence) t, (CharSequence) $token, false, 2, (Object) null)) {
             return true;

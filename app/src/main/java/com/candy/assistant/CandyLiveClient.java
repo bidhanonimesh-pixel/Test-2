@@ -410,7 +410,7 @@ public final class CandyLiveClient {
 
         /* JADX WARN: Code duplicated, block: B:21:0x0078  */
         /* JADX WARN: Code duplicated, block: B:42:0x007b A[SYNTHETIC] */
-        public final String sanitizeKey(String raw) throws IOException {
+        public final String sanitizeKey(String raw) {
             Object element$iv;
             String it;
             Iterable $this$map$iv;

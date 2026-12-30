@@ -1113,7 +1113,7 @@ public final class FormAssist {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public final void rememberFilled(String value) throws IOException {
+        public final void rememberFilled(String value) {
             CharSequence $this$filter$iv = value.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
             CharSequence $this$filterTo$iv$iv = $this$filter$iv;
@@ -1136,7 +1136,7 @@ public final class FormAssist {
             }
         }
 
-        public final boolean wasJustFilled(String text) throws IOException {
+        public final boolean wasJustFilled(String text) {
             Intrinsics.checkNotNullParameter(text, "text");
             CharSequence $this$filter$iv = text.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");

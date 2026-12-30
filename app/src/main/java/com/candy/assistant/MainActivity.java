@@ -16157,7 +16157,7 @@ public final class MainActivity extends Activity implements CandyLiveClient.List
         final /* synthetic */ MainActivity this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public PatternDrawView(MainActivity this$0, Context context, String initial) throws IOException {
+        public PatternDrawView(MainActivity this$0, Context context, String initial) {
             super(context);
             Intrinsics.checkNotNullParameter(context, "context");
             Intrinsics.checkNotNullParameter(initial, "initial");

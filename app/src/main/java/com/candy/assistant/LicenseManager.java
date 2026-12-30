@@ -444,7 +444,7 @@ public final class LicenseManager {
         }
     }
 
-    public final void activate(Context ctx, String rawKey, final Function1<? super Result, Unit> done) throws IOException {
+    public final void activate(Context ctx, String rawKey, final Function1<? super Result, Unit> done) {
         Intrinsics.checkNotNullParameter(ctx, "ctx");
         Intrinsics.checkNotNullParameter(rawKey, "rawKey");
         Intrinsics.checkNotNullParameter(done, "done");
@@ -487,7 +487,7 @@ public final class LicenseManager {
         }
     }
 
-    public final String normalizeKey(String raw) throws IOException {
+    public final String normalizeKey(String raw) {
         Intrinsics.checkNotNullParameter(raw, "raw");
         CharSequence $this$filter$iv = raw.toUpperCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toUpperCase(...)");

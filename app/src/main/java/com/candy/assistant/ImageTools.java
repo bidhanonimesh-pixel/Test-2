@@ -189,7 +189,7 @@ public final class ImageTools {
         }
     }
 
-    private final String norm(String s) throws IOException {
+    private final String norm(String s) {
         CharSequence $this$filter$iv = s.toLowerCase(Locale.ROOT);
         Intrinsics.checkNotNullExpressionValue($this$filter$iv, "toLowerCase(...)");
         CharSequence $this$filterTo$iv$iv = $this$filter$iv;
@@ -704,7 +704,7 @@ public final class ImageTools {
         }
     }
 
-    private final String geminiKey() throws IOException {
+    private final String geminiKey() {
         String saved = this.app.getSharedPreferences("mira_settings", 0).getString("gemini_api_key", "");
         if (saved == null) {
             saved = "";
@@ -1895,7 +1895,7 @@ public final class ImageTools {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean shareToDirect$lambda$55$lambda$54(ImageTools this$0, String $want, AccessibilityNodeInfo n) throws IOException {
+    public static final boolean shareToDirect$lambda$55$lambda$54(ImageTools this$0, String $want, AccessibilityNodeInfo n) {
         boolean z;
         Intrinsics.checkNotNullParameter(n, "n");
         if (n.isEditable()) {
