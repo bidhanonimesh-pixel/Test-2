@@ -2590,7 +2590,7 @@ public final class AutomationEngine {
     }
 
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    private final String filesPackage() throws IOException {
+    private final String filesPackage() {
         for (String p : FILES_PACKAGES) {
             if (getPm().getLaunchIntentForPackage(p) != null) {
                 return p;
@@ -2608,36 +2608,30 @@ public final class AutomationEngine {
                         return ri.activityInfo.packageName;
                     }
                     break;
-                    break;
                 case 1033376187:
                     if (label.equals("fileexplorer")) {
                         return ri.activityInfo.packageName;
                     }
-                    break;
                     break;
                 case 1069364913:
                     if (label.equals("filemanager")) {
                         return ri.activityInfo.packageName;
                     }
                     break;
-                    break;
                 case 1128072787:
                     if (label.equals("फ़ाइलें")) {
                         return ri.activityInfo.packageName;
                     }
-                    break;
                     break;
                 case 1515214923:
                     if (label.equals("myfiles")) {
                         return ri.activityInfo.packageName;
                     }
                     break;
-                    break;
                 case 2002575559:
                     if (label.equals("filesbygoogle")) {
                         return ri.activityInfo.packageName;
                     }
-                    break;
                     break;
             }
         }

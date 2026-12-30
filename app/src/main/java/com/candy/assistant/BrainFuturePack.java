@@ -58,7 +58,6 @@ public final class BrainFuturePack {
                         return BrainCore.INSTANCE.ok("Risk=" + level + ". HIGH: explicit confirmation/authentication; MEDIUM: user consent and destination review; LOW: normal tool checks. Candy will not bypass its existing AuthGate/ConfirmationGate.");
                     }
                     break;
-                    break;
                 case -19253966:
                     if (name.equals("knowledge_brain_search")) {
                         String q = BrainCore.INSTANCE.clean(a.optString("query"), 120).toLowerCase(Locale.ROOT);
@@ -180,7 +179,6 @@ public final class BrainFuturePack {
                         return brainCore2.ok("Saved suggestions:\n" + ((Object) strJoinToString$default2));
                     }
                     break;
-                    break;
                 case 577838732:
                     if (name.equals("proactive_suggestion_save")) {
                         String s = BrainCore.INSTANCE.clean(a.optString("text"), 350);
@@ -192,7 +190,6 @@ public final class BrainFuturePack {
                         }
                         return BrainCore.INSTANCE.fail("Suggestion blank ya sensitive hai; save nahi ki.");
                     }
-                    break;
                     break;
                 case 919146804:
                     if (name.equals("automation_recovery_note")) {
@@ -206,7 +203,6 @@ public final class BrainFuturePack {
                         }
                         return BrainCore.INSTANCE.fail("Blank ya sensitive recovery note; save nahi ki.");
                     }
-                    break;
                     break;
                 case 1627529933:
                     if (name.equals("multi_app_plan")) {
@@ -249,7 +245,6 @@ public final class BrainFuturePack {
                         }
                         return BrainCore.INSTANCE.fail("Plan me 1 se 10 steps chahiye.");
                     }
-                    break;
                     break;
             }
             return BrainCore.INSTANCE.fail("Unknown future tool");

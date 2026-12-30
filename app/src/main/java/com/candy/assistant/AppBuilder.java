@@ -793,7 +793,6 @@ public final class AppBuilder {
                                                 tried2 = tried;
                                                 it2 = it;
                                                 break;
-                                                break;
                                             }
                                             i++;
                                             listCodingCandidates = list2;
@@ -1030,7 +1029,6 @@ public final class AppBuilder {
                                                         while (true) {
                                                             if (latch.getCount() > 0 && System.currentTimeMillis() < end) {
                                                                 if (token != runToken || cancelled) {
-                                                                    break;
                                                                     break;
                                                                 }
                                                                 tapInstallButtons();

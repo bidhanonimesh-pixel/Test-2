@@ -285,7 +285,6 @@ public final class CandyBackgroundAnnouncer {
                                                 if (Intrinsics.areEqual(id, "data")) {
                                                     if (len >= 0) {
                                                         break;
-                                                        break;
                                                     }
                                                     off += len + 8 + (len & 1);
                                                     rate2 = rate3;

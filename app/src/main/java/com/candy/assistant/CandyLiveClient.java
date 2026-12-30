@@ -1957,7 +1957,6 @@ public final class CandyLiveClient {
                             candyLiveClient3.onMicFailure("read error " + count3);
                         }
                         break;
-                        break;
                     }
                 }
             }
