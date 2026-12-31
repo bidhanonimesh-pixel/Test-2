@@ -122,6 +122,7 @@ public final class ImageTools {
     public final ActionResult execute(String name, JSONObject args) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
+        try {
         switch (name.hashCode()) {
             case -1777043951:
                 if (name.equals("generate_image")) {
@@ -150,6 +151,9 @@ public final class ImageTools {
                 return null;
             default:
                 return null;
+        }
+        } catch (InterruptedException | IOException _e) {
+            return fail("Image action failed: " + _e.getMessage());
         }
     }
 
@@ -604,7 +608,7 @@ public final class ImageTools {
                             }
                         }
                     } catch (Throwable th4) {
-                        throw th4;
+                        z = false;
                     }
                 } catch (Exception e2) {
                     z = false;
@@ -879,7 +883,6 @@ public final class ImageTools {
                                                     i++;
                                                     length = length;
                                                     str = str;
-                                                    block3 = block2;
                                                     parts = parts;
                                                 }
                                             }
@@ -1131,7 +1134,7 @@ public final class ImageTools {
     /* JADX WARN: Code duplicated, block: B:49:0x00c0 A[SYNTHETIC] */
     public static final boolean findSaveButton$lambda$33(ImageTools this$0, AccessibilityNodeInfo n) {
         Iterable $this$any$iv;
-        boolean z;
+        boolean z = false;
         boolean z2;
         boolean z3;
         Intrinsics.checkNotNullParameter(n, "n");
@@ -1203,9 +1206,13 @@ public final class ImageTools {
     }
 
     private final Img pressDownload(CandyAccessibilityService svc, String pkg, long startSec) {
-        AccessibilityNodeInfo btn = findSaveButton(svc, pkg);
-        if (!(btn == null && (btn = findAny(svc, pkg, DOWNLOAD_LABELS)) == null) && svc.press(btn)) {
-            return waitNewImage(startSec, 9000L);
+        try {
+            AccessibilityNodeInfo btn = findSaveButton(svc, pkg);
+            if (!(btn == null && (btn = findAny(svc, pkg, DOWNLOAD_LABELS)) == null) && svc.press(btn)) {
+                return waitNewImage(startSec, 9000L);
+            }
+        } catch (InterruptedException _e) {
+            Thread.currentThread().interrupt();
         }
         return null;
     }
@@ -1398,6 +1405,10 @@ public final class ImageTools {
             return null;
         } catch (Throwable th5) {
             img = null;
+            if (!wasActive && !GameCommentary.INSTANCE.getActive()) {
+                ScreenGrabber.INSTANCE.releaseSoon(this.app);
+            }
+            return img;
         }
     }
 
@@ -1603,6 +1614,10 @@ public final class ImageTools {
             }
         } catch (Throwable th7) {
             img = null;
+            if (!wasActive && !GameCommentary.INSTANCE.getActive()) {
+                ScreenGrabber.INSTANCE.releaseSoon(this.app);
+            }
+            return img;
         }
     }
 
@@ -1681,7 +1696,11 @@ public final class ImageTools {
         return ConfirmationGate.guard$default(ConfirmationGate.INSTANCE, this.app, label + " par '" + contact + "' ko ye photo bhejun?\n" + media.getName(), thumbnail(media), false, new Function0() { // from class: com.candy.assistant.ImageTools$$ExternalSyntheticLambda11
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return ImageTools.this.shareToDirect(svc, pkg, label, img, contact);
+                try {
+                    return ImageTools.this.shareToDirect(svc, pkg, label, img, contact);
+                } catch (InterruptedException | IOException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         }, 8, null);
     }
@@ -1993,7 +2012,7 @@ public final class ImageTools {
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) {
+        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) throws JSONException {
             if ((i & 4) != 0) {
                 jSONObject = null;
             }
@@ -2013,9 +2032,13 @@ public final class ImageTools {
         }
 
         public final JSONArray declarations() {
+            try {
             JSONArray jSONArrayPut = new JSONArray().put(fn("generate_image", "Make a picture with Gemini or ChatGPT and save it to the phone gallery (Pictures/Candy). Takes up to ~2 minutes. Call it whenever the user wants a picture/photo/image created.", new JSONObject().put("source", str("'gemini' or 'chatgpt' (default gemini)")).put("prompt", str("Clear, detailed English description of the picture")), CollectionsKt.listOf("prompt"))).put(fn$default(this, "save_screen_image_to_gallery", "Save ONLY the big picture/photo shown on screen (for example inside ChatGPT or Gemini) to the gallery. NEVER use it when the user asks to take a screenshot: for that call take_screenshot.", null, null, 12, null)).put(fn("send_media_to_contact", "Send a gallery photo to a person on Instagram (Direct message) or Facebook (Messenger). For WhatsApp use whatsapp_send_media instead.", new JSONObject().put(AssistantState.OWNER_APP, str("'instagram' or 'facebook'")).put("contact_name", str("Name of the person as saved / shown in that app")).put("which", str("latest (default), generated (the picture just made), screenshot, camera or download")), CollectionsKt.listOf(new String[]{AssistantState.OWNER_APP, "contact_name"})));
             Intrinsics.checkNotNullExpressionValue(jSONArrayPut, "put(...)");
             return jSONArrayPut;
+            } catch (JSONException _e) {
+                throw new RuntimeException(_e);
+            }
         }
     }
 }
