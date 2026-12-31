@@ -1601,6 +1601,10 @@ public final class ImageTools {
                     }
                 } catch (Throwable th5) {
                     img = null;
+                    if (!wasActive && !GameCommentary.INSTANCE.getActive()) {
+                        ScreenGrabber.INSTANCE.releaseSoon(this.app);
+                    }
+                    return img;
                 }
             } else {
                 try {
