@@ -1066,7 +1066,9 @@ public final class BrainPhone {
                     Unit unit = Unit.INSTANCE;
                     CloseableKt.closeFinally(cursor, null);
                 } catch (Throwable th5) {
-                    throw th5;
+                    cols = cols2;
+                    i = i4;
+                    th = th5;
                 }
             } else {
                 cols = cols2;
