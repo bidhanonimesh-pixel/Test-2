@@ -170,6 +170,7 @@ public final class AutomationEngine {
     public final ActionResult execute(String name, JSONObject args) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
+        try {
         switch (name.hashCode()) {
             case -1287697860:
                 if (name.equals("facebook_story")) {
@@ -315,6 +316,9 @@ public final class AutomationEngine {
                 return null;
             default:
                 return null;
+        }
+        } catch (InterruptedException | IOException _e) {
+            return fail("Action interrupted/failed: " + _e.getMessage());
         }
     }
 
@@ -500,7 +504,7 @@ public final class AutomationEngine {
         return false;
     }
 
-    static /* synthetic */ boolean waitClick$default(AutomationEngine automationEngine, CandyAccessibilityService candyAccessibilityService, String str, List list, long j, boolean z, int i, Object obj) {
+    static /* synthetic */ boolean waitClick$default(AutomationEngine automationEngine, CandyAccessibilityService candyAccessibilityService, String str, List list, long j, boolean z, int i, Object obj) throws InterruptedException {
         if ((i & 16) != 0) {
             z = true;
         }
@@ -835,7 +839,11 @@ public final class AutomationEngine {
         final Function0 doTap = new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda34
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.tapElement$lambda$23(AutomationEngine.this, svc, el);
+                try {
+                    return AutomationEngine.tapElement$lambda$23(AutomationEngine.this, svc, el);
+                } catch (InterruptedException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         };
         if (INSTANCE.isSensitive(el.getLabel())) {
@@ -1269,7 +1277,11 @@ public final class AutomationEngine {
         return ConfirmationGate.guard$default(ConfirmationGate.INSTANCE, this.app, "WhatsApp par '" + contact + "' ko ye " + kind + " bhejun?\n" + describeMedia(media), thumbnail(media), false, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda37
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.this.shareToWhatsApp(svc, wa, media, contact);
+                try {
+                    return AutomationEngine.this.shareToWhatsApp(svc, wa, media, contact);
+                } catch (InterruptedException | IOException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         }, 8, null);
     }
@@ -1306,7 +1318,11 @@ public final class AutomationEngine {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final ActionResult whatsappStatusMedia$lambda$42(AutomationEngine this$0, CandyAccessibilityService $svc, String $wa, Media $media) {
-        return this$0.shareToWhatsApp($svc, $wa, $media, null);
+        try {
+            return this$0.shareToWhatsApp($svc, $wa, $media, null);
+        } catch (InterruptedException | IOException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1554,7 +1570,11 @@ public final class AutomationEngine {
         return svc == null ? needAccessibility() : ConfirmationGate.guard$default(ConfirmationGate.INSTANCE, this.app, "WhatsApp status par ye text laga dun?\n\"" + text + "\"", null, false, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda13
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.this.postStatusText(svc, wa, text);
+                try {
+                    return AutomationEngine.this.postStatusText(svc, wa, text);
+                } catch (InterruptedException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         }, 8, null);
     }
@@ -1809,7 +1829,11 @@ public final class AutomationEngine {
     /* JADX INFO: Access modifiers changed from: private */
     public static final ActionResult socialStory$lambda$63(Ref.BooleanRef $ran, AutomationEngine this$0, CandyAccessibilityService $svc, String $pkg, String $title, boolean $insta, Media $finalMedia) {
         $ran.element = true;
-        return this$0.postStory($svc, $pkg, $title, $insta, $finalMedia);
+        try {
+            return this$0.postStory($svc, $pkg, $title, $insta, $finalMedia);
+        } catch (InterruptedException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     private final Media pickMedia(boolean video) {
@@ -3114,7 +3138,11 @@ public final class AutomationEngine {
         if (clean.length() == 0) {
             return null;
         }
-        return enterDialogName(svc, front, clean) ? ok("Text type kar diya aur field mein verify kiya: '" + clean + "'") : fail("Files ke text box mein '" + clean + "' verify nahi hua. Fields: " + describeFields(svc, front));
+        try {
+            return enterDialogName(svc, front, clean) ? ok("Text type kar diya aur field mein verify kiya: '" + clean + "'") : fail("Files ke text box mein '" + clean + "' verify nahi hua. Fields: " + describeFields(svc, front));
+        } catch (InterruptedException _e) {
+            return fail("Action interrupted: " + _e.getMessage());
+        }
     }
 
     private final String describeFields(CandyAccessibilityService svc, String pkg) {
@@ -3689,7 +3717,7 @@ public final class AutomationEngine {
     }
 
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    private final ActionResult playStore(String actionRaw, String appNameRaw, String pkgRaw) {
+    private final ActionResult playStore(String actionRaw, String appNameRaw, String pkgRaw) throws InterruptedException, IOException {
         String name = StringsKt.trim((CharSequence) appNameRaw).toString();
         if (name.length() == 0) {
             return fail("app_name khali hai");
@@ -3795,7 +3823,11 @@ public final class AutomationEngine {
         return ((known.length() > 0) && isInstalled(known)) ? ok("'" + name + "' pehle se installed hai") : ConfirmationGate.guard$default(ConfirmationGate.INSTANCE, this.app, "Play Store se '" + name + "' install karun?", null, false, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda50
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.this.doInstall(svc, name, known);
+                try {
+                    return AutomationEngine.this.doInstall(svc, name, known);
+                } catch (InterruptedException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         }, 8, null);
     }
@@ -4065,7 +4097,11 @@ public final class AutomationEngine {
         return (ai == null || (ai.flags & 1) == 0) ? ConfirmationGate.guard$default(ConfirmationGate.INSTANCE, this.app, "'" + label + "' app uninstall karun? (app ka data bhi chala jayega)", null, false, new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda38
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return AutomationEngine.this.doUninstall(svc, pkg, label);
+                try {
+                    return AutomationEngine.this.doUninstall(svc, pkg, label);
+                } catch (InterruptedException _e) {
+                    throw new RuntimeException(_e);
+                }
             }
         }, 8, null) : fail("'" + label + "' system app hai, uninstall nahi hoga");
     }
@@ -4303,7 +4339,11 @@ public final class AutomationEngine {
                 final Function0 doClick = new Function0() { // from class: com.candy.assistant.AutomationEngine$$ExternalSyntheticLambda31
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
-                        return AutomationEngine.browseWeb$lambda$147(svc, accessibilityNodeInfo, before, AutomationEngine.this, want);
+                        try {
+                            return AutomationEngine.browseWeb$lambda$147(svc, accessibilityNodeInfo, before, AutomationEngine.this, want);
+                        } catch (InterruptedException _e) {
+                            throw new RuntimeException(_e);
+                        }
                     }
                 };
                 if (!INSTANCE.isSensitive(want)) {
