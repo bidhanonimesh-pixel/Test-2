@@ -77,6 +77,7 @@ public final class LocationTools {
     public final ActionResult execute(String name, final JSONObject args) {
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(args, "args");
+        try {
         switch (name.hashCode()) {
             case -2065759873:
                 if (name.equals("get_my_location")) {
@@ -163,6 +164,9 @@ public final class LocationTools {
                 break;
         }
         return fail("Unknown location action: " + name);
+        } catch (InterruptedException | IOException _e) {
+            return fail("Location action failed: " + _e.getMessage());
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -182,7 +186,11 @@ public final class LocationTools {
         Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
         String strOptString2 = $args.optString("contact_name");
         Intrinsics.checkNotNullExpressionValue(strOptString2, "optString(...)");
-        return this$0.sendLiveLocation(strOptString, strOptString2, $args.optInt("duration_minutes", 60));
+        try {
+            return this$0.sendLiveLocation(strOptString, strOptString2, $args.optInt("duration_minutes", 60));
+        } catch (InterruptedException | IOException _e) {
+            throw new RuntimeException(_e);
+        }
     }
 
     private final ActionResult AuthGateRun(String reason, Function0<ActionResult> block) {
@@ -232,7 +240,7 @@ public final class LocationTools {
     /* JADX WARN: Code duplicated, block: B:88:0x0164  */
     /* JADX WARN: Code duplicated, block: B:90:0x0167  */
     /* JADX WARN: Multi-variable type inference failed */
-    private final Location currentLocation(long timeoutMs) throws Throwable {
+    private final Location currentLocation(long timeoutMs) {
         boolean z;
         Ref.ObjectRef fresh;
         Throwable th;
@@ -384,6 +392,7 @@ public final class LocationTools {
             } catch (Exception e9) {
                 fresh = fresh2;
             } catch (Throwable th5) {
+                fresh = fresh2;
                 th = th5;
             }
             it = (Location) fresh.element;
@@ -650,10 +659,10 @@ public final class LocationTools {
         String str;
         List<Address> fromLocationName;
         Address a;
-        Location $this$distanceTo_u24lambda_u2417;
+        Location $this$distanceTo_u24lambda_u2417 = null;
         int h;
         String str2;
-        String string;
+        String string = "";
         String place = StringsKt.trim((CharSequence) placeRaw).toString();
         if (place.length() == 0) {
             return fail("Kis jagah tak ki doori? Naam chahiye");
@@ -673,37 +682,7 @@ public final class LocationTools {
                 List parts = KtCompat.split$default((CharSequence) target, new char[]{','}, false, 0, 6, (Object) null);
                 String str3 = (String) CollectionsKt.getOrNull(parts, 0);
                 if (str3 == null) {
-                    lat = null;
-                    str = (String) CollectionsKt.getOrNull(parts, 1);
-                    if (str != null) {
-                        lng = StringsKt.toDoubleOrNull(string);
-                    }
-                    if (parts.size() != 2) {
-                        fromLocationName = new Geocoder(this.app, Locale.getDefault()).getFromLocationName(target, 1);
-                        if (fromLocationName != null) {
-                        }
-                        return fail("'" + place + "' map par nahi mila");
-                    }
-                    fromLocationName = new Geocoder(this.app, Locale.getDefault()).getFromLocationName(target, 1);
-                    if (fromLocationName != null) {
-                    }
                     return fail("'" + place + "' map par nahi mila");
-                    Location dest = $this$distanceTo_u24lambda_u2417;
-                    double km = ((double) here.distanceTo(dest)) / 1000.0d;
-                    double road = 1.3d * km;
-                    double hours = road / 45.0d;
-                    h = (int) hours;
-                    int m = (int) ((hours - ((double) h)) * ((double) 60));
-                    String str4 = String.format(Locale.US, "%.0f", Arrays.copyOf(new Object[]{Double.valueOf(km)}, 1));
-                    Intrinsics.checkNotNullExpressionValue(str4, "format(...)");
-                    String str5 = String.format(Locale.US, "%.0f", Arrays.copyOf(new Object[]{Double.valueOf(road)}, 1));
-                    Intrinsics.checkNotNullExpressionValue(str5, "format(...)");
-                    if (h > 0) {
-                        str2 = h + " ghante ";
-                    } else {
-                        str2 = "";
-                    }
-                    return ok("'" + place + "' yahan se seedhi line me lagbhag " + str4 + " km hai; sadak se ~" + str5 + " km (andaza), car se karib " + str2 + m + " minute. Exact route ke liye navigate_to use karo.");
                 }
                 try {
                     String string2 = StringsKt.trim((CharSequence) str3).toString();
@@ -818,7 +797,7 @@ public final class LocationTools {
         return whatsappLive(svc, ((ActionExecutor.ChatOpen) chat).getPkg(), ((ActionExecutor.ChatOpen) chat).getWho(), minutes);
     }
 
-    static /* synthetic */ boolean clickText$default(LocationTools locationTools, CandyAccessibilityService candyAccessibilityService, String str, String[] strArr, long j, int i, Object obj) {
+    static /* synthetic */ boolean clickText$default(LocationTools locationTools, CandyAccessibilityService candyAccessibilityService, String str, String[] strArr, long j, int i, Object obj) throws InterruptedException {
         if ((i & 8) != 0) {
             j = AssistantStateMachine.STOP_TIMEOUT_MS;
         }
@@ -1144,17 +1123,17 @@ public final class LocationTools {
             return LocationTools.NAMES;
         }
 
-        private final JSONObject str(String d) {
+        private final JSONObject str(String d) throws JSONException {
             return new JSONObject().put("type", "STRING").put("description", d);
         }
 
         /* JADX INFO: renamed from: int, reason: not valid java name */
-        private final JSONObject m159int(String d) {
+        private final JSONObject m159int(String d) throws JSONException {
             return new JSONObject().put("type", "INTEGER").put("description", d);
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) {
+        static /* synthetic */ JSONObject fn$default(Companion companion, String str, String str2, JSONObject jSONObject, List list, int i, Object obj) throws JSONException {
             if ((i & 4) != 0) {
                 jSONObject = null;
             }
@@ -1175,6 +1154,7 @@ public final class LocationTools {
 
         public final void declarations(JSONArray arr) {
             Intrinsics.checkNotNullParameter(arr, "arr");
+            try {
             JSONObject appDesc = str("whatsapp (default), whatsapp business, or messenger");
             arr.put(fn("send_live_location", "Share the user's LIVE location (real-time, moving) with a contact in WhatsApp, WhatsApp Business or Messenger, exactly like Attach > Location > Share live location. Use for 'Ajit ko mera live location bhejo'. Needs Accessibility ON. If the app is not named use whatsapp. If duration is not said use 60.", new JSONObject().put(AssistantState.OWNER_APP, appDesc).put("contact_name", str("Saved contact name as the user said it")).put("duration_minutes", m159int("15, 60 or 480 (15 min / 1 hour / 8 hours)")), CollectionsKt.listOf("contact_name")));
             arr.put(fn("stop_live_location", "Stop sharing live location with a contact in WhatsApp / WhatsApp Business ('live location band karo').", new JSONObject().put(AssistantState.OWNER_APP, appDesc).put("contact_name", str("Contact name")), CollectionsKt.listOf("contact_name")));
@@ -1185,6 +1165,9 @@ public final class LocationTools {
             arr.put(fn("save_place", "Save a named place (home, office, mandir ...). With no address it saves the user's current location.", new JSONObject().put("name", str("Short name such as home or office")).put("address", str("Optional address; leave empty to use the current location")), CollectionsKt.listOf("name")));
             arr.put(fn("set_emergency_contact", "Save up to 3 emergency contact names (saved contacts) for send_emergency_location.", new JSONObject().put("contact_names", str("Comma separated contact names")), CollectionsKt.listOf("contact_names")));
             arr.put(fn$default(this, "send_emergency_location", "SOS: WhatsApp the user's current location with an emergency message to the saved emergency contacts. Only when the user clearly asks for emergency / SOS / madad.", null, null, 12, null));
+            } catch (JSONException _e) {
+                throw new RuntimeException(_e);
+            }
         }
     }
 }
